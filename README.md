@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.2.3 — beta indipendente
+# PsicoAvvisi 0.2.4 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le 11 fonti iniziali vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -32,3 +32,6 @@ Estrazione conservativa di importi espliciti in euro/ora da HTML e PDF testuali,
 
 ## Schede 0.2.3
 Layout compatto con preferiti, stato, località, ente, categoria, compenso, durata, scadenza, allegati espandibili e accesso al bando. Importo complessivo e monte ore sono estratti solo se espliciti, senza calcoli o descrizioni inventate. Orario di scadenza solo quando associato alla scadenza estratta. La rilettura mirata degli avvisi esistenti non è una scansione regionale.
+
+## Duplicati 0.2.4
+Identità per URL normalizzato e PDF principale, con SHA-256 dei PDF acquisiti. Non si eliminano bandi solo per titolo simile, moduli condivisi, scadenze incompatibili o riaperture. Gli ID precedenti restano come alias per i preferiti. Avvisi omogenei dello stesso istituto sono mostrati in un gruppo espandibile, senza perdere i documenti dei singoli plessi. L'archivio esistente viene riorganizzato in pubblicazione, senza scansione regionale.

@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from scanner import Crawler, ROOT
 from compensation import collect_hourly
 from notice_details import extract_details
+from dedup import deduplicate
 
 def enrich_group(rows):
     c=Crawler(max_requests=max(20,12*len(rows)))
@@ -36,7 +37,10 @@ def main():
             groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
     if groups:
         with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(enrich_group,groups.values()))
-    data['version']='0.2.3'
+    before=len(data.get('notices',[]))
+    data['notices']=deduplicate(data.get('notices',[]))
+    print('Duplicati documentali rimossi:',before-len(data['notices']),flush=True)
+    data['version']='0.2.4'
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Avvisi riletti:',sum(map(len,groups.values())),flush=True)
 if __name__=='__main__': main()
