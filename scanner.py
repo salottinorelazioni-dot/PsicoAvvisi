@@ -12,6 +12,7 @@ from compensation import collect_hourly
 from notice_details import extract_details
 from dedup import deduplicate,notice_id,primary_document
 from validity import deadline, verify, set_status
+from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf
 
 ROOT=Path(__file__).parent
 UA='PsicoAvvisi/0.1 (public recruitment notice monitor)'
@@ -77,24 +78,17 @@ def is_pdf(url): return bool(re.search(r'\.pdf(?:\b|%|/)',url,re.I))
 class Crawler:
     def __init__(self,max_requests=180):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
-        self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}
+        self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
     def allowed(self,url):
         u=urlsplit(url); host=f'{u.scheme}://{u.netloc}'
         if host not in self.robots:
-            rp=RobotFileParser(); rp.set_url(host+'/robots.txt')
-            try:
-                self.count+=1
-                r=self.session.get(rp.url,timeout=(5,8),allow_redirects=False)
-                if r.status_code==404 or r.status_code==410: rp.parse([])
-                elif r.status_code==200: rp.parse(r.text.splitlines())
-                else: rp.disallow_all=True
-            except requests.RequestException: rp.disallow_all=True
-            self.robots[host]=rp
+            rp,n,err=load_robots(self.session,host+'/robots.txt')
+            self.count+=n; self.robots[host]=rp; self.robots_errors[host]=err
         return self.robots[host].can_fetch(UA,url)
     def get(self,url):
         if url in self.cache: return self.cache[url]
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
-        if not self.allowed(url): raise RuntimeError('robots.txt non accessibile o accesso non consentito')
+        if not self.allowed(url): raise RuntimeError(self.robots_errors.get(urlsplit(url).scheme+'://'+urlsplit(url).netloc) or 'robots.txt: accesso non consentito')
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
         host=urlsplit(url).netloc; time.sleep(max(0,1.0-(time.monotonic()-self.last.get(host,0))))
         self.count+=1; self.last[host]=time.monotonic()
@@ -114,12 +108,26 @@ class Crawler:
                 if len(data)>MAX_BYTES: raise RuntimeError('documento oltre 12 MB')
             if data[:5]==b'%PDF-' or 'application/pdf' in r.headers.get('Content-Type',''):
                 self.pdf_hashes[url]=hashlib.sha256(data).hexdigest()
-                reader=PdfReader(io.BytesIO(data)); text=' '.join((p.extract_text() or '') for p in reader.pages[:80]); obj=('pdf',clean(text),[],url)
-                if len(text.strip())<80: raise RuntimeError('PDF senza testo: OCR non ancora disponibile')
+                try:
+                    reader=PdfReader(io.BytesIO(data)); text=' '.join((p.extract_text() or '') for p in reader.pages[:80])
+                except Exception: text=''
+                if len(text.strip())<80 and self.ocr_count<2:
+                    self.ocr_count+=1; text=ocr_pdf(bytes(data))
+                if len(text.strip())<80: raise RuntimeError('PDF non leggibile: OCR non riuscito o limite raggiunto')
+                obj=('pdf',clean(text),[],url)
             else:
                 soup=BeautifulSoup(bytes(data),'html.parser')
                 for el in soup(['script','style','noscript']): el.decompose()
-                links=list(soup_links(soup,url))
+                links=[]
+                for title,href in public_links(soup,url):
+                    if portal_kind(href):
+                        # Preserve Argo hash router identifiers; never invent tenant codes.
+                        target=href
+                    else: target=canonical(url,href)
+                    if target and target!=url: links.append((clean(title),target))
+                if re.search(r'<(?:rss|feed)\b',bytes(data[:1000]).decode('utf-8',errors='ignore'),re.I):
+                    feed=BeautifulSoup(bytes(data),'xml')
+                    links.extend(rss_links(feed,url))
                 content=soup.select_one('article, main, [role=main], #content, .entry-content')
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
@@ -152,16 +160,17 @@ class Crawler:
             verify(row,parts)
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
             notices.append(row)
-        while queue and pages<4 and self.count<self.max_requests:
+        while queue and pages<7 and self.count<self.max_requests:
             url,depth=queue.pop(0)
             if url in visited: continue
             visited.add(url); obj=get(url)
             if not obj: continue
             pages+=1; kind,body,links,actual=obj
             if kind=='pdf': continue
-            for title,link in sorted(links,key=lambda pair: (not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
-                if depth<2 and hit(PORTAL,title) and len(title)<65 and len(queue)<12: queue.append((link,depth+1))
-                if link in detail or len(detail)>=12 or not hit(RECRUIT,title) or rejected(title): continue
+            for title,link in sorted(links,key=lambda pair: (not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
+                if depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*: queue.append((link,depth+1))
+                if src['id']=='inpa' and not hit(r'campania|napoli|caserta|benevento|avellino|salerno',title): continue
+                if link in detail or len(detail)>=18 or not hit(RECRUIT,title) or rejected(title): continue
                 if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
                 if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
                 detail.add(link); o=get(link); text=''; attachments=[]; pay_parts=[]
@@ -173,7 +182,48 @@ class Crawler:
                         if final in visited or len(sub)>140: text=''
                         if text: pay_parts.append((final,text))
                         for at,al in sub:
-                            if al in docs or len(docs)>=10: continue
+                            if al in docs or len(docs)>=16: continue
+                            if is_pdf(al) or hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al):
+                                docs.add(al); doc=get(al)
+                                if doc and doc[0]=='pdf':
+                                    attachments.append(al); text+=' '+doc[1]; pay_parts.append((doc[3],doc[1]))
+                add(title,link,text,attachments,pay_parts)
+        if pages and not detail: errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
+        if queue or len(detail)>=12 or len(docs)>=10: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        status='error' if pages==0 else 'partial' if errors else 'ok'
+        return notices,{'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20]}
+
+def main():
+    p=argparse.ArgumentParser(); p.add_argument('--max-requests',type=int,default=180); p.add_argument('--sources',type=Path,default=ROOT/'sources.json'); p.add_argument('--out',type=Path,default=ROOT/'site/data.json'); a=p.parse_args()
+    sources=json.loads(a.sources.read_text()); c=Crawler(a.max_requests); now=datetime.now(timezone.utc).isoformat(); old={}
+    if a.out.exists(): old={r['id']:r for r in json.loads(a.out.read_text()).get('notices',[]) if retain_notice(r)}
+    diagnostics=[]; found={}; today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
+    for src in sources:
+        rows,diag=c.scan(src); diagnostics.append(diag); print(src['name'],diag['status'],len(rows),flush=True)
+        for r in rows:
+            previous=old.get(r['id'],{}); r['first_seen']=previous.get('first_seen',now); r['last_seen']=now; found[r['id']]=r
+    for k,r in old.items():
+        if k not in found: found[k]=r
+    merged=deduplicate(found.values())
+    for r in merged:
+        set_status(r,today,now)
+    data={'version':'0.3.0','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}
+    a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n'); print('Richieste',c.count,'risultati',len(found))
+if __name__=='__main__': main()
+,title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
+                if link in detail or len(detail)>=18 or not hit(RECRUIT,title) or rejected(title): continue
+                if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
+                if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
+                detail.add(link); o=get(link); text=''; attachments=[]; pay_parts=[]
+                if o:
+                    typ,text,sub,final=o
+                    if typ=='pdf': attachments=[link]; pay_parts.append((final,text))
+                    else:
+                        # Only use a document page, never the listing itself as evidence.
+                        if final in visited or len(sub)>140: text=''
+                        if text: pay_parts.append((final,text))
+                        for at,al in sub:
+                            if al in docs or len(docs)>=16: continue
                             if is_pdf(al) or hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al):
                                 docs.add(al); doc=get(al)
                                 if doc and doc[0]=='pdf':

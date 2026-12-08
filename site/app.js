@@ -7,14 +7,14 @@ const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!=null)n.text
 function link(text,url){try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))return el('span','Link non valido');let a=el('a',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}catch{return el('span','Link non disponibile')}}
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const expired=r=>r.deadline&&r.deadline<today();
-const verified=r=>r.validity_version===1&&!!r.deadline&&!!r.deadline_source&&!!r.deadline_evidence&&!expired(r)&&r.status==='scadenza rilevata';
+const verified=r=>r.validity_version===2&&!!r.deadline&&!!r.deadline_source&&!!r.deadline_evidence&&!expired(r)&&r.status==='scadenza rilevata';
 const fmt=v=>v?new Date(v.length===10?v+'T12:00:00':v).toLocaleDateString('it-IT'):'—';
 function render(){const root=$('results'), monitor=$('monitor');root.replaceChildren();monitor.replaceChildren();const schoolRoot=$('schools');schoolRoot.replaceChildren();$('filters').hidden=tab==='monitor'||tab==='schools';root.hidden=tab==='monitor'||tab==='schools';monitor.hidden=tab!=='monitor';schoolRoot.hidden=tab!=='schools';if(tab==='schools'){renderSchools(schoolRoot);return}if(tab==='monitor'){
  if(!data.sources.length)monitor.append(el('div','Nessuna scansione ancora eseguita. Il monitoraggio inizierà dopo l’attivazione del workflow.','empty'));
  for(const s of data.sources){let c=el('article',null,'source');c.append(el('h3',s.name),el('div',s.province||'','meta'),el('span',s.status==='ok'?'Senza errori rilevati':s.status==='partial'?'Parziale':s.status==='unavailable'?'Sito mancante':'Non consultata','chip'),el('p',s.pages+' pagine · '+s.details+' avvisi analizzati · '+s.matches+' corrispondenze','meta'),link('Fonte originale',s.url));for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));monitor.append(c)}return}
  const q=$('q').value.trim().toLowerCase(),province=$('province').value,sector=$('sector').value,status=$('status').value,pay=$('pay').value;
  let rows=data.notices.filter(r=>(pay!=='known'||(r.hourly_rates||[]).length>0)&&(tab!=='saved'||isSaved(r))&&(!q||(r.title+' '+r.entity+' '+r.sector+' '+(r.category||'')).toLowerCase().includes(q))&&(!province||r.province===province)&&(!sector||r.sector===sector)&&(status==='all'||(status==='unknown'?!expired(r)&&!verified(r):verified(r))));rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||(a.deadline||'9999').localeCompare(b.deadline||'9999'));
- if(!rows.length)root.append(el('div',data.last_scan?'Nessun bando con scadenza verificata per questi filtri. Puoi consultare lo storico separatamente.':'Nessun dato reale ancora acquisito. La prima scansione deve essere eseguita.','empty'));
+ if(!rows.length)root.append(el('div',data.last_scan?'Nessun bando con scadenza verificata. Questo non significa che non esistano opportunità: alcune fonti non sono ancora leggibili.':'Nessun dato reale ancora acquisito. La prima scansione deve essere eseguita.','empty'));
  const grouped=new Map();
  for(const r of rows){const key=r.related_key||r.id;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}
  for(const group of grouped.values())root.append(group.length===1?renderNotice(group[0]):renderRelated(group));

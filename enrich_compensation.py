@@ -39,7 +39,7 @@ def main():
     data=json.loads(path.read_text())
     groups=defaultdict(list)
     for row in data.get('notices',[]):
-        if 'notice_details' not in row or row.get('validity_version')!=1:
+        if 'notice_details' not in row or row.get('validity_version')!=2:
             groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
     if groups:
         with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(enrich_group,groups.values()))
@@ -48,7 +48,7 @@ def main():
     print('Duplicati documentali rimossi:',before-len(data['notices']),flush=True)
     today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
     for row in data['notices']: set_status(row,today,data.get('last_scan'))
-    data['version']='0.2.5'
+    data['version']='0.3.0'
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Avvisi riletti:',sum(map(len,groups.values())),flush=True)
 if __name__=='__main__': main()

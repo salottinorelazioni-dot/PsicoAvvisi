@@ -75,5 +75,19 @@
     "province": "Caserta",
     "sector": "Sanità",
     "url": "https://aslcaserta.iscrizioneconcorsi.it/"
+  },
+  {
+    "id": "inpa",
+    "name": "inPA – portale reclutamento",
+    "province": "Campania",
+    "sector": "Enti pubblici",
+    "url": "https://www.inpa.gov.it/bandi-e-avvisi/"
+  },
+  {
+    "id": "burc",
+    "name": "BURC – ultimi bollettini",
+    "province": "Campania",
+    "sector": "Enti pubblici",
+    "url": "https://burc.regione.campania.it/eBurcWeb/publicContent/ultimiBurc/lista.iface?links=false"
   }
 ]

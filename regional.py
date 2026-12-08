@@ -15,7 +15,7 @@ def run_group(sources):
         if not src.get('url'):
             diagnostics.append({'id':src['id'],'name':src['name'],'url':'','status':'unavailable','pages':0,'details':0,'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nell’anagrafe MIM'}],'province':src['province'],'sector':src['sector']})
             continue
-        c=Crawler(40)
+        c=Crawler(60)
         try:
             found,d=c.scan(src); rows.extend(found)
         except Exception as e:
@@ -48,7 +48,7 @@ def main():
         set_status(row,today,now)
     diagnostics.sort(key=lambda d:(d.get('province',''),d['name']))
     # Keep all recent notices, including historical records, within the original size cap.
-    data={'version':'0.2.5','last_scan':now,'requests':count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:3000],'school_registry':{'datasets':directory.get('datasets',[]),'error':directory.get('error'),'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),'plessi':sum(len(s['schools']) for s in directory['groups'])}}
+    data={'version':'0.3.0','last_scan':now,'requests':count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:3000],'school_registry':{'datasets':directory.get('datasets',[]),'error':directory.get('error'),'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),'plessi':sum(len(s['schools']) for s in directory['groups'])}}
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Anagrafe:',data['school_registry'],'Esito fonti:',dict(Counter(d['status'] for d in diagnostics)),flush=True)
 if __name__=='__main__': main()
