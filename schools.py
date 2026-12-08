@@ -18,7 +18,7 @@ def site_url(value):
     try:
         p=urlsplit(s)
         if p.scheme not in ('http','https') or not p.hostname or '.' not in p.hostname or p.username or p.password or re.search(r'\s',s): return ''
-        return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip('/')+'/',p.query,''))
+        return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path or '/',p.query,''))
     except ValueError: return ''
 def site_key(s):
     p=urlsplit(s); return re.sub(r'^www\.','',p.netloc.lower())+p.path.rstrip('/')+('?' + p.query if p.query else '')

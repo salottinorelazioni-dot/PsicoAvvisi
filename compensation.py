@@ -2,7 +2,7 @@
 import re
 from decimal import Decimal, InvalidOperation
 
-NUMBER=r'(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[,.]\d{1,2})?)(?![\d.,])'
+NUMBER=r'(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[,.]\d{1,2})?)(?!\d|[.,]\d)'
 CURRENCY=r'(?:€|eur(?:o)?\b)'
 QUAL=r'(?:lord[oaie](?:\s+stato|\s+dipendente)?|netti?|netto|netta|omnicomprensiv[oaie]|onnicomprensiv[oaie])'
 HOURLY=r"(?:/\s*(?:h\b|or[ae]\b)|\b(?:all['’]\s*ora|l['’]\s*ora|(?:per|ad|a)\s+(?:ogni\s+)?ora\b|orar[ioae]\b))"
