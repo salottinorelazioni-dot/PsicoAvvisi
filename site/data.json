@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -55156,7 +55156,19 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [
+        {
+          "amount": 50.0,
+          "currency": "EUR",
+          "basis": null,
+          "kind": "indicato",
+          "source": "https://www.icmirabellaeclano.edu.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-psicologo-IC-R.-Guarini-Mirabella-2-signed-3.pdf",
+          "evidence": "compenso orario € 50,00"
+        }
+      ],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "ea795d93ab510be6551b",
@@ -55177,7 +55189,10 @@
       "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "cbb52a95c07daca95c62",
@@ -55198,7 +55213,10 @@
       "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "e67da112e45219791dc8",
@@ -55217,7 +55235,10 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "0315e46eb39b01137462",
@@ -55236,7 +55257,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "382f239c637ceb8f0edc",
@@ -55255,7 +55279,10 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "7f5b2917960be389d694",
@@ -55274,7 +55301,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "7ea5637508dd69eca400",
@@ -55293,7 +55323,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "451d1b79f08ed50f56ef",
@@ -55312,7 +55345,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "542f5b683d6bc31d3500",
@@ -55331,7 +55367,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "a5247e7eefd353e92f29",
@@ -55352,7 +55391,19 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [
+        {
+          "amount": 42.0,
+          "currency": "EUR",
+          "basis": "lordi",
+          "kind": "indicato",
+          "source": "https://www.giordanicaserta.edu.it/wp-content/uploads/2025/07/timbro_AVVISO-INTEGRATO-RIVOLTO-A-FIGURE-PROFESSIONALI-ESTERNE-Mentoring-DM19-.pdf",
+          "evidence": "42,00 euro lordi per ogni ora"
+        }
+      ],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "4b3679af0d244c4d56f1",
@@ -55371,7 +55422,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "cba1e2c20cf0f5156a0b",
@@ -55390,7 +55444,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "dafe5352e275ddce603e",
@@ -55414,7 +55471,19 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [
+        {
+          "amount": 50.0,
+          "currency": "EUR",
+          "basis": null,
+          "kind": "indicato",
+          "source": "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf",
+          "evidence": "compenso orario € 50,00"
+        }
+      ],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "b0f55222ffc037d816bb",
@@ -55433,7 +55502,10 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "e2978b43e450b46d1654",
@@ -55452,7 +55524,10 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "c1e2263037f3f8ddc935",
@@ -55471,7 +55546,10 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "42d7cbf3f175abcdf57a",
@@ -55490,7 +55568,10 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "f9de0617554ba0482c38",
@@ -55509,7 +55590,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "1ffccebd9824a06814d7",
@@ -55530,7 +55614,10 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "fe1f05c0023f7d55fcb0",
@@ -55549,7 +55636,10 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "2737fac08d6328e49272",
@@ -55572,7 +55662,35 @@
       "status": "scadenza da verificare",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [
+        {
+          "amount": 70.0,
+          "currency": "EUR",
+          "basis": "omnicomprensivi",
+          "kind": "indicato",
+          "source": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf",
+          "evidence": "70,00 euro/ora"
+        },
+        {
+          "amount": 27.0,
+          "currency": "EUR",
+          "basis": "lordo dipendente",
+          "kind": "indicato",
+          "source": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf",
+          "evidence": "compenso orario di € 27,00"
+        },
+        {
+          "amount": 25.55,
+          "currency": "EUR",
+          "basis": "lordo dipendente",
+          "kind": "indicato",
+          "source": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf",
+          "evidence": "compenso orario di € 25,55"
+        }
+      ],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     },
     {
       "id": "0c1c84920424c773ffe0",
@@ -55593,7 +55711,19 @@
       "status": "scadenza da verificare",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2
+      "filter_version": 2,
+      "hourly_rates": [
+        {
+          "amount": 42.0,
+          "currency": "EUR",
+          "basis": "omnicomprensivi",
+          "kind": "indicato",
+          "source": "https://www.icmontecorvinorovella.edu.it/wp-content/uploads/2025/03/timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf",
+          "evidence": "42,00 euro/ora"
+        }
+      ],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true
     }
   ],
   "school_registry": {
