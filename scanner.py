@@ -28,7 +28,7 @@ def classify(title, body=''):
     if not hit(NOTICE,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
     if hit(DIRECT,t): return 'alta'
     if hit(DIRECT,b) and not hit(r'\bgraduatorie\b|\bconvocazioni\b',t): return 'alta' if hit(INDIRECT,t) else 'da verificare'
-    if hit(INDIRECT,t): return 'da verificare'
+    if hit(INDIRECT,t) or (hit(INDIRECT,b) and hit(r'espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avvis\w*',t)): return 'da verificare'
     return None
 
 def deadline(body):
@@ -119,7 +119,7 @@ class Crawler:
                 if depth<2 and hit(PORTAL,title) and len(title)<65 and len(queue)<12: queue.append((link,depth+1))
                 if link in detail or len(detail)>=12 or not hit(NOTICE,title) or hit(POST,title): continue
                 if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
-                if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento',title)): continue
+                if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
                 detail.add(link); o=get(link); text=''; attachments=[]
                 if o:
                     typ,text,sub,final=o

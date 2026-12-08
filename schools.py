@@ -1,7 +1,7 @@
 """MIM registry importer: public and private accredited schools; no personal contacts."""
 import csv, io, json, re, hashlib, time
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit, urljoin
 from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
@@ -18,7 +18,7 @@ def site_url(value):
     try:
         p=urlsplit(s)
         if p.scheme not in ('http','https') or not p.hostname or '.' not in p.hostname or p.username or p.password or re.search(r'\s',s): return ''
-        return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip('/')+'/',p.query,''))
+        return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path or '/',p.query,''))
     except ValueError: return ''
 def site_key(s):
     p=urlsplit(s); return re.sub(r'^www\.','',p.netloc.lower())+p.path.rstrip('/')+('?' + p.query if p.query else '')
@@ -28,9 +28,9 @@ def parse_csv(content,kind):
         except UnicodeDecodeError: continue
     else: raise ValueError('Codifica CSV non supportata')
     if txt.lstrip().startswith('<'): raise ValueError('Il server ha restituito HTML al posto del CSV')
-    try: dialect=csv.Sniffer().sniff(txt[:8192],delimiters=',;\t|')
-    except csv.Error: dialect=csv.excel
-    reader=csv.DictReader(io.StringIO(txt),dialect=dialect)
+    header=txt.splitlines()[0] if txt.splitlines() else ''
+    delimiter=max((',', ';', '\t', '|'),key=header.count)
+    reader=csv.DictReader(io.StringIO(txt),delimiter=delimiter)
     cols={key(x) for x in (reader.fieldnames or [])}
     if not {'regione','provincia','codicescuola','denominazionescuola','sitowebscuola'}.issubset(cols): raise ValueError('Tracciato MIM non riconosciuto')
     records=[]
@@ -49,19 +49,24 @@ def fetch_dataset(kind):
     prefix,ds=DATASETS[kind]
     # The catalog publishes annual distributions; try current academic year first.
     now=datetime.now(); y=now.year if now.month>=9 else now.year-1
-    candidates=[]
+    candidates=[]; actual={}
     catalog=BASE+'catalogo/elements1/leaf/?datasetId='+ds
     try:
         resp=requests.get(catalog,timeout=(8,25)); resp.raise_for_status()
         names=set(re.findall(prefix+r'\d{14}\.csv',resp.text,re.I))
         candidates.extend(sorted(names,reverse=True))
+        for a in BeautifulSoup(resp.text,'html.parser').select('a[href]'):
+            h=a['href']; m=re.search(prefix+r'\d{14}\.csv',h,re.I)
+            if m:
+                url=urljoin(resp.url,h)
+                if urlsplit(url).hostname=='dati.istruzione.it': actual.setdefault(m.group(0),[]).append(url)
     except requests.RequestException: pass
     for yr in (y,y-1):
         candidates.extend([f'{prefix}{yr}{str(yr+1)[-2:]}{yr}0901.csv',f'{prefix}{yr}{str(yr+1)[-2:]}{yr+1}0831.csv'])
     candidates=sorted(set(candidates),reverse=True)
     errors=[]
     for filename in candidates[:6]:
-        for url in (BASE+'catalog/'+prefix+'/'+filename,BASE+'catalog/'+filename):
+        for url in dict.fromkeys(actual.get(filename,[])+[BASE+'catalog/'+prefix+'/'+filename,BASE+'catalog/'+filename]):
             try:
                 resp=requests.get(url,timeout=(8,60)); resp.raise_for_status()
                 if len(resp.content)>40*1024*1024: raise ValueError('CSV troppo grande')
