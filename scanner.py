@@ -168,7 +168,7 @@ class Crawler:
             pages+=1; kind,body,links,actual=obj
             if kind=='pdf': continue
             for title,link in sorted(links,key=lambda pair: (not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
-                if depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*: queue.append((link,depth+1))
+                if depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
                 if src['id']=='inpa' and not hit(r'campania|napoli|caserta|benevento|avellino|salerno',title): continue
                 if link in detail or len(detail)>=18 or not hit(RECRUIT,title) or rejected(title): continue
                 if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
@@ -189,7 +189,7 @@ class Crawler:
                                     attachments.append(al); text+=' '+doc[1]; pay_parts.append((doc[3],doc[1]))
                 add(title,link,text,attachments,pay_parts)
         if pages and not detail: errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
-        if queue or len(detail)>=12 or len(docs)>=10: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        if queue or len(detail)>=18 or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
         status='error' if pages==0 else 'partial' if errors else 'ok'
         return notices,{'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20]}
 
