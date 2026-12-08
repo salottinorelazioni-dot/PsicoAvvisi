@@ -50,7 +50,8 @@ jobs:
       - run: pip install -r requirements.txt lxml
       - name: OCR locale gratuito
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ita poppler-utils
-      - run: python -m compileall -q scanner.py acquisition.py validity.py regional.py enrich_compensation.py
+      - name: Verifica sintassi di tutti i moduli
+        run: python -m compileall -q .
       - run: python -m unittest discover -s tests -v
       - name: Scansione regionale
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'scan')
