@@ -1,0 +1,79 @@
+[
+  {
+    "id": "oprc",
+    "name": "Ordine Psicologi Campania",
+    "province": "Campania",
+    "sector": "Ordine professionale",
+    "url": "https://oprc.it/servizi-ai-professionisti/lavoro/concorsi/"
+  },
+  {
+    "id": "na1",
+    "name": "ASL Napoli 1 Centro",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://www.aslnapoli1centro.it/it/bandi-e-concorsi"
+  },
+  {
+    "id": "turni",
+    "name": "Comitato zonale Napoli – turni vacanti",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://www.aslna1.napoli.it/web/guest/turni-vacanti"
+  },
+  {
+    "id": "na2",
+    "name": "ASL Napoli 2 Nord – concorsi attivi",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso="
+  },
+  {
+    "id": "na3",
+    "name": "ASL Napoli 3 Sud",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://www.aslnapoli3sud.it/it/concorsi"
+  },
+  {
+    "id": "niglio",
+    "name": "IPIA Michele Niglio – Frattamaggiore",
+    "province": "Napoli",
+    "sector": "Scuole",
+    "url": "https://www.isniglio.edu.it/albo-online/"
+  },
+  {
+    "id": "bassi",
+    "name": "ISIS Melissa Bassi – Napoli",
+    "province": "Napoli",
+    "sector": "Scuole",
+    "url": "https://www.isismelissabassi.edu.it/albo-online"
+  },
+  {
+    "id": "manzoni",
+    "name": "Liceo Manzoni – Caserta",
+    "province": "Caserta",
+    "sector": "Scuole",
+    "url": "https://www.liceomanzonicaserta.edu.it/amministrazione-trasparente"
+  },
+  {
+    "id": "durante",
+    "name": "Liceo Durante – Frattamaggiore",
+    "province": "Napoli",
+    "sector": "Scuole",
+    "url": "https://www.liceofrancescodurante.edu.it/servizio/albo-pretorio-2/"
+  },
+  {
+    "id": "stanzione",
+    "name": "Scuola Stanzione – Frattamaggiore",
+    "province": "Napoli",
+    "sector": "Scuole",
+    "url": "https://www.mediastanzionefratta.edu.it/"
+  },
+  {
+    "id": "ce",
+    "name": "ASL Caserta – portale candidature",
+    "province": "Caserta",
+    "sector": "Sanità",
+    "url": "https://aslcaserta.iscrizioneconcorsi.it/"
+  }
+]
