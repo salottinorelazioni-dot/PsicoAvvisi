@@ -11,6 +11,7 @@ from pypdf import PdfReader
 from compensation import collect_hourly
 from notice_details import extract_details
 from dedup import deduplicate,notice_id,primary_document
+from validity import deadline, verify, set_status
 
 ROOT=Path(__file__).parent
 UA='PsicoAvvisi/0.1 (public recruitment notice monitor)'
@@ -62,16 +63,6 @@ def retain_notice(row):
     if rejected(row['title']): return False
     if row.get('filter_version')==FILTER_VERSION: return True
     return classify_detail(row['title']) is not None
-
-def deadline(body):
-    # Only dates tied to an explicit application deadline. No publication dates.
-    raw=norm(body)
-    pat=r'(?:scadenza (?:del|della|per la) (?:bando|domanda|presentazione delle domande)|termine (?:ultimo |per la presentazione delle domande )?|(?:domand[ae]|candidatur[ae]).{0,90}?(?:entro|non oltre)|entro e non oltre)\s*[:\-]?\s*(?:il |le ore \d{1,2}[:.]\d{2} del |giorno )?(\d{1,2})\s*(?:[./-]\s*(\d{1,2})\s*[./-]\s*|\s+('+'|'.join(MONTHS)+r')\s+)(20\d{2})'
-    dates={}
-    for m in re.finditer(pat,raw):
-        try: d=date(int(m[4]),int(m[2]) if m[2] else MONTHS[m[3]],int(m[1])); dates[d.isoformat()]=m[0]
-        except ValueError: pass
-    return next(iter(dates.items())) if len(dates)==1 else (None,None)
 
 def canonical(base,href):
     u=urlsplit(urljoin(base,href)); return urlunsplit((u.scheme,u.netloc,u.path,u.query,'')) if u.scheme in ('http','https') and u.netloc else ''
@@ -149,7 +140,18 @@ class Crawler:
             primary=primary_document({'url':url,'documents':attachments})
             cached=self.cache.get(primary) if primary else None
             fingerprint=self.pdf_hashes.get(cached[3] if cached else primary)
-            notices.append({'id':ident,'title':title[:400],'entity':src['name'],'province':src['province'],'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']})
+            row={'id':ident,'title':title[:400],'entity':src['name'],'province':src['province'],'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']}
+            # Resolve the original URL after a redirect without losing the source link.
+            parts=list(pay_parts)
+            if self.cache.get(url):
+                final=self.cache[url][3]
+                parts.extend((url,t) for u,t in pay_parts if u==final and u!=url)
+            if primary and self.cache.get(primary):
+                final=self.cache[primary][3]
+                parts.extend((primary,t) for u,t in pay_parts if u==final and u!=primary)
+            verify(row,parts)
+            row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
+            notices.append(row)
         while queue and pages<4 and self.count<self.max_requests:
             url,depth=queue.pop(0)
             if url in visited: continue
@@ -195,7 +197,7 @@ def main():
         if k not in found: found[k]=r
     merged=deduplicate(found.values())
     for r in merged:
-        r['status']='scaduto' if r.get('deadline') and r['deadline']<today else 'da ricontrollare' if r['last_seen']!=now else 'scadenza rilevata' if r.get('deadline') else 'scadenza da verificare'
-    data={'version':'0.2.4','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}
+        set_status(r,today,now)
+    data={'version':'0.2.5','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n'); print('Richieste',c.count,'risultati',len(found))
 if __name__=='__main__': main()
