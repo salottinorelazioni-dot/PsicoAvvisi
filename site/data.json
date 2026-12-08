@@ -1,5 +1,5 @@
 {
-  "version": "0.2.4",
+  "version": "0.2.5",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -55138,24 +55138,24 @@
   ],
   "notices": [
     {
-      "id": "ea795d93ab510be6551b",
-      "title": "Selezione pubblica ASL Napoli 2 Nord: Avviso per 10 incarichi di Dirigente Psicologo",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
+      "id": "1ffccebd9824a06814d7",
+      "title": "2024 25 Lug Avviso esterno per ATTIVITA’ DI MENTORING NEL PNRR DISPERSIONE Avviso esterno per ATTIVITA' DI MENTORING NEL PNRR DISPERSIONE",
+      "entity": "I.T \"E. MATTEI\"",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.itmattei.edu.it/pnrr-futura/avviso-esterno-per-attivita-di-mentoring-nel-pnrr-dispersione/",
       "documents": [
-        "https://www.oprc.it/wp-content/uploads/2026/10/Deliberazione_2271_2026.pdf"
+        "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf"
       ],
-      "relevance": "alta",
-      "deadline": "2026-10-22",
-      "deadline_evidence": "domande devono essere inviate entro e non oltre le ore 23:59 del 22 ottobre 2026",
-      "source_id": "oprc",
-      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "relevance": "da verificare",
+      "deadline": "2024-08-09",
+      "deadline_evidence": "richieste di partecipazione, indirizzate al dirigente scolastico di questa istituzione e gli allegati compilati dovranno pervenire all’istituto entro e non oltre le ore 14:00 del 09/08/2024",
+      "source_id": "school-716662f883103143",
+      "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
       "status": "scaduto",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "category": "Mentoring",
+      "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": true,
@@ -55163,48 +55163,12 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": "23:59"
+        "deadline_time": "14:00"
       },
-      "related_key": "single:ea795d93ab510be6551b"
-    },
-    {
-      "id": "cbb52a95c07daca95c62",
-      "title": "ASL Caserta: Avviso pubblico per 22 incarichi di Psicologo di Base e aggiornamento dell’Elenco biennale",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
-      "documents": [
-        "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf"
-      ],
-      "relevance": "alta",
-      "deadline": "2026-10-27",
-      "deadline_evidence": "domanda di partecipazione deve essere presentata esclusivamente per via telematica entro e non oltre le ore 24:00 del 27 ottobre 2026",
-      "source_id": "oprc",
-      "first_seen": "2026-12-08T22:41:44.574605+00:00",
-      "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scaduto",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "hourly_rates": [
-        {
-          "amount": 21.14,
-          "currency": "EUR",
-          "basis": "onnicomprensivo",
-          "kind": "indicato",
-          "source": "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf",
-          "evidence": "compenso orario onnicomprensivo pari a € 21,14"
-        }
-      ],
-      "compensation_checked": true,
-      "compensation_backfill_attempted": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "related_key": "single:cbb52a95c07daca95c62"
+      "related_key": "Napoli|i t e mattei|2024 25 lug esterno attivita mentoring nel pnrr dispersione esterno attivita mentoring nel pnrr dispersione",
+      "validity_version": 1,
+      "publication_year_hint": 2024,
+      "deadline_source": "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf"
     },
     {
       "id": "fe1f05c0023f7d55fcb0",
@@ -55232,7 +55196,43 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Napoli|liceo statale ettore majorana|conferimento incarico professionale esperto psicologo"
+      "related_key": "Napoli|liceo statale ettore majorana|conferimento incarico professionale esperto psicologo",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
+    },
+    {
+      "id": "ea795d93ab510be6551b",
+      "title": "Selezione pubblica ASL Napoli 2 Nord: Avviso per 10 incarichi di Dirigente Psicologo",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
+      "documents": [
+        "https://www.oprc.it/wp-content/uploads/2026/10/Deliberazione_2271_2026.pdf"
+      ],
+      "relevance": "alta",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:51:20.015134+00:00",
+      "status": "scadenza da verificare",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "related_key": "single:ea795d93ab510be6551b",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "dafe5352e275ddce603e",
@@ -55274,7 +55274,52 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Caserta|dante alighieri|l individuazione professionista psicologo servizio psicologia scolastica l anno scolastico 2024 2025"
+      "related_key": "Caserta|dante alighieri|l individuazione professionista psicologo servizio psicologia scolastica l anno scolastico 2024 2025",
+      "validity_version": 1,
+      "publication_year_hint": 2025,
+      "deadline_source": null
+    },
+    {
+      "id": "cbb52a95c07daca95c62",
+      "title": "ASL Caserta: Avviso pubblico per 22 incarichi di Psicologo di Base e aggiornamento dell’Elenco biennale",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
+      "documents": [
+        "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf"
+      ],
+      "relevance": "alta",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:51:20.015134+00:00",
+      "status": "scadenza da verificare",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "hourly_rates": [
+        {
+          "amount": 21.14,
+          "currency": "EUR",
+          "basis": "onnicomprensivo",
+          "kind": "indicato",
+          "source": "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf",
+          "evidence": "compenso orario onnicomprensivo pari a € 21,14"
+        }
+      ],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "related_key": "single:cbb52a95c07daca95c62",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "a5247e7eefd353e92f29",
@@ -55313,7 +55358,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Caserta|francesco giordani|2025 14 lug integrato rivolto figure professionali interne esterne mentoring dm 19 24 integrato rivolto figure professionali interne esterne mentoring dm 19 24 allegati b c"
+      "related_key": "Caserta|francesco giordani|2025 14 lug integrato rivolto figure professionali interne esterne mentoring dm 19 24 integrato rivolto figure professionali interne esterne mentoring dm 19 24 allegati b c",
+      "validity_version": 1,
+      "publication_year_hint": 2025,
+      "deadline_source": null
     },
     {
       "id": "69a9d7e65e6bc536e7fb",
@@ -55352,7 +55400,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Avellino|i c r guarini|l individuazione professionista psicologo servizio psicologia"
+      "related_key": "Avellino|i c r guarini|l individuazione professionista psicologo servizio psicologia",
+      "validity_version": 1,
+      "publication_year_hint": 2025,
+      "deadline_source": null
     },
     {
       "id": "42d7cbf3f175abcdf57a",
@@ -55380,7 +55431,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Napoli|i s i s l de medici ottaviano|179 sportello d ascolto"
+      "related_key": "Napoli|i s i s l de medici ottaviano|179 sportello d ascolto",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "2737fac08d6328e49272",
@@ -55442,37 +55496,10 @@
         ],
         "deadline_time": null
       },
-      "related_key": "Napoli|meta i c buonocore fienga|reclutamento psicologo e o psicoterapeuta rivolto figure professionali esperti interni ed esterni progetto emozioni in movimento pr campania fse 2021 2027 priorita 2 obiettivo specifico eso 4 6 azione 2 f 1 cup h33c26000030006 codice ufficio surf op 27754 25010ap000000112 id istanza n 347"
-    },
-    {
-      "id": "1ffccebd9824a06814d7",
-      "title": "2024 25 Lug Avviso esterno per ATTIVITA’ DI MENTORING NEL PNRR DISPERSIONE Avviso esterno per ATTIVITA' DI MENTORING NEL PNRR DISPERSIONE",
-      "entity": "I.T \"E. MATTEI\"",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.itmattei.edu.it/pnrr-futura/avviso-esterno-per-attivita-di-mentoring-nel-pnrr-dispersione/",
-      "documents": [
-        "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf"
-      ],
-      "relevance": "da verificare",
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "school-716662f883103143",
-      "first_seen": "2026-12-08T22:51:20.015134+00:00",
-      "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
-      "category": "Mentoring",
-      "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2,
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "compensation_backfill_attempted": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "related_key": "Napoli|i t e mattei|2024 25 lug esterno attivita mentoring nel pnrr dispersione esterno attivita mentoring nel pnrr dispersione"
+      "related_key": "Napoli|meta i c buonocore fienga|reclutamento psicologo e o psicoterapeuta rivolto figure professionali esperti interni ed esterni progetto emozioni in movimento pr campania fse 2021 2027 priorita 2 obiettivo specifico eso 4 6 azione 2 f 1 cup h33c26000030006 codice ufficio surf op 27754 25010ap000000112 id istanza n 347",
+      "validity_version": 1,
+      "publication_year_hint": 2026,
+      "deadline_source": null
     },
     {
       "id": "0c1c84920424c773ffe0",
@@ -55511,7 +55538,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Salerno|ic montecorvino rovella|2025 18 mar determina avvio procedura reclutamento e percorsi singoli alunni azioni recupero compe determina avvio procedura reclutamento e percorsi singoli alunni azioni recupero competenze base mentoring dm 19 2024"
+      "related_key": "Salerno|ic montecorvino rovella|2025 18 mar determina avvio procedura reclutamento e percorsi singoli alunni azioni recupero compe determina avvio procedura reclutamento e percorsi singoli alunni azioni recupero competenze base mentoring dm 19 2024",
+      "validity_version": 1,
+      "publication_year_hint": 2025,
+      "deadline_source": null
     },
     {
       "id": "f9de0617554ba0482c38",
@@ -55539,7 +55569,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Napoli|i s i s l de medici ottaviano|docenti esperti realizzazione percorsi sulle competenze base realizzazione piano interventi contrasto alla dispersione scolastica mediante potenziamento competenze base agenda sud d m n 175 2025 e agenda nord d m n 176 2025 titolo passi sicuri mentoring e competenze non uscire dal cammino cup j84c25001140003 codice m4c"
+      "related_key": "Napoli|i s i s l de medici ottaviano|docenti esperti realizzazione percorsi sulle competenze base realizzazione piano interventi contrasto alla dispersione scolastica mediante potenziamento competenze base agenda sud d m n 175 2025 e agenda nord d m n 176 2025 titolo passi sicuri mentoring e competenze non uscire dal cammino cup j84c25001140003 codice m4c",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "e67da112e45219791dc8",
@@ -55567,7 +55600,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "single:e67da112e45219791dc8"
+      "related_key": "single:e67da112e45219791dc8",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "e2978b43e450b46d1654",
@@ -55595,7 +55631,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Napoli|i c c moricino borsellino|supporto psicologico"
+      "related_key": "Napoli|i c c moricino borsellino|supporto psicologico",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "cba1e2c20cf0f5156a0b",
@@ -55623,7 +55662,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Caserta|lusciano|pnrr mentoring e orientamento cod m4c1l1 4"
+      "related_key": "Caserta|lusciano|pnrr mentoring e orientamento cod m4c1l1 4",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "c1e2263037f3f8ddc935",
@@ -55651,7 +55693,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Napoli|i c c moricino borsellino|supporto psicologico"
+      "related_key": "Napoli|i c c moricino borsellino|supporto psicologico",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "b0f55222ffc037d816bb",
@@ -55679,7 +55724,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Napoli|i c c moricino borsellino|supporto psicologico"
+      "related_key": "Napoli|i c c moricino borsellino|supporto psicologico",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "7f5b2917960be389d694",
@@ -55707,7 +55755,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Benevento|i c colle sannita|n 10 docenti interni o esperti esterni l affidamento incarico mentoring e orientamento"
+      "related_key": "Benevento|i c colle sannita|n 10 docenti interni o esperti esterni l affidamento incarico mentoring e orientamento",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "7ea5637508dd69eca400",
@@ -55735,7 +55786,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Benevento|i c colle sannita|riapertura n 07docenti interni o esperti esterni l affidamento incarico mentoring e orientamento progetto non disperdiamoci contrasto al disagio e alla dispersione cup j74d22003890006 piano nazionale ripresa e resilienza missione 4 istruzione e ricerca componente potenziamento dell offerta servizi istruzione dagli asili nido alle universit"
+      "related_key": "Benevento|i c colle sannita|riapertura n 07docenti interni o esperti esterni l affidamento incarico mentoring e orientamento progetto non disperdiamoci contrasto al disagio e alla dispersione cup j74d22003890006 piano nazionale ripresa e resilienza missione 4 istruzione e ricerca componente potenziamento dell offerta servizi istruzione dagli asili nido alle universit",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "542f5b683d6bc31d3500",
@@ -55763,7 +55817,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Caserta|leonardo da vinci|incarichi percorsi mentoring e orientamento"
+      "related_key": "Caserta|leonardo da vinci|incarichi percorsi mentoring e orientamento",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "4b3679af0d244c4d56f1",
@@ -55791,7 +55848,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Caserta|ist superiore v de franchis|integrato reclutamento esperti percorsi mentoring e orientamento"
+      "related_key": "Caserta|ist superiore v de franchis|integrato reclutamento esperti percorsi mentoring e orientamento",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "451d1b79f08ed50f56ef",
@@ -55819,7 +55879,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Benevento|i o de filippo don diana|docenti esterni esperti mentoring e orientamento progetto filo arianna"
+      "related_key": "Benevento|i o de filippo don diana|docenti esterni esperti mentoring e orientamento progetto filo arianna",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "382f239c637ceb8f0edc",
@@ -55847,7 +55910,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Benevento|i c colle sannita|personale interno o esterno l affidamento dell incarico psicologo nell ambito percorsi orientamento con coinvolgimento famiglie progetto"
+      "related_key": "Benevento|i c colle sannita|personale interno o esterno l affidamento dell incarico psicologo nell ambito percorsi orientamento con coinvolgimento famiglie progetto",
+      "validity_version": 1,
+      "publication_year_hint": null,
+      "deadline_source": null
     },
     {
       "id": "0315e46eb39b01137462",
@@ -55875,7 +55941,10 @@
         "durations": [],
         "deadline_time": null
       },
-      "related_key": "Benevento|i c kennedy|figure esperti percorsi mentoring e orientamento pnr"
+      "related_key": "Benevento|i c kennedy|figure esperti percorsi mentoring e orientamento pnr",
+      "validity_version": 1,
+      "publication_year_hint": 2024,
+      "deadline_source": null
     }
   ],
   "school_registry": {
