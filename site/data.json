@@ -1,1 +1,322 @@
-{"version":"0.1.1","last_scan":null,"requests":0,"sources":[],"notices":[]}
+{
+  "version": "0.1.1",
+  "last_scan": "2026-12-08T22:41:44.574605+00:00",
+  "requests": 51,
+  "sources": [
+    {
+      "id": "oprc",
+      "name": "Ordine Psicologi Campania",
+      "url": "https://oprc.it/servizi-ai-professionisti/lavoro/concorsi/",
+      "status": "partial",
+      "pages": 1,
+      "details": 6,
+      "documents": 5,
+      "matches": 6,
+      "errors": [
+        {
+          "url": "https://oprc.it/amministrazione-trasparente",
+          "error": "robots.txt non accessibile o accesso non consentito"
+        }
+      ]
+    },
+    {
+      "id": "na1",
+      "name": "ASL Napoli 1 Centro",
+      "url": "https://www.aslnapoli1centro.it/it/bandi-e-concorsi",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.aslnapoli1centro.it/it/bandi-e-concorsi",
+          "error": "robots.txt non accessibile o accesso non consentito"
+        }
+      ]
+    },
+    {
+      "id": "turni",
+      "name": "Comitato zonale Napoli – turni vacanti",
+      "url": "https://www.aslna1.napoli.it/web/guest/turni-vacanti",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.aslna1.napoli.it/web/guest/turni-vacanti",
+          "error": "robots.txt non accessibile o accesso non consentito"
+        }
+      ]
+    },
+    {
+      "id": "na2",
+      "name": "ASL Napoli 2 Nord – concorsi attivi",
+      "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso=",
+      "status": "partial",
+      "pages": 4,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso=",
+          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+        },
+        {
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso=",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ]
+    },
+    {
+      "id": "na3",
+      "name": "ASL Napoli 3 Sud",
+      "url": "https://www.aslnapoli3sud.it/it/concorsi",
+      "status": "partial",
+      "pages": 4,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.aslnapoli3sud.it/it/concorsi",
+          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+        },
+        {
+          "url": "https://www.aslnapoli3sud.it/it/concorsi",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ]
+    },
+    {
+      "id": "niglio",
+      "name": "IPIA Michele Niglio – Frattamaggiore",
+      "url": "https://www.isniglio.edu.it/albo-online/",
+      "status": "partial",
+      "pages": 3,
+      "details": 1,
+      "documents": 1,
+      "matches": 1,
+      "errors": [
+        {
+          "url": "https://www.isniglio.edu.it/allegati/files/albo/174/selezione_dispersione_scolastica_1_4_convocazione_colloquio_.pdf",
+          "error": "robots.txt non accessibile o accesso non consentito"
+        }
+      ]
+    },
+    {
+      "id": "bassi",
+      "name": "ISIS Melissa Bassi – Napoli",
+      "url": "https://www.isismelissabassi.edu.it/albo-online",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.isismelissabassi.edu.it/albo-online",
+          "error": "robots.txt non accessibile o accesso non consentito"
+        }
+      ]
+    },
+    {
+      "id": "manzoni",
+      "name": "Liceo Manzoni – Caserta",
+      "url": "https://www.liceomanzonicaserta.edu.it/amministrazione-trasparente",
+      "status": "partial",
+      "pages": 1,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.liceomanzonicaserta.edu.it/albo-online",
+          "error": "robots.txt non accessibile o accesso non consentito"
+        },
+        {
+          "url": "https://www.liceomanzonicaserta.edu.it/amministrazione-trasparente",
+          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+        }
+      ]
+    },
+    {
+      "id": "durante",
+      "name": "Liceo Durante – Frattamaggiore",
+      "url": "https://www.liceofrancescodurante.edu.it/servizio/albo-pretorio-2/",
+      "status": "partial",
+      "pages": 3,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.liceofrancescodurante.edu.it/servizio/albo-pretorio-2/",
+          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+        }
+      ]
+    },
+    {
+      "id": "stanzione",
+      "name": "Scuola Stanzione – Frattamaggiore",
+      "url": "https://www.mediastanzionefratta.edu.it/",
+      "status": "partial",
+      "pages": 4,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.mediastanzionefratta.edu.it/",
+          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+        },
+        {
+          "url": "https://www.mediastanzionefratta.edu.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ]
+    },
+    {
+      "id": "ce",
+      "name": "ASL Caserta – portale candidature",
+      "url": "https://aslcaserta.iscrizioneconcorsi.it/",
+      "status": "partial",
+      "pages": 1,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://aslcaserta.iscrizioneconcorsi.it/",
+          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+        }
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "id": "f90328697f5b1ad00075",
+      "title": "Avviso Pubblico “Lo Sport è vita”: opportunità e progetti per la tutela del benessere psicologico",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/avviso-pubblico-lo-sport-e-vita-opportunita-e-progetti-per-la-tutela-del-benessere-psicologico/",
+      "documents": [
+        "https://www.oprc.it/wp-content/uploads/2026/10/Avviso_Pubblico_Lo_Sport_e_vita.pdf"
+      ],
+      "relevance": "alta",
+      "deadline": "2026-11-28",
+      "deadline_evidence": "domande devono essere inviate tassativamente entro le ore 12:00 del 28 novembre 2026",
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:41:44.574605+00:00",
+      "status": "scaduto"
+    },
+    {
+      "id": "ea795d93ab510be6551b",
+      "title": "Selezione pubblica ASL Napoli 2 Nord: Avviso per 10 incarichi di Dirigente Psicologo",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
+      "documents": [
+        "https://www.oprc.it/wp-content/uploads/2026/10/Deliberazione_2271_2026.pdf"
+      ],
+      "relevance": "alta",
+      "deadline": "2026-10-22",
+      "deadline_evidence": "domande devono essere inviate entro e non oltre le ore 23:59 del 22 ottobre 2026",
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:41:44.574605+00:00",
+      "status": "scaduto"
+    },
+    {
+      "id": "cbb52a95c07daca95c62",
+      "title": "ASL Caserta: Avviso pubblico per 22 incarichi di Psicologo di Base e aggiornamento dell’Elenco biennale",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
+      "documents": [
+        "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf"
+      ],
+      "relevance": "alta",
+      "deadline": "2026-10-27",
+      "deadline_evidence": "domanda di partecipazione deve essere presentata esclusivamente per via telematica entro e non oltre le ore 24:00 del 27 ottobre 2026",
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:41:44.574605+00:00",
+      "status": "scaduto"
+    },
+    {
+      "id": "e67da112e45219791dc8",
+      "title": "Maxi Avviso ASMEL 2026 per Funzionario Psicologo – Opportunità di impiego negli Enti Locali",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/",
+      "documents": [],
+      "relevance": "alta",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:41:44.574605+00:00",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "f4e663e00b9a6cecd8f7",
+      "title": "Approvazione atti e nomina vincitori del Concorso pubblico, per titoli ed esami, per la copertura a tempo indeterminato di n. 10 posti di Dirigente Psicologo",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/approvazione-atti-e-nomina-vincitori-del-concorso-pubblico-per-titoli-ed-esami-per-la-copertura-a-tempo-indeterminato-di-n-10-posti-di-dirigente-psicologo/",
+      "documents": [
+        "https://oprc.it/eventi/approvazione-atti-e-nomina-vincitori-del-concorso-pubblico-per-titoli-ed-esami-per-la-copertura-a-tempo-indeterminato-di-n-10-posti-di-dirigente-psicologo/?download=14289",
+        "https://oprc.it/eventi/approvazione-atti-e-nomina-vincitori-del-concorso-pubblico-per-titoli-ed-esami-per-la-copertura-a-tempo-indeterminato-di-n-10-posti-di-dirigente-psicologo/?download=14290"
+      ],
+      "relevance": "alta",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:41:44.574605+00:00",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "81c50c1db8fbc50e41ae",
+      "title": "Presa d’atto Ordinanze cautelari Tar Campania Napoli nn.28/2024, 254/2024, 335/2024, 370/2024 e n.910/2024 – Ammissione con riserva alle prove preselettive “Concorso pubblico, per titoli ed esami per la copertura a tempo indeterminato di n.10 posti di Dirigente Psicologo”.",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/presa-datto-ordinanze-cautelari-tar-campania-napoli-nn-28-2024-254-2024-335-2024-370-2024-e-n-910-2024-ammissione-con-riserva-alle-prove-preselettive-concorso-pubblico-per-tito/",
+      "documents": [],
+      "relevance": "alta",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "oprc",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:41:44.574605+00:00",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "2ad4962a852b1c198612",
+      "title": "Selezione Dispersione Scolastica 1.4_Convocazione Colloquio",
+      "entity": "IPIA Michele Niglio – Frattamaggiore",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.isniglio.edu.it/albo-online/174/selezione-dispersione-scolastica-1-4-convocazione-colloquio/",
+      "documents": [],
+      "relevance": "da verificare",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "niglio",
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-08T22:41:44.574605+00:00",
+      "status": "scadenza da verificare"
+    }
+  ]
+}
