@@ -1,5 +1,15 @@
 name: PsicoAvvisi - scansione e pubblicazione
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scan.yml'
+      - 'site/index.html'
+      - 'site/app.js'
+      - 'site/style.css'
+      - 'site/sw.js'
+      - 'site/icon.svg'
+      - 'site/manifest.webmanifest'
   workflow_dispatch:
     inputs:
       mode:
@@ -31,10 +41,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - name: Scansione regionale
-        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'publish_only'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'scan')
         run: python regional.py --workers 16
       - name: Salva archivio
-        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'publish_only'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'scan')
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
