@@ -1,5 +1,5 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -55168,7 +55168,12 @@
         }
       ],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "ea795d93ab510be6551b",
@@ -55192,7 +55197,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "23:59"
+      }
     },
     {
       "id": "cbb52a95c07daca95c62",
@@ -55214,9 +55224,23 @@
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
-      "hourly_rates": [],
+      "hourly_rates": [
+        {
+          "amount": 21.14,
+          "currency": "EUR",
+          "basis": "onnicomprensivo",
+          "kind": "indicato",
+          "source": "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf",
+          "evidence": "compenso orario onnicomprensivo pari a € 21,14"
+        }
+      ],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "e67da112e45219791dc8",
@@ -55238,7 +55262,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "0315e46eb39b01137462",
@@ -55260,7 +55289,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "382f239c637ceb8f0edc",
@@ -55282,7 +55316,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "7f5b2917960be389d694",
@@ -55304,7 +55343,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "7ea5637508dd69eca400",
@@ -55326,7 +55370,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "451d1b79f08ed50f56ef",
@@ -55348,7 +55397,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "542f5b683d6bc31d3500",
@@ -55370,7 +55424,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "a5247e7eefd353e92f29",
@@ -55403,7 +55462,12 @@
         }
       ],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "4b3679af0d244c4d56f1",
@@ -55425,7 +55489,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "cba1e2c20cf0f5156a0b",
@@ -55447,7 +55516,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "dafe5352e275ddce603e",
@@ -55483,7 +55557,12 @@
         }
       ],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "b0f55222ffc037d816bb",
@@ -55505,7 +55584,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "e2978b43e450b46d1654",
@@ -55527,7 +55611,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "c1e2263037f3f8ddc935",
@@ -55549,7 +55638,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "42d7cbf3f175abcdf57a",
@@ -55571,7 +55665,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "f9de0617554ba0482c38",
@@ -55593,7 +55692,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": false,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "1ffccebd9824a06814d7",
@@ -55617,7 +55721,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "fe1f05c0023f7d55fcb0",
@@ -55639,7 +55748,12 @@
       "filter_version": 2,
       "hourly_rates": [],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     },
     {
       "id": "2737fac08d6328e49272",
@@ -55690,7 +55804,17 @@
         }
       ],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [
+          {
+            "hours": 25,
+            "source": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf"
+          }
+        ],
+        "deadline_time": null
+      }
     },
     {
       "id": "0c1c84920424c773ffe0",
@@ -55723,7 +55847,12 @@
         }
       ],
       "compensation_checked": true,
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      }
     }
   ],
   "school_registry": {
