@@ -1,6 +1,6 @@
-# PsicoAvvisi 0.1.1 — beta indipendente
+# PsicoAvvisi 0.2.0 — beta indipendente
 
-Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le 11 fonti iniziali non equivalgono a copertura completa degli enti. I risultati iniziali sono intenzionalmente vuoti.
+Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le 11 fonti iniziali vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
 ## Pubblicazione su GitHub Pages
 
@@ -12,11 +12,14 @@ Scansione ogni giorno alle 08:00 Europe/Rome. GitHub può ritardare i job o disa
 
 - python -m pip install -r requirements.txt
 - python -m unittest discover -s tests -v
-- python scanner.py --max-requests 180
+- python regional.py --workers 16
 - python -m http.server 8080 --directory site
 
 Aprire http://localhost:8080. I preferiti sono locali al browser.
 
 ## Limiti
 
-180 richieste nominali per scansione, massimo 4 pagine di elenco, 12 avvisi e 10 allegati per fonte. Timeout del job 18 minuti. Le pagine bloccate da robots.txt non vengono aggirate. Analisi HTML e PDF testuali (12 MB/80 pagine max); OCR, rendering JavaScript, form di ricerca, paginazione specifica, inPA/BURC e censimento automatico delle scuole sono da integrare. I turni vacanti generici richiedono un estrattore tabellare dedicato. Le date sono estratte solo da formule esplicite di scadenza della domanda; verificare sempre il documento originale. I risultati non ritrovati restano in archivio come da ricontrollare. Duplicati tra enti diversi possono persistere. I PDF non sono archiviati, solo link e metadati. Non pubblicare informazioni personali. ASL Caserta potrebbe non rendere pubblici i bandi senza autenticazione. Il parsing dal vivo e la copertura devono essere validati. Notifiche ed estrazione strutturata di compenso/requisiti sono fasi successive.
+40 richieste per fonte, massimo 4 pagine di elenco, 12 avvisi e 10 allegati per fonte. Timeout del job 120 minuti; un unico avvio giornaliero, fino a 16 worker, siti dello stesso host elaborati in sequenza. Le pagine bloccate da robots.txt non vengono aggirate. Analisi HTML e PDF testuali (12 MB/80 pagine max); OCR, rendering JavaScript, form di ricerca, paginazione specifica, inPA/BURC sono da integrare. I turni vacanti generici richiedono un estrattore tabellare dedicato. Le date sono estratte solo da formule esplicite di scadenza della domanda; verificare sempre il documento originale. I risultati non ritrovati restano in archivio come da ricontrollare. Duplicati tra enti diversi possono persistere. I PDF non sono archiviati, solo link e metadati. Non pubblicare informazioni personali. ASL Caserta potrebbe non rendere pubblici i bandi senza autenticazione. Il parsing dal vivo e la copertura devono essere validati. Notifiche ed estrazione strutturata di compenso/requisiti sono fasi successive.
+
+## Anagrafe regionale
+Dati MIM (IODL 2.0), aggiornati ogni sette giorni durante l'unico workflow quotidiano. Importazione statali e paritarie di tutti i gradi, raggruppamento dei plessi con lo stesso sito e indicazione delle scuole senza URL. In caso di errore si conserva l'ultimo archivio valido, con errore visibile. Non vengono importati recapiti e-mail. La ricerca di counseling/counselling, mentoring, psicologia, sportelli e requisiti LM-51 è indicativa. La copertura e la durata della scansione regionale devono essere validate sul primo run; i portali con JavaScript e documenti senza testo restano limiti noti.

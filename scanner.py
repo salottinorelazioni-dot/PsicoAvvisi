@@ -12,10 +12,10 @@ from pypdf import PdfReader
 ROOT=Path(__file__).parent
 UA='PsicoAvvisi/0.1 (public recruitment notice monitor)'
 DIRECT=r'\bpsicolog\w*|\bpsicoterap\w*|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b'
-INDIRECT=r'mentoring|sportell[oi].{0,30}ascolto|dispersione scolastica|sostegno psicologico|educazione emotiva|parent training|supervisione aba|benessere psicologico'
+INDIRECT=r'mentoring|counsell?ing|counsell?or|consulenza psicopedagogica|supporto psicoeducativo|orientamento individuale|sportell[oi].{0,30}ascolto|dispersione scolastica|sostegno psicologico|educazione emotiva|parent training|supervisione aba|benessere psicologico'
 NOTICE=r'\bavvis\w*|\bband[oi]\b|\bselezion\w*|\bconcors\w*|\bincaric\w*|\breclut\w*|turni? vacant\w*|manifestazion[ei] di interesse|interpello'
 POST=r'^\s*(?:\W*\d+[ .-]*)?(?:graduatori\w*|convocazion\w*|aggiudicazion\w*|esit[oi]\b|nomina\b|ammissione\b|esclusione\b|verbale\b|revoca\b|liquidazione\b|decreto di nomina|determina di affidamento|calendario prove)'
-PORTAL=r'albo (?:online|on.line|pretorio|legale)|amministrazione trasparente|pubblicit[aà] legale|bandi (?:e |di )?concorsi|comunicazioni del ds|concorsi attivi|avvisi di selezione'
+PORTAL=r'albo (?:online|on.line|pretorio|legale)|amministrazione trasparente|pubblicit[aà] legale|bandi (?:e |di )?concorsi|comunicazioni del ds|concorsi attivi|avvisi di selezione|albo digitale|albo web|albo istituzionale|incarichi e consulenze|consulenti e collaboratori|bandi e gare|pnrr|agenda sud'
 MONTHS={x:i+1 for i,x in enumerate('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split())}
 MAX_BYTES=12*1024*1024
 
@@ -119,7 +119,7 @@ class Crawler:
                 if depth<2 and hit(PORTAL,title) and len(title)<65 and len(queue)<12: queue.append((link,depth+1))
                 if link in detail or len(detail)>=12 or not hit(NOTICE,title) or hit(POST,title): continue
                 if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
-                if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*',title)): continue
+                if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento',title)): continue
                 detail.add(link); o=get(link); text=''; attachments=[]
                 if o:
                     typ,text,sub,final=o
