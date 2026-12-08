@@ -1,0 +1,18 @@
+import unittest
+from compensation import extract_hourly,collect_hourly
+URL='https://example.edu.it/bando.pdf'
+class CompensationTests(unittest.TestCase):
+ def amount(self,text): return [r['amount'] for r in extract_hourly(text,URL)]
+ def test_mentoring(self): self.assertEqual(self.amount('Esperto mentoring: euro 42,00 per ora'),[42])
+ def test_euro_hour(self): self.assertEqual(self.amount('Compenso: 40,50 €/ora'),[40.5])
+ def test_prefix(self): self.assertEqual(self.amount('Compenso orario lordo Stato: € 42,00'),[42])
+ def test_basis(self): self.assertEqual(extract_hourly('Compenso € 42,00 lordi per ora',URL)[0]['basis'],'lordi')
+ def test_postfix_basis(self): self.assertEqual(extract_hourly('Compenso € 42,00/ora lordo Stato',URL)[0]['basis'],'lordo stato')
+ def test_total(self): self.assertEqual(self.amount('Compenso complessivo € 2.400,00 per 60 ore'),[])
+ def test_several(self): self.assertEqual(set(self.amount('Compenso mentor € 42,00/ora; compenso esperto € 79,00/ora')),{42,79})
+ def test_unrelated(self): self.assertEqual(self.amount('Parcheggio € 2/ora'),[])
+ def test_hour_unit_first(self): self.assertEqual(self.amount('Tariffa esperto €/h 42,00'),[42])
+ def test_number_first(self): self.assertEqual(self.amount('Compenso 42 euro all’ora'),[42])
+ def test_maximum(self): self.assertEqual(extract_hourly('Compenso massimo € 50/ora',URL)[0]['kind'],'massimo')
+ def test_source(self): self.assertEqual(collect_hourly([(URL,'Compenso € 42/ora')])[0]['source'],URL)
+if __name__=='__main__': unittest.main()

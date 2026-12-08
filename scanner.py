@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
+from compensation import collect_hourly
 
 ROOT=Path(__file__).parent
 UA='PsicoAvvisi/0.1 (public recruitment notice monitor)'
@@ -136,13 +137,13 @@ class Crawler:
         def get(url):
             try: return self.get(url)
             except Exception as e: errors.append({'url':url,'error':str(e)[:180]}); return None
-        def add(title,url,body,attachments):
+        def add(title,url,body,attachments,pay_parts):
             decision=classify_detail(title,body)
             if not decision: return
             rating,category,evidence=decision
             d,e=deadline(body)
             ident=hashlib.sha256((src['id']+'|'+norm(title)).encode()).hexdigest()[:20]
-            notices.append({'id':ident,'title':title[:400],'entity':src['name'],'province':src['province'],'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'deadline':d,'deadline_evidence':e,'source_id':src['id']})
+            notices.append({'id':ident,'title':title[:400],'entity':src['name'],'province':src['province'],'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'deadline':d,'deadline_evidence':e,'source_id':src['id']})
         while queue and pages<4 and self.count<self.max_requests:
             url,depth=queue.pop(0)
             if url in visited: continue
@@ -155,19 +156,21 @@ class Crawler:
                 if link in detail or len(detail)>=12 or not hit(RECRUIT,title) or rejected(title): continue
                 if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
                 if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
-                detail.add(link); o=get(link); text=''; attachments=[]
+                detail.add(link); o=get(link); text=''; attachments=[]; pay_parts=[]
                 if o:
                     typ,text,sub,final=o
-                    if typ=='pdf': attachments=[link]
+                    if typ=='pdf': attachments=[link]; pay_parts.append((final,text))
                     else:
                         # Only use a document page, never the listing itself as evidence.
                         if final in visited or len(sub)>140: text=''
+                        if text: pay_parts.append((final,text))
                         for at,al in sub:
                             if al in docs or len(docs)>=10: continue
                             if is_pdf(al) or hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al):
                                 docs.add(al); doc=get(al)
-                                if doc and doc[0]=='pdf': attachments.append(al); text+=' '+doc[1]
-                add(title,link,text,attachments)
+                                if doc and doc[0]=='pdf':
+                                    attachments.append(al); text+=' '+doc[1]; pay_parts.append((doc[3],doc[1]))
+                add(title,link,text,attachments,pay_parts)
         if pages and not detail: errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
         if queue or len(detail)>=12 or len(docs)>=10: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
         status='error' if pages==0 else 'partial' if errors else 'ok'
@@ -186,6 +189,6 @@ def main():
         if k not in found: found[k]=r
     for r in found.values():
         r['status']='scaduto' if r.get('deadline') and r['deadline']<today else 'da ricontrollare' if r['last_seen']!=now else 'scadenza rilevata' if r.get('deadline') else 'scadenza da verificare'
-    data={'version':'0.2.1','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:1500]}
+    data={'version':'0.2.2','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:1500]}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n'); print('Richieste',c.count,'risultati',len(found))
 if __name__=='__main__': main()

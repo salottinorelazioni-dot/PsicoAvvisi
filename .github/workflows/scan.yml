@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/scan.yml'
+      - 'compensation.py'
+      - 'enrich_compensation.py'
       - 'site/index.html'
       - 'site/app.js'
       - 'site/style.css'
@@ -51,6 +53,18 @@ jobs:
           git add site/data.json site/schools.json
           if ! git diff --cached --quiet; then
             git commit -m 'Aggiorna indice bandi'
+            git push
+          fi
+      - name: Compensi orari degli avvisi già presenti
+        if: github.event_name == 'push'
+        timeout-minutes: 18
+        run: |
+          python enrich_compensation.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Integra compensi orari rilevati nei bandi'
             git push
           fi
       - uses: actions/configure-pages@v5

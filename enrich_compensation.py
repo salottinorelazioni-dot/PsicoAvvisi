@@ -1,0 +1,40 @@
+"""Read only existing notices missing hourly data; no regional discovery."""
+import json
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
+from scanner import Crawler, ROOT
+from compensation import collect_hourly
+
+def enrich_group(rows):
+    c=Crawler(max_requests=max(20,12*len(rows)))
+    try:
+        for row in rows:
+            parts=[]; errors=0
+            urls=list(dict.fromkeys([row['url']]+row.get('documents',[])))[:6]
+            for url in urls:
+                try:
+                    obj=c.get(url)
+                    if obj and obj[1] and (obj[0]=='pdf' or len(obj[2])<=140):
+                        parts.append((obj[3],obj[1]))
+                except Exception:
+                    errors+=1
+            row['hourly_rates']=collect_hourly(parts)
+            row['compensation_checked']=bool(parts)
+            row['compensation_backfill_attempted']=True
+            print('Compenso:',row['id'],len(row['hourly_rates']),'tariffe;',errors,'errori',flush=True)
+    finally:
+        c.session.close()
+def main():
+    path=ROOT/'site/data.json'
+    data=json.loads(path.read_text())
+    groups=defaultdict(list)
+    for row in data.get('notices',[]):
+        if 'hourly_rates' not in row and not row.get('compensation_backfill_attempted'):
+            groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
+    if groups:
+        with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(enrich_group,groups.values()))
+    data['version']='0.2.2'
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    print('Avvisi riletti:',sum(map(len,groups.values())),flush=True)
+if __name__=='__main__': main()
