@@ -13,7 +13,7 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
  const q=$('q').value.trim().toLowerCase(),province=$('province').value,sector=$('sector').value,status=$('status').value,pay=$('pay').value;
  let rows=data.notices.filter(r=>(pay!=='known'||(r.hourly_rates||[]).length>0)&&(tab!=='saved'||saved.has(r.id))&&(!q||(r.title+' '+r.entity+' '+r.sector+' '+(r.category||'')).toLowerCase().includes(q))&&(!province||r.province===province)&&(!sector||r.sector===sector)&&(status==='all'||(!expired(r)&&recentUnknown(r)&&(status!=='known'||r.deadline&&r.status==='scadenza rilevata'))));rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||(a.deadline||'9999').localeCompare(b.deadline||'9999'));
  if(!rows.length)root.append(el('div',data.last_scan?'Nessun risultato con questi filtri. Consulta il monitoraggio per verificare la copertura.':'Nessun dato reale ancora acquisito. La prima scansione deve essere eseguita.','empty'));
- for(const r of rows){let c=el('article',null,'notice'),info=el('div',r.sector+' · '+r.province+' · '+r.entity,'meta');c.append(info,el('h3',r.title),el('span',r.category||'Pertinenza professionale','chip'),el('p',r.match_reason||'Verifica del profilo richiesto sul documento','meta'),el('p',expired(r)?'Scadenza rilevata trascorsa: '+fmt(r.deadline):r.deadline?'Scadenza rilevata: '+fmt(r.deadline)+' — verifica sul bando':'Scadenza da verificare'),el('div','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen)+(r.status==='da ricontrollare'?' · Non confermato nell’ultima scansione':''),'meta'));c.append(renderPay(r));let a=el('div',null,'actions');a.append(link('Apri avviso originale',r.url));for(const [i,d] of (r.documents||[]).entries())if(d!==r.url)a.append(link('Documento '+(i+1),d));let b=el('button',saved.has(r.id)?'★ Salvato':'☆ Salva');b.setAttribute('aria-pressed',String(saved.has(r.id)));b.onclick=()=>{saved.has(r.id)?saved.delete(r.id):saved.add(r.id);try{localStorage.setItem('psicoavvisi-saved',JSON.stringify([...saved]))}catch{}render()};a.append(b);c.append(a);root.append(c)}
+ for(const r of rows)root.append(renderNotice(r));
 }
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{tab=b.dataset.tab;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b));render()};for(const id of ['q','province','sector','status','pay'])$(id).addEventListener('input',render);
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;$('updated').textContent=d.last_scan?'Ultima scansione: '+new Date(d.last_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'})+' · '+d.requests+' richieste':'Prima scansione non ancora eseguita';$('total').textContent=d.notices.length;$('valid').textContent=d.notices.filter(r=>r.deadline&&!expired(r)&&r.status==='scadenza rilevata').length;$('sources').textContent=d.sources.filter(s=>s.status==='ok').length+' / '+d.sources.length;render()}).catch(()=>{$('updated').textContent='Errore di caricamento dei dati. Nessuna scansione confermata.';render()});
@@ -36,15 +36,30 @@ function renderSchools(root){
 }
 fetch('schools.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{registry=d;if(tab==='schools')render()}).catch(()=>{registry={groups:[],error:'Archivio non ancora disponibile'};if(tab==='schools')render()});
 
-function renderPay(r){
- const box=el('div',null,'paybox'),rates=r.hourly_rates||[];
- if(!rates.length){box.append(el('div',r.compensation_checked?'Compenso orario non rilevato':'Compenso orario da verificare','meta'));return box}
- const groups=new Map();
- for(const x of rates){const key=[x.amount,x.basis||'',x.kind||''].join('|');if(!groups.has(key))groups.set(key,{...x,sources:new Set()});groups.get(key).sources.add(x.source)}
- box.append(el('div',groups.size>1?'Tariffe orarie rilevate — verificare profilo e condizioni':'Compenso orario rilevato','meta'));
- for(const x of groups.values()){
-  const line=el('div',null,'payline');line.append(el('strong',(x.kind==='massimo'?'Fino a ':'')+new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(x.amount)+'/ora'),el('span',x.basis?' · '+x.basis:' · lordo/netto da verificare','meta'));
-  for(const [i,url] of [...x.sources].entries())line.append(link('Fonte'+(x.sources.size>1?' '+(i+1):''),url));box.append(line)
- }
- box.append(el('div','Importi riportati nei documenti, non compensi netti stimati. Verificare che si riferiscano all’incarico di interesse.','meta'));return box
+const icons={pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1M10 21v-3h4v3"/>',euro:'<path d="M19 5a8 8 0 1 0 0 14M3 9h12M3 14h10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',dots:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>'};
+function ico(name){const span=el('span',null,'ico');span.setAttribute('aria-hidden','true');span.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';return span}
+const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
+function infoRow(icon,text,cls=''){let row=el('div',null,'fact '+cls);row.append(ico(icon),el('span',text));return row}
+function prettyTitle(t){return t===t.toLocaleUpperCase('it-IT')?t.charAt(0)+t.slice(1).toLocaleLowerCase('it-IT'):t}
+function renderNotice(r){
+ const c=el('article',null,'notice '+(r.sector==='Scuole'?'school-card':'other-card'));
+ const top=el('div',null,'notice-top'),brand=el('img');brand.src='icon.svg';brand.alt='';brand.width=30;brand.height=30;
+ const status=expired(r)?'Scaduto':r.deadline&&r.status==='scadenza rilevata'?'Non scaduto':'Da verificare';
+ const tag=el('span',status,'status-chip '+(expired(r)?'expired':status==='Non scaduto'?'active':'unknown'));
+ const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',saved.has(r.id)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(saved.has(r.id)));heart.onclick=()=>{saved.has(r.id)?saved.delete(r.id):saved.add(r.id);try{localStorage.setItem('psicoavvisi-saved',JSON.stringify([...saved]))}catch{}heart.setAttribute('aria-pressed',String(saved.has(r.id)));heart.setAttribute('aria-label',saved.has(r.id)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render()};
+ top.append(brand,el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));
+ let loc=el('div',null,'location-strip');loc.append(ico('pin'),el('span',r.province==='Campania'?'Campania':r.province+', Campania'),ico('building'),el('span',r.sector));c.append(loc,el('p',r.entity,'entity-name'));
+ let summary=el('p',r.category?'Ambito: '+r.category+'.':'Profilo professionale da verificare.','notice-summary');c.append(summary);
+ const facts=el('div',null,'facts'),details=r.notice_details||{},rates=r.hourly_rates||[];
+ const hourly=[...new Set(rates.map(x=>(x.kind==='massimo'?'fino a ':'')+money(x.amount)+'/ora'+(x.basis?' ('+x.basis+')':'')))];
+ const totals=[...new Set((details.totals||[]).map(x=>money(x.amount)+'/incarico'))];
+ const pay=[...totals,...hourly];facts.append(infoRow('euro',pay.length?pay.join(' · '):'Compenso non rilevato','pay-fact'));
+ const durations=[...new Set((details.durations||[]).map(x=>x.hours+' ore'))];
+ facts.append(infoRow('clock',durations.length?durations.join(' / '):'Durata non rilevata'));
+ const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
+ facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):'Scadenza da verificare','deadline-fact'));c.append(facts);
+ const more=el('details',null,'notice-details'),sum=el('summary','Leggi tutto');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
+ if(rates.length||totals.length){more.append(el('p','Verificare il profilo e il trattamento fiscale degli importi indicati.','meta'));const sources=[...new Set([...rates,...(details.totals||[]),...(details.durations||[])].map(x=>x.source).filter(Boolean))];for(const [i,url] of sources.entries())more.append(link('Fonte dati '+(i+1),url))}
+ for(const [i,url] of (r.documents||[]).entries())if(url!==r.url)more.append(link('Allegato '+(i+1),url));
+ c.append(more);const a=link('Vedi bando',r.url);a.classList.add('view-notice');c.append(a);return c
 }

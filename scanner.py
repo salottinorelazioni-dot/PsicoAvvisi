@@ -9,6 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from compensation import collect_hourly
+from notice_details import extract_details
 
 ROOT=Path(__file__).parent
 UA='PsicoAvvisi/0.1 (public recruitment notice monitor)'
@@ -143,7 +144,7 @@ class Crawler:
             rating,category,evidence=decision
             d,e=deadline(body)
             ident=hashlib.sha256((src['id']+'|'+norm(title)).encode()).hexdigest()[:20]
-            notices.append({'id':ident,'title':title[:400],'entity':src['name'],'province':src['province'],'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'deadline':d,'deadline_evidence':e,'source_id':src['id']})
+            notices.append({'id':ident,'title':title[:400],'entity':src['name'],'province':src['province'],'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']})
         while queue and pages<4 and self.count<self.max_requests:
             url,depth=queue.pop(0)
             if url in visited: continue
@@ -189,6 +190,6 @@ def main():
         if k not in found: found[k]=r
     for r in found.values():
         r['status']='scaduto' if r.get('deadline') and r['deadline']<today else 'da ricontrollare' if r['last_seen']!=now else 'scadenza rilevata' if r.get('deadline') else 'scadenza da verificare'
-    data={'version':'0.2.2','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:1500]}
+    data={'version':'0.2.3','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:1500]}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n'); print('Richieste',c.count,'risultati',len(found))
 if __name__=='__main__': main()

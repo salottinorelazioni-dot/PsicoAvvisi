@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/scan.yml'
+      - 'notice_details.py'
       - 'compensation.py'
       - 'enrich_compensation.py'
       - 'site/index.html'

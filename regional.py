@@ -45,7 +45,7 @@ def main():
         row['status']='scaduto' if row.get('deadline') and row['deadline']<today else 'da ricontrollare' if row['last_seen']!=now else 'scadenza rilevata' if row.get('deadline') else 'scadenza da verificare'
     diagnostics.sort(key=lambda d:(d.get('province',''),d['name']))
     # Keep all recent notices, including historical records, within the original size cap.
-    data={'version':'0.2.2','last_scan':now,'requests':count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:3000],'school_registry':{'datasets':directory.get('datasets',[]),'error':directory.get('error'),'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),'plessi':sum(len(s['schools']) for s in directory['groups'])}}
+    data={'version':'0.2.3','last_scan':now,'requests':count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:3000],'school_registry':{'datasets':directory.get('datasets',[]),'error':directory.get('error'),'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),'plessi':sum(len(s['schools']) for s in directory['groups'])}}
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Anagrafe:',data['school_registry'],'Esito fonti:',dict(Counter(d['status'] for d in diagnostics)),flush=True)
 if __name__=='__main__': main()

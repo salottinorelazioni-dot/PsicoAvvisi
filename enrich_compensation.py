@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from scanner import Crawler, ROOT
 from compensation import collect_hourly
+from notice_details import extract_details
 
 def enrich_group(rows):
     c=Crawler(max_requests=max(20,12*len(rows)))
@@ -21,6 +22,7 @@ def enrich_group(rows):
                     errors+=1
             row['hourly_rates']=collect_hourly(parts)
             row['compensation_checked']=bool(parts)
+            row['notice_details']=extract_details(parts,row.get('deadline_evidence'))
             row['compensation_backfill_attempted']=True
             print('Compenso:',row['id'],len(row['hourly_rates']),'tariffe;',errors,'errori',flush=True)
     finally:
@@ -30,11 +32,11 @@ def main():
     data=json.loads(path.read_text())
     groups=defaultdict(list)
     for row in data.get('notices',[]):
-        if 'hourly_rates' not in row and not row.get('compensation_backfill_attempted'):
+        if 'notice_details' not in row:
             groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
     if groups:
         with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(enrich_group,groups.values()))
-    data['version']='0.2.2'
+    data['version']='0.2.3'
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Avvisi riletti:',sum(map(len,groups.values())),flush=True)
 if __name__=='__main__': main()
