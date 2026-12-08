@@ -3,7 +3,7 @@ from schools import group_schools,site_url,parse_csv
 from scanner import classify
 class SchoolTests(unittest.TestCase):
  def test_counseling(self): self.assertEqual(classify('Avviso selezione esperto counseling'),'da verificare')
- def test_counselling(self): self.assertEqual(classify('Bando counselling scolastico'),'da verificare')
+ def test_counselling(self): self.assertEqual(classify('Bando selezione esperti counselling scolastico'),'da verificare')
  def test_group(self):
   base={'kind':'statali','institution_code':'NAIC000001','institution_name':'Istituto','province':'Napoli','municipality':'Napoli','grade':'SCUOLA MEDIA','name':'Scuola'}
   rows=[dict(base,code='NAIC000001',url='https://example.edu.it/'),dict(base,code='NAMM000001',url='')]

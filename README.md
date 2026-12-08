@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.2.0 — beta indipendente
+# PsicoAvvisi 0.2.1 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le 11 fonti iniziali vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -23,3 +23,6 @@ Aprire http://localhost:8080. I preferiti sono locali al browser.
 
 ## Anagrafe regionale
 Dati MIM (IODL 2.0), aggiornati ogni sette giorni durante l'unico workflow quotidiano. Importazione statali e paritarie di tutti i gradi, raggruppamento dei plessi con lo stesso sito e indicazione delle scuole senza URL. In caso di errore si conserva l'ultimo archivio valido, con errore visibile. Non vengono importati recapiti e-mail. La ricerca di counseling/counselling, mentoring, psicologia, sportelli e requisiti LM-51 è indicativa. La copertura e la durata della scansione regionale devono essere validate sul primo run; i portali con JavaScript e documenti senza testo restano limiti noti.
+
+## Filtro professionale 0.2.1
+Esclusione di esiti, convocazioni, graduatorie, atti di assegnazione, avvisi per alunni, libri di testo e selezioni solo interne. Mentoring/counseling richiedono un avviso di selezione professionale o evidenza specifica nel documento. PNRR e dispersione scolastica non bastano. I vecchi risultati senza evidenza nel titolo sono rimossi dall'indice pubblico e rivalutati con la prossima scansione. La cronologia precedente resta in Git. Il filtro è prudenziale: alcuni bandi con titolo generico potrebbero essere temporaneamente esclusi. La modalità manuale 'publish_only' pubblica senza avviare il crawler; il calendario quotidiano rimane invariato.

@@ -1,6 +1,14 @@
 name: PsicoAvvisi - scansione e pubblicazione
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Scansione completa oppure sola pubblicazione'
+        type: choice
+        options:
+          - scan
+          - publish_only
+        default: scan
   schedule:
     - cron: '0 8 * * *'
       timezone: 'Europe/Rome'
@@ -22,8 +30,11 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
-      - run: python regional.py --workers 16
+      - name: Scansione regionale
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'publish_only'
+        run: python regional.py --workers 16
       - name: Salva archivio
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'publish_only'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

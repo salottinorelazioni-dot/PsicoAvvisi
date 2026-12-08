@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
-from scanner import Crawler, ROOT
+from scanner import Crawler, ROOT, retain_notice, classify_detail, FILTER_VERSION
 from schools import refresh
 def run_group(sources):
     rows=[]; diagnostics=[]; count=0
@@ -29,7 +29,7 @@ def main():
     groups=defaultdict(list)
     for src in sources: groups[urlsplit(src.get('url','')).netloc.lower().removeprefix('www.') or src['id']].append(src)
     path=ROOT/'site/data.json'; previous=json.loads(path.read_text()) if path.exists() else {}
-    old={x['id']:x for x in previous.get('notices',[])}
+    old={x['id']:x for x in previous.get('notices',[]) if retain_notice(x)}
     now=datetime.now(timezone.utc).isoformat(); today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
     found={}; diagnostics=[]; count=0
     with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as ex:
@@ -45,7 +45,7 @@ def main():
         row['status']='scaduto' if row.get('deadline') and row['deadline']<today else 'da ricontrollare' if row['last_seen']!=now else 'scadenza rilevata' if row.get('deadline') else 'scadenza da verificare'
     diagnostics.sort(key=lambda d:(d.get('province',''),d['name']))
     # Keep all recent notices, including historical records, within the original size cap.
-    data={'version':'0.2.0','last_scan':now,'requests':count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:3000],'school_registry':{'datasets':directory.get('datasets',[]),'error':directory.get('error'),'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),'plessi':sum(len(s['schools']) for s in directory['groups'])}}
+    data={'version':'0.2.1','last_scan':now,'requests':count,'sources':diagnostics,'notices':sorted(found.values(),key=lambda x:x['last_seen'],reverse=True)[:3000],'school_registry':{'datasets':directory.get('datasets',[]),'error':directory.get('error'),'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),'plessi':sum(len(s['schools']) for s in directory['groups'])}}
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Anagrafe:',data['school_registry'],'Esito fonti:',dict(Counter(d['status'] for d in diagnostics)),flush=True)
 if __name__=='__main__': main()
