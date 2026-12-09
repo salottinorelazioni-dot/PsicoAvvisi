@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.3.4 — beta indipendente
+# PsicoAvvisi 0.3.5 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -130,3 +130,22 @@ collegamento univoco richiedono verifica manuale.
 d’Aragona. Un aggiornamento a `sources.json` avvia una rilettura delle sole
 fonti introdotte o modificate. La modalità manuale `institutions` consulta
 tutte le fonti istituzionali selezionate.
+
+## Segnalazioni e Telegram 0.3.5
+
+Da «Leggi tutto» si può segnalare un avviso come non pertinente, duplicato o
+scaduto e annullare la segnalazione. Il browser posiziona più in basso gli
+avvisi segnalati. Dopo due segnalazioni di non pertinenza per lo stesso ente
+e ambito, abbassa la priorità degli avvisi simili. Una modifica documentata
+della scadenza rende superata la precedente segnalazione di scadenza.
+Le preferenze restano sul dispositivo che le ha prodotte.
+
+Le [notifiche Telegram](https://core.telegram.org/bots/faq#broadcasting-to-users)
+sono fattibili senza costo con i limiti ordinari di un bot. La simulazione
+locale seleziona gli avvisi verificati e confronta ID, alias e documenti
+con un elenco di notifiche già registrate. Il comando produce solo un elenco
+e funziona senza token o chat.
+
+```sh
+python notify_preview.py site/data.json --already-sent previous-keys.json
+```

@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id); let data={notices:[],sources:[],last_scan:null},tab='list', registry={groups:[]};
 let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('psicoavvisi-saved')||'[]'))}catch{}
+let feedback=noticeFeedback.read({getItem:key=>localStorage.getItem(key)});
 const isSaved=r=>saved.has(r.id)||(r.alias_ids||[]).some(id=>saved.has(id));
 function toggleSaved(r){if(isSaved(r)){saved.delete(r.id);for(const id of r.alias_ids||[])saved.delete(id)}else saved.add(r.id);try{localStorage.setItem('psicoavvisi-saved',JSON.stringify([...saved]))}catch{}}
 const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
@@ -16,7 +17,10 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
  if(!data.sources.length)monitor.append(el('div','Nessuna scansione ancora eseguita. Il monitoraggio inizierà dopo l’attivazione del workflow.','empty'));
  for(const s of data.sources){let c=el('article',null,'source');c.append(el('h3',s.name),el('div',s.province||'','meta'),el('span',s.status==='ok'?'Senza errori rilevati':s.status==='partial'?'Parziale':s.status==='unavailable'?'Sito mancante':'Non consultata','chip'),el('p',s.pages+' pagine · '+s.details+' avvisi analizzati · '+s.matches+' corrispondenze','meta'),link('Fonte originale',s.url));for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));monitor.append(c)}return}
  const q=$('q').value.trim().toLowerCase(),province=$('province').value,sector=$('sector').value,status=$('status').value,pay=$('pay').value;
- let rows=data.notices.filter(r=>(pay!=='known'||(r.hourly_rates||[]).length>0)&&(tab!=='saved'||isSaved(r))&&(!q||(r.title+' '+r.entity+' '+r.sector+' '+(r.category||'')).toLowerCase().includes(q))&&(!province||r.province===province)&&(!sector||r.sector===sector)&&(status==='all'||(status==='unknown'?!expired(r)&&!verified(r):verified(r))));rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+ let rows=data.notices.filter(r=>(pay!=='known'||(r.hourly_rates||[]).length>0)&&(tab!=='saved'||isSaved(r))&&(!q||(r.title+' '+r.entity+' '+r.sector+' '+(r.category||'')).toLowerCase().includes(q))&&(!province||r.province===province)&&(!sector||r.sector===sector)&&(status==='all'||(status==='unknown'?!expired(r)&&!verified(r):verified(r))));const learned=noticeFeedback.profiles(feedback);
+ rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||
+   (tab==='saved'?0:noticeFeedback.penalty(feedback,learned,a)-noticeFeedback.penalty(feedback,learned,b))||
+   (a.deadline||'9999').localeCompare(b.deadline||'9999'));
  if(!rows.length)root.append(el('div',data.last_scan?'Nessun bando con scadenza verificata. Questo non significa che non esistano opportunità: alcune fonti non sono ancora leggibili.':'Nessun dato reale ancora acquisito. La prima scansione deve essere eseguita.','empty'));
  const grouped=new Map();
  for(const r of rows){const key=r.related_key||r.id;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}
@@ -51,7 +55,7 @@ const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',ma
 function infoRow(icon,text,cls=''){let row=el('div',null,'fact '+cls);row.append(ico(icon),el('span',text));return row}
 function prettyTitle(t){return t===t.toLocaleUpperCase('it-IT')?t.charAt(0)+t.slice(1).toLocaleLowerCase('it-IT'):t}
 function renderNotice(r){
- const c=el('article',null,'notice '+(r.sector==='Scuole'?'school-card':'other-card'));
+ const c=el('article',null,'notice '+(r.sector==='Scuole'?'school-card':'other-card'));c.id='psico-notice-'+r.id;
  const top=el('div',null,'notice-top'),brand=el('img');brand.src='icon.svg';brand.alt='';brand.width=30;brand.height=30;
  const status=r.status==='revocato'?'Revocato':r.deadline_conflicts?.length?'Scadenze in conflitto':expired(r)?'Scaduto':verified(r)?'Non scaduto':'Da verificare';
  const tag=el('span',status,'status-chip '+(expired(r)?'expired':status==='Non scaduto'?'active':'unknown'));
@@ -81,6 +85,7 @@ function renderNotice(r){
  if(rates.length||totals.length){more.append(el('p','Verificare il profilo e il trattamento fiscale degli importi indicati.','meta'));const sources=[...new Set([...rates,...(details.totals||[]),...(details.annual||[]),...(details.durations||[]),...(details.months||[]),...(details.weekly||[])].map(x=>x.source).filter(Boolean))];for(const [i,url] of sources.entries())more.append(link('Fonte dati '+(i+1),url))}
  for(const [i,url] of (r.documents||[]).entries())if(url!==r.url)more.append(link('Allegato '+(i+1),url));
  for(const [i,url] of (r.alternate_urls||[]).entries())more.append(link('Altra pubblicazione '+(i+1),url));
+ more.append(renderFeedback(r));
  c.append(more);const a=link('Vedi bando',r.url);a.classList.add('view-notice');c.append(a);return c
 }
 
@@ -88,4 +93,41 @@ function renderRelated(group){
  const d=el('details',null,'notice related-card'),s=el('summary',null,'related-summary'),r=group[0];
  s.append(el('span',r.entity+' · '+r.province,'meta'),el('h3',prettyTitle(r.title)),el('span',group.length+' avvisi collegati · Apri per confrontarli','chip'));
  d.append(s);const list=el('div',null,'related-list');for(const item of group)list.append(renderNotice(item));d.append(list);return d
+}
+
+function renderFeedback(row){
+ const panel=el('div',null,'notice-feedback');
+ const label=el('label','Segnala questo avviso');
+ const select=el('select');
+ const defaultOption=el('option','Scegli il motivo');defaultOption.value='';select.append(defaultOption);
+ for(const [key,text] of Object.entries(noticeFeedback.reasons)){
+  const option=el('option',text);option.value=key;select.append(option);
+ }
+ const reason=noticeFeedback.reported(feedback,row);
+ select.value=reason;label.append(select);panel.append(label);
+ const save=el('button',reason?'Aggiorna segnalazione':'Segnala');save.type='button';
+ const status=el('p',reason?'Segnalato su questo dispositivo · '+noticeFeedback.reasons[reason]:'','meta');
+ status.setAttribute('role','status');
+ const undo=el('button','Annulla segnalazione');undo.type='button';undo.hidden=!reason;
+ save.disabled=!select.value;
+ select.onchange=()=>{save.disabled=!select.value};
+ function update(value){
+  try{
+   feedback=noticeFeedback.edit(localStorage,feedback,row,value);
+  }catch{
+   status.textContent='Impossibile salvare la segnalazione su questo dispositivo.';
+   return;
+  }
+  render();
+  const notice=document.getElementById('psico-notice-'+row.id);
+  if(!notice)return;
+  const group=notice.closest('.related-card');if(group)group.open=true;
+  notice.querySelector('.notice-details').open=true;
+  const updated=notice.querySelector('.notice-feedback [role=status]');
+  updated.textContent=value?'Segnalato su questo dispositivo · '+noticeFeedback.reasons[value]:'Segnalazione annullata';
+  updated.tabIndex=-1;updated.focus();
+ }
+ save.onclick=()=>update(select.value);undo.onclick=()=>update('');
+ panel.append(save,undo,status);
+ return panel;
 }

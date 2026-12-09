@@ -25,6 +25,8 @@ on:
       - 'enrich_compensation.py'
       - 'site/index.html'
       - 'site/app.js'
+      - 'site/feedback.js'
+      - 'notify_preview.py'
       - 'site/style.css'
       - 'site/sw.js'
       - 'site/icon.svg'
@@ -66,6 +68,7 @@ jobs:
       - name: Verifica sintassi di tutti i moduli
         run: python -m compileall -q .
       - run: python -m unittest discover -s tests -v
+      - run: node --test tests/*.test.js
       - name: Seleziona modalità di scansione
         id: scan-mode
         env:
