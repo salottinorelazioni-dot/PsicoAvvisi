@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
-from dedup import deduplicate
+from dedup import deduplicate, url_key
 from evidence import apply_amendments
 from scanner import Crawler, ROOT, rejected, retain_notice
 from render_public import BrowserBudget
@@ -144,7 +144,11 @@ def main():
             if len(diagnostics)%50 < len(diags):
                 print('Fonti elaborate',len(diagnostics),'/',len(sources),'richieste',count,flush=True)
     completed = {diag['id'] for diag in diagnostics}
+    reviews=[]
     for diag in diagnostics:
+        for candidate in diag.pop('semantic_reviews',[]):
+            candidate['observed_at']=now
+            reviews.append(candidate)
         checkpoint = diag.pop('portal_checkpoint',None)
         if checkpoint is not None:
             progress[diag['id']] = checkpoint
@@ -155,6 +159,14 @@ def main():
         found.setdefault(key,row)
     apply_amendments(found.values(),diagnostics)
     merged = deduplicate(found.values())
+    if args.institutions_only:
+        reviews.extend(row for row in previous.get('semantic_reviews',[]) if row['source_id'] not in completed)
+    known_urls={url_key(url) for row in merged for url in (row['url'],*row.get('alternate_urls',[]),*row.get('documents',[]))}
+    unique_reviews={}
+    for row in sorted(reviews,key=lambda r:(-r['margin'],r['url'])):
+        key=url_key(row['url'])
+        if key and key not in known_urls and url_key(row['source']) not in known_urls:
+            unique_reviews.setdefault(key,row)
     last_scan = previous.get('last_scan') if args.institutions_only else now
     request_count = previous.get('requests',0) if args.institutions_only else count
     latest_by_source = {diag['id']:diag.get('last_scan',last_scan) for diag in diagnostics}
@@ -162,10 +174,13 @@ def main():
         set_status(row,today,latest_by_source.get(row.get('source_id'),last_scan))
     diagnostics.sort(key=lambda diag:(diag.get('province',''),diag['name']))
     data = {'version':VERSION,'last_scan':last_scan,'requests':request_count,'sources':diagnostics,
-            'notices':sorted(merged,key=lambda row:row['last_seen'],reverse=True)[:3000],'school_registry':registry_info}
+            'notices':sorted(merged,key=lambda row:row['last_seen'],reverse=True)[:3000],'school_registry':registry_info,
+            'semantic_reviews':list(unique_reviews.values())[:24]}
     if semantic:
         data['semantic']={'model':'multilingual-e5-small','documents':semantic.scored,
-                          'positive_signal':semantic.positive,'to_review':semantic.needs_review,'error':semantic.error}
+                          'positive_signal':semantic.positive,'to_review':len(data['semantic_reviews']),'error':semantic.error,
+                          'generic_reads':sum(d.get('acquisition',{}).get('generic_read',0) for d in diagnostics if d['id'] in completed),
+                          'generic_matches':sum(d.get('acquisition',{}).get('generic_matches',0) for d in diagnostics if d['id'] in completed)}
     elif semantic_error:
         data['semantic']={'error':semantic_error}
     elif args.institutions_only and 'semantic' in previous:

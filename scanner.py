@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 from compensation import collect_hourly
 from notice_details import extract_details
 from positions import apply_position_scope, position_scope
+from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment
 from validity import deadline, verify, set_status
@@ -48,20 +49,23 @@ INTERNAL=r"""\b(?:riservat[oaie]\s+(?:al|ai|a)\s+(?:personale|docenti|espert\w*)
 EXTERNAL=r"""\b(?:estern[oaie]|liber[oa]\s.profession\w*|apert[oa]\s+a\s+tutti)\b"""
 REQUIREMENT=r"""(?:\b(?:laurea|titolo\s+di\s+studio|requisit\w*|classe\s+di\s+laurea|iscrizion\w*\s+all['’ ]*albo)\b.{0,100}\b(?:psicologia|psicolog[oaie]|lm\s*[-– ]?\s*51|58\s*/\s*s)\b|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b)"""
 BODYROLE=r"""\b(?:incaric\w*|espert\w*|professionist\w*|selezion\w*|reclut\w*|individuazion\w*|conferimento|profil[oi]|figur[ae])\b.{0,95}"""
-GENERIC=r"""\b(?:concors\w*|bors[ae] di studio|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
+GENERIC=r"""\b(?:concors\w*|bors[ae] di (?:studio|ricerca)|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
 DEGREE_LIST=r"\b(?:laure[ae]|titol[oi] di studio|classi di laurea)\s+(?:magistral\w*\s+)?(?:ammess\w*|richiest\w*)\s*[:–-]?\s*[^.;]{0,100}\b(?:psicologia|l\s*[-– ]?\s*24)\b"
 EXCLUSIVE_INTERNAL=r"\b(?:riservat[oaie] esclusivamente (?:a[lil]{0,2} )?|(?:esclusivamente|solo) (?:per )?)(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|in servizio presso (?:questo|questa|la presente|il presente))"
 SERVICE_UPDATE=r'\b(?:riapertura|attivazione|avvio|ripresa|prosecuzione|sospensione|chiusura)\b'
 PUBLIC_SERVICE=r'\b(?:sportell[oi]|servizi[oi]|sostegno|supporto)\b'
 RECRUITMENT_TERMS=r'\b(?:selezion\w*|reclut\w*|conferimento|incaric\w*|individuazione|candidatur\w*|scadenza|termini)\b'
+PROCEDURE_UPDATE=r'\b(?:nessuna banca dati|pubblicazione (?:della |delle )?banc[hae] dat[io]|istruzioni per la prova)\b'
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
     service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
-    return service_only or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    return service_only or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
+
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
-    if rejected(t) or not hit(RECRUIT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
+    if rejected(t) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
     if b and hit(EXCLUSIVE_INTERNAL,b): return None
     if hit(ROLE,t): return ('alta','Psicologia / counseling','Profilo o servizio esplicito nel titolo')
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
@@ -74,6 +78,26 @@ def classify_detail(title, body=''):
     if hit(ASSIGNMENT,t) and hit(r'\bprogett\w*\s+di\s+(?:counsell?ing|mentoring)\b',b):
         return ('da verificare','Mentoring / counseling','Progetto specifico nel documento')
     return None
+PRIMARY_CANDIDATE=r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* specialistica ambulatoriale|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione'
+GENERIC_DISCOVERY=r'conferimento.*incaric|bors[ae] (?:di )?(?:studio|ricerca)|incaric\w*.*(?:collaborazione|consulenza)|centro.{0,6}famigli|concors\w* pubblic|procedur\w* comparativ|selezion\w* (?:per titoli|personale)'
+GENERIC_LIMIT=3
+
+
+def title_route(title):
+    if not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,title) or rejected(title) or hit(r'\b(?:studenti|alunni) destinatari\b',title):
+        return None
+    if any(hit(pattern,title) for pattern in (DIRECT,INDIRECT,PRIMARY_CANDIDATE)):
+        return 'regular'
+    if hit(GENERIC_DISCOVERY,title):
+        return 'generic'
+    return None
+
+
+def review_allowed(title,body):
+    return bool(title_route(title) and body and not hit(EXCLUSIVE_INTERNAL,body)
+                and not hit(r'\briservat[oaie] (?:al|ai|a) (?:sol[oi]|titolari|personale[^.;]{0,135}in servizio)\b',body))
+
+
 def classify(title, body=''):
     result=classify_detail(title,body)
     return result[0] if result else None
@@ -272,6 +296,9 @@ class Crawler:
         errors=[]; notices=[]; amendments=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
         failed=set(); observed=set(); documents_read=set(); metrics=Counter()
         checkpoint=None
+        deferred={}
+        semantic_reviews=[]
+        today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
         def problem(stage,url,message):
             metrics[f'{stage}_errors']+=1
             errors.append({'stage':stage,'url':url,'error':message})
@@ -291,20 +318,37 @@ class Crawler:
             if result[0]=='unchanged':
                 metrics['reused']+=1
             return result
-        def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None,primary_url=None,amendment=None,academic=None):
+        def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None,primary_url=None,amendment=None,academic=None,exploratory=False):
             metadata=metadata or {}
             primary=primary_document({'url':url,'documents':attachments,'primary_document_url':primary_url})
             cached=self.cache.get(primary) if primary else None
             resolved=cached[3] if cached else primary
             scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality')) if resolved in self.document_layout and not academic else None
-            decision=classify_detail(title,body) if scope is None else None
+            listing=self.cache.get(url)
+            authority={url,resolved,official_article,listing[3] if listing else None}
+            classification_body=' '.join(text for source,text in pay_parts if source in authority) if exploratory else body
+            decision=classify_detail(title,classification_body) if scope is None else None
             if scope is not None and scope[0] and not rejected(title) and hit(RECRUIT,title):
                 decision=('alta','Psicologia','Profilo o requisito individuato nella sezione del singolo incarico')
             if academic and not rejected(title):
                 decision=('da verificare','Insegnamento','Insegnamento affine alla psicologia indicato nel portale di ateneo')
-            if self.semantic and body and hit(RECRUIT,title) and not rejected(title) and not hit(EXCLUSIVE_INTERNAL,body):
-                self.semantic.evaluate(title,body,bool(decision))
             if not decision:
+                linked_change=ANNOUNCEMENT.search(title[:100])
+                if (self.semantic and src.get('semantic_pilot') and scope is None and not linked_change
+                        and metrics['semantic_read']<6 and review_allowed(title,body)):
+                    for source in dict.fromkeys(filter(None,(resolved,official_article,url,listing[3] if listing else None))):
+                        passage=next((text for part_url,text in pay_parts if part_url==source and text),None)
+                        if not passage or (deadline(passage)[0] or '9999')<today:
+                            continue
+                        result=self.semantic.assess(title,passage)
+                        if not result:
+                            continue
+                        metrics['semantic_read']+=1
+                        if result['margin']>=REVIEW_MARGIN:
+                            semantic_reviews.append({'id':notice_id(src['id'],url),'url':url,'title':title[:400],
+                                                     'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),
+                                                     'sector':src['sector'],'source_id':src['id'],'source':source,**result})
+                        break
                 metrics['discarded']+=1
                 return
             rating,category,evidence=decision
@@ -342,6 +386,77 @@ class Crawler:
             if not row.get('deadline_source'):
                 metrics['missing_deadline']+=1
             notices.append(row)
+        def scan_candidate(title,link,actual,metadata,update,is_gazzetta,is_specialty,exploratory=False):
+            prior=previous.get(notice_id(src['id'],link),{})
+            validator=prior.get('document_etag')
+            if (not strong_etag(validator) or prior.get('source_id')!=src['id']
+                    or prior.get('url')!=link or prior.get('title')!=title[:400]
+                    or set(prior.get('documents',[]))!={link}
+                    or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION
+                    or prior.get('positions_version')!=1):
+                validator=None
+            if self.extended_ocr_url is None and is_specialty(title,link):
+                self.extended_ocr_url=link
+            detail.add(link); o=get(link,validator,stage='detail'); text=''; attachments=[]; pay_parts=[]; official_article=None
+            if o and o[0]=='unchanged':
+                notices.append(dict(prior))
+                return
+            if o:
+                typ,text,sub,final=o
+                if typ in ('pdf','docx','zip'):
+                    attachments=[link]
+                    if typ in ('pdf','docx'):
+                        pay_parts.append((final,text))
+                else:
+                    # Only use a document page, never the listing itself as evidence.
+                    if final in visited or self.content_link_count.get(final,len(sub))>140:
+                        text=''
+                    if text:
+                        pay_parts.append((final,text))
+                    for at,al in sub:
+                        if is_gazzetta and at=='Testo ufficiale Gazzetta':
+                            official=get(al,stage='document')
+                            if official and official[1]:
+                                text+=' '+official[1]
+                                official_article=official[3]
+                                pay_parts.append((official_article,official[1]))
+            embedded=self.school_attachments.get(actual,{}).get(link,[])
+            linked=[(at,al) for at,al in sub if looks_like_attachment(al) or
+                    (hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al))] if o and typ=='html' else []
+            if src['id']=='sele-inclusione' and o and typ=='html':
+                # Follow the public notice page linked by the issuing authority.
+                board=next((target for _, target in sub if urlsplit(target).hostname=='seleinclusione.soluzionipa.it'
+                            and urlsplit(target).path=='/openweb/pratiche/bando_trasparenza.php'),None)
+                if board:
+                    listing=get(board,stage='document')
+                    if listing and listing[0]=='html':
+                        linked.extend((label,target) for label,target in listing[2]
+                                      if urlsplit(target).hostname=='seleinclusione.soluzionipa.it'
+                                      and urlsplit(target).path=='/openweb/portal/doc.php'
+                                      and hit(r'\bbando\b',label) and not hit(r'domanda|determina',label))
+            attachments_to_read=list(dict.fromkeys([*embedded,*(url for _,url in linked)]))
+            if exploratory:
+                labelled={target for label,target in linked if attachment_names_principal(label)}
+                attachments_to_read=sorted(attachments_to_read,key=lambda target: target not in labelled)[:2]
+            for al in attachments_to_read:
+                if al==link or (al not in docs and len(docs)>=16):
+                    continue
+                docs.add(al)
+                doc=get(al,stage='document')
+                if doc and doc[0] in ('pdf','docx','zip'):
+                    attachments.append(al)
+                    text+=' '+doc[1]
+                    if doc[0] in ('pdf','docx'):
+                        pay_parts.append((doc[3],doc[1]))
+            amended=linked_amendment(title,link,sub,text) if update and o and typ=='html' else None
+            if amended:
+                amendments.append(amended)
+            named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
+            if src['id']=='sele-inclusione':
+                named.update(target for label,target in linked if target in attachments and hit(r'\bbando\b',label)
+                             and not hit(r'domanda|determina',label))
+            primary_url=link if o and typ in ('pdf','docx') else next(iter(named)) if len(named)==1 else None
+            add(title,link,text,attachments,pay_parts,metadata,official_article,primary_url,amended,exploratory=exploratory)
         specialty=r'avviso (?:di )?pubblicazione incarichi specialistica ambulatoriale'
         def is_specialty(title,link):
             return src['id']=='asl-salerno' and urlsplit(link).hostname=='www.aslsalerno.it' and hit(specialty,title)
@@ -369,11 +484,10 @@ class Crawler:
             observed.update(links if kind=='inpa_sitemap' else (target for _,target in links))
             if src.get('source_type')=='unisa_teaching' and actual in self.unisa_entries:
                 reads_official_listing=True
-                today=datetime.now(ZoneInfo('Europe/Rome')).date()
                 for link,entry in self.unisa_entries[actual].items():
                     close=f"Scadenza presentazione domande: {entry['closing']}"
                     closing_date,_=deadline(close)
-                    if not closing_date or closing_date<today.isoformat():
+                    if not closing_date or closing_date<today:
                         continue
                     if len(detail)>=detail_limit:
                         errors.append({'url':actual,'error':'Raggiunto il limite per gli insegnamenti affini'})
@@ -474,63 +588,24 @@ class Crawler:
                 if is_gazzetta and link not in entries: continue
                 if title.startswith('Albo pretorio ') and portal_kind(link): continue
                 update=bool(ANNOUNCEMENT.search(title[:100]) and hit(NOTICE,title))
-                if link in detail or len(detail)>=detail_limit: continue
-                if not update:
-                    if not hit(RECRUIT,title) or rejected(title): continue
-                    if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
-                    if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* specialistica ambulatoriale|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
-                prior=previous.get(notice_id(src['id'],link),{})
-                validator=prior.get('document_etag')
-                if (not strong_etag(validator) or prior.get('source_id')!=src['id']
-                        or prior.get('url')!=link or prior.get('title')!=title[:400]
-                        or set(prior.get('documents',[]))!={link}
-                        or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION
-                        or prior.get('positions_version')!=1):
-                    validator=None
-                if self.extended_ocr_url is None and is_specialty(title,link):
-                    self.extended_ocr_url=link
-                detail.add(link); o=get(link,validator,stage='detail'); text=''; attachments=[]; pay_parts=[]; official_article=None
-                if o and o[0]=='unchanged':
-                    notices.append(dict(prior))
+                if link in detail: continue
+                route='regular' if update else title_route(title)
+                if route=='generic' and src.get('semantic_pilot') and len(deferred)<GENERIC_LIMIT:
+                    if urlsplit(link).hostname==urlsplit(actual).hostname:
+                        deferred.setdefault(link,(title,actual,entries.get(link)))
+                if route!='regular' or len(detail)>=detail_limit:
                     continue
-                if o:
-                    typ,text,sub,final=o
-                    if typ in ('pdf','docx','zip'):
-                        attachments=[link]
-                        if typ in ('pdf','docx'):
-                            pay_parts.append((final,text))
-                    else:
-                        # Only use a document page, never the listing itself as evidence.
-                        if final in visited or self.content_link_count.get(final,len(sub))>140:
-                            text=''
-                        if text:
-                            pay_parts.append((final,text))
-                        for at,al in sub:
-                            if is_gazzetta and at=='Testo ufficiale Gazzetta':
-                                official=get(al,stage='document')
-                                if official and official[1]:
-                                    text+=' '+official[1]
-                                    official_article=official[3]
-                                    pay_parts.append((official_article,official[1]))
-                embedded=self.school_attachments.get(actual,{}).get(link,[])
-                linked=[(at,al) for at,al in sub if looks_like_attachment(al) or
-                        (hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al))] if o and typ=='html' else []
-                for al in dict.fromkeys([*embedded,*(url for _,url in linked)]):
-                    if al==link or (al not in docs and len(docs)>=16):
-                        continue
-                    docs.add(al)
-                    doc=get(al,stage='document')
-                    if doc and doc[0] in ('pdf','docx','zip'):
-                        attachments.append(al)
-                        text+=' '+doc[1]
-                        if doc[0] in ('pdf','docx'):
-                            pay_parts.append((doc[3],doc[1]))
-                amended=linked_amendment(title,link,sub,text) if update and o and typ=='html' else None
-                if amended:
-                    amendments.append(amended)
-                named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
-                primary_url=link if o and typ in ('pdf','docx') else next(iter(named)) if len(named)==1 else None
-                add(title,link,text,attachments,pay_parts,entries.get(link),official_article,primary_url,amended)
+                scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
+        for link,(title,listing,metadata) in list(deferred.items())[:GENERIC_LIMIT]:
+            if self.count>=self.max_requests:
+                break
+            if link in detail:
+                continue
+            metrics['generic_read']+=1
+            before=len(notices)
+            scan_candidate(title,link,listing,metadata,False,is_gazzetta,is_specialty,exploratory=True)
+            if len(notices)>before:
+                metrics['generic_matches']+=1
         if src['id']=='anac' and pages and not detail:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
         if pages and not detail and not reads_official_listing and not errors:
@@ -542,6 +617,8 @@ class Crawler:
                     'amendments':amendments,'acquisition':{'links':len(observed),'documents_read':len(documents_read),**metrics}}
         if checkpoint is not None:
             diagnostic['portal_checkpoint']=checkpoint
+        if semantic_reviews:
+            diagnostic['semantic_reviews']=semantic_reviews
         return notices,diagnostic
 
 def main():

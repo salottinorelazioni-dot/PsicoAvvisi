@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.4.5 — beta indipendente
+# PsicoAvvisi 0.4.6 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -236,3 +236,18 @@ Il [rapporto](validation/RIFERIMENTI.md) descrive i 50 avvisi indipendenti,
 i 20 controlli negativi e i tre riferimenti pubblici già abbinati a Rivelio.
 Ogni pubblicazione aggiorna `benchmark.json`, raggiungibile da «Diagnostica
 delle fonti».
+
+
+## Ricerca sperimentale nei requisiti 0.4.6
+
+Tre fonti pilota in Campania consentono fino a tre letture aggiuntive per
+fonte sugli avvisi con titolo generico. Si parte dagli avvisi già intercettati
+dalle regole e si leggono fino a due allegati per ogni lettura aggiuntiva,
+nel limite ordinario di richieste. Ogni accesso passa dai controlli robots.txt.
+La lettura può trovare una laurea LM-51 riportata solo nel documento.
+
+E5 confronta fino a tre passaggi per documento. I suggerimenti sopra la
+soglia di 0,035 appaiono nel filtro «Da verificare» con l’estratto e il
+link ufficiale. Le segnalazioni restano distinte dagli avvisi dell’archivio
+e dalle notifiche Telegram. Il confronto numerico è in «Diagnostica delle
+fonti» e in [validazione](validation/SEMANTICA.md).

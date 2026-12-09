@@ -1,4 +1,4 @@
-"""Optional local E5 signal. Only an explicit professional rule can make a notice eligible."""
+"""Local E5 passage retrieval for experimental review of professional notices."""
 from argparse import ArgumentParser
 import hashlib
 import json
@@ -23,11 +23,33 @@ NEGATIVES = (
     'Avviso per alunni o famiglie, iscrizione degli studenti a un progetto scolastico, acquisto libri o fornitura di materiali.',
     'Selezione riservata al personale interno oppure concorso per profili amministrativi, tecnici, sanitari senza requisiti di psicologia.',
 )
-CLUES = re.compile(
-    r'psicolog|psicoterap|lm\s*[-– ]?\s*51|58\s*/\s*s|laure[ae]|requisiti|'
-    r'mentoring|counsell?ing|sportello.{0,30}ascolto|orientamento|emotiv|edu[ck]ativ',re.I
-)
+REQUIREMENTS = re.compile(r'\b(?:requisiti (?:di accesso|specifici|di partecipazione)|titoli di studio|profil[oi] professional\w*|possono partecipare|requisiti)\b',re.I)
+PROFESSION = re.compile(r'\b(?:psicolog\w*|psicoterap\w*|lm\s*[-– ]?\s*51|58\s*/\s*s|counsell?ing|mentoring|sportell[oi].{0,30}ascolto|supervisione aba)\b',re.I)
+ACTIVITIES = re.compile(r'\b(?:ascolto|colloqui\w*|benessere emotivo|sostegno relazionale|regolazione emotiva|supporto psicoeducativo|educazione emotiva|parent training|supervision\w*|orientamento)\b',re.I)
 E5_LIMIT = 48
+REVIEW_MARGIN = 0.035
+
+
+def passages(body):
+    """Keep compact verbatim passages around professional and qualification signals."""
+    text=' '.join(body.split())
+    candidates=[]
+    for pattern in (REQUIREMENTS,PROFESSION,ACTIVITIES):
+        for match in pattern.finditer(text):
+            left=max(0,match.start()-35)
+            right=min(len(text),match.end()+155)
+            if left and not text[left-1].isspace():
+                left=text.find(' ',left,right)+1 or left
+            if right<len(text) and not text[right].isspace():
+                right=text.rfind(' ',left,right)
+            excerpt=text[left:right].strip()
+            if not (PROFESSION.search(excerpt) or len({m[0].lower() for m in ACTIVITIES.finditer(excerpt)})>=2):
+                continue
+            if len(excerpt)>=30 and all(not (left<end and right>start) for start,end,_ in candidates):
+                candidates.append((left,right,excerpt))
+            if len(candidates)==3:
+                return [item[2] for item in candidates]
+    return [item[2] for item in candidates]
 
 
 def prepare_model(folder):
@@ -92,36 +114,32 @@ class SemanticAssessor:
         averaged=(values*mask[:,:,None]).sum(axis=1)/np.maximum(mask.sum(axis=1)[:,None],1)
         return averaged/np.maximum(np.linalg.norm(averaged,axis=1,keepdims=True),1e-12)
 
-    def evaluate(self,title,body,matched):
-        if not body or not CLUES.search(title+' '+body):
+    def assess(self,title,body,matched=False):
+        sections=passages(body)
+        if not sections:
             return None
-        snippets=[]
-        for clue in CLUES.finditer(body):
-            start=max(0,clue.start()-45)
-            end=min(len(body),clue.end()+95)
-            if not snippets or start>=snippets[-1][1]:
-                snippets.append((start,end))
-            if len(snippets)>=5:
-                break
-        passage=' '.join(body[start:end] for start,end in snippets) or body[:550]
         with self.lock:
             if self.error or self.scored>=self.maximum:
                 return None
             try:
-                vector=self.embed([f'passage: {title[:300]} {passage}'])[0]
-                affinities=self.references@vector
+                vectors=self.embed([f'passage: {title[:180]} {excerpt}' for excerpt in sections])
+                affinities=vectors@self.references.T
+                margins=affinities[:,:len(POSITIVES)].max(axis=1)-affinities[:,len(POSITIVES):].max(axis=1)
+                best=int(margins.argmax())
+                margin=round(float(margins[best]),4)
             except Exception as exc:
                 self.error=str(exc)[:180]
                 return None
             self.scored+=1
-            positive=float(affinities[:len(POSITIVES)].max())
-            negative=float(affinities[len(POSITIVES):].max())
-            margin=round(positive-negative,4)
-            if margin>0:
+            if margin>=REVIEW_MARGIN:
                 self.positive+=1
                 if not matched:
                     self.needs_review+=1
-            return margin
+            return {'margin':margin,'passage':sections[best]}
+
+    def evaluate(self,title,body,matched):
+        result=self.assess(title,body,matched)
+        return result['margin'] if result else None
 
 
 def main():

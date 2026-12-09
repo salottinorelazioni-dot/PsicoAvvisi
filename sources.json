@@ -230,6 +230,7 @@
   },
   {
     "id": "comune-frattamaggiore",
+    "semantic_pilot": true,
     "name": "Comune di Frattamaggiore – Albo e avvisi dell’Ambito N17",
     "province": "Napoli",
     "sector": "Enti pubblici",
@@ -299,6 +300,7 @@
   },
   {
     "id": "uni-federico-ii-studi-umanistici",
+    "semantic_pilot": true,
     "name": "Università Federico II – Dipartimento di Studi Umanistici",
     "province": "Napoli",
     "sector": "Enti pubblici",
@@ -360,5 +362,14 @@
     "sector": "Scuole",
     "url": "https://www.ictassosalerno.edu.it/tipologia-documento/albo-online/",
     "pilot": true
+  },
+  {
+    "id": "sele-inclusione",
+    "name": "Azienda Speciale Sele Inclusione",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://www.seleinclusione.it/category/avvisi-e-bandi/",
+    "pilot": true,
+    "semantic_pilot": true
   }
 ]

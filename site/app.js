@@ -13,9 +13,11 @@ const verified=r=>r.validity_version===2&&r.status==='scadenza rilevata'&&(r.pos
 const fmt=v=>v?new Date(v.length===10?v+'T12:00:00':v).toLocaleDateString('it-IT'):'—';
 function render(){const root=$('results'), monitor=$('monitor');root.replaceChildren();monitor.replaceChildren();const schoolRoot=$('schools');schoolRoot.replaceChildren();$('filters').hidden=tab==='monitor'||tab==='schools';root.hidden=tab==='monitor'||tab==='schools';monitor.hidden=tab!=='monitor';schoolRoot.hidden=tab!=='schools';if(tab==='schools'){renderSchools(schoolRoot);return}if(tab==='monitor'){
  if(data.semantic?.documents>0)monitor.append(el('p','Analisi semantica sperimentale · '+data.semantic.documents+' documenti esaminati · '+data.semantic.to_review+' segnali da valutare.','meta'));
+ if(data.semantic?.generic_reads)monitor.append(el('p',`Titoli generici analizzati: ${data.semantic.generic_reads} · Avvisi riconosciuti dalle regole: ${data.semantic.generic_matches}.`,'meta'));
  if(data.semantic?.error)monitor.append(el('p','Analisi semantica: '+data.semantic.error,'meta'));
  if(!data.sources.length)monitor.append(el('div','Nessuna scansione ancora eseguita. Il monitoraggio inizierà dopo l’attivazione del workflow.','empty'));
  monitor.append(link('Risultati della validazione',new URL('benchmark.json',window.location.href).href));
+ monitor.append(link('Confronto tra regole e modello',new URL('confronto-ai.json',window.location.href).href));
  const pilots=data.sources.filter(s=>s.pilot);
  if(pilots.length){
   const reached=pilots.filter(s=>s.pages>0).length;
@@ -28,7 +30,7 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
   const a=s.acquisition;
   c.append(el('p',a?`${s.pages} pagine · ${a.links} link rilevati · ${a.details_read||0} schede lette · ${a.documents_read} documenti letti · ${s.matches} corrispondenze`:`${s.pages} pagine · ${s.details} avvisi analizzati · ${s.matches} corrispondenze`,'meta'));
   if(a){
-   const steps=[['listing_errors','errori nelle pagine'],['detail_errors','errori nelle schede'],['document_errors','errori nei documenti'],['discarded','avvisi esclusi'],['missing_deadline','senza scadenza verificata'],['reused','letture riutilizzate'],['pending','letture da recuperare']];
+   const steps=[['generic_read','titoli generici letti'],['generic_matches','avvisi recuperati dalle regole'],['semantic_read','documenti letti dal modello'],['listing_errors','errori nelle pagine'],['detail_errors','errori nelle schede'],['document_errors','errori nei documenti'],['discarded','avvisi esclusi'],['missing_deadline','senza scadenza verificata'],['reused','letture riutilizzate'],['pending','letture da recuperare']];
    const details=steps.filter(([key])=>a[key]).map(([key,label])=>`${a[key]} ${label}`);
    if(details.length)c.append(el('p',details.join(' · '),'meta'));
   }
@@ -54,10 +56,20 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
  rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||
    (tab==='saved'?0:noticeFeedback.penalty(feedback,learned,a)-noticeFeedback.penalty(feedback,learned,b))||
    scores.get(b.id)-scores.get(a.id)|| (a.deadline||'9999').localeCompare(b.deadline||'9999'));
- if(!rows.length)root.append(el('div',data.last_scan?'Nessun bando corrisponde ai filtri selezionati.':'La prima scansione deve essere eseguita.','empty'));
+ const reviews=tab==='list'&&status==='unknown'?(data.semantic_reviews||[]).filter(r=>
+  (!province||r.province===province)&&(!sector||r.sector===sector)&&
+  noticeFilters.matches({...r,document_evidence:{passage:{value:r.passage}}},query,pay,access,{...criteria,acceptPosition:null})):[];
+ if(!rows.length&&!reviews.length)root.append(el('div',data.last_scan?'Nessun bando corrisponde ai filtri selezionati.':'La prima scansione deve essere eseguita.','empty'));
  const grouped=new Map();
  for(const r of rows){const key=r.related_key||r.id;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}
  for(const group of grouped.values())root.append(group.length===1?renderNotice(group[0]):renderRelated(group));
+ for(const row of reviews){
+  const card=el('article',null,'notice');
+  card.append(el('span','Segnalazione AI da verificare','status-chip unknown'),el('h3',row.title),el('p',`${row.entity} · ${row.province}`,'entity-name'),
+   el('blockquote',row.passage,'notice-summary'),link('Passaggio nella fonte ufficiale',row.source));
+  if(row.url!==row.source)card.append(link('Vedi avviso',row.url));
+  root.append(card);
+ }
 }
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{tab=b.dataset.tab;const menu=b.closest('.settings-menu');if(menu)menu.open=false;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b));render()};for(const id of noticeFilters.profileFields)$(id).addEventListener('input',updateFilters);
 function updateFilters(){
