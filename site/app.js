@@ -15,6 +15,7 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
  if(data.semantic?.documents>0)monitor.append(el('p','Analisi semantica sperimentale · '+data.semantic.documents+' documenti esaminati · '+data.semantic.to_review+' segnali da valutare.','meta'));
  if(data.semantic?.error)monitor.append(el('p','Analisi semantica: '+data.semantic.error,'meta'));
  if(!data.sources.length)monitor.append(el('div','Nessuna scansione ancora eseguita. Il monitoraggio inizierà dopo l’attivazione del workflow.','empty'));
+ monitor.append(link('Risultati della validazione',new URL('benchmark.json',window.location.href).href));
  const pilots=data.sources.filter(s=>s.pilot);
  if(pilots.length){
   const reached=pilots.filter(s=>s.pages>0).length;

@@ -67,3 +67,16 @@ class ProfessionalProfileEvidenceTests(TestCase):
         sparse=extract_evidence([(url,'Il progetto prevede psicologia ed educazione. L’esperienza è valutata.')])
         self.assertNotIn('degree_scope',sparse)
         self.assertNotIn('experience',sparse)
+
+
+class CalendarConflictRegressionTests(TestCase):
+    def test_partial_reread_retains_prior_conflict(self):
+        page='https://ente.example.it/avviso'
+        pdf='https://ente.example.it/bando.pdf'
+        row={'url':page,'title':'Avviso','documents':[pdf],'primary_document_url':pdf}
+        verified=[(page,'Scadenza presentazione domande: 20/12/2026.'),(pdf,'Scadenza presentazione domande: 21/12/2026.')]
+        verify(row,verified)
+        before=row['deadline_conflicts']
+        verify(row,verified[1:])
+        self.assertEqual(row['deadline_conflicts'],before)
+        self.assertIsNone(row['deadline'])

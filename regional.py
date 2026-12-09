@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
+from time import monotonic
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -86,6 +87,7 @@ def main():
     parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
     parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
     args = parser.parse_args()
+    started = monotonic()
     directory = refresh(ROOT/'site/schools.json')
     registry_info = {'datasets':directory.get('datasets',[]),'error':directory.get('error'),
                      'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),
@@ -169,8 +171,13 @@ def main():
     elif args.institutions_only and 'semantic' in previous:
         data['semantic']=previous['semantic']
     if args.institutions_only:
+        if 'regional_elapsed_seconds' in previous:
+            data['regional_elapsed_seconds'] = previous['regional_elapsed_seconds']
+        data['institutional_elapsed_seconds'] = round(monotonic()-started,1)
         data['last_institutional_scan'] = now
         data['institutional_requests'] = count
+    else:
+        data['regional_elapsed_seconds'] = round(monotonic()-started,1)
     state_path.write_text(json.dumps(progress,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Esito fonti:',dict(Counter(d['status'] for d in diagnostics if d['id'] in completed)),flush=True)

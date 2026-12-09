@@ -12,23 +12,37 @@ def notification_keys(row):
     return {'id:'+identifier for identifier in (row['id'],*row.get('alias_ids',[]))} | identity_keys(row)
 
 
+def live_deadlines(row, today, time):
+    if row.get('status')!='scadenza rilevata' or row.get('validity_version')!=2 or row.get('replaced_by'):
+        return []
+    dates=set()
+    for position in row.get('positions') or [row]:
+        deadline=position.get('deadline')
+        hour=(position.get('notice_details') or {}).get('deadline_time')
+        external=(position.get('document_evidence') or {}).get('external_access',{})
+        if (deadline and deadline>=today and (deadline!=today or not hour or hour>=time)
+                and (position.get('deadline_source') or position.get('source')) and position.get('deadline_evidence')
+                and not position.get('deadline_conflicts') and external.get('value')!='restricted'):
+            dates.add((deadline,hour or ''))
+    return sorted(dates)
+
+
 def select_notices(rows, sent, today, time):
     seen=set(sent)
-    result=[]
-    for row in sorted(rows,key=lambda notice:(notice.get('deadline') or '',notice['id'])):
-        deadline=row.get('deadline')
-        deadline_time=(row.get('notice_details') or {}).get('deadline_time')
-        if (row.get('status')!='scadenza rilevata' or row.get('validity_version')!=2
-                or not deadline or deadline<today or (deadline==today and deadline_time and deadline_time<time)
-                or not row.get('deadline_source') or not row.get('deadline_evidence')
-                or row.get('deadline_conflicts') or row.get('replaced_by')):
+    results=[]
+    for row in rows:
+        dates=live_deadlines(row,today,time)
+        if not dates:
             continue
         keys=notification_keys(row)
-        if keys & seen:
+        date,hour=dates[0]
+        results.append({'title':row['title'],'url':row['url'],'deadline':date,'deadline_time':hour or None,'keys':sorted(keys)})
+    result=[]
+    for item in sorted(results,key=lambda item:(item['deadline'],item['deadline_time'] or '',item['url'])):
+        if set(item['keys']) & seen:
             continue
-        seen.update(keys)
-        result.append({'title':row['title'],'url':row['url'],'deadline':deadline,
-                       'deadline_time':deadline_time,'keys':sorted(keys)})
+        seen.update(item['keys'])
+        result.append(item)
     return result
 
 

@@ -30,6 +30,8 @@ on:
       - 'site/feedback.js'
       - 'site/filters.js'
       - 'notify_preview.py'
+      - 'telegram_digest.py'
+      - 'benchmark.py'
       - 'validate_sample.py'
       - 'validation/**'
       - 'site/style.css'
@@ -201,7 +203,10 @@ jobs:
           fi
       - name: Verifica il campione dei bandi
         if: steps.scan-mode.outputs.mode != 'skip'
-        run: python validate_sample.py site/data.json validation/campania-2026-12-09.json
+        run: |
+          python validate_sample.py site/data.json validation/campania-2026-12-09.json
+          python benchmark.py site/data.json validation/campania-riferimenti-2026-12-09.json > site/benchmark.json
+          jq .metrics site/benchmark.json
       - uses: actions/configure-pages@v5
         if: steps.scan-mode.outputs.mode != 'skip'
       - uses: actions/upload-pages-artifact@v3
@@ -227,6 +232,19 @@ jobs:
       - uses: actions/deploy-pages@v4
         if: steps.scan-mode.outputs.mode != 'skip'
         id: deployment
+      - name: Riepilogo Telegram dopo la pubblicazione
+        if: steps.scan-mode.outputs.mode != 'skip'
+        env:
+          PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
+          PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            args+=(--send)
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          fi
+          python telegram_digest.py site/data.json "${args[@]}"
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

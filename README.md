@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.4.4 — beta indipendente
+# PsicoAvvisi 0.4.5 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -214,3 +214,25 @@ browser da «Filtri professionali e profilo».
 La ricerca riconosce le varianti italiane e le sigle più comuni. Il ranking dà
 precedenza ai termini nel profilo e nei requisiti. Il modello E5 resta uno
 strumento di confronto locale fino a misure indipendenti su un campione reale.
+
+
+## Notifiche Telegram 0.4.5
+
+Il riepilogo è gratuito e facoltativo. Aggiungere i due segreti Actions
+`PSICO_TELEGRAM_BOT_TOKEN` e `PSICO_TELEGRAM_CHAT_ID` nelle impostazioni del
+repository. Il destinatario deve avviare il proprio bot su Telegram. Il token
+va nelle impostazioni di GitHub, mai nei file del progetto. Ogni esecuzione
+programmata invia fino a otto nuovi avvisi con scadenza verificata e gli
+aggiornamenti documentati relativi ad avvisi già notificati. I rilasci eseguono
+la sola anteprima. Con il bot configurato, l’avvio manuale in modalità
+`publish_only` consente di provare il riepilogo senza ripetere la scansione.
+
+Il registro non contiene token, chat o messaggi. Se Telegram non conferma
+la consegna, il tentativo resta registrato per evitare un doppio invio.
+
+## Validazione 0.4.5
+
+Il [rapporto](validation/RIFERIMENTI.md) descrive i 50 avvisi indipendenti,
+i 20 controlli negativi e i tre riferimenti pubblici già abbinati a Rivelio.
+Ogni pubblicazione aggiorna `benchmark.json`, raggiungibile da «Diagnostica
+delle fonti».

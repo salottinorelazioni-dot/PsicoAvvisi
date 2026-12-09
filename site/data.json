@@ -56870,13 +56870,13 @@
           }
         ]
       },
-      "deadline": "2026-12-23",
-      "deadline_evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
+      "deadline": null,
+      "deadline_evidence": null,
       "source_id": "ao-ruggi",
       "primary_document_url": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
+      "deadline_source": null,
       "document_evidence": {
         "degree": {
           "value": "Laurea Magistrale in Psicologia",
@@ -56923,8 +56923,20 @@
         "https://sangiovannieruggi.patisweb.it/page/5/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
       ],
       "related_key": "single:e1ee85739e8db97caee6",
-      "status": "scadenza rilevata",
-      "compensation_backfill_attempted": true
+      "status": "scadenze in conflitto",
+      "compensation_backfill_attempted": true,
+      "deadline_conflicts": [
+        {
+          "date": "2026-12-23",
+          "evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+        },
+        {
+          "date": "2026-12-24",
+          "evidence": "scadenza invio domande: 24/12/2026 alle ore 23:59",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        }
+      ]
     },
     {
       "id": "d78693ba779d0573b8c2",
@@ -57040,13 +57052,13 @@
           }
         ]
       },
-      "deadline": "2026-12-23",
-      "deadline_evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
+      "deadline": null,
+      "deadline_evidence": null,
       "source_id": "ao-ruggi",
       "primary_document_url": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+      "deadline_source": null,
       "document_evidence": {
         "degree": {
           "value": "Laurea Magistrale in Psicologia",
@@ -57093,8 +57105,20 @@
         "https://sangiovannieruggi.patisweb.it/page/5/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
       ],
       "related_key": "single:d29ee50e5b01be087bb5",
-      "status": "scadenza rilevata",
-      "compensation_backfill_attempted": true
+      "status": "scadenze in conflitto",
+      "compensation_backfill_attempted": true,
+      "deadline_conflicts": [
+        {
+          "date": "2026-12-23",
+          "evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
+        },
+        {
+          "date": "2026-12-24",
+          "evidence": "scadenza invio domande: 24/12/2026 alle ore 23:59",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        }
+      ]
     },
     {
       "id": "b224106340661827c105",

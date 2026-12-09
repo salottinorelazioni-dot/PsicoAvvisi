@@ -326,6 +326,8 @@ class Crawler:
             if primary and self.cache.get(primary):
                 final=self.cache[primary][3]
                 parts.extend((primary,t) for u,t in pay_parts if u==final and u!=primary)
+            if scope is None and previous.get(ident,{}).get('deadline_conflicts'):
+                row['deadline_conflicts']=previous[ident]['deadline_conflicts']
             verify(row,parts,official_article=official_article)
             trusted={url,primary,official_article}
             evidence_parts=[(part_url,text) for part_url,text in parts if part_url in trusted]

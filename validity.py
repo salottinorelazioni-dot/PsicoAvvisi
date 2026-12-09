@@ -101,6 +101,10 @@ def verify(row,parts,official_article=None):
             re.search(r'\b(?:fonte\s*:\s*)?https?://(?:www\.)?burc\.regione\.campania\.it\b',body,re.I))
         for d,e in deadline_candidates(body,official_burc=is_burc).items():
             matches[d]=(e,url)
+    if len(matches)<2:
+        # A partial reread cannot resolve an already documented discrepancy.
+        for conflict in row.get('deadline_conflicts',[]):
+            matches.setdefault(conflict['date'],(conflict['evidence'],conflict['source']))
     row['validity_version']=2
     row.pop('deadline_conflicts',None)
     if len(matches)>1:

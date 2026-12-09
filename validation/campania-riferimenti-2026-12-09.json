@@ -1,0 +1,818 @@
+{
+  "date": "2026-12-09",
+  "positives": [
+    {
+      "id": "inpa-1817f763",
+      "title": "Psicologo di ambito N25, Pomigliano",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1817f76399b54a3f91417fdbb542a6a6"
+      ],
+      "deadline_dates": [
+        "2025-05-08"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "12:00"
+    },
+    {
+      "id": "inpa-42462c44",
+      "title": "Due psicologi, Consorzio Vallo di Diano",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42462c44e54947dab80047a48f3a01a5"
+      ],
+      "deadline_dates": [
+        "2024-03-29"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "14:00"
+    },
+    {
+      "id": "inpa-0297c010",
+      "title": "Esperto psicologo, Medio Volturno C09",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0297c0101aac45b68fccf897e5440367"
+      ],
+      "deadline_dates": [
+        "2026-07-20"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "10:00"
+    },
+    {
+      "id": "inpa-38e140fa",
+      "title": "Counseling e ricerca, Conservatorio San Pietro a Majella",
+      "sector": "Università",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=38e140fa86e14392a99a9bbbd6ab2f7f"
+      ],
+      "deadline_dates": [
+        "2026-03-27"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "14:00"
+    },
+    {
+      "id": "inpa-c0ed3e36",
+      "title": "Dirigenti psicologi a tempo indeterminato, Pascale",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c0ed3e3676b64ca0b3acdf05f12ceb78"
+      ],
+      "deadline_dates": [
+        "2026-02-19"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-7230bc15",
+      "title": "Funzionario psicologo, Comune di Benevento",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7230bc15f8904691befdd0d3e648f5f1"
+      ],
+      "deadline_dates": [
+        "2023-12-01"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-c276d853",
+      "title": "Psicologo PNRR per le capacità genitoriali",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c276d85397d04586ba2d16b3767dd3ae"
+      ],
+      "deadline_dates": [
+        "2025-05-02"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-61144ea7",
+      "title": "Funzionario psicologo, Comune di Acerra",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=61144ea7900240dfafbf9221d2116741"
+      ],
+      "deadline_dates": [
+        "2025-07-05"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-bbd64e15",
+      "title": "Esperto psicologo, Sele Inclusione",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bbd64e15d9c64f819e9121406d993e6f"
+      ],
+      "deadline_dates": [
+        "2024-05-19"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-9e981b4e",
+      "title": "Elenco psicologi, Comune di Salerno",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9e981b4e3ff445a28a1fa4ae1ea94590"
+      ],
+      "deadline_dates": [
+        "2025-05-13"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-60370af9",
+      "title": "Psicologo a tempo parziale, Comune di Portici",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=60370af959ed4130aaae1f258044a379"
+      ],
+      "deadline_dates": [
+        "2023-12-11"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-bf22d0c5",
+      "title": "Funzionario psicologo, Ambito S07",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bf22d0c542864ea7af7f23cb11412ad9"
+      ],
+      "deadline_dates": [
+        "2026-01-19"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-276934b7",
+      "title": "Dirigenti psicologi a tempo determinato, Pascale",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=276934b725ae451bb24b68ba7c408ba8"
+      ],
+      "deadline_dates": [
+        "2026-02-04"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-32084666",
+      "title": "Psicologo in ricerca oncologica, Santobono",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=32084666367646498dc8f8d3832e9345",
+        "https://www.santobonopausilipon.it/wp-content/uploads/nuovo-bando-psic.pdf"
+      ],
+      "deadline_dates": [
+        "2025-10-21"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-d97138aa",
+      "title": "Counseling, Conservatorio Cimarosa",
+      "sector": "Università",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d97138aa67ba43368e55b1495ef74f65"
+      ],
+      "deadline_dates": [
+        "2023-11-11"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "00:00"
+    },
+    {
+      "id": "inpa-01e2ac37",
+      "title": "Esperto psicologo PROBEN, Conservatorio di Napoli",
+      "sector": "Università",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=01e2ac37d41f4e3092764adf3e125e49"
+      ],
+      "deadline_dates": [
+        "2025-03-19"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "16:00"
+    },
+    {
+      "id": "inpa-7374c10b",
+      "title": "Funzionario psicologo F04, Comune di Pozzuoli",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7374c10ba4db402f8abd8385d1ece4ef"
+      ],
+      "deadline_dates": [
+        "2026-01-12"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "23:59"
+    },
+    {
+      "id": "inpa-dc6c2aff",
+      "title": "Funzionario psicologo, Comune di Sessa Aurunca",
+      "sector": "Servizi sociali",
+      "group": "storico",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=dc6c2aff3c384551b0bdd3fc0f4be606"
+      ],
+      "deadline_dates": [
+        "2026-01-23"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "17:59"
+    },
+    {
+      "id": "scuola-telese",
+      "title": "I.P.S. Telese, Ischia",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2022/10/timbro_Avviso-pubblico-selezione-figura-di-psicologo-signed.pdf"
+      ],
+      "deadline_dates": [
+        "2022-10-13"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "14:00",
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-sportello-21",
+      "title": "Sportello psicologico scolastico, novembre 2021–giugno 2022",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/10/AVVISO-SPORTELLO-DI-ASCOLTO-PERIODO-NOVEMBRE-2021_GIUGNO-2022-signed-1.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-specialista-21",
+      "title": "Selezione figura specialistica di psicologo",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/8284-002_010_avviso_pubblico_selezione_psicologo5-signed.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-telesia",
+      "title": "I.I.S. Telesi@, bando psicologia scolastica",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/8007-firmato_bando_reclutamento_psicologo_telesi@.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-serre",
+      "title": "I.C. Serre–Castelcivita, supporto psicologico",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7918-serra-castelcivita-bando-aggiornato-signed-1.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-vittorini",
+      "title": "Liceo Vittorini, Napoli, supporto psicologico",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7912-vittorini-allegato-n.1-bando-psicologo.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-trifone",
+      "title": "I.C. Trifone, Montecorvino Rovella",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7914-montecorvino-rovella-bando-aggiornato-signed.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-besta",
+      "title": "I.I.S. Besta–Gloriosi, Battipaglia",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7906-besta-gloriosi-bando-psicologo-signed-1.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-ferrari",
+      "title": "I.I.S. Ferrari, Battipaglia",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7895-ferrari-bando-psicologo.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-de-chirico",
+      "title": "Liceo De Chirico, Torre Annunziata",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7894-de-chirico-bando_psicologo-a-scuola.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-kennedy",
+      "title": "I.C. Kennedy, Napoli, psicologo esterno",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7853-kennedy-bando-psicologo-scolastico.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-parmenide",
+      "title": "I.I.S. Parmenide, Vallo della Lucania",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7851-parmenide-bando-assistenza-psicologica.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-medi",
+      "title": "Liceo Medi, Battipaglia",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7847-medi-bando-psicologo-signed.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-giovanni23",
+      "title": "I.I.S. Giovanni XXIII, Salerno",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7838-giovanni-xiii-salerno_-avviso-pubblico-assistenza-psicologica.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-falcone",
+      "title": "I.I.S. Falcone, Pozzuoli",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7833-falcone-bando-per-selezione-professionista-psicologo-signed.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-padula",
+      "title": "Istituto Omnicomprensivo Padula",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7832-padula-bando-per-supporto-psicologico-1.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "scuola-camera",
+      "title": "I.C. Camera, Sala Consilina",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7831-camera-avviso-selezione-psicologo-1.pdf"
+      ],
+      "source_note": "https://oprc.it/segnalazioni-bandi-psicologia-scolastica/"
+    },
+    {
+      "id": "asl-na2-dirigenti",
+      "title": "ASL Napoli 2 Nord, dieci incarichi di dirigente psicologo",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://aslnapoli2nord.portaleamministrazionetrasparente.it/archivio22_bandi-di-concorso_0_36198_806_1.html",
+        "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/"
+      ]
+    },
+    {
+      "id": "asl-ce-2026",
+      "title": "ASL Caserta, 22 incarichi di psicologo di base",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
+      ]
+    },
+    {
+      "id": "asl-av-dsm",
+      "title": "ASL Avellino, sei psicologi per la salute mentale",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://www.aslavellino.it/index.php/it/concorsi-e-avvisi/avvisi/item/1022-avviso-pubblico-ex-art-15-octies-del-d-lgs-n-502-1992-per-n-6-incarichi-della-durata-di-12-mesi-profilo-professionale-psicologo-per-attivita-connesse-al-progetto-di-potenziamento-dei-dipartimenti-salute-mentale-adulti"
+      ]
+    },
+    {
+      "id": "asl-av-base",
+      "title": "ASL Avellino, formazione dell’elenco psicologi di base",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/news/avviso-pubblico-per-la-formazione-di-un-elenco-provinciale-di-professionisti-psicologi-di-base/"
+      ]
+    },
+    {
+      "id": "asl-sa-alzheimer",
+      "title": "ASL Salerno, incarichi per laureati in Psicologia",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://www.aslsalerno.it/archivio10_notizie-e-comunicati_0_1972.html"
+      ]
+    },
+    {
+      "id": "asl-bn-base",
+      "title": "ASL Benevento, avviso per l’elenco psicologi di base",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/news/avviso-pubblico-per-la-formazione-di-un-elenco-provinciale-di-professionisti-psicologi-di-base-2/"
+      ]
+    },
+    {
+      "id": "colli-pnrr",
+      "title": "Azienda Ospedaliera dei Colli, incarico psicologo PNRR",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf"
+      ]
+    },
+    {
+      "id": "asl-sa-base",
+      "title": "ASL Salerno, formazione dell’elenco psicologi di base",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/news/avviso-psicologo-di-base-salerno/"
+      ]
+    },
+    {
+      "id": "scuola-dante",
+      "title": "I.C. Dante Alighieri, Caserta, psicologo scolastico",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf"
+      ]
+    },
+    {
+      "id": "scuola-trecase",
+      "title": "I.C. Trecase, servizio di psicologia scolastica",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://www.istitutocomprensivotrecase.edu.it/categoria/progetti-regione-campania/3678/psicologo-per-il-servizio-di-psicologia-scolastica-anno-2024-25/"
+      ]
+    },
+    {
+      "id": "scuola-marconi",
+      "title": "I.C. Marconi, Battipaglia, selezione esperto psicologo",
+      "sector": "Scuole",
+      "group": "storico",
+      "official": [
+        "https://www.icmarconibattipaglia.edu.it/wp-content/uploads/2024/01/SELEZIONE-ESPERTO-PSICOLOGO-CON-ALLEGATI.pdf"
+      ]
+    },
+    {
+      "id": "unina-stress",
+      "title": "Federico II, borsa sullo stress degli studenti",
+      "sector": "Università",
+      "group": "storico",
+      "official": [
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/BANDO-BORSA-DI-RICERCA-BS_36_2026-RESP.-SCIENT.-PROF.SSA-M.C.-ZURLO_signed.pdf",
+        "https://www.unina.it/documents/20117/6532220/BR_SU_2026_36_Bando.pdf/65552bf4-a181-6b51-cba8-cd46cc39b800?t=1794995619604&version=1.0"
+      ]
+    },
+    {
+      "id": "unina-sba",
+      "title": "Federico II, Borsa di Ricerca SBA 02/2026",
+      "sector": "Università",
+      "group": "storico",
+      "official": [
+        "https://www.unina.it/documents/20117/4824386/BR_SBA_2026_02_bando.pdf/b39ff00b-5aa0-a622-7a29-0c893e9dee63?t=1776423300097&version=1.0"
+      ]
+    },
+    {
+      "id": "asl-na1-base",
+      "title": "ASL Napoli 1 Centro, elenco psicologi di base",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/news/avviso-pubblico-per-la-formazione-dell-elenco-degli-psicologi-di-base-presso-lasl-napoli-1-centro/"
+      ]
+    },
+    {
+      "id": "asl-na3-base",
+      "title": "ASL Napoli 3 Sud, avviso per l’elenco psicologi di base",
+      "sector": "Sanità",
+      "group": "storico",
+      "official": [
+        "https://oprc.it/news/pubblicato-il-primo-avviso-pubblico-per-psicologi-di-base/"
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "n23-stabilizzazione",
+      "title": "Stabilizzazione di personale in servizio, Ambito N23",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=89f3f046509644ba9162adbebd5a4bcb"
+      ]
+    },
+    {
+      "id": "n23-commissione",
+      "title": "Nomina della commissione per lo stesso ambito",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=df17e20a3f564988b069b18640b1a67b"
+      ]
+    },
+    {
+      "id": "burc-linee",
+      "title": "BURC, approvazione linee guida del servizio di psicologia scolastica",
+      "official": [
+        "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_7_16_19.pdf#page=50"
+      ]
+    },
+    {
+      "id": "ce-idonei",
+      "title": "Psicologia di base, elenco candidati ammessi",
+      "official": [
+        "https://www.oprc.it/news/manifestazione-di-interesse-asl-caserta-elenco-candidati-ammessi-e-prove-orali/"
+      ]
+    },
+    {
+      "id": "ce-nomine",
+      "title": "Psicologia di base, nomina vincitori",
+      "official": [
+        "https://www.oprc.it/news/manifestazione-di-interesse-asl-caserta-nomina-vincitori/"
+      ]
+    },
+    {
+      "id": "ascoltami",
+      "title": "Circolare di riapertura del servizio agli studenti",
+      "official": [
+        "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/"
+      ]
+    },
+    {
+      "id": "mennella-graduatoria",
+      "title": "I.C. Mennella, graduatoria provvisoria",
+      "official": [
+        "https://www.icmennella.edu.it/wp-content/uploads/2025/02/timbro_Decreto-pubblicazione-provvisoria-reclutamento-psicologo-signed-1.pdf"
+      ]
+    },
+    {
+      "id": "radice-graduatoria",
+      "title": "I.C. Radice, graduatoria provvisoria",
+      "official": [
+        "https://lnx.icrsa.edu.it/sito/attachments/article/3003/PUBBLICAZIONE%20GRADUATORIA%20PROVVISORIA%20avviso%20pubblico%20esterno%20psicologo%20scolastico%20prot.pdf"
+      ]
+    },
+    {
+      "id": "salvemini-graduatoria",
+      "title": "I.C. Salvemini, decreto di pubblicazione graduatoria",
+      "official": [
+        "https://www.icbattipagliasalvemini.edu.it/wp-content/uploads/2025/01/DECRETO_PUBBLICAZIONE_GRADUATORIA_PROGETTO_PSICOLOGO_signed-1.pdf"
+      ]
+    },
+    {
+      "id": "marconi-graduatoria",
+      "title": "I.C. Marconi, graduatoria definitiva",
+      "official": [
+        "https://www.icmarconibattipaglia.edu.it/wp-content/uploads/2026/01/timbro_GRADUATORIA-DEFINITIVA-PSICOLOGO-signed.pdf"
+      ]
+    },
+    {
+      "id": "agerola-annullamento",
+      "title": "I.C. Agerola, annullamento dell’avviso",
+      "official": [
+        "https://oprc.it/wp-content/uploads/2021/11/7909-ic-agerola-prot-decreto_annullamento_avviso__signed.pdf"
+      ]
+    },
+    {
+      "id": "asl-sa-graduatoria",
+      "title": "ASL Salerno, graduatoria definitiva",
+      "official": [
+        "https://www.aslsalerno.it/archivio10_notizie_0_1567.html"
+      ]
+    },
+    {
+      "id": "asl-av-convocazione",
+      "title": "ASL Avellino, convocazione candidati ammessi",
+      "official": [
+        "https://www.aslavellino.it/images/Convocazione_candidati_ammessi_REMS-SIRE.pdf"
+      ]
+    },
+    {
+      "id": "gaslini",
+      "title": "Borsa psicologia del Gaslini, fuori Campania",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cc3cbb75ad48499fba31af2eee2d0981"
+      ]
+    },
+    {
+      "id": "volta",
+      "title": "Selezione psicologo al Volta di Foggia, fuori Campania",
+      "official": [
+        "https://www.liceovoltafoggia.edu.it/wp-content/uploads/2025/12/Avvio_di_selezione_figura_Psicologo_25_26.pdf.padesPROT.pdf"
+      ]
+    },
+    {
+      "id": "manzoni-servizio",
+      "title": "Liceo Manzoni, presentazione dello sportello psicologico",
+      "official": [
+        "https://liceomanzonicaserta.edu.it/pagine/sportello-ascolto-psicologico---as-202021"
+      ]
+    },
+    {
+      "id": "salerno-amministrativo",
+      "title": "Comune di Salerno, dirigente amministrativo",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5d8151ac32ce46269772af3d777f7302"
+      ]
+    },
+    {
+      "id": "ppv",
+      "title": "Federico II, calendario della prova pratica valutativa",
+      "official": [
+        "https://www.unina.it/documents/d/guest/ppv_2026_ses_02_elenco_calend"
+      ]
+    },
+    {
+      "id": "variazione-turni",
+      "title": "Procura di Napoli, variazione turni degli esperti",
+      "official": [
+        "https://oprc.it/news/variazione-turni-esperti-psicologi-ottobre-novembre-e-dicembre-2026/"
+      ]
+    },
+    {
+      "id": "pascale-banca-dati",
+      "title": "Pascale, comunicazione sulla banca dati della preselezione",
+      "official": [
+        "https://www.oprc.it/news/concorso-dirigente-psicologo-irccs-fondazione-g-pascale-nessuna-banca-dati-prevista-per-la-prova-preselettiva/"
+      ]
+    }
+  ],
+  "paired_reference": [
+    {
+      "id": "ruggi-pdta",
+      "official": [
+        "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+      ],
+      "rivelio_seen": true,
+      "title": "Borsa di psicologia in oncoematologia, AOU Ruggi",
+      "deadline_dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "deadline_conflict": true,
+      "compensation": {
+        "unit": "annual",
+        "amount": 25000
+      },
+      "group": "confronto-pubblico-iniziale",
+      "sector": "Sanità"
+    },
+    {
+      "id": "ruggi-cure",
+      "official": [
+        "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+        "https://sangiovannieruggi.patisweb.it/page/5/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+      ],
+      "rivelio_seen": true,
+      "title": "Borsa di psicologia nelle cure palliative, AOU Ruggi",
+      "deadline_dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "deadline_conflict": true,
+      "compensation": {
+        "unit": "annual",
+        "amount": 25000
+      },
+      "group": "confronto-pubblico-iniziale",
+      "sector": "Sanità"
+    },
+    {
+      "id": "unisa-ergonomia",
+      "official": [
+        "https://www.dipsum.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+        "https://www.dipsum.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf",
+        "https://web.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+        "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti?anno=2026&bando=15035"
+      ],
+      "rivelio_seen": true,
+      "title": "Contratto di insegnamento in ergonomia cognitiva, UniSA",
+      "deadline_dates": [
+        "2026-12-09"
+      ],
+      "deadline_time": "12:00",
+      "deadline_conflict": false,
+      "compensation": {
+        "unit": "totals",
+        "amount": 1400
+      },
+      "group": "confronto-pubblico-iniziale",
+      "sector": "Università"
+    }
+  ],
+  "documentary_cases": [
+    {
+      "id": "asl-sa-ambulatoriale",
+      "title": "ASL Salerno, incarichi ambulatoriali di psicologia",
+      "sector": "Sanità",
+      "group": "dicembre-2026",
+      "official": [
+        "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+      ],
+      "deadline_dates": [
+        "2026-12-16"
+      ],
+      "deadline_conflict": false,
+      "position_pattern": "psicologia",
+      "publication_date": "2026-12-01"
+    },
+    {
+      "id": "unina-consulenza",
+      "title": "Federico II, consulenza in psicologia scolastica",
+      "sector": "Università",
+      "group": "storico",
+      "official": [
+        "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/"
+      ],
+      "deadline_dates": [
+        "2026-11-09"
+      ],
+      "deadline_conflict": false,
+      "deadline_time": "12:00"
+    }
+  ],
+  "observed_targeted_runs": [
+    {
+      "run_id": 48277268305,
+      "seconds": 534.7,
+      "requests": 722
+    },
+    {
+      "run_id": 48288117850,
+      "seconds": 49.4,
+      "requests": 27
+    }
+  ]
+}
