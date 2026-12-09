@@ -146,16 +146,21 @@ def inpa_sitemap_entries(content):
     return dict(sorted(links.items(), key=lambda item: item[1], reverse=True))
 
 
-def pending_entries(entries, saved, limit):
+def pending_entries(entries, saved, limit, priority=()):
     """Prioritize unseen or changed records and reserve a share for failed reads."""
     checkpoint = {url: row for url, row in saved.items()
                   if url in entries and row['revision'] == entries[url]}
     fresh = [url for url in entries if url not in checkpoint]
     retry = sorted((url for url, row in checkpoint.items() if row['failures']),
                    key=lambda url: checkpoint[url]['failures'])
-    reserve = min(len(retry), max(1, limit//4))
-    batch = fresh[:limit-reserve] + retry[:max(reserve, limit-len(fresh))]
-    return batch, checkpoint, len(fresh)+len(retry)
+    first = list(dict.fromkeys(url for url in priority if url in entries))[:limit]
+    fresh = [url for url in fresh if url not in first]
+    next_retry = [url for url in retry if url not in first]
+    remaining = limit-len(first)
+    reserve = min(len(next_retry), max(1, remaining//4), remaining)
+    batch = first + fresh[:remaining-reserve] + next_retry[:max(reserve, remaining-len(fresh))]
+    pending = sum(url not in checkpoint or bool(checkpoint[url]['failures']) for url in entries)
+    return batch, checkpoint, pending
 
 
 def record_read(checkpoint, url, revision, successful):
@@ -174,6 +179,8 @@ def inpa_metadata(soup, *, include_other_regions=False):
         if value:
             labels[text(label).lower().rstrip(':')] = text(value)
     status = article.select_one('.concorso-status')
+    state = re.fullmatch(r'(chius[oa]|sospes[oa]|revocat[oa]|annullat[oa])',text(status),re.I) if status else None
+    portal_status = state[0].lower()[:-1]+'o' if state else None
     area = labels.get('area geografica', '')
     if not area:
         return None
@@ -186,7 +193,8 @@ def inpa_metadata(soup, *, include_other_regions=False):
         'title': text(heading), 'province': province, 'name': labels.get('ente di riferimento', '')[:300] or 'inPA',
         'campania': campania,
         'closing': labels.get('data chiusura candidature', ''),
-        'closed': bool(status and re.search(r'\b(?:chius[oa]|sospes[oa]|revocat[oa]|annullat[oa])\b',text(status),re.I)),
+        'closed':bool(portal_status),
+        'portal_status':portal_status,
     }
 
 

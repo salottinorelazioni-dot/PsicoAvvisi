@@ -192,7 +192,7 @@ class Crawler:
         rendered=render_public(url,UA,reserve)
         return school_listing(BeautifulSoup(rendered,'html.parser'),url) if rendered else ([],{})
 
-    def get(self,url,etag=None):
+    def get(self,url,etag=None,expected_hash=None):
         if not public_http_url(url):
             raise RuntimeError('Collegamento non pubblico')
         if url in self.cache: return self.cache[url]
@@ -226,6 +226,8 @@ class Crawler:
             else:
                 content_type=r.headers.get('Content-Type','').lower()
                 fingerprint=hashlib.sha256(data).hexdigest()
+                if fingerprint==expected_hash and data[:5]==b'%PDF-':
+                    return ('unchanged','',[],url)
                 extended=url==self.extended_ocr_url
                 def ocr_with_budget(pdf):
                     if self.ocr_count>=2:
@@ -309,11 +311,16 @@ class Crawler:
         def problem(stage,url,message):
             metrics[f'{stage}_errors']+=1
             errors.append({'stage':stage,'url':url,'error':message})
-        def get(url,etag=None,stage='listing'):
+        def get(url,etag=None,stage='listing',expected_hash=None):
             if url in failed:
                 return None
             try:
-                result=self.get(url,etag=etag) if etag else self.get(url)
+                request={}
+                if etag:
+                    request['etag']=etag
+                if expected_hash:
+                    request['expected_hash']=expected_hash
+                result=self.get(url,**request)
             except Exception as e:
                 failed.add(url)
                 problem(stage,url,str(e)[:180])
@@ -393,6 +400,22 @@ class Crawler:
             if not row.get('deadline_source'):
                 metrics['missing_deadline']+=1
             notices.append(row)
+        def previous_pdf(title, link):
+            if not src.get('revalidate_pdf'):
+                return None
+            row=previous.get(notice_id(src['id'],link),{})
+            hashes=row.get('primary_hashes',[])
+            if (row.get('source_id')==src['id'] and row.get('url')==link
+                    and row.get('title')==title[:400] and primary_document(row)==link
+                    and set(row.get('documents',[]))=={link}
+                    and row.get('validity_version')==2 and row.get('filter_version')==FILTER_VERSION
+                    and row.get('positions_version')==1 and not row.get('replaced_by')
+                    and not row.get('deadline_conflicts') and row.get('deadline')
+                    and row['deadline']>=today and row.get('deadline_evidence') and row.get('deadline_source')==link
+                    and len(hashes)==1 and re.fullmatch(r'[0-9a-f]{64}',hashes[0])):
+                return hashes[0]
+            return None
+
         def scan_candidate(title,link,actual,metadata,update,is_gazzetta,is_specialty,exploratory=False):
             prior=previous.get(notice_id(src['id'],link),{})
             validator=prior.get('document_etag')
@@ -404,8 +427,12 @@ class Crawler:
                 validator=None
             if self.extended_ocr_url is None and is_specialty(title,link):
                 self.extended_ocr_url=link
-            detail.add(link); o=get(link,validator,stage='detail'); text=''; attachments=[]; pay_parts=[]; official_article=None
+            fingerprint=previous_pdf(title,link) if not update else None
+            detail.add(link); o=get(link,None if fingerprint else validator,stage='detail',expected_hash=fingerprint)
+            text=''; attachments=[]; pay_parts=[]; official_article=None
             if o and o[0]=='unchanged':
+                if fingerprint:
+                    metrics['reverified_pdf']+=1
                 notices.append(dict(prior))
                 return
             if o:
@@ -527,23 +554,43 @@ class Crawler:
                 continue
             if kind=='inpa_sitemap':
                 reads_official_listing=True
-                batch,checkpoint,pending=pending_entries(links,progress or {},INPA_DETAIL_LIMIT)
+                active=[]
+                for url in links:
+                    saved=previous.get(notice_id(src['id'],url),{})
+                    if (saved.get('source_id')==src['id'] and saved.get('url')==url
+                            and (saved.get('deadline') or '')>=today and not saved.get('portal_status')):
+                        active.append(url)
+                refresh_limit=max(0,min(6,src.get('active_recheck_limit',0)))
+                priority=sorted(active,key=lambda url: previous[notice_id(src['id'],url)]['deadline'])[:refresh_limit]
+                batch,checkpoint,pending=pending_entries(links,progress or {},INPA_DETAIL_LIMIT,priority=priority)
                 metrics['reused']+=len(links)-pending
                 for link in batch:
                     if self.count>=self.max_requests:
                         break
+                    if link in priority:
+                        metrics['active_rechecked']+=1
+                    needs_read=link not in checkpoint or bool(checkpoint[link]['failures'])
                     detail.add(link)
                     item=get(link,stage='detail')
                     metadata=self.inpa_metadata.get(item[3]) if item else None
                     record_read(checkpoint,link,links[link],metadata is not None)
                     if not metadata:
+                        pending+=int(not needs_read)
                         if item:
                             problem('detail',link,'Scheda inPA senza area geografica riconoscibile')
                         continue
-                    pending-=1
+                    pending-=int(needs_read)
                     _, passage, _, final=item
-                    if not metadata['campania'] or metadata['closed']:
+                    if not metadata['campania']:
                         metrics['discarded']+=1
+                        continue
+                    if metadata['closed']:
+                        old=previous.get(notice_id(src['id'],link))
+                        if old and metadata.get('portal_status'):
+                            notices.append({**old,'portal_status':metadata['portal_status']})
+                            metrics['portal_closed']+=1
+                        else:
+                            metrics['discarded']+=1
                         continue
                     # Cite the labelled official field, never the sitemap timestamp.
                     closing=metadata['closing']
@@ -591,7 +638,7 @@ class Crawler:
                     for issue in batch:
                         queue.append((issue,depth+1))
                     continue
-            for title,link in sorted(links,key=lambda pair: (not is_specialty(*pair),not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
+            for title,link in sorted(links,key=lambda pair: (not bool(previous_pdf(*pair)),not is_specialty(*pair),not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
                 if is_gazzetta and title=='Sommario Gazzetta':
                     queue.append((link,depth+1))
                     continue

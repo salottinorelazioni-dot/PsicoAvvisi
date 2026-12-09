@@ -87,6 +87,7 @@
   },
   {
     "id": "inpa",
+    "active_recheck_limit": 6,
     "source_type": "inpa_sitemap",
     "name": "inPA – portale reclutamento",
     "province": "Campania",
@@ -111,6 +112,7 @@
   },
   {
     "id": "asl-salerno",
+    "revalidate_pdf": true,
     "read_generic_notices": true,
     "name": "ASL Salerno",
     "province": "Salerno",

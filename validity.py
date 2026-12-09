@@ -121,6 +121,7 @@ def set_status(row,today,seen):
     positions=row.get('positions',[])
     position_dates=[p['deadline'] for p in positions if p.get('deadline') and p.get('deadline_evidence') and p.get('source')]
     if row.get('replaced_by'): status='revocato' if row['replaced_by']['type']=='revoca' else 'da ricontrollare'
+    elif row.get('portal_status') in ('chiuso','sospeso','revocato','annullato'): status=row['portal_status']
     elif d and d<today: status='scaduto'
     elif row.get('deadline_conflicts'): status='scadenze in conflitto'
     elif positions and any(date>=today for date in position_dates):
