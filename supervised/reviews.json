@@ -908,7 +908,134 @@
         }
       ],
       "reason": "Bando pertinente e scaduto; accessibile ai liberi professionisti con Partita IVA. Due anni di iscrizione all'Albo obbligatori non equivalgono a due anni di esperienza professionale, che sono preferenziali. Il massimo economico è derivato da 50 x 100, non dichiarato come totale garantito. Il pagatore è l'Ordine.",
-      "split": "training_candidate"
+      "split": "training_candidate",
+      "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
+    },
+    {
+      "id": "review-035",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-de4f29e8b831c50b",
+      "url": "https://www.icmirabellaeclano.edu.it/avviso-pubblico-per-lindividuazione-di-un-professionista-psicologo-per-il-servizio-di-psicologia/",
+      "document_url": "https://www.icmirabellaeclano.edu.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-psicologo-IC-R.-Guarini-Mirabella-2-signed-3.pdf",
+      "entity": "I.C. R. Guarini – Mirabella Eclano",
+      "title": "Avviso pubblico per l'individuazione di un professionista psicologo per il servizio di psicologia scolastica 2024-25",
+      "provenance": "PDF ufficiale fornito dall'utente, 8 pagine, allegati A e B inclusi",
+      "professional_relevance": "explicit",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "incarico libero-professionale di psicologia scolastica, ascolto, orientamento, prevenzione",
+      "protocol_date": null,
+      "protocol_number": null,
+      "publication_date": null,
+      "deadline": "2025-01-28",
+      "deadline_time": "23:59",
+      "deadline_evidence": "entro le ore 23.59 del giorno 28/01/2025",
+      "positions": 1,
+      "project_end": "2025-12-31",
+      "project_end_qualification": "non oltre l'anno solare 2025",
+      "duration_min_months": 6,
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "omnicomprensivo di tutti gli oneri accessori (cassa professionale ed imposta di bollo se dovuta)",
+        "hours_max": 100,
+        "calculated_max_eur": 5000,
+        "invoice_recipient": "Ordine degli Psicologi",
+        "payer": null,
+        "payment": "al termine dell'incarico dopo registro, relazione finale, timesheet e fattura elettronica intestata all'Ordine",
+        "additional_tasks_without_additional_hours": true
+      },
+      "mandatory_requirements": [
+        "Laurea in psicologia",
+        "Iscrizione all'Albo professionale degli Psicologi da almeno due anni",
+        "Regolarità quote annuali e assenza di sospensione deontologica/amministrativa",
+        "Titolarità di Partita IVA",
+        "Cittadinanza italiana o UE, diritti civili e politici, requisiti penali e idoneità fisica come da art.4"
+      ],
+      "minimum_experience_years": null,
+      "minimum_registration_years": 2,
+      "vat_required": true,
+      "preferred_requirements": [
+        "Esperienza professionale di almeno 2 anni anche non continuativi con famiglie e minori, incluse eventuali esperienze scolastiche"
+      ],
+      "scored_requirements": [
+        "Voto di laurea: allegato B attribuisce 4 punti a 110 e lode, 3 da 106 a 110, 2 da 100 a 105, 1 da 100 in giù; massimo di categoria dichiarato 10, incongruenza non risolta e sovrapposizione sul voto 100",
+        "Alta formazione: 2 punti per ciascuna delle cinque tipologie indicate; massimo 10",
+        "Esperienza professionale scolastica documentata: 1 punto per incarico non inferiore a tre mesi; massimo 5"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "priority": null,
+        "general_incompatibility_with_private_practice": "not_stated",
+        "employment_type": "non subordinato",
+        "vat_required": true
+      },
+      "document_conflicts": [
+        {
+          "field": "entity",
+          "evidence": "Art.5 cita Istituto di Istruzione Superiore E. Fermi; intestazione, codice AVIC87000C, PEC e allegato A identificano I.C. R. Guarini",
+          "resolution": "attribuzione al Guarini; segnalare refuso"
+        },
+        {
+          "field": "scoring",
+          "evidence": "Allegato B: massimo categoria voto laurea 10, punteggio individuale massimo 4; intervalli sovrapposti sul voto 100",
+          "resolution": "conservare valori originali; richiedere chiarimento, non normalizzare"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Intestazione",
+          "text": "Istituto Comprensivo Statale R. Guarini – Codice Meccanografico AVIC87000C"
+        },
+        {
+          "page": 1,
+          "section": "Art.1",
+          "text": "Le attività del Servizio dovranno avere carattere di continuità per una durata minima di almeno 6 mesi. Pertanto, le attività del Servizio di Psicologia Scolastica potranno eventualmente protrarsi anche nel successivo anno scolastico e non oltre l’anno solare 2025."
+        },
+        {
+          "page": 2,
+          "section": "Art.3",
+          "text": "L’incarico non costituisce rapporto di impiego subordinato. Per l’attività professionale oggetto dell’incarico sarà corrisposto un compenso orario € 50,00 (cinquanta) omnicomprensivo di tutti gli oneri accessori (cassa professionale ed imposta di bollo se dovuta), per un totale massimo di 100 ore."
+        },
+        {
+          "page": 2,
+          "section": "Art.3",
+          "text": "sarà erogato solo a seguito di presentazione di fattura elettronica intestata all’Ordine degli Psicologi."
+        },
+        {
+          "page": 2,
+          "section": "Art.4",
+          "text": "Diploma di laurea in psicologia; Essere iscritti da almeno due anni all’albo professionale degli Psicologi; Essere in regola con il versamento delle quote annuali di iscrizione all’Ordine degli Psicologi e non risultare sospesi a seguito di provvedimenti deontologici e/o amministrativi; Essere titolari di Partita IVA."
+        },
+        {
+          "page": 3,
+          "section": "Art.5",
+          "text": "all’attenzione del Dirigente Scolastico dell’Istituto di Istruzione Superiore E. Fermi ... entro le ore 23.59 del giorno 28/01/2025."
+        },
+        {
+          "page": 4,
+          "section": "Art.7",
+          "text": "costituisce titolo preferenziale l’esperienza professionale di almeno 2 anni, anche non continuativi, con famiglie e minori ivi incluse quelle eventualmente assolte all’interno delle istituzioni scolastiche."
+        },
+        {
+          "page": 5,
+          "section": "Allegato A",
+          "text": "Al Dirigente Scolastico dell’I. C. R. Guarini di Mirabella Eclano (AV)"
+        },
+        {
+          "page": 7,
+          "section": "Allegato B tabella",
+          "text": "Voto di laurea: 110 e lode 4; da 106 a 110 3; da 100 a 105 2; da 100 in giù 1; max punti 10"
+        },
+        {
+          "page": 8,
+          "section": "Allegato B",
+          "text": "1 punto per ogni incarico non inferiore a tre mesi"
+        }
+      ],
+      "reason": "Bando pertinente e scaduto, libero professionista con Partita IVA. Modello regionale quasi identico a review-034: non usare i due documenti in split distinti. Identità ente determinata dalle evidenze concordanti, non da refuso nel corpo. Durata di tre mesi riguarda punteggio e non ammissione. Compenso massimo derivato, non garantito. Protocollo e pagatore effettivo non esplicitamente identificati nel PDF.",
+      "split": "training_candidate",
+      "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
     }
   ]
 }
