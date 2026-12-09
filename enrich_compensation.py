@@ -1,4 +1,5 @@
 """Read only existing notices missing hourly data; no regional discovery."""
+import argparse
 import json
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -21,26 +22,31 @@ def enrich_group(rows):
             for url in urls:
                 try:
                     obj=c.get(url)
-                    if obj and obj[1] and (obj[0]=='pdf' or len(obj[2])<=140):
+                    if obj and obj[1] and (obj[0] in ('pdf','docx') or (obj[0]=='html' and len(obj[2])<=140)):
                         parts.append((url,obj[1]))
                         if obj[3]!=url: parts.append((obj[3],obj[1]))
                 except Exception:
                     errors+=1
             if parts:
                 row['hourly_rates']=collect_hourly(parts)
-            verify(row,parts)
-            row['compensation_checked']=bool(parts)
-            row['notice_details']=extract_details(parts,row.get('deadline_evidence'))
+            if parts:
+                verify(row,parts)
+                row['compensation_checked']=True
+                row['notice_details']=extract_details(parts,row.get('deadline_evidence'))
             row['compensation_backfill_attempted']=True
             print('Compenso:',row['id'],len(row['hourly_rates']),'tariffe;',errors,'errori',flush=True)
     finally:
         c.session.close()
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--reverify-documents',action='store_true')
+    args=parser.parse_args()
     path=ROOT/'site/data.json'
     data=json.loads(path.read_text())
     groups=defaultdict(list)
     for row in data.get('notices',[]):
-        if 'notice_details' not in row or row.get('validity_version')!=2:
+        if ('notice_details' not in row or row.get('validity_version')!=2
+                or (args.reverify_documents and not row.get('deadline') and row.get('source_id') not in ('inpa','burc'))):
             groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
     if groups:
         with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(enrich_group,groups.values()))

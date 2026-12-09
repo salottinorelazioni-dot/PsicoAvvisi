@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.3.1 — beta indipendente
+# PsicoAvvisi 0.3.2 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -19,7 +19,14 @@ Aprire http://localhost:8080. I preferiti sono locali al browser.
 
 ## Limiti
 
-40 richieste per fonte, massimo 4 pagine di elenco, 12 avvisi e 10 allegati per fonte. Timeout del job 120 minuti; un unico avvio giornaliero, fino a 16 worker, siti dello stesso host elaborati in sequenza. Le pagine bloccate da robots.txt non vengono aggirate. Analisi HTML e PDF testuali (12 MB/80 pagine max); OCR, rendering JavaScript, form di ricerca, paginazione specifica, inPA/BURC sono da integrare. I turni vacanti generici richiedono un estrattore tabellare dedicato. Le date sono estratte solo da formule esplicite di scadenza della domanda; verificare sempre il documento originale. I risultati non ritrovati restano in archivio come da ricontrollare. Duplicati tra enti diversi possono persistere. I PDF non sono archiviati, solo link e metadati. Non pubblicare informazioni personali. ASL Caserta potrebbe non rendere pubblici i bandi senza autenticazione. Il parsing dal vivo e la copertura devono essere validati. Notifiche ed estrazione completa dei requisiti sono fasi successive.
+La scansione regionale effettua fino a 60 richieste per fonte, con eccezioni
+documentate per i portali istituzionali. Segue fino a 7 pagine di elenco, 18
+avvisi e 16 allegati per ente. Il limite del job è 120 minuti con un solo avvio
+giornaliero, fino a 16 worker. Gli indirizzi dello stesso sito sono elaborati in
+sequenza e si rispettano i limiti di accesso dichiarati. Le date negli URL sono
+indizi e i risultati non più riconfermati restano da ricontrollare. Duplicati
+tra enti diversi possono persistere. Le fonti con accesso negato o non verificabile
+restano in diagnostica.
 
 ## Anagrafe regionale
 Dati MIM (IODL 2.0), aggiornati ogni sette giorni durante l'unico workflow quotidiano. Importazione statali e paritarie di tutti i gradi, raggruppamento dei plessi con lo stesso sito e indicazione delle scuole senza URL. In caso di errore si conserva l'ultimo archivio valido, con errore visibile. Non vengono importati recapiti e-mail. La ricerca di counseling/counselling, mentoring, psicologia, sportelli e requisiti LM-51 è indicativa. La copertura e la durata della scansione regionale devono essere validate sul primo run; i portali con JavaScript e documenti senza testo restano limiti noti.
@@ -63,3 +70,22 @@ Il catalogo ANAC riguarda appalti e non è una fonte di assunzioni.
 conservando l’archivio e la data della scansione regionale. Lo stesso controllo
 parte quando cambia `sources.json` e si può avviare con la modalità `institutions`.
 La scansione regionale programmata resta una al giorno, alle 08:00 Europe/Rome.
+
+## Acquisizione 0.3.2
+
+Spaggiari, Argo (incluse le viste precedenti), Nuvola e Gecodoc riconoscono
+le righe degli albi con oggetto, pagina di dettaglio, allegati e link di paginazione.
+L’interpretazione dipende dalla struttura pubblicata dal singolo ente.
+La scansione regionale può renderizzare fino a sei pagine al giorno con Chromium
+via Playwright, se installato. Il browser accede solo all’origine del portale,
+via GET e nel rispetto di robots.txt e delle pause dichiarate dal sito. Un
+blocco del server rimane visibile in diagnostica; nessuna autenticazione è prevista.
+
+Sono leggibili PDF, DOCX, buste P7M con contenuto estraibile e ZIP con allegati
+selezionati. Il PDF conserva l’impaginazione mediante Poppler quando possibile,
+con OCR locale per i documenti senza testo. Il testo di uno ZIP con più documenti
+serve per la pertinenza e non attesta la scadenza. I file sono riutilizzati per
+impronta durante la scansione. Per i bandi con collegamento diretto a un
+documento e un ETag forte viene riusata l’evidenza archiviata quando il sito
+conferma che la copia è invariata. Il rilascio rilegge gli avvisi già indicizzati
+privi di scadenza senza rilanciare la scansione regionale.

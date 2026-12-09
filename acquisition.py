@@ -2,14 +2,18 @@
 import re, subprocess, tempfile, shutil
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin
-from urllib.robotparser import RobotFileParser
+from protego import Protego
+from documents import looks_like_attachment
 
 def portal_kind(url):
     p=urlsplit(url); host=(p.hostname or '').lower(); path=p.path.lower()
     if host=='nuvola.madisoft.it' and '/bacheca-digitale/bacheca/' in path: return 'nuvola'
-    if host=='web.spaggiari.eu' and ('/alboonline/' in path or 'albo_pretorio.php' in path): return 'spaggiari'
-    if host in ('www.portaleargo.it','portaleargo.it') and ('albopretorio' in path or 'amministrazionetrasparente' in path): return 'argo'
-    if host.endswith('.archivium.biz') or 'gecodoc' in host: return 'gecodoc'
+    if host=='web.spaggiari.eu' and (re.search(r'/sdg2/(?:alboonline|trasparenza)(?:/|$)',path) or
+            re.search(r'/(?:albo_pretorio|trasparenza)\.php$',path)): return 'spaggiari'
+    if host=='portaleargo.it' or host.endswith('.portaleargo.it'):
+        if 'amministrazionetrasparente' in path or host=='gecodoc.portaleargo.it': return 'gecodoc'
+        if '/albopretorio/online' in path or '/albopretoriopf3/frontend/' in path: return 'argo'
+    if host=='archivium.biz' or host.endswith('.archivium.biz'): return 'gecodoc'
     return ''
 
 def public_links(soup,base):
@@ -19,7 +23,7 @@ def public_links(soup,base):
         url=urljoin(base,href)
         kind=portal_kind(url)
         title=' '.join(tag.stripped_strings) or tag.get('title','') or tag.get('aria-label','')
-        if kind: yield 'Albo pretorio '+kind,url
+        if kind and not looks_like_attachment(url): yield 'Albo pretorio '+kind,url
         elif title and tag.name=='a': yield title,url
     # Public WordPress RSS, only when advertised by the site.
     for tag in soup.select('link[rel=alternate][href]'):
@@ -27,6 +31,66 @@ def public_links(soup,base):
             url=urljoin(base,tag['href'])
             if urlsplit(url).hostname==urlsplit(base).hostname:
                 yield 'Notizie recenti RSS',url
+
+SCHOOL_ROW_TABLES = {
+    'argo': 'table tbody tr, [role=row]',
+    'spaggiari': 'table tbody tr, tr[data-id], [role=row]',
+    'nuvola': 'table tbody tr, [role=row], .bacheca-item',
+    'gecodoc': 'table tbody tr, [role=row], .pubblicazione',
+}
+SUBJECT = re.compile(r'\b(?:oggetto|titolo|descrizione)\b',re.I)
+PAGINATION = re.compile(r'^(?:pagina successiva|successiva|avanti|next|[›»])$',re.I)
+
+
+def school_listing(soup, base):
+    """Keep row titles associated with their published details and attachments."""
+    kind=portal_kind(base)
+    if not kind:
+        return [],{}
+    links=[]
+    attachments={}
+    host=urlsplit(base).hostname
+    for row in soup.select(SCHOOL_ROW_TABLES[kind]):
+        title=''
+        cells=row.find_all(['td','th'],recursive=False)
+        table=row.find_parent('table')
+        if table and cells:
+            headers=table.select('thead tr:last-child th')
+            for index,head in enumerate(headers[:len(cells)]):
+                if SUBJECT.search(' '.join(head.stripped_strings)):
+                    title=' '.join(cells[index].stripped_strings)
+                    break
+        if not title:
+            label=row.select_one('[data-label="Oggetto"], [data-title="Oggetto"], .oggetto, .titolo')
+            if label:
+                title=' '.join(label.stripped_strings)
+        if not title:
+            continue
+        detail_urls=[]
+        files=[]
+        for anchor in row.select('a[href]'):
+            url=urljoin(base,anchor['href'])
+            p=urlsplit(url)
+            if p.scheme not in ('http','https') or not p.hostname or p.username or p.password:
+                continue
+            label=' '.join(anchor.stripped_strings)
+            if looks_like_attachment(url) or re.search(r'\b(?:allegato|scarica|download)\b',label,re.I):
+                files.append(url)
+            elif p.hostname==host and url!=base:
+                detail_urls.append(url)
+        if detail_urls or files:
+            primary=(detail_urls or files)[0]
+            links.append((title,primary))
+            attachments[primary]=list(dict.fromkeys(files))
+    for anchor in soup.select('a[rel=next][href], .pagination a[href], a.ui-paginator-next[href]'):
+        url=urljoin(base,anchor['href'])
+        p=urlsplit(url)
+        label=anchor.get('aria-label') or anchor.get('title') or ' '.join(anchor.stripped_strings)
+        if p.hostname==host and p.scheme in ('http','https') and url!=base and (
+                'next' in anchor.get('rel',[]) or PAGINATION.fullmatch(label)):
+            links.append(('Pagina successiva',url))
+    return list(dict.fromkeys(links)),attachments
+
 
 def rss_links(soup,base):
     for item in soup.select('item, entry'):
@@ -38,7 +102,7 @@ def rss_links(soup,base):
 def load_robots(session,url):
     """Follow normal same-site HTTP redirects; fail closed on denial or server errors."""
     p=urlsplit(url); host=(p.hostname or '').lower().removeprefix('www.')
-    rp=RobotFileParser(); rp.set_url(url); current=url; count=0
+    denied=Protego.parse('User-agent: *\nDisallow: /'); current=url; count=0
     try:
         for _ in range(5):
             count+=1
@@ -48,13 +112,13 @@ def load_robots(session,url):
                 dp=urlsplit(dest)
                 if dp.scheme not in ('http','https') or (dp.hostname or '').lower().removeprefix('www.')!=host or (urlsplit(current).scheme=='https' and dp.scheme!='https'): break
                 current=dest; continue
-            if resp.status_code in (404,410): rp.parse([]); return rp,count,''
+            if resp.status_code in (404,410): return Protego.parse(''),count,''
             if resp.status_code==200 and not resp.text.lstrip().lower().startswith(('<html','<!doctype')):
-                rp.parse(resp.text.splitlines());return rp,count,''
-            rp.disallow_all=True; return rp,count,'robots.txt HTTP '+str(resp.status_code)
+                return Protego.parse(resp.text),count,''
+            return denied,count,'robots.txt HTTP '+str(resp.status_code)
     except Exception as e:
-        rp.disallow_all=True;return rp,count,'robots.txt: '+str(e)[:100]
-    rp.disallow_all=True;return rp,count,'robots.txt redirect non verificabile'
+        return denied,count,'robots.txt: '+str(e)[:100]
+    return denied,count,'robots.txt redirect non verificabile'
 
 def ocr_pdf(data):
     """Fallback only for unreadable PDFs; max first 3 pages, 160 dpi, subprocess deadlines."""

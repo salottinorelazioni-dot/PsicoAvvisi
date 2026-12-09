@@ -22,7 +22,7 @@ def tokens(value):
 
 def primary_document(row):
     url=row.get('url','')
-    if urlsplit(url).path.lower().endswith('.pdf'): return url
+    if re.search(r'\.(?:pdf|docx|p7m)$',urlsplit(url).path,re.I): return url
     candidates=[]
     for doc in row.get('documents',[]):
         name=unquote(urlsplit(doc).path.rsplit('/',1)[-1]).lower()

@@ -1,17 +1,18 @@
 """Bounded institutional crawler. No API keys, no paywall bypass."""
-import argparse, hashlib, io, json, re, time, unicodedata
+import argparse, hashlib, json, re, time, unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
-from pypdf import PdfReader
 from compensation import collect_hourly
 from notice_details import extract_details
 from dedup import deduplicate,notice_id,primary_document
 from validity import deadline, verify, set_status
-from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf
+from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing
+from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
+from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOST, MAX_BURC_BYTES, MAX_BURC_PAGES, INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT,
     gazzetta_page, inpa_sitemap_links, inpa_metadata, burc_pdf, burc_links, burc_pages, burc_notices, PROVINCES,
@@ -26,7 +27,7 @@ NOTICE=r'\bavvis\w*|\bband[oi]\b|\bselezion\w*|\bconcors\w*|\bincaric\w*|\breclu
 POST=r'^\s*(?:\W*\d+[ .-]*)?(?:graduatori\w*|convocazion\w*|aggiudicazion\w*|esit[oi]\b|nomina\b|ammissione\b|esclusione\b|verbale\b|revoca\b|liquidazione\b|decreto di nomina|determina di affidamento|calendario prove)'
 PORTAL=r'albo (?:online|on.line|pretorio|legale)|amministrazione trasparente|pubblicit[aà] legale|bandi (?:e |di )?concorsi|comunicazioni del ds|concorsi attivi|avvisi di selezione|albo digitale|albo web|albo istituzionale|incarichi e consulenze|consulenti e collaboratori|bandi e gare|pnrr|agenda sud'
 MONTHS={x:i+1 for i,x in enumerate('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split())}
-MAX_BYTES=12*1024*1024
+MAX_BYTES=MAX_CONTENT_BYTES
 
 def clean(x): return re.sub(r'\s+',' ',x or '').strip()
 def norm(x): return unicodedata.normalize('NFKC',clean(x)).lower()
@@ -36,7 +37,7 @@ ACTIVITY=r"""\b(?:mentoring|counsell?ing)\b"""
 RECRUIT=r"""\b(?:band[oi]|avvis\w*|concors\w*|selezion\w*|reclut\w*|interpello|manifestazion[ei] di interesse|turni? vacant\w*|riapertura|proroga)\b"""
 ASSIGNMENT=r"""\b(?:incaric\w*|individuazion\w*|conferimento|reclut\w*|selezion\w*|espert\w*|professionist\w*|figure professional\w*|personale esterno|candidat\w*|posti|assunzion\w*|consulent\w*|avviso esterno|avviso integrato|avviso pubblic\w*)\b"""
 POST=r"""\b(?:graduatori\w*|convocazion\w*|aggiudicazion\w*|nomina\s+(?:della\s+|dei\s+|di\s+)?(?:commission\w*|vincitor\w*)|approvazione\s+(?:degli\s+)?atti|ammissione\s+(?:con riserva|alle prove)|esclusione\s+(?:dalla|dei)|verbale\b|esit[oi]\s+(?:della|del|selezion\w*|concors\w*)|revoca\b|liquidazione\b|calendario\s+(?:prove|colloqui|attivit\w*|percors\w*)|letter[ae]\s+di\s+incarico|decret\w*\s+(?:di\s+)?(?:conferimento|affidamento|incaric\w*|costituzione|nomina|pubblicazione|approvazione|avvio|indizione)|determina\s+(?:di\s+)?(?:affidamento|indizione)|attestato\s+di\s+valutazione|dichiarazione\s+insussistenza|istituzione\s+commission\w*)\b"""
-IRRELEVANT=r"""\b(?:libri\s+di\s+testo|buon[oi]\s+libro|borse\s+di\s+studio\s+per\s+(?:alunni|studenti)|(?:adesione|selezione|reclutamento|iscrizione)\s+(?:di\s+|degli\s+|delle\s+|dei\s+)?(?:alunni|studenti|famiglie)\b|(?:avvis\w*|band[oi])\s+(?:per\s+|alle\s+|agli\s+)(?:alunni|studenti|famiglie)\b|(?:alunni|studenti)\s+destinatari|inizio\s+attivit\w*|variazione\s+(?:data|orario)|personale\s+ata|assistenti\s+amministrativi|docenti\s+accompagnatori|gestione\s+amministrativo.contabile|fornitura\s+libri|acquisto\s+libri)\b|\.zip\b"""
+IRRELEVANT=r"""\b(?:libri\s+di\s+testo|buon[oi]\s+libro|borse\s+di\s+studio\s+per\s+(?:alunni|studenti)|(?:adesione|selezione|reclutamento|iscrizione)\s+(?:di\s+|degli\s+|delle\s+|dei\s+)?(?:alunni|studenti|famiglie)\b|(?:avvis\w*|band[oi])\s+(?:per\s+|alle\s+|agli\s+)(?:alunni|studenti|famiglie)\b|(?:alunni|studenti)\s+destinatari|inizio\s+attivit\w*|variazione\s+(?:data|orario)|personale\s+ata|assistenti\s+amministrativi|docenti\s+accompagnatori|gestione\s+amministrativo.contabile|fornitura\s+libri|acquisto\s+libri)\b"""
 INTERNAL=r"""\b(?:riservat[oaie]\s+(?:al|ai|a)\s+(?:personale|docenti|espert\w*)\s+intern\w*|(?:selezion\w*|avvis\w*|band[oi]|reclut\w*|procedur\w*)\s+(?:esclusivamente\s+)?intern[oaie]\b|(?:personale|docenti|espert\w*|figure professional\w*)\s+intern[oaie]\b|(?:solo|esclusivamente)\s+(?:per\s+)?(?:docenti|personale))"""
 EXTERNAL=r"""\b(?:estern[oaie]|liber[oa]\s.profession\w*|apert[oa]\s+a\s+tutti)\b"""
 REQUIREMENT=r"""(?:\b(?:laurea|titolo\s+di\s+studio|requisit\w*|classe\s+di\s+laurea|iscrizion\w*\s+all['’ ]*albo)\b.{0,100}\b(?:psicologia|psicolog[oaie]|lm\s*[-– ]?\s*51|58\s*/\s*s)\b|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b)"""
@@ -77,28 +78,65 @@ def soup_links(soup,base):
         url=canonical(base,a['href'])
         if text and url and url!=base: yield text,url
 
-def is_pdf(url): return bool(re.search(r'\.pdf(?:\b|%|/)',url,re.I))
+def strong_etag(value):
+    return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180):
+    def __init__(self,max_requests=180,browser_budget=None):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
+        self.school_attachments={}
+        self.document_text={}
+        self.document_etags={}
+        self.browser_budget=browser_budget
+        self.render_attempted=False
         self.inpa_metadata={}
     def allowed(self,url):
         u=urlsplit(url); host=f'{u.scheme}://{u.netloc}'
         if host not in self.robots:
             rp,n,err=load_robots(self.session,host+'/robots.txt')
             self.count+=n; self.robots[host]=rp; self.robots_errors[host]=err
-        return self.robots[host].can_fetch(UA,url)
-    def get(self,url):
+        return self.robots[host].can_fetch(url,UA)
+    def wait_for_host(self,url,deadline=None):
+        parsed=urlsplit(url)
+        origin=f'{parsed.scheme}://{parsed.netloc}'
+        delay=max(1,self.robots[origin].crawl_delay(UA) or 0)
+        remaining=max(0,delay-(time.monotonic()-self.last.get(parsed.netloc,0)))
+        if remaining>45 or (deadline is not None and time.monotonic()+remaining>=deadline):
+            return False
+        time.sleep(remaining)
+        self.count+=1
+        self.last[parsed.netloc]=time.monotonic()
+        return True
+
+    def browser_listing(self,url):
+        if not self.browser_budget or self.render_attempted or not self.allowed(url):
+            return [],{}
+        if not self.browser_budget.take():
+            return [],{}
+        self.render_attempted=True
+        remaining=min(self.max_requests-self.count,16)
+        deadline=time.monotonic()+12
+        def reserve(request_url):
+            if self.count>=self.max_requests or self.count>=start+remaining or not self.allowed(request_url):
+                return False
+            return self.wait_for_host(request_url,deadline)
+        start=self.count
+        rendered=render_public(url,UA,reserve)
+        return school_listing(BeautifulSoup(rendered,'html.parser'),url) if rendered else ([],{})
+
+    def get(self,url,etag=None):
         if url in self.cache: return self.cache[url]
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
         if not self.allowed(url): raise RuntimeError(self.robots_errors.get(urlsplit(url).scheme+'://'+urlsplit(url).netloc) or 'robots.txt: accesso non consentito')
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
-        host=urlsplit(url).netloc; time.sleep(max(0,1.0-(time.monotonic()-self.last.get(host,0))))
-        self.count+=1; self.last[host]=time.monotonic()
-        with self.session.get(url,timeout=(5,12),stream=True,allow_redirects=False) as r:
+        if not self.wait_for_host(url):
+            raise RuntimeError('Crawl-delay superiore al tempo disponibile')
+        headers={'If-None-Match':etag} if etag else None
+        with self.session.get(url,headers=headers,timeout=(5,12),stream=True,allow_redirects=False) as r:
+            if r.status_code==304 and etag:
+                return ('unchanged','',[],url)
             if r.is_redirect:
                 dest=canonical(url,r.headers.get('Location',''))
                 if not dest or dest==url: raise RuntimeError('redirect non valido')
@@ -115,19 +153,35 @@ class Crawler:
                 if len(data)>size_limit: raise RuntimeError(f'documento oltre {size_limit // 1024**2} MB')
             if data[:5]==b'%PDF-' and burc_pdf(url):
                 obj=('gazette_pdf',burc_pages(data),[],url)
-            elif data[:5]==b'%PDF-' or 'application/pdf' in r.headers.get('Content-Type',''):
-                self.pdf_hashes[url]=hashlib.sha256(data).hexdigest()
-                try:
-                    reader=PdfReader(io.BytesIO(data)); text=' '.join((p.extract_text() or '') for p in reader.pages[:80])
-                except Exception: text=''
-                if len(text.strip())<80 and self.ocr_count<2:
-                    self.ocr_count+=1; text=ocr_pdf(bytes(data))
-                if len(text.strip())<80: raise RuntimeError('PDF non leggibile: OCR non riuscito o limite raggiunto')
-                obj=('pdf',clean(text),[],url)
             elif urlsplit(url).hostname in INPA_HOSTS and urlsplit(url).path=='/sitemap-bandi.xml':
                 obj=('inpa_sitemap','',inpa_sitemap_links(data),url)
             else:
-                soup=BeautifulSoup(bytes(data),'html.parser')
+                content_type=r.headers.get('Content-Type','').lower()
+                fingerprint=hashlib.sha256(data).hexdigest()
+                def ocr_with_budget(pdf):
+                    if self.ocr_count>=2:
+                        return ''
+                    self.ocr_count+=1
+                    return ocr_pdf(pdf)
+
+                document=self.document_text.get(fingerprint)
+                if document is None:
+                    document=extract_document(bytes(data),url,content_type,ocr_with_budget)
+                if document:
+                    kind, body=document
+                    if not body.strip():
+                        raise RuntimeError(f'{kind.upper()} non leggibile o senza testo estraibile')
+                    self.document_text[fingerprint]=document
+                    if kind=='pdf':
+                        self.pdf_hashes[url]=fingerprint
+                    validator=r.headers.get('ETag','')
+                    if kind in ('pdf','docx') and strong_etag(validator):
+                        self.document_etags[url]=validator
+                    obj=(kind,clean(body),[],url)
+                    self.cache[url]=obj
+                    return obj
+                is_feed=bool(re.search(rb'<(?:rss|feed)\b',data[:1000],re.I))
+                soup=BeautifulSoup(bytes(data),'xml' if is_feed else 'html.parser')
                 for el in soup(['script','style','noscript']): el.decompose()
                 links=[]
                 for title,href in public_links(soup,url):
@@ -136,9 +190,13 @@ class Crawler:
                         target=href
                     else: target=canonical(url,href)
                     if target and target!=url: links.append((clean(title),target))
-                if re.search(r'<(?:rss|feed)\b',bytes(data[:1000]).decode('utf-8',errors='ignore'),re.I):
-                    feed=BeautifulSoup(bytes(data),'xml')
-                    links.extend(rss_links(feed,url))
+                if is_feed:
+                    links=rss_links(soup,url)
+                    links=list(links)
+                elif portal_kind(url):
+                    listing, attachments=school_listing(soup,url)
+                    links=list(dict.fromkeys([*listing,*links]))
+                    self.school_attachments[url]=attachments
                 hostname=urlsplit(url).hostname
                 if hostname==GOV_HOST:
                     official_links, entries=gazzetta_page(soup,url)
@@ -156,11 +214,18 @@ class Crawler:
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
             self.cache[url]=obj; return obj
-    def scan(self,src):
+    def scan(self,src,previous=None):
+        previous=previous or {}
         errors=[]; notices=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
-        def get(url):
-            try: return self.get(url)
-            except Exception as e: errors.append({'url':url,'error':str(e)[:180]}); return None
+        failed=set()
+        def get(url,etag=None):
+            if url in failed:
+                return None
+            try: return self.get(url,etag=etag) if etag else self.get(url)
+            except Exception as e:
+                failed.add(url)
+                errors.append({'url':url,'error':str(e)[:180]})
+                return None
         def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None):
             metadata=metadata or {}
             decision=classify_detail(title,body)
@@ -172,6 +237,8 @@ class Crawler:
             cached=self.cache.get(primary) if primary else None
             fingerprint=self.pdf_hashes.get(cached[3] if cached else primary)
             row={'id':ident,'title':title[:400],'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']}
+            if url in self.document_etags:
+                row['document_etag']=self.document_etags[url]
             # Resolve the original URL after a redirect without losing the source link.
             parts=list(pay_parts)
             if self.cache.get(url):
@@ -231,8 +298,16 @@ class Crawler:
                     detail.add(permalink)
                     add(title,permalink,passage,[],[(permalink,passage)],metadata)
                 continue
-            if kind=='pdf': continue
+            if kind in ('pdf','docx','zip'): continue
             entries=self.listing_entries.get(actual,{})
+            if portal_kind(actual) and not any(hit(RECRUIT,title) for title,_ in links):
+                try:
+                    rendered, attachments=self.browser_listing(actual)
+                    links=list(dict.fromkeys([*rendered,*links]))
+                    if attachments:
+                        self.school_attachments.setdefault(actual,{}).update(attachments)
+                except Exception as exc:
+                    errors.append({'url':actual,'error':f'Rendering pubblico: {str(exc)[:155]}'})
             if is_gazzetta and urlsplit(actual).path=='/gazzetta/concorsi/caricaDettaglio':
                 reads_official_listing=True
             if is_burc:
@@ -242,19 +317,39 @@ class Crawler:
                 if is_gazzetta and title=='Sommario Gazzetta':
                     queue.append((link,depth+1))
                     continue
-                if not (is_gazzetta or is_burc) and depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
+                pagination=title=='Pagina successiva'
+                if depth<3 and pagination and portal_kind(actual):
+                    queue.append((link,depth+1))
+                    continue
+                if not (is_gazzetta or is_burc or portal_kind(actual)) and depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
                 if is_gazzetta and link not in entries: continue
+                if title.startswith('Albo pretorio ') and portal_kind(link): continue
                 if link in detail or len(detail)>=detail_limit or not hit(RECRUIT,title) or rejected(title): continue
                 if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
                 if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
-                detail.add(link); o=get(link); text=''; attachments=[]; pay_parts=[]; official_article=None
+                prior=previous.get(notice_id(src['id'],link),{})
+                validator=prior.get('document_etag')
+                if (not strong_etag(validator) or prior.get('source_id')!=src['id']
+                        or prior.get('url')!=link or prior.get('title')!=title[:400]
+                        or set(prior.get('documents',[]))!={link}
+                        or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION):
+                    validator=None
+                detail.add(link); o=get(link,validator); text=''; attachments=[]; pay_parts=[]; official_article=None
+                if o and o[0]=='unchanged':
+                    notices.append(dict(prior))
+                    continue
                 if o:
                     typ,text,sub,final=o
-                    if typ=='pdf': attachments=[link]; pay_parts.append((final,text))
+                    if typ in ('pdf','docx','zip'):
+                        attachments=[link]
+                        if typ in ('pdf','docx'):
+                            pay_parts.append((final,text))
                     else:
                         # Only use a document page, never the listing itself as evidence.
-                        if final in visited or len(sub)>140: text=''
-                        if text: pay_parts.append((final,text))
+                        if final in visited or len(sub)>140:
+                            text=''
+                        if text:
+                            pay_parts.append((final,text))
                         for at,al in sub:
                             if is_gazzetta and at=='Testo ufficiale Gazzetta':
                                 official=get(al)
@@ -262,12 +357,19 @@ class Crawler:
                                     text+=' '+official[1]
                                     official_article=official[3]
                                     pay_parts.append((official_article,official[1]))
-                                continue
-                            if al in docs or len(docs)>=16: continue
-                            if is_pdf(al) or hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al):
-                                docs.add(al); doc=get(al)
-                                if doc and doc[0]=='pdf':
-                                    attachments.append(al); text+=' '+doc[1]; pay_parts.append((doc[3],doc[1]))
+                embedded=self.school_attachments.get(actual,{}).get(link,[])
+                linked=[(at,al) for at,al in sub if looks_like_attachment(al) or
+                        (hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al))] if o and typ=='html' else []
+                for al in dict.fromkeys([*embedded,*(url for _,url in linked)]):
+                    if al==link or (al not in docs and len(docs)>=16):
+                        continue
+                    docs.add(al)
+                    doc=get(al)
+                    if doc and doc[0] in ('pdf','docx','zip'):
+                        attachments.append(al)
+                        text+=' '+doc[1]
+                        if doc[0] in ('pdf','docx'):
+                            pay_parts.append((doc[3],doc[1]))
                 add(title,link,text,attachments,pay_parts,entries.get(link),official_article)
         if src['id']=='anac' and pages and not detail:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
@@ -283,7 +385,7 @@ def main():
     if a.out.exists(): old={r['id']:r for r in json.loads(a.out.read_text()).get('notices',[]) if retain_notice(r)}
     diagnostics=[]; found={}; today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
     for src in sources:
-        rows,diag=c.scan(src); diagnostics.append(diag); print(src['name'],diag['status'],len(rows),flush=True)
+        rows,diag=c.scan(src,old); diagnostics.append(diag); print(src['name'],diag['status'],len(rows),flush=True)
         for r in rows:
             previous=old.get(r['id'],{}); r['first_seen']=previous.get('first_seen',now); r['last_seen']=now; found[r['id']]=r
     for k,r in old.items():

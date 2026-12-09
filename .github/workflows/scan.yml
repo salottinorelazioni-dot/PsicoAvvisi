@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/scan.yml'
       - 'acquisition.py'
+      - 'documents.py'
+      - 'render_public.py'
       - 'scanner.py'
       - 'regional.py'
       - 'schools.py'
@@ -69,6 +71,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           mode=publish_only
+          reverify=false
           if [[ "$EVENT" == schedule ]]; then
             mode=scan
           elif [[ "$EVENT" == workflow_dispatch ]]; then
@@ -77,14 +80,27 @@ jobs:
             if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
               git fetch --depth=1 origin "$BEFORE"
             fi
+            if ! git diff --quiet "$BEFORE" HEAD -- documents.py; then
+              reverify=true
+            fi
             if ! git diff --quiet "$BEFORE" HEAD -- sources.json; then
               mode=institutions
             fi
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "reverify=$reverify" >> "$GITHUB_OUTPUT"
+      - name: Browser per albi pubblici con JavaScript
+        if: steps.scan-mode.outputs.mode == 'scan'
+        timeout-minutes: 5
+        run: |
+          if pip install 'playwright>=1.55,<2' && python -m playwright install --with-deps chromium; then
+            echo "BROWSER_PAGES=6" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Chromium non disponibile. Prosegue l’acquisizione HTML."
+          fi
       - name: Scansione regionale
         if: steps.scan-mode.outputs.mode == 'scan'
-        run: python regional.py --workers 16
+        run: python regional.py --workers 16 --browser-pages ${BROWSER_PAGES:-0}
       - name: Scansione delle fonti istituzionali
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18
@@ -99,11 +115,17 @@ jobs:
             git commit -m 'Aggiorna indice bandi'
             git push
           fi
-      - name: Compensi orari degli avvisi già presenti
+      - name: Rilettura degli avvisi già presenti
         if: github.event_name == 'push'
         timeout-minutes: 18
+        env:
+          REVERIFY: ${{ steps.scan-mode.outputs.reverify }}
         run: |
-          python enrich_compensation.py
+          arguments=()
+          if [[ "$REVERIFY" == true ]]; then
+            arguments+=(--reverify-documents)
+          fi
+          python enrich_compensation.py "${arguments[@]}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add site/data.json
