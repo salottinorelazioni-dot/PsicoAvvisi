@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.4.0 — beta indipendente
+# PsicoAvvisi 0.4.1 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -6,7 +6,7 @@ Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawl
 
 Repository pubblico dedicato, branch main. Settings → Pages → Build and deployment → Source: GitHub Actions. Actions → PsicoAvvisi - scansione e pubblicazione → Run workflow (main). Il workflow esegue i test, cerca i bandi, aggiorna l'archivio e pubblica il sito. Se una policy impedisce il commit o il deploy, verificare Settings → Actions → General e Pages.
 
-Scansione ogni giorno alle 08:00 Europe/Rome. GitHub può ritardare i job o disattivare workflow programmati di repository pubblici inattivi. Nessun runner a pagamento previsto; utilizzare esclusivamente runner standard. Non caricare dati privati o credenziali.
+Scansione ogni giorno alle 08:13 Europe/Rome, con controllo di recupero alle 09:17. GitHub può ritardare i job o disattivare workflow programmati di repository pubblici inattivi. Nessun runner a pagamento previsto; utilizzare esclusivamente runner standard. Non caricare dati privati o credenziali.
 
 ## Esecuzione locale (Python 3.12)
 
@@ -69,7 +69,7 @@ Il catalogo ANAC riguarda appalti e non è una fonte di assunzioni.
 `python regional.py --institutions-only` aggiorna le fonti selezionate e l’anagrafe,
 conservando l’archivio e la data della scansione regionale. Lo stesso controllo
 parte quando cambia `sources.json` e si può avviare con la modalità `institutions`.
-La scansione regionale programmata resta una al giorno, alle 08:00 Europe/Rome.
+La scansione regionale programmata resta una al giorno.
 
 ## Acquisizione 0.3.2
 
@@ -155,3 +155,24 @@ python notify_preview.py site/data.json --already-sent previous-keys.json
 Il [rapporto del 9 dicembre 2026](validation/README.md) confronta un campione
 pubblico di Rivelio con i bandi originali e l’archivio di PsicoAvvisi.
 GitHub Actions esegue il confronto sui dati effettivi prima di pubblicarli.
+
+## Recupero della scansione e filtri 0.4.1
+
+Il calendario delle 08:13 e il recupero delle 09:17 usano lo stesso gruppo di
+concorrenza. Ogni avvio programmato legge l'ultimo archivio da main dopo aver
+ottenuto il runner. Se la scansione è già stata salvata e pubblicata oggi,
+il controllo termina prima di installare le dipendenze. Se i dati risultano
+salvati ma il sito non li mostra, il controllo ripubblica l'archivio. Una
+lettura istituzionale mirata non conta come scansione regionale.
+
+La fonte UniSA per gli incarichi dipartimentali acquisisce le schede con
+insegnamenti affini alla psicologia. Il termine è estratto dalla singola
+scheda nella pagina ufficiale. Gli allegati esclusi da robots.txt restano
+cliccabili e i dati disponibili solo negli allegati restano da verificare.
+Il confronto del 9 dicembre resta il riferimento iniziale della 0.4.0.
+
+La ricerca comprende attività, qualifiche e titoli documentati. Il filtro del
+compenso distingue tariffe orarie, importi per incarico e importi annui. Il
+filtro per esterni si basa su clausole esplicite e mostra separatamente accesso
+condizionato, riserva interna e casi da verificare. I bandi precedenti senza
+una clausola registrata rientrano nei casi da verificare.

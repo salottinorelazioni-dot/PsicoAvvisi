@@ -225,5 +225,12 @@
     "municipality": "Salerno",
     "sector": "Sanità",
     "url": "https://sangiovannieruggi.patisweb.it/page/5/bandi-di-concorso"
+  },
+  {
+    "id": "uni-salerno-docenza",
+    "name": "Università degli Studi di Salerno – Incarichi di insegnamento",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti"
   }
 ]

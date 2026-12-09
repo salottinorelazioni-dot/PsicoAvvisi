@@ -10,6 +10,10 @@ DEGREE = re.compile(
 )
 PROFESSION = re.compile(r'\b(?:dirigent\w*\s+(?:sanitari\w*\s+)?psicolog\w*|psicoterapeut[aei]|psicolog[aoie])\b',re.I)
 REGISTER = re.compile(r'\biscrizion\w*\s+all[’\x27 ]*albo\s+(?:degli\s+)?psicolog\w*\b',re.I)
+ACTIVITY_EVIDENCE = re.compile(
+    r"\b(?:sportell[oi]\s+(?:di\s+|d[’']\s*)ascolto|orientamento individuale|mentoring|"
+    r"counsell?ing|supporto (?:psicologico|psicopedagogico)|educazione emotiva|"
+    r"supervisione aba|parent training|sostegno psicologico)\b",re.I)
 SPECIALTY = re.compile(r'\bspecializzazione\s+in\s+(?:psicoterapia|neuropsicologia|psicologia clinica)\b',re.I)
 EXTERNAL = re.compile(r'\b(?:personale|esperti|professionisti|candidati)\s+estern[oaie]\b|\bliber[oa][\s-]profession\w*',re.I)
 LIMITED = re.compile(r'\b(?:riservat[oaie]\s+esclusivamente|esclusivamente\s+riservat[oaie])\s+(?:a[li]?\s+)?(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|in servizio)\b',re.I)
@@ -29,7 +33,7 @@ def extract_evidence(parts,municipality=None):
     bulletin_dates={}
     for url,body in parts:
         text=' '.join(body.split())
-        for field,pattern in (('degree',DEGREE),('profession',PROFESSION),('register',REGISTER),('specialization',SPECIALTY)):
+        for field,pattern in (('degree',DEGREE),('profession',PROFESSION),('register',REGISTER),('specialization',SPECIALTY),('activity',ACTIVITY_EVIDENCE)):
             match=pattern.search(text)
             if match and field not in result:
                 result[field]=proof(match,url)
@@ -59,6 +63,9 @@ def extract_evidence(parts,municipality=None):
             result['portal_publication']=next(iter(dates.values()))
     elif not bulletin_dates and len(dates)==1:
         result['publication']=next(iter(dates.values()))
+    access=external_access(parts)
+    if access:
+        result['external_access']=access
     return result
 
 
@@ -79,3 +86,37 @@ def apply_amendments(rows,diagnostics):
         key=row.get('source_id'),url_key(row.get('url'))
         if key in updates:
             row['replaced_by']=updates[key]
+
+# These rules describe who can apply. A mention of freelance work or external
+# contractors elsewhere in the notice does not establish access to a selection.
+EXTERNAL_GROUP = r'(?:candidat[oi]|personale|espert[oi]|soggetti|professionist[ei])\s+estern[oi]'
+EXTERNAL_RULES = {
+    'conditional': re.compile(
+        r'\b(?:in (?:assenza|mancanza) di|in caso di (?:assenza|indisponibilit[àa]) di)\s+'
+        r'[^.;]{0,80}\bintern\w+\b[^.;]{0,110}'+EXTERNAL_GROUP+r'\b',re.I),
+    'restricted': re.compile(
+        r'\b(?:(?:riservat[oaie]\s+(?:esclusivamente\s+)?(?:al|ai|a)\s+'
+        r'(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|attualmente in servizio))'
+        r'|(?:non sono ammess[ie]|sono esclus[ie]|non possono partecipare)\s+(?:(?:il|i)\s+)?'+EXTERNAL_GROUP+r')\b',re.I),
+    'allowed': re.compile(
+        r'\b(?:(?<!non )(?:sono ammess[oi]\s+(?:a partecipare\s+(?:alla (?:selezione|procedura)\s+)?)?|possono partecipare\s+|'
+        r'rivolt[oa]\s+(?:anche\s+)?(?:al|ai|a)\s+|apert[oa]\s+(?:anche\s+)?(?:al|ai|a)\s+)'
+        r'(?:(?:il|i)\s+)?'+EXTERNAL_GROUP+
+        r'|(?<!non )sono ammessi a partecipare[^.;]{0,110}\bnon appartenenti al ruolo del personale (?:docente|ricercatore))\b',re.I),
+}
+
+
+def external_access(parts):
+    matches = {}
+    for url, body in parts:
+        text = ' '.join(body.split())
+        for status, pattern in EXTERNAL_RULES.items():
+            match = pattern.search(text)
+            if match:
+                matches.setdefault(status,proof(match,url,status))
+    opening = matches.get('conditional') or matches.get('allowed')
+    restriction = matches.get('restricted')
+    if opening and restriction:
+        if opening['value']!='conditional' or opening['source']!=restriction['source']:
+            return {**opening,'value':'conflict','other_source':restriction['source'],'other_evidence':restriction['evidence']}
+    return opening or restriction

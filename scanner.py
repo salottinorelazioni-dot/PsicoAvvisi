@@ -18,6 +18,7 @@ from institutional_portals import (
     GOV_HOST, BURC_HOST, MAX_BURC_BYTES, MAX_BURC_PAGES, INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT,
     gazzetta_page, inpa_sitemap_links, inpa_metadata, burc_pdf, burc_links, burc_pages, burc_notices, PROVINCES,
 )
+from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
 
 ROOT=Path(__file__).parent
@@ -109,6 +110,7 @@ class Crawler:
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
+        self.unisa_entries={}
         self.school_attachments={}
         self.principal_links={}
         self.content_link_count={}
@@ -241,6 +243,8 @@ class Crawler:
                     links.extend(burc_links(soup,url))
                 elif hostname in INPA_HOSTS:
                     self.inpa_metadata[url]=inpa_metadata(soup)
+                elif hostname=='web.unisa.it' and urlsplit(url).path==UNISA_TEACHING:
+                    self.unisa_entries[url]=unisa_teaching_page(soup,url)
                 content=soup.select_one('.dettaglio_atto_testo pre') if hostname==GOV_HOST else None
                 if content is None:
                     content=soup.select_one('article, main, [role=main], #content, .entry-content')
@@ -262,9 +266,11 @@ class Crawler:
                 failed.add(url)
                 errors.append({'url':url,'error':str(e)[:180]})
                 return None
-        def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None,primary_url=None,amendment=None):
+        def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None,primary_url=None,amendment=None,academic=None):
             metadata=metadata or {}
             decision=classify_detail(title,body)
+            if academic and not rejected(title):
+                decision=('da verificare','Insegnamento','Insegnamento affine alla psicologia indicato nel portale di ateneo')
             if self.semantic and body and hit(RECRUIT,title) and not rejected(title) and not hit(EXCLUSIVE_INTERNAL,body):
                 self.semantic.evaluate(title,body,bool(decision))
             if not decision: return
@@ -293,6 +299,8 @@ class Crawler:
             trusted={url,primary,official_article}
             evidence_parts=[(part_url,text) for part_url,text in parts if part_url in trusted]
             fields=extract_evidence(evidence_parts,src.get('municipality'))
+            if academic:
+                fields['academic_subject']={'value':academic['subject'],'evidence':academic['subject'],'source':academic['source']}
             if fields:
                 row['document_evidence']=fields
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
@@ -310,6 +318,35 @@ class Crawler:
             visited.add(url); obj=get(url)
             if not obj: continue
             pages+=1; kind,body,links,actual=obj
+            if actual in self.unisa_entries:
+                reads_official_listing=True
+                today=datetime.now(ZoneInfo('Europe/Rome')).date()
+                for link,entry in self.unisa_entries[actual].items():
+                    close=f"Scadenza presentazione domande: {entry['closing']}"
+                    closing_date,_=deadline(close)
+                    if not closing_date or closing_date<today.isoformat():
+                        continue
+                    if len(detail)>=detail_limit:
+                        errors.append({'url':actual,'error':'Raggiunto il limite per gli insegnamenti affini'})
+                        break
+                    if link in detail:
+                        continue
+                    detail.add(link)
+                    parts=[(actual,close)]
+                    primary=None
+                    for attachment in entry['documents']:
+                        if not self.allowed(attachment):
+                            errors.append({'url':attachment,'error':'Allegato escluso da robots.txt'})
+                            continue
+                        docs.add(attachment)
+                        document=get(attachment)
+                        if document and document[0]=='pdf':
+                            parts.append((attachment,document[1]))
+                            primary=attachment
+                    title=f"{entry['subject']} – Incarico di insegnamento"
+                    add(title,link,' '.join(part for _,part in parts),entry['documents'],parts,
+                        official_article=actual,primary_url=primary,academic=entry)
+                continue
             if kind=='inpa_sitemap':
                 reads_official_listing=True
                 if len(links)>INPA_DETAIL_LIMIT:

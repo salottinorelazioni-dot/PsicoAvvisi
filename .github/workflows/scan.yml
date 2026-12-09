@@ -12,6 +12,7 @@ on:
       - 'requirements-semantic.txt'
       - 'scanner.py'
       - 'regional.py'
+      - 'schedule_guard.py'
       - 'schools.py'
       - 'institutional_*.py'
       - 'sources.json'
@@ -26,6 +27,7 @@ on:
       - 'site/index.html'
       - 'site/app.js'
       - 'site/feedback.js'
+      - 'site/filters.js'
       - 'notify_preview.py'
       - 'validate_sample.py'
       - 'validation/**'
@@ -44,7 +46,9 @@ on:
           - publish_only
         default: scan
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '13 8 * * *'
+      timezone: 'Europe/Rome'
+    - cron: '17 9 * * *'
       timezone: 'Europe/Rome'
 permissions:
   contents: write
@@ -61,16 +65,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -r requirements.txt lxml
-      - name: OCR locale gratuito
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ita poppler-utils
-      - name: Verifica sintassi di tutti i moduli
-        run: python -m compileall -q .
-      - run: python -m unittest discover -s tests -v
-      - run: node --test tests/*.test.js
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
       - name: Seleziona modalità di scansione
         id: scan-mode
         env:
@@ -82,6 +77,19 @@ jobs:
           reverify=false
           if [[ "$EVENT" == schedule ]]; then
             mode=scan
+            if python3 schedule_guard.py site/data.json; then
+              mode=publish_only
+              published="$RUNNER_TEMP/psicoavvisi-live.json"
+              if curl --fail --silent --show-error --max-time 15 --max-filesize 10000000 \
+                -H 'Cache-Control: no-cache' \
+                "https://salottinorelazioni-dot.github.io/PsicoAvvisi/data.json?check=$GITHUB_RUN_ID" \
+                --output "$published" && python3 schedule_guard.py "$published" --reference site/data.json; then
+                mode=skip
+                echo "Scansione regionale di oggi già pubblicata."
+              else
+                echo "Archivio di oggi disponibile su main. Verrà ripubblicato."
+              fi
+            fi
           elif [[ "$EVENT" == workflow_dispatch ]]; then
             mode="$REQUESTED_MODE"
           elif [[ "$EVENT" == push ]]; then
@@ -98,6 +106,26 @@ jobs:
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "reverify=$reverify" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.scan-mode.outputs.mode != 'skip'
+        with:
+          python-version: '3.12'
+      - if: steps.scan-mode.outputs.mode != 'skip'
+        run: pip install -r requirements.txt lxml
+      - name: OCR locale gratuito
+        if: steps.scan-mode.outputs.mode != 'skip'
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ita poppler-utils
+      - name: Verifica sintassi di tutti i moduli
+        if: steps.scan-mode.outputs.mode != 'skip'
+        run: |
+          python -m compileall -q .
+          node --check site/app.js
+          node --check site/filters.js
+          node --check site/sw.js
+      - if: steps.scan-mode.outputs.mode != 'skip'
+        run: python -m unittest discover -s tests -v
+      - if: steps.scan-mode.outputs.mode != 'skip'
+        run: node --test tests/*.test.js
       - name: Browser per albi pubblici con JavaScript
         if: steps.scan-mode.outputs.mode == 'scan'
         timeout-minutes: 5
@@ -142,7 +170,7 @@ jobs:
           fi
           python regional.py "${arguments[@]}"
       - name: Salva archivio
-        if: steps.scan-mode.outputs.mode != 'publish_only'
+        if: steps.scan-mode.outputs.mode == 'scan' || steps.scan-mode.outputs.mode == 'institutions'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -170,12 +198,16 @@ jobs:
             git push
           fi
       - name: Verifica il campione dei bandi
+        if: steps.scan-mode.outputs.mode != 'skip'
         run: python validate_sample.py site/data.json validation/campania-2026-12-09.json
       - uses: actions/configure-pages@v5
+        if: steps.scan-mode.outputs.mode != 'skip'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.scan-mode.outputs.mode != 'skip'
         with:
           path: site
       - uses: actions/deploy-pages@v4
+        if: steps.scan-mode.outputs.mode != 'skip'
         id: deployment
     environment:
       name: github-pages

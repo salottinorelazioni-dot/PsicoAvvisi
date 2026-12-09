@@ -11,6 +11,9 @@ BURC_HOST = 'burc.regione.campania.it'
 INPA_HOSTS = ('inpa.gov.it', 'www.inpa.gov.it')
 INPA_SITEMAP = 'https://www.inpa.gov.it/sitemap-bandi.xml'
 INPA_DETAIL_LIMIT = 48
+UNISA_TEACHING = '/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti'
+ACADEMIC_TOPIC = re.compile(r'\b(?:psicolog\w*|psicometr\w*|psicoterap\w*|ergonomia cognitiva|neuropsicolog\w*|psic\s*-\s*0[1-4]/[a-z])\b',re.I)
+UNISA_CLOSING = re.compile(r'^\d{1,2}\s+[a-z]+\s+20\d{2}\s+alle ore [0-2]\d:[0-5]\d$',re.I)
 PROVINCES = re.compile(r'\b(avellino|benevento|caserta|napoli|salerno)\b', re.I)
 BURC_PDF_PATH = re.compile(r'/eBurcWeb/BurcPdfOutput/Burc_\d{4}(?:_\d{1,2}){4}\.pdf', re.I)
 BURC_HEADING = re.compile(
@@ -34,6 +37,48 @@ def official_url(base, href, host):
     url = urljoin(base, href)
     parsed = urlsplit(url)
     return url if parsed.scheme == 'https' and parsed.netloc == host else ''
+
+
+def unisa_teaching_page(soup,url):
+    """Keep title, teaching subject, deadline and attachments within each panel."""
+    entries={}
+    for panel in soup.select('.panel.anchor'):
+        heading=panel.select_one('.panel-heading a[href]')
+        if not heading:
+            continue
+        target=official_url(url,heading['href'],'web.unisa.it')
+        path=urlsplit(target)
+        if path.path!=UNISA_TEACHING or not re.fullmatch(r'\d+',parse_qs(path.query).get('bando',[''])[0]):
+            continue
+        fields={}
+        for row in panel.select(':scope > table > tr, :scope > table > tbody > tr'):
+            cells=row.find_all('td',recursive=False)
+            if len(cells)==3:
+                fields[text(cells[1]).casefold()]=cells[2]
+        subjects=fields.get('insegnamenti')
+        closing=fields.get('scadenza')
+        if subjects is None or closing is None:
+            continue
+        topics=[text(row) for row in subjects.select('tr')] or [text(subjects)]
+        relevant=[topic for topic in topics if ACADEMIC_TOPIC.search(topic)]
+        if not relevant:
+            continue
+        stamp=closing.select_one('strong')
+        if stamp is None or not UNISA_CLOSING.fullmatch(text(stamp)):
+            continue
+        if re.search(r'\b(?:sospes\w*|revocat\w*|annullat\w*)\b',text(closing),re.I):
+            continue
+        # The site sets its base href to its own origin. Keep the public HTTPS origin.
+        pdfs=[]
+        for link in panel.select('a[href]'):
+            if text(link).casefold() not in ('bando','pdf'):
+                continue
+            attachment=official_url('https://web.unisa.it/',link['href'],'web.unisa.it')
+            if urlsplit(attachment).path.startswith('/uploads/rescue/'):
+                pdfs.append(attachment)
+        entries[target]={'title':text(heading),'subject':' / '.join(relevant),'closing':text(stamp),
+                         'source':url,'documents':list(dict.fromkeys(pdfs))}
+    return entries
 
 
 def gazzetta_page(soup, url):
