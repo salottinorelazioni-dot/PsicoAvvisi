@@ -1,5 +1,5 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -56825,120 +56825,6 @@
       "status": "scadenza rilevata"
     },
     {
-      "id": "e1ee85739e8db97caee6",
-      "title": "Avviso di selezione pubblica, per titoli e colloquio, per l’assegnazione di n. 2 borse di studio della durata di 12 mesi, eventualmente rinnovabili, da destinare a n. 2 candidati in possesso della Laurea Magistrale in Psicologia, nell’ambito della Linea Progettuale L1 PDTA Pazienti Cronici – D.G.R.C. n. 424/2024, da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
-      "entity": "AOU San Giovanni di Dio e Ruggi d’Aragona",
-      "province": "Salerno",
-      "sector": "Sanità",
-      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
-      "documents": [
-        "https://sangiovannieruggi.patisweb.it/download/2811259.html"
-      ],
-      "relevance": "da verificare",
-      "category": "Psicologia",
-      "match_reason": "Requisito di psicologia rilevato nel documento",
-      "filter_version": 2,
-      "primary_hashes": [
-        "2fba1e82c466f6e9bbf24584163fdf2646109323d66312b7600c71909203826b"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null,
-        "annual": [
-          {
-            "amount": 25000.0,
-            "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
-            "evidence": "importo annuo pari a € 25.000,00"
-          }
-        ],
-        "weekly": [
-          {
-            "hours": 33,
-            "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
-            "minimum": true,
-            "evidence": "non inferiore alle 33 ore settimanali"
-          }
-        ],
-        "months": [
-          {
-            "months": 12,
-            "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
-            "evidence": "durata di 12 mesi"
-          }
-        ]
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "ao-ruggi",
-      "primary_document_url": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "document_evidence": {
-        "degree": {
-          "value": "Laurea Magistrale in Psicologia",
-          "evidence": "Laurea Magistrale in Psicologia",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        },
-        "positions": {
-          "value": 2,
-          "evidence": "n. 2 borse di studio",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        },
-        "municipality": {
-          "value": "Salerno",
-          "evidence": "da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        },
-        "profession": {
-          "value": "Psicologi",
-          "evidence": "Psicologi",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
-        },
-        "register": {
-          "value": "Iscrizione all’Albo degli Psicologi",
-          "evidence": "Iscrizione all’Albo degli Psicologi",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
-        },
-        "publication": {
-          "value": "2026-11-23",
-          "evidence": "n. 65 del 23 Novembre 2026",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
-        },
-        "portal_publication": {
-          "value": "2026-11-24",
-          "evidence": "Data di pubblicazione: 24/11/2026",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        }
-      },
-      "first_seen": "2026-12-09T00:43:37.644384+00:00",
-      "last_seen": "2026-12-09T10:04:34.380354+00:00",
-      "alias_ids": [
-        "9277fd356b16e70d0ef2"
-      ],
-      "alternate_urls": [
-        "https://sangiovannieruggi.patisweb.it/page/5/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-      ],
-      "related_key": "single:e1ee85739e8db97caee6",
-      "status": "scadenze in conflitto",
-      "compensation_backfill_attempted": true,
-      "deadline_conflicts": [
-        {
-          "date": "2026-12-23",
-          "evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
-        },
-        {
-          "date": "2026-12-24",
-          "evidence": "scadenza invio domande: 24/12/2026 alle ore 23:59",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        }
-      ]
-    },
-    {
       "id": "d78693ba779d0573b8c2",
       "title": "Selezione pubblica ASL Napoli 2 Nord: Avviso per 10 incarichi di Dirigente Psicologo",
       "entity": "Ordine Psicologi Campania",
@@ -57005,120 +56891,6 @@
       "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:d78693ba779d0573b8c2",
       "status": "scaduto"
-    },
-    {
-      "id": "d29ee50e5b01be087bb5",
-      "title": "Avviso di selezione pubblica, per titoli e colloquio, per l’assegnazione di n. 2 borse di studio della durata di 12 mesi, eventualmente rinnovabili, da destinare a n. 2 candidati in possesso della Laurea Magistrale in Psicologia, nell’ambito della Linea Progettuale L3 Cure Palliative e Terapia del Dolore – D.G.R.C. n. 424/2024, da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” d",
-      "entity": "AOU San Giovanni di Dio e Ruggi d’Aragona",
-      "province": "Salerno",
-      "sector": "Sanità",
-      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
-      "documents": [
-        "https://sangiovannieruggi.patisweb.it/download/2811382.html"
-      ],
-      "relevance": "da verificare",
-      "category": "Psicologia",
-      "match_reason": "Requisito di psicologia rilevato nel documento",
-      "filter_version": 2,
-      "primary_hashes": [
-        "ac086aa3dc5af18d606f016a07f9a5f23f95c96fc853704e04c200fccc1c4eba"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null,
-        "annual": [
-          {
-            "amount": 25000.0,
-            "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
-            "evidence": "importo annuo pari a € 25.000,00"
-          }
-        ],
-        "weekly": [
-          {
-            "hours": 33,
-            "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
-            "minimum": true,
-            "evidence": "non inferiore alle 33 ore settimanali"
-          }
-        ],
-        "months": [
-          {
-            "months": 12,
-            "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
-            "evidence": "durata di 12 mesi"
-          }
-        ]
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "ao-ruggi",
-      "primary_document_url": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "document_evidence": {
-        "degree": {
-          "value": "Laurea Magistrale in Psicologia",
-          "evidence": "Laurea Magistrale in Psicologia",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        },
-        "positions": {
-          "value": 2,
-          "evidence": "n. 2 borse di studio",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        },
-        "municipality": {
-          "value": "Salerno",
-          "evidence": "da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        },
-        "profession": {
-          "value": "Psicologi",
-          "evidence": "Psicologi",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
-        },
-        "register": {
-          "value": "Iscrizione all’Albo degli Psicologi",
-          "evidence": "Iscrizione all’Albo degli Psicologi",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
-        },
-        "publication": {
-          "value": "2026-11-23",
-          "evidence": "n. 65 del 23 Novembre 2026",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
-        },
-        "portal_publication": {
-          "value": "2026-11-24",
-          "evidence": "Data di pubblicazione: 24/11/2026",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        }
-      },
-      "first_seen": "2026-12-09T00:43:37.644384+00:00",
-      "last_seen": "2026-12-09T10:04:34.380354+00:00",
-      "alias_ids": [
-        "9cab6ba125c4f646ae1d"
-      ],
-      "alternate_urls": [
-        "https://sangiovannieruggi.patisweb.it/page/5/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-      ],
-      "related_key": "single:d29ee50e5b01be087bb5",
-      "status": "scadenze in conflitto",
-      "compensation_backfill_attempted": true,
-      "deadline_conflicts": [
-        {
-          "date": "2026-12-23",
-          "evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
-          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
-        },
-        {
-          "date": "2026-12-24",
-          "evidence": "scadenza invio domande: 24/12/2026 alle ore 23:59",
-          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
-        }
-      ]
     },
     {
       "id": "b224106340661827c105",
@@ -57383,6 +57155,234 @@
       "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:36d4b779c0fd46aaafb7",
       "status": "scaduto"
+    },
+    {
+      "id": "e1ee85739e8db97caee6",
+      "title": "Avviso di selezione pubblica, per titoli e colloquio, per l’assegnazione di n. 2 borse di studio della durata di 12 mesi, eventualmente rinnovabili, da destinare a n. 2 candidati in possesso della Laurea Magistrale in Psicologia, nell’ambito della Linea Progettuale L1 PDTA Pazienti Cronici – D.G.R.C. n. 424/2024, da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
+      "entity": "AOU San Giovanni di Dio e Ruggi d’Aragona",
+      "province": "Salerno",
+      "sector": "Sanità",
+      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "documents": [
+        "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "2fba1e82c466f6e9bbf24584163fdf2646109323d66312b7600c71909203826b"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null,
+        "annual": [
+          {
+            "amount": 25000.0,
+            "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
+            "evidence": "importo annuo pari a € 25.000,00"
+          }
+        ],
+        "weekly": [
+          {
+            "hours": 33,
+            "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
+            "minimum": true,
+            "evidence": "non inferiore alle 33 ore settimanali"
+          }
+        ],
+        "months": [
+          {
+            "months": 12,
+            "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
+            "evidence": "durata di 12 mesi"
+          }
+        ]
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ao-ruggi",
+      "primary_document_url": "https://sangiovannieruggi.patisweb.it/download/2811259.html",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        },
+        "positions": {
+          "value": 2,
+          "evidence": "n. 2 borse di studio",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        },
+        "municipality": {
+          "value": "Salerno",
+          "evidence": "da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        },
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+        },
+        "register": {
+          "value": "Iscrizione all’Albo degli Psicologi",
+          "evidence": "Iscrizione all’Albo degli Psicologi",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+        },
+        "publication": {
+          "value": "2026-11-23",
+          "evidence": "n. 65 del 23 Novembre 2026",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+        },
+        "portal_publication": {
+          "value": "2026-11-24",
+          "evidence": "Data di pubblicazione: 24/11/2026",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        }
+      },
+      "first_seen": "2026-12-09T00:43:37.644384+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "alias_ids": [
+        "9277fd356b16e70d0ef2"
+      ],
+      "alternate_urls": [
+        "https://sangiovannieruggi.patisweb.it/page/5/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+      ],
+      "related_key": "single:e1ee85739e8db97caee6",
+      "status": "scadenze in conflitto",
+      "compensation_backfill_attempted": true,
+      "deadline_conflicts": [
+        {
+          "date": "2026-12-23",
+          "evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+        },
+        {
+          "date": "2026-12-24",
+          "evidence": "scadenza invio domande: 24/12/2026 alle ore 23:59",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        }
+      ]
+    },
+    {
+      "id": "d29ee50e5b01be087bb5",
+      "title": "Avviso di selezione pubblica, per titoli e colloquio, per l’assegnazione di n. 2 borse di studio della durata di 12 mesi, eventualmente rinnovabili, da destinare a n. 2 candidati in possesso della Laurea Magistrale in Psicologia, nell’ambito della Linea Progettuale L3 Cure Palliative e Terapia del Dolore – D.G.R.C. n. 424/2024, da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” d",
+      "entity": "AOU San Giovanni di Dio e Ruggi d’Aragona",
+      "province": "Salerno",
+      "sector": "Sanità",
+      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "documents": [
+        "https://sangiovannieruggi.patisweb.it/download/2811382.html"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "ac086aa3dc5af18d606f016a07f9a5f23f95c96fc853704e04c200fccc1c4eba"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null,
+        "annual": [
+          {
+            "amount": 25000.0,
+            "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+            "evidence": "importo annuo pari a € 25.000,00"
+          }
+        ],
+        "weekly": [
+          {
+            "hours": 33,
+            "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+            "minimum": true,
+            "evidence": "non inferiore alle 33 ore settimanali"
+          }
+        ],
+        "months": [
+          {
+            "months": 12,
+            "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+            "evidence": "durata di 12 mesi"
+          }
+        ]
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ao-ruggi",
+      "primary_document_url": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        },
+        "positions": {
+          "value": 2,
+          "evidence": "n. 2 borse di studio",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        },
+        "municipality": {
+          "value": "Salerno",
+          "evidence": "da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        },
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
+        },
+        "register": {
+          "value": "Iscrizione all’Albo degli Psicologi",
+          "evidence": "Iscrizione all’Albo degli Psicologi",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
+        },
+        "publication": {
+          "value": "2026-11-23",
+          "evidence": "n. 65 del 23 Novembre 2026",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
+        },
+        "portal_publication": {
+          "value": "2026-11-24",
+          "evidence": "Data di pubblicazione: 24/11/2026",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        }
+      },
+      "first_seen": "2026-12-09T00:43:37.644384+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "alias_ids": [
+        "9cab6ba125c4f646ae1d"
+      ],
+      "alternate_urls": [
+        "https://sangiovannieruggi.patisweb.it/page/5/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+      ],
+      "related_key": "single:d29ee50e5b01be087bb5",
+      "status": "scadenze in conflitto",
+      "compensation_backfill_attempted": true,
+      "deadline_conflicts": [
+        {
+          "date": "2026-12-23",
+          "evidence": "disattivata alle ore 24.00 del trentesimo giorno successivo alla data di pubblicazione dello stesso sul burc; n. 65 del 23 novembre 2026",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html"
+        },
+        {
+          "date": "2026-12-24",
+          "evidence": "scadenza invio domande: 24/12/2026 alle ore 23:59",
+          "source": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+        }
+      ]
     },
     {
       "id": "d1cfe7b608b9aa7451ee",
