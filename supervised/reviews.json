@@ -1284,6 +1284,154 @@
       ],
       "reason": "Bando pertinente, scaduto, assente dal campione archivio ma fonte già censita con copertura parziale. Non considerare la mancata presenza prova di un falso negativo attuale. Separare compenso dichiarato e finanziamento; non inferire ore o tariffa; condizioni alternative e conflitto allegato; incompatibilità circoscritta a soggetti e durata.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-038",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-60c15852b0d4f929",
+      "url": "https://www.itilucarelli.edu.it/2026/06/05/valorizzazione-e-diffusione-della-cultura-delle-pari-opportunita-delleducazione-affettiva-e-della-gestione-delle-emozioni/",
+      "document_url": "https://www.itilucarelli.edu.it/wp-content/uploads/2026/06/timbro_protocollo_DETERMINA_AVVIO_SELEZIONE_COMPARATIVA_Bando_Affettivamente_ESPERTI_.pdf",
+      "entity": "ITI G. Bosco Lucarelli – Benevento",
+      "procedure_id": "C81I26000020002",
+      "title": "Determina di avvio selezione comparativa esperti – Affettivamente inclusivi",
+      "provenance": "Determina ufficiale PDF fornita dall'utente, 10 pagine; pagina istituzionale e pubblicazione graduatorie verificate; altro PDF di avviso non analizzato",
+      "professional_relevance": "explicit_for_psychologist_and_conditionally_counselor",
+      "external_access": "yes_conditional_priority",
+      "temporal_validity": "expired",
+      "type": "educazione affettiva, gestione emozioni, laboratori FSE+",
+      "protocol_date": "2026-06-05",
+      "protocol_number": "0004833/U",
+      "publication_date": "2026-06-05",
+      "deadline": "2026-06-12",
+      "deadline_time": "12:00",
+      "deadline_evidence": "Gli aspiranti dovranno far pervenire la propria candidatura entro e non oltre le ore 12 del giorno 12 giugno 2026.",
+      "positions": 1,
+      "all_positions": 3,
+      "position_scope": [
+        {
+          "profile": "Psicologo/a",
+          "positions": 1,
+          "hours_per_position": 8,
+          "relevance": "explicit"
+        },
+        {
+          "profile": "Sociologo esperto di dinamiche giovanili",
+          "positions": 1,
+          "hours_per_position": 8,
+          "relevance": "not_with_psychology_degree_alone"
+        },
+        {
+          "profile": "Counselor/coach motivazionale",
+          "positions": 1,
+          "hours_per_position": 9,
+          "relevance": "conditional",
+          "mandatory_requirements": [
+            "Laurea magistrale o vecchio ordinamento in una delle aree indicate, tra cui Psicologia; altra laurea umanistica in subordine",
+            "Master universitario in Counseling, Coaching, Inclusione o Metodologie della Formazione oppure formazione in Counseling almeno triennale come specificato",
+            "Comprovata competenza in laboratori didattici multimediali"
+          ]
+        }
+      ],
+      "compensation": {
+        "hourly_eur": null,
+        "declared_total_eur": null,
+        "hours_per_position": 8,
+        "project_hours": 25,
+        "basis": "lordo da determinare in base alla normativa vigente e disponibilità del progetto",
+        "payment": "effettiva realizzazione attività, registro, relazione finale, documentazione fiscale"
+      },
+      "mandatory_requirements": [
+        "Laurea magistrale/specialistica in Psicologia",
+        "Iscrizione all'Albo professionale degli Psicologi",
+        "Comprovata esperienza professionale in ambito scolastico, educativo o socio-assistenziale",
+        "Esperienza nella conduzione di laboratori emotivi e relazionali rivolti a minori",
+        "Competenze specifiche coerenti con le tematiche del progetto"
+      ],
+      "minimum_experience_years": null,
+      "minimum_registration_years": null,
+      "scored_requirements": [
+        "Titolo di studio coerente max 20 punti",
+        "Esperienze professionali scolastiche max 30",
+        "Esperienze in progetti educativi e laboratoriali max 30",
+        "Corsi di formazione e specializzazioni attinenti max 20"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "priority": [
+          "interni idonei",
+          "esterni"
+        ],
+        "employment_type": "contratto di prestazione d'opera professionale per esterni",
+        "general_incompatibility_with_private_practice": "not_stated"
+      },
+      "closure": {
+        "type": "graduatoria definitiva",
+        "date": "2026-11-09",
+        "protocol": "9661",
+        "url": "https://www.itilucarelli.edu.it/2026/11/09/graduatorie-definitive-esperti-e-tutor-progetto-affettivamente-inclusivi-pr-campania-fse-2021-2027/"
+      },
+      "discovery": {
+        "archive_present": false,
+        "classification": "historical_missing_reference",
+        "diagnostics": [
+          "Fonte censita con stato partial",
+          "Due portali TrasparenzaScuole restituiscono 403",
+          "Limite di scansione raggiunto"
+        ],
+        "page_title": "Determina avvio selezione Valorizzazione e diffusione della cultura delle pari opportunità, dell’educazione affettiva e della gestione delle emozioni",
+        "page_structure": "Notizia tematica con quattro allegati: determina esperti, bando tutor interno, modulo tutor, avviso esperti; pagina progetto e graduatoria collegate",
+        "project_url": "https://www.itilucarelli.edu.it/progetti-pnrr-pn/affettivamente-inclusivi/",
+        "root_cause": "non isolata per la singola procedura: titolo senza psicologo, copertura parziale, pubblicazione precedente alla scansione disponibile; non prova di mancato rilevamento durante apertura"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Oggetto",
+          "text": "PRIORITARIAMENTE RIVOLTO AL PERSONALE INTERNO E, IN SUBORDINE, AL PERSONALE ESTERNO FINALIZZATO ALL’INDIVIDUAZIONE DI ESPERTI"
+        },
+        {
+          "page": 2,
+          "section": "EMANA",
+          "text": "n. 1 Esperto Psicologo/a; n. 1 Sociologo esperto di dinamiche giovanili; n.1 Counselor/ Coach motivazionale"
+        },
+        {
+          "page": 3,
+          "section": "Art.2",
+          "text": "Il progetto si articolerà in tre percorsi laboratoriali (per un totale di 25 ore). Percorso1–Conoscere le emozioni (8 ore) Guidato da uno psicologo"
+        },
+        {
+          "page": 4,
+          "section": "Art.3 A",
+          "text": "Laurea magistrale/specialistica in Psicologia; iscrizione all’Albo professionale degli Psicologi; comprovata esperienza professionale in ambito scolastico, educativo o socio-assistenziale; esperienza nella conduzione di laboratori emotivi e relazionali rivolti a minori; competenze specifiche coerenti con le tematiche del progetto"
+        },
+        {
+          "page": 6,
+          "section": "Art.3 C",
+          "text": "Costituisce requisito essenziale la comprovata competenza nella conduzione di laboratori didattici multimediali per la produzione di podcast, video e contenuti digitali"
+        },
+        {
+          "page": 7,
+          "section": "Art.5",
+          "text": "Il compenso orario lordo sarà determinato in base alla normativa vigente e alle disponibilità finanziarie del progetto."
+        },
+        {
+          "page": 7,
+          "section": "Art.6",
+          "text": "entro e non oltre le ore 12 del giorno 12 giugno 2026"
+        },
+        {
+          "page": 8,
+          "section": "Art.6",
+          "text": "Candidatura Esterna Esperto Psicologo – Progetto AFFETTIVAMENTE INCLUSIVI"
+        },
+        {
+          "page": 9,
+          "section": "Art.8",
+          "text": "mediante contratto di prestazione d’opera professionale al personale esterno"
+        }
+      ],
+      "reason": "Opportunità pertinente alla data di apertura, ora scaduta con graduatorie definitive. Non fondere bando esperti con tutor interni; seguire pagine progetto/notizie e allegati separatamente. Non attribuire 25 ore allo psicologo o inferire tariffa FSE. Usare CUP insieme a ruolo e procedimento, non come chiave unica.",
+      "split": "training_candidate"
     }
   ]
 }
