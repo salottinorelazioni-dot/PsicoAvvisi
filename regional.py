@@ -25,7 +25,16 @@ def host(url):
 
 
 def build_sources(manual, directory):
-    groups = [{k: v for k, v in group.items() if k != 'schools'} for group in directory['groups']]
+    # Corrections confirmed against institutional documents and school codes.
+    # Preserve registry IDs so existing archive and diagnostics remain traceable.
+    verified_domains={'NAIC8GF006':'https://www.istitutocomprensivotrecase.edu.it/'}
+    groups=[]
+    for group in directory['groups']:
+        item={k:v for k,v in group.items() if k!='schools'}
+        codes={s.get('institution_code') for s in group.get('schools',[])}
+        if len(codes)==1 and next(iter(codes)) in verified_domains:
+            item['url']=verified_domains[next(iter(codes))]
+        groups.append(item)
     schools_by_host = defaultdict(list)
     for group in groups:
         if group['url']:
@@ -34,6 +43,9 @@ def build_sources(manual, directory):
     sources = []
     for source in manual:
         source = dict(source)
+        if source['id']=='colletta-avellino' and host(source['url'])=='istitutosuperiorecolletta.edu.it':
+            source['url']='https://www.convittocolletta.edu.it/'
+            source['name']='Convitto Nazionale Pietro Colletta – Avellino'
         if source['sector'] == 'Scuole':
             candidates = [s for s in schools_by_host[host(source['url'])] if s['province'] == source['province']]
             matching = next((s for s in candidates if site_key(s['url']) == site_key(source['url'])), None)

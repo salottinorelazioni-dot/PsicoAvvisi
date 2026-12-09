@@ -32,12 +32,14 @@ DIRECT=r'\bpsicolog\w*|\bpsicoterap\w*|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b'
 INDIRECT=r'mentoring|counsell?ing|counsell?or|consulenza psicopedagogica|supporto psicoeducativo|orientamento individuale|sportell[oi].{0,30}ascolto|dispersione scolastica|sostegno psicologico|educazione emotiva|parent training|supervisione aba|benessere psicologico'
 NOTICE=r'\bavvis\w*|\bband[oi]\b|\bselezion\w*|\bconcors\w*|\bincaric\w*|\breclut\w*|turni? vacant\w*|manifestazion[ei] di interesse|interpello'
 POST=r'^\s*(?:\W*\d+[ .-]*)?(?:graduatori\w*|convocazion\w*|aggiudicazion\w*|esit[oi]\b|nomina\b|ammissione\b|esclusione\b|verbale\b|revoca\b|liquidazione\b|decreto di nomina|determina di affidamento|calendario prove)'
-PORTAL=r'albo (?:online|on.line|pretorio|legale)|amministrazione trasparente|pubblicit[aà] legale|bandi (?:e |di )?concorsi|comunicazioni del ds|concorsi attivi|avvisi di selezione|albo digitale|albo web|albo istituzionale|incarichi e consulenze|consulenti e collaboratori|bandi e gare|pnrr|agenda sud'
+PORTAL=r'albo (?:online|on.line|pretorio|legale)|amministrazione trasparente|pubblicit[aà] legale|bandi (?:e |di )?concorsi|comunicazioni del ds|concorsi attivi|avvisi di selezione|albo digitale|albo web|albo istituzionale|incarichi e consulenze|consulenti e collaboratori|bandi e gare|pnrr|agenda sud|progetti (?:della )?regione campania|progetti fse|progetti europei|fse\+?'
 MONTHS={x:i+1 for i,x in enumerate('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split())}
 MAX_BYTES=MAX_CONTENT_BYTES
 
 def clean(x): return re.sub(r'\s+',' ',x or '').strip()
-def norm(x): return unicodedata.normalize('NFKC',clean(x)).lower()
+def norm(x):
+    text=unicodedata.normalize('NFKC',clean(x)).lower()
+    return re.sub(r'\bpsico-\s*(?=log\w*\b|terap\w*\b)','psico',text)
 def hit(pattern,x): return bool(re.search(pattern,norm(x),re.I))
 ROLE=r"""\b(?:psicolog[oaie]|psicoterapeut[aei]|counsell?ors?|mentor)\b|\b(?:sportell[oi]|servizi[oi]|supporto|sostegno|assistenza|consulenza|consulenze|ascolto)\s+(?:di\s+)?(?:psicolog\w*|psicoterap\w*)\b|\bsportell[oi]\s+(?:di\s+|d['’]\s*)ascolto\b"""
 ACTIVITY=r"""\b(?:mentoring|counsell?ing)\b"""
@@ -111,7 +113,21 @@ def classify_detail(title, body=''):
     return None
 PRIMARY_CANDIDATE=r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* specialistica ambulatoriale|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione'
 GENERIC_DISCOVERY=r'conferimento.*incaric|bors[ae] (?:di )?(?:studio|ricerca)|incaric\w*.*(?:collaborazione|consulenza)|centro.{0,6}famigli|concors\w* pubblic|procedur\w* comparativ|selezion\w* (?:per titoli|personale)'
+THEMATIC_DISCOVERY=r'\b(?:educazione\s+affettiva|gestione\s+delle\s+emozioni|intelligenza\s+emotiva|psicologia\s+scolastica|sportell[oi].{0,30}ascolto|benessere\s+psicologico)\b'
 GENERIC_LIMIT=3
+
+def thematic_attachment_candidate(title):
+    """Read a bounded set of thematic pages, not an automatic job match."""
+    return hit(THEMATIC_DISCOVERY,title) and not hit(POST,title) and not hit(IRRELEVANT,title)
+
+def attachment_recruitment(title,body):
+    """Only independent attachment text with application evidence can qualify."""
+    if not body or not deadline(body)[0] or not recruitment_signal('',body):
+        return False
+    if not hit(PROFESSIONAL_APPLICATION,body) and not hit(r'\b(?:far\s+pervenire|presentare|inviare)\b.{0,100}\bcandidatur\w*\b',body):
+        return False
+    return bool(hit(ROLE,body) or hit(REQUIREMENT,body)) and not hit(EXCLUSIVE_INTERNAL,body) and not MANDATORY_INTERNAL.search(norm(body))
+
 GENERIC_CONTEXT=r'centro.{0,6}famigli|psicoeduc|genitorial|socio.educativ|scienze umane|\bm[- /]edf\b|\bm[- /]psi\b|\bmentoring\b|inclusione sociale'
 
 
@@ -572,6 +588,20 @@ class Crawler:
                     primary_url=linked_notice
                     if linked_notice not in attachments:
                         attachments.append(linked_notice)
+            if exploratory and thematic_attachment_candidate(title):
+                # Do not combine a tutor-only call, a communication and the
+                # actual professional notice into a single eligibility decision.
+                for target, passage in pay_parts:
+                    if target==link or not looks_like_attachment(target):
+                        continue
+                    if not attachment_recruitment(title,passage):
+                        continue
+                    from urllib.parse import unquote
+                    label=unquote(urlsplit(target).path.rsplit('/',1)[-1]).replace('_',' ').replace('-',' ')
+                    if not classify_detail(label,passage):
+                        continue
+                    add(label,target,passage,[target],[(target,passage)],metadata,primary_url=target)
+                return
             add(title,link,text,attachments,pay_parts,metadata,official_article,primary_url,amended,exploratory=exploratory)
         specialty=r'avviso (?:di )?pubblicazione incarichi specialistica ambulatoriale'
         def is_specialty(title,link):
@@ -726,7 +756,7 @@ class Crawler:
                 update=bool(ANNOUNCEMENT.search(title[:100]) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
-                if route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices')):
+                if (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
                     same_host=urlsplit(link).hostname==urlsplit(actual).hostname
                     if same_host or link in self.institutional_attachments.get(actual,{}):
                         deferred.setdefault(link,(title,actual,entries.get(link)))

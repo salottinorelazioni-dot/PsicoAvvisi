@@ -1573,6 +1573,156 @@
       "reason": "Bando pertinente e scaduto, fonte storica con dominio obsoleto; sito edu.it verificato con codice meccanografico coincidente. Seguire link generici in contesto anche quando sezione allegati vuota; non confondere comunicazione e avviso. CUP e SURF comuni al programma regionale non identificano univocamente il singolo incarico. Raggruppare con review-034 e 035, senza trasferire punteggi.",
       "split": "training_candidate",
       "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
+    },
+    {
+      "id": "review-040",
+      "reviewed_on": "2026-12-09",
+      "source_id": "oprc",
+      "issuing_school_code": "AVVC01000E",
+      "issuing_school_source_id": "school-210800478d69fcd7",
+      "url": "https://www.oprc.it/wp-content/uploads/2025/01/timbro_AVVISO-PUBBLICO-PER-LINDIVIDUAZIONE-DI-UN-PROFESSIONISTA-PSICOLOGO-A.S.-2024-25-definitivo-signed.pdf",
+      "document_url": "https://www.oprc.it/wp-content/uploads/2025/01/timbro_AVVISO-PUBBLICO-PER-LINDIVIDUAZIONE-DI-UN-PROFESSIONISTA-PSICOLOGO-A.S.-2024-25-definitivo-signed.pdf",
+      "entity": "Convitto Nazionale Pietro Colletta – Avellino",
+      "title": "Avviso pubblico per l'individuazione di un professionista psicologo per il servizio di psicologia scolastica 2024-25",
+      "provenance": "PDF ufficiale fornito dall'utente, 8 pagine, copia pubblicata dall'Ordine; segnatura visiva pagina 1",
+      "professional_relevance": "explicit",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "manifestazione di interesse per incarico libero-professionale di psicologia scolastica",
+      "protocol_number": "0000040",
+      "protocol_date": "2025-01-02",
+      "publication_date": null,
+      "deadline": "2025-01-17",
+      "deadline_time": "23:59",
+      "deadline_evidence": "a pena di esclusione, entro le ore 23:59 del giorno 17/01/2025",
+      "positions": 1,
+      "project_end": "2025-12-31",
+      "duration_min_months": 6,
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "omnicomprensivo di tutti gli oneri accessori",
+        "hours_max": 100,
+        "calculated_max_eur": 5000,
+        "invoice_recipient": "Ordine degli Psicologi",
+        "payer": null,
+        "excluded_amounts": [
+          {
+            "amount": 10000,
+            "context": "soglia affidamento pubblico"
+          },
+          {
+            "amount": 40000,
+            "context": "soglia normativa citata nelle premesse"
+          }
+        ],
+        "activity_hours": [
+          {
+            "activity": "sportello ascolto",
+            "hours": 50
+          },
+          {
+            "activity": "formazione docenti",
+            "hours": 20
+          },
+          {
+            "activity": "consulenza famiglie",
+            "hours": 10
+          },
+          {
+            "activity": "prevenzione",
+            "hours": 3
+          },
+          {
+            "activity": "inclusione",
+            "hours": 17
+          }
+        ],
+        "additional_tasks_without_additional_hours": true
+      },
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo da almeno due anni",
+        "Regolarità quote e assenza sospensione",
+        "Partita IVA",
+        "Requisiti generali art.4"
+      ],
+      "minimum_registration_years": 2,
+      "minimum_experience_years": null,
+      "vat_required": true,
+      "preferred_requirements": [
+        "Esperienza professionale di almeno 2 anni anche non continuativi con famiglie e minori"
+      ],
+      "scored_requirements": [
+        "Voto laurea max 10",
+        "Alta formazione max 10: dottorato, master, perfezionamento, specializzazione conclusa, corsi pertinenti",
+        "Esperienze documentate di psicologia scolastica max 5"
+      ],
+      "scoring_note": "Scheda di attribuzione richiamata ma non inclusa nel PDF; punteggi per singolo titolo non determinabili",
+      "contract": {
+        "self_employment_allowed": true,
+        "employment_type": "non subordinato",
+        "general_incompatibility_with_private_practice": "not_stated",
+        "specific_incompatibility": "durante incarico, altri rapporti professionali con personale, studenti e famiglie degli istituti serviti vietati"
+      },
+      "discovery": {
+        "archive_present": false,
+        "classification": "historical_missing_reference",
+        "diagnostics": [
+          "Fonte manuale colletta-avellino con dominio istitutosuperiorecolletta.edu.it in errore; anagrafe AVVC01000E contiene convittocolletta.edu.it con copertura parziale",
+          "OPRC censito ma alcune risorse www.oprc.it hanno errori robots.txt"
+        ],
+        "root_cause": "non dimostrata per questo documento storico; fonte alternativa e dominio manuale obsoleto evidenziano problemi di copertura"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Segnatura visiva",
+          "text": "Prot. 0000040 del 02/01/2025"
+        },
+        {
+          "page": 1,
+          "section": "Premesse",
+          "text": "valore stimato per l’affidamento diretto per la fornitura del servizio è inferiore a €. 10.000,00 (IVA compresa)"
+        },
+        {
+          "page": 3,
+          "section": "EMANA",
+          "text": "avviso pubblico per l’acquisizione di manifestazione di interesse per l’attivazione e il potenziamento del servizio di psicologia scolastica"
+        },
+        {
+          "page": 4,
+          "section": "Art.2",
+          "text": "sportello 50 ore; formazione docenti 20 ore; consulenza famiglie 10 ore; prevenzione 3 ore; inclusione 17 ore"
+        },
+        {
+          "page": 5,
+          "section": "Art.3",
+          "text": "compenso orario € 50,00 (cinquanta) omnicomprensivo di tutti gli oneri accessori ... per un totale massimo di 100 ore"
+        },
+        {
+          "page": 6,
+          "section": "Art.4",
+          "text": "Essere iscritti da almeno due anni all’albo professionale degli Psicologi ... Essere titolari di Partita IVA."
+        },
+        {
+          "page": 6,
+          "section": "Art.4",
+          "text": "impossibilità, per tutta la durata dell’incarico ... di stabilire rapporti professionali di natura diversa ... con il personale scolastico e con gli studenti, e loro familiari"
+        },
+        {
+          "page": 6,
+          "section": "Art.5",
+          "text": "entro le ore 23:59 del giorno 17/01/2025"
+        },
+        {
+          "page": 7,
+          "section": "Art.7",
+          "text": "costituisce titolo preferenziale l’esperienza professionale di almeno 2 anni, anche non continuativi, con famiglie e minori"
+        }
+      ],
+      "reason": "Bando pertinente e scaduto; non confondere manifestazione di interesse professionale con avviso di attivazione, soglie di affidamento con compenso, obblighi accessori con ore aggiuntive, copia OPRC con emittente. Raggruppare modello regionale con review-034,035,039; non dedurre punteggi non acquisiti.",
+      "split": "training_candidate",
+      "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
     }
   ]
 }
