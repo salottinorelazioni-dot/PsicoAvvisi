@@ -14,7 +14,7 @@ from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment
 from validity import deadline, verify, set_status
-from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing
+from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing, institutional_listing
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from render_public import render_public
 from institutional_portals import (
@@ -81,6 +81,7 @@ def classify_detail(title, body=''):
 PRIMARY_CANDIDATE=r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* specialistica ambulatoriale|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione'
 GENERIC_DISCOVERY=r'conferimento.*incaric|bors[ae] (?:di )?(?:studio|ricerca)|incaric\w*.*(?:collaborazione|consulenza)|centro.{0,6}famigli|concors\w* pubblic|procedur\w* comparativ|selezion\w* (?:per titoli|personale)'
 GENERIC_LIMIT=3
+GENERIC_CONTEXT=r'centro.{0,6}famigli|psicoeduc|genitorial|socio.educativ|scienze umane|\bm[- /]edf\b|\bm[- /]psi\b|\bmentoring\b|inclusione sociale'
 
 
 def title_route(title):
@@ -144,6 +145,7 @@ class Crawler:
         self.listing_entries={}
         self.unisa_entries={}
         self.school_attachments={}
+        self.institutional_attachments={}
         self.principal_links={}
         self.content_link_count={}
         self.document_text={}
@@ -271,6 +273,11 @@ class Crawler:
                     listing, attachments=school_listing(soup,url)
                     links=list(dict.fromkeys([*listing,*links]))
                     self.school_attachments[url]=attachments
+                else:
+                    listing, row_files=institutional_listing(soup,url,canonical)
+                    links=list(dict.fromkeys([*listing,*links]))
+                    if row_files:
+                        self.institutional_attachments[url]=row_files
                 hostname=urlsplit(url).hostname
                 if hostname==GOV_HOST:
                     official_links, entries=gazzetta_page(soup,url)
@@ -420,8 +427,9 @@ class Crawler:
                                 text+=' '+official[1]
                                 official_article=official[3]
                                 pay_parts.append((official_article,official[1]))
-            embedded=self.school_attachments.get(actual,{}).get(link,[])
-            linked=[(at,al) for at,al in sub if looks_like_attachment(al) or
+            row_primary,row_files=self.institutional_attachments.get(actual,{}).get(link,(None,[]))
+            embedded=[*self.school_attachments.get(actual,{}).get(link,[]),*row_files]
+            linked=[(at,al) for at,al in sub if looks_like_attachment(al) or looks_like_attachment(at) or
                     (hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al))] if o and typ=='html' else []
             if src['id']=='sele-inclusione' and o and typ=='html':
                 # Follow the public notice page linked by the issuing authority.
@@ -437,6 +445,8 @@ class Crawler:
             attachments_to_read=list(dict.fromkeys([*embedded,*(url for _,url in linked)]))
             if exploratory:
                 labelled={target for label,target in linked if attachment_names_principal(label)}
+                if row_primary:
+                    labelled.add(row_primary)
                 attachments_to_read=sorted(attachments_to_read,key=lambda target: target not in labelled)[:2]
             for al in attachments_to_read:
                 if al==link or (al not in docs and len(docs)>=16):
@@ -452,6 +462,11 @@ class Crawler:
             if amended:
                 amendments.append(amended)
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
+            if row_primary in attachments:
+                named.add(row_primary)
+            if exploratory:
+                named.update(target for label,target in linked
+                             if target in attachments and attachment_names_principal(label))
             if src['id']=='sele-inclusione':
                 named.update(target for label,target in linked if target in attachments and hit(r'\bbando\b',label)
                              and not hit(r'domanda|determina',label))
@@ -590,13 +605,17 @@ class Crawler:
                 update=bool(ANNOUNCEMENT.search(title[:100]) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
-                if route=='generic' and src.get('semantic_pilot') and len(deferred)<GENERIC_LIMIT:
-                    if urlsplit(link).hostname==urlsplit(actual).hostname:
+                if route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices')):
+                    same_host=urlsplit(link).hostname==urlsplit(actual).hostname
+                    if same_host or link in self.institutional_attachments.get(actual,{}):
                         deferred.setdefault(link,(title,actual,entries.get(link)))
                 if route!='regular' or len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
-        for link,(title,listing,metadata) in list(deferred.items())[:GENERIC_LIMIT]:
+        ordered=sorted(deferred.items(),key=lambda item: (
+            not hit(GENERIC_CONTEXT,item[1][0]), not bool(self.institutional_attachments.get(item[1][1],{}).get(item[0])),
+        ))
+        for link,(title,listing,metadata) in ordered[:GENERIC_LIMIT]:
             if self.count>=self.max_requests:
                 break
             if link in detail:

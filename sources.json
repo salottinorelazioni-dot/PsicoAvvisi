@@ -111,6 +111,7 @@
   },
   {
     "id": "asl-salerno",
+    "read_generic_notices": true,
     "name": "ASL Salerno",
     "province": "Salerno",
     "sector": "Sanità",
@@ -309,6 +310,7 @@
   },
   {
     "id": "uni-parthenope",
+    "read_generic_notices": true,
     "name": "Università degli Studi di Napoli Parthenope",
     "province": "Napoli",
     "sector": "Enti pubblici",
@@ -333,6 +335,7 @@
   },
   {
     "id": "ambito-a5",
+    "read_generic_notices": true,
     "name": "Ambito territoriale A5 – Consorzio dei Servizi Sociali",
     "province": "Avellino",
     "sector": "Enti pubblici",
@@ -341,6 +344,7 @@
   },
   {
     "id": "liceo-rummo-benevento",
+    "read_generic_notices": true,
     "name": "Liceo Scientifico G. Rummo – Benevento",
     "province": "Benevento",
     "sector": "Scuole",
@@ -349,6 +353,7 @@
   },
   {
     "id": "colletta-avellino",
+    "read_generic_notices": true,
     "name": "Istituto Superiore Pietro Colletta – Avellino",
     "province": "Avellino",
     "sector": "Scuole",
@@ -357,6 +362,7 @@
   },
   {
     "id": "tasso-salerno",
+    "read_generic_notices": true,
     "name": "Istituto Comprensivo Torquato Tasso – Salerno",
     "province": "Salerno",
     "sector": "Scuole",

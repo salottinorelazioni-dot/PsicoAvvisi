@@ -3,6 +3,7 @@ import re, subprocess, tempfile, shutil
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin
 from protego import Protego
+from dedup import attachment_names_principal
 from documents import looks_like_attachment
 
 def portal_kind(url):
@@ -90,6 +91,48 @@ def school_listing(soup, base):
                 'next' in anchor.get('rel',[]) or PAGINATION.fullmatch(label)):
             links.append(('Pagina successiva',url))
     return list(dict.fromkeys(links)),attachments
+
+
+
+def institutional_listing(soup, base, valid_url):
+    """Associate listing rows with their own notice and files using declared headers."""
+    links, attachments = [], {}
+    for table in soup.select('table'):
+        headers = table.select('thead tr:last-child th') or table.select('tr:first-child th')
+        subject = next((index for index, cell in enumerate(headers)
+                        if SUBJECT.search(cell.get_text(' ', strip=True))), None)
+        if subject is None:
+            continue
+        for row in table.select('tr'):
+            cells = row.find_all('td', recursive=False)
+            if subject >= len(cells):
+                continue
+            title = cells[subject].get_text(' ', strip=True)
+            if not title:
+                continue
+            detail = None
+            files = {}
+            for anchor in row.select('a[href]'):
+                target = valid_url(base, anchor['href'])
+                if not target or target == base:
+                    continue
+                label = anchor.get('aria-label') or anchor.get('title') or anchor.get_text(' ', strip=True)
+                if (looks_like_attachment(target) or looks_like_attachment(label)
+                        or anchor.has_attr('download')):
+                    files.setdefault(target, label)
+                elif detail is None and cells[subject] in anchor.parents and urlsplit(target).hostname == urlsplit(base).hostname:
+                    detail = target
+            if files:
+                named = [target for target, label in files.items()
+                         if attachment_names_principal(label) or attachment_names_principal(urlsplit(target).path.rsplit('/', 1)[-1])]
+                principal = named[0] if len(named) == 1 else None
+                if detail is None:
+                    detail = principal or (next(iter(files)) if len(files) == 1 else None)
+                if detail:
+                    attachments[detail] = principal, list(files)
+            if detail:
+                links.append((title, detail))
+    return list(dict.fromkeys(links)), attachments
 
 
 def rss_links(soup,base):
