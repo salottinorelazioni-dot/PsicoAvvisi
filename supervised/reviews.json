@@ -2374,6 +2374,127 @@
       "reason": "Bando pertinente e scaduto; modello regionale già osservato. Non attribuire punteggi non acquisiti, non interpretare istruzione redazionale come requisito e non confondere copie OPRC e scuola con procedure distinte.",
       "split": "training_candidate",
       "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
+    },
+    {
+      "id": "review-046",
+      "reviewed_on": "2026-12-09",
+      "school_code": "CEPM03000D",
+      "source_id": "school-4279fde0db65508f",
+      "entity": "Liceo Statale Salvatore Pizzi – Capua",
+      "url": "https://www.liceopizzi.edu.it/wp-content/uploads/2026/05/Avviso_procedura_selettiva_ESPERTO_ESTERNO_PR_Campania_FSE___2021_%E2%80%93_2027.pdf.pades_.pdf",
+      "document_url": "https://www.liceopizzi.edu.it/wp-content/uploads/2026/05/Avviso_procedura_selettiva_ESPERTO_ESTERNO_PR_Campania_FSE___2021_%E2%80%93_2027.pdf.pades_.pdf",
+      "procedure_id": "H44D26000120002",
+      "title": "Avviso esperto esterno – Emozioni e Responsabilità: percorsi di educazione all’affettività e al rispetto",
+      "provenance": "PDF ufficiale protocollato di 6 pagine fornito dall'utente; celle unite tabella pagina 2 verificate visivamente",
+      "protocol_number": "5794/U",
+      "protocol_date": "2026-05-21",
+      "publication_date": "2026-05-23",
+      "publication_date_source": "pagina istituzionale individuata nella verifica precedente",
+      "professional_relevance": "explicit",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "educazione affettiva e gestione emozioni FSE+",
+      "deadline": "2026-06-04",
+      "deadline_time": "14:00",
+      "deadline_evidence": "entro le ore 14.00 del giorno 4 giugno 2026",
+      "positions": 1,
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "omnicomprensivo di ogni onere e ritenuta",
+        "hours": 11,
+        "calculated_per_position_eur": 550,
+        "activity_hours": [
+          {
+            "activity": "Emozioni e identità personale",
+            "hours": 5
+          },
+          {
+            "activity": "Educazione all’affettività e alle relazioni",
+            "hours": 6
+          }
+        ],
+        "payment": "al termine delle attività formative e a seguito della erogazione dei fondi",
+        "hours_variation": "possibile aumento o suddivisione in accordo con le parti nei casi dell'art.3"
+      },
+      "mandatory_requirements": [
+        "Laurea magistrale in Psicologia e iscrizione all'Ordine degli Psicologi",
+        "Competenze certificate sulle metodologie didattiche inerenti alla tematica del percorso formativo",
+        "Particolare e comprovata specializzazione anche universitaria strettamente correlata al contenuto della prestazione richiesta (art.2); non necessariamente psicoterapia",
+        "Requisiti generali art.2",
+        "CV europeo numerato e documenti di candidatura art.3; allegato C descritto in modo discordante"
+      ],
+      "minimum_registration_years": null,
+      "minimum_experience_years": null,
+      "vat_required": null,
+      "scored_requirements": [
+        "Voto laurea max 10; ulteriore laurea max 10",
+        "Master I livello 1 punto, II livello 2, dottorato 5, max 5",
+        "Corsi pertinenti 2 punti ciascuno, max 5",
+        "Esperienze docenza/esperto pertinenti con destinatari specifici in moduli formativi di almeno 30 ore: 5 punti ciascuna, max 15; non requisito di accesso",
+        "Certificazioni informatiche/linguistiche max 5; totale 50"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "employment_type": "collaborazione plurima o lavoro autonomo/prestazione occasionale",
+        "priority": null,
+        "general_incompatibility_with_private_practice": "not_stated",
+        "availability_constraint": "percorsi non coincidenti con orario di servizio"
+      },
+      "document_conflicts": [
+        {
+          "field": "attachment_c",
+          "evidence": "Art.3 a p.4: proposta progettuale (allegato C); elenco p.6: dichiarazione di insussistenza cause ostative",
+          "resolution": "conservare entrambe indicazioni, verificare gli allegati effettivi"
+        }
+      ],
+      "discovery": {
+        "archive_present": false,
+        "classification": "historical_missing_reference",
+        "diagnostics": [
+          "Fonte censita con copertura parziale, portale TrasparenzaScuole 403"
+        ],
+        "root_cause": "non dimostrata durante finestra di apertura; documento direttamente accessibile sul sito scolastico"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Oggetto",
+          "text": "AVVISO RIVOLTO A FIGURE PROFESSIONALI ESTERNE ESPERTI, IN COLLABORAZIONE PLURIMA O COME LAVORO AUTONOMO - PRESTAZIONE OCCASIONALE"
+        },
+        {
+          "page": 2,
+          "section": "Tabella",
+          "text": "Laurea in Psicologia e iscrizione all’Ordine degli Psicologi | 50,00 € | 5 ore Emozioni e identità personale | 6 ore Educazione all’affettività e alle relazioni | TOTALE ORE 11",
+          "interpretation": "celle unite di titolo di accesso e tariffa valgono per entrambi i moduli"
+        },
+        {
+          "page": 2,
+          "section": "Art.2",
+          "text": "particolare e comprovata specializzazione anche universitaria strettamente correlata al contenuto della prestazione richiesta"
+        },
+        {
+          "page": 4,
+          "section": "Griglia",
+          "text": "5 punti per ogni esperienza su moduli formativi di almeno 30 ore"
+        },
+        {
+          "page": 4,
+          "section": "Presentazione domande",
+          "text": "entro le ore 14.00 del giorno 4 giugno 2026"
+        },
+        {
+          "page": 5,
+          "section": "Art.8",
+          "text": "Laurea in Psicologia con iscrizione all’Ordine degli Psicologi ... competenze certificate sulle metodologie didattiche inerenti alla tematica del"
+        },
+        {
+          "page": 6,
+          "section": "Art.8-9",
+          "text": "percorso formativo. ... Il compenso verrà erogato al termine delle attività formative e a seguito della erogazione dei fondi"
+        }
+      ],
+      "reason": "Bando pertinente esplicitamente per psicologi, scaduto. Celle unite e requisiti a cavallo di pagina richiedono associazione semantica. Le 30 ore sono soglia di valutazione esperienza pregressa, non monte ore o requisito minimo di accesso. Non inferire anzianità albo, partita IVA o specializzazione psicoterapia. Allegato C discordante.",
+      "split": "training_candidate"
     }
   ]
 }
