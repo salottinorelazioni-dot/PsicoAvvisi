@@ -20,6 +20,10 @@ const noticeOpportunities = (() => {
   const positions=row.positions?.length?row.positions:[row];
   return positions.every(position=>!position.deadline_conflicts?.length&&deadlinePassed(position,today,clock));
  }
+ function semanticReviewCurrent(review,today,clock){
+  if(review.deadline_document_read!==true||deadlinePassed(review,today,clock))return false;
+  return !review.deadline_conflicts?.length||review.deadline_conflicts.some(item=>!deadlinePassed({deadline:item.date},today,clock));
+ }
  function verifiedDeadline(row,position,today,clock){
   const date=position.deadline,hour=position.notice_details?.deadline_time||'';
   const source=remote(position.deadline_source||position.source);
@@ -90,7 +94,7 @@ const noticeOpportunities = (() => {
   }
   return events;
  }
- return {calendar,amendment,unread,verifiedDeadline,isExpiredNotice};
+ return {calendar,amendment,unread,verifiedDeadline,isExpiredNotice,semanticReviewCurrent};
 })();
 
 if(typeof module!=='undefined')module.exports=noticeOpportunities;

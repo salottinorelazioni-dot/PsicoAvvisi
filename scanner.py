@@ -13,7 +13,7 @@ from positions import apply_position_scope, position_scope
 from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment
-from validity import apply_reviewed_deadlines, deadline, verify, set_status
+from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
 from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing, institutional_listing
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from render_public import render_public
@@ -148,6 +148,7 @@ class Crawler:
         self.institutional_attachments={}
         self.principal_links={}
         self.content_link_count={}
+        self.notice_page_primary={}
         self.document_text={}
         self.document_layout={}
         self.extended_ocr_url=None
@@ -296,12 +297,26 @@ class Crawler:
                     content=soup.select_one('article, main, [role=main], #content, .entry-content')
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
+                if content and content.select_one('h1') and title_route(content.select_one('h1').get_text(' ',strip=True)):
+                    hosted={}
+                    for anchor in content.select('a[href]'):
+                        target=canonical(url,anchor['href'])
+                        if (target and urlsplit(target).hostname==urlsplit(url).hostname
+                                and looks_like_attachment(target)
+                                and (attachment_names_principal(anchor.get_text(' ',strip=True))
+                                     or attachment_names_principal(urlsplit(target).path.rsplit('/',1)[-1]))):
+                            hosted[target]=None
+                    if len(hosted)==1:
+                        self.notice_page_primary[url]=next(iter(hosted))
                 self.content_link_count[url]=len(content.select('a[href]')) if content else len(links)
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
             self.cache[url]=obj; return obj
     def scan(self,src,previous=None,progress=None):
         previous=previous or {}
+        archived_aliases={alias:row for row in previous.values()
+                          if row.get('source_id')==src['id'] and row.get('status')=='scaduto'
+                          for alias in row.get('alias_ids',[])}
         errors=[]; notices=[]; amendments=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
         failed=set(); observed=set(); documents_read=set(); metrics=Counter()
         checkpoint=None
@@ -340,6 +355,17 @@ class Crawler:
             scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality')) if resolved in self.document_layout and not academic else None
             listing=self.cache.get(url)
             authority={url,resolved,official_article,listing[3] if listing else None}
+            checked={'url':url,'documents':attachments}
+            if primary_url:
+                checked['primary_document_url']=primary_url
+            parts=list(pay_parts)
+            for original, result in ((url,listing),(primary,cached)):
+                if result and result[3]!=original:
+                    parts.extend((original,text) for part_url,text in pay_parts if part_url==result[3])
+            ident=notice_id(src['id'],url)
+            if scope is None and previous.get(ident,{}).get('deadline_conflicts'):
+                checked['deadline_conflicts']=previous[ident]['deadline_conflicts']
+            verify(checked,parts,official_article=official_article)
             classification_body=' '.join(text for source,text in pay_parts if source in authority) if exploratory else body
             decision=classify_detail(title,classification_body) if scope is None else None
             if scope is not None and scope[0] and not rejected(title) and hit(RECRUIT,title):
@@ -349,7 +375,8 @@ class Crawler:
             if not decision:
                 linked_change=ANNOUNCEMENT.search(title[:100])
                 if (self.semantic and src.get('semantic_pilot') and scope is None and not linked_change
-                        and metrics['semantic_read']<6 and review_allowed(title,body)):
+                        and semantic_review_current(checked,today)
+                        and metrics['semantic_read']<6 and review_allowed(title,classification_body)):
                     for source in dict.fromkeys(filter(None,(resolved,official_article,url,listing[3] if listing else None))):
                         passage=next((text for part_url,text in pay_parts if part_url==source and text),None)
                         if not passage or (deadline(passage)[0] or '9999')<today:
@@ -361,13 +388,14 @@ class Crawler:
                         if result['margin']>=REVIEW_MARGIN:
                             semantic_reviews.append({'id':notice_id(src['id'],url),'url':url,'title':title[:400],
                                                      'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),
-                                                     'sector':src['sector'],'source_id':src['id'],'source':source,**result})
+                                                     'sector':src['sector'],'source_id':src['id'],'source':source,
+                                                     **{key:checked[key] for key in ('deadline','deadline_document_read','deadline_conflicts') if checked.get(key)},
+                                                     **result})
                         break
                 metrics['discarded']+=1
                 return
             rating,category,evidence=decision
             d,e=deadline(body)
-            ident=notice_id(src['id'],url)
             fingerprint=self.pdf_hashes.get(resolved)
             row={'id':ident,'title':title[:400],'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id'],'positions_version':1}
             if primary_url:
@@ -376,17 +404,7 @@ class Crawler:
                 row['amendment']=amendment
             if url in self.document_etags:
                 row['document_etag']=self.document_etags[url]
-            # Resolve the original URL after a redirect without losing the source link.
-            parts=list(pay_parts)
-            if self.cache.get(url):
-                final=self.cache[url][3]
-                parts.extend((url,t) for u,t in pay_parts if u==final and u!=url)
-            if primary and self.cache.get(primary):
-                final=self.cache[primary][3]
-                parts.extend((primary,t) for u,t in pay_parts if u==final and u!=primary)
-            if scope is None and previous.get(ident,{}).get('deadline_conflicts'):
-                row['deadline_conflicts']=previous[ident]['deadline_conflicts']
-            verify(row,parts,official_article=official_article)
+            row.update(checked)
             trusted={url,primary,official_article}
             evidence_parts=[(part_url,text) for part_url,text in parts if part_url in trusted]
             fields=extract_evidence(evidence_parts,src.get('municipality'))
@@ -397,6 +415,16 @@ class Crawler:
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
             if scope is not None:
                 apply_position_scope(row,scope)
+            old=previous.get(ident) or archived_aliases.get(ident,{})
+            if (row.get('deadline_document_read') is False and not row.get('deadline') and not row.get('deadline_conflicts')
+                    and not amendment and not old.get('replaced_by') and not old.get('deadline_conflicts')
+                    and old.get('validity_version')==2
+                    and old.get('deadline') and old['deadline']<today and old.get('deadline_source')
+                    and old.get('deadline_evidence')):
+                for field in ('deadline','deadline_source','deadline_evidence','deadline_review'):
+                    if field in old:
+                        row[field]=old[field]
+                row['notice_details']['deadline_time']=old.get('notice_details',{}).get('deadline_time')
             if not row.get('deadline_source'):
                 metrics['missing_deadline']+=1
             notices.append(row)
@@ -500,6 +528,12 @@ class Crawler:
                 named.update(target for label,target in linked if target in attachments and hit(r'\bbando\b',label)
                              and not hit(r'domanda|determina',label))
             primary_url=link if o and typ in ('pdf','docx') else next(iter(named)) if len(named)==1 else None
+            if o and typ=='html' and text:
+                linked_notice=self.notice_page_primary.get(final)
+                if linked_notice and (not primary_url or primary_url==linked_notice):
+                    primary_url=linked_notice
+                    if linked_notice not in attachments:
+                        attachments.append(linked_notice)
             add(title,link,text,attachments,pay_parts,metadata,official_article,primary_url,amended,exploratory=exploratory)
         specialty=r'avviso (?:di )?pubblicazione incarichi specialistica ambulatoriale'
         def is_specialty(title,link):

@@ -150,8 +150,10 @@ def verify(row,parts,official_article=None):
     allowed={url_key(row.get('url','')),url_key(primary_document(row)),url_key(official_article)}
     allowed.discard('')
     matches={}
+    consulted=set()
     for url,body in parts:
-        if url_key(url) not in allowed: continue
+        if url_key(url) not in allowed or not body.strip(): continue
+        consulted.add(url_key(url))
         is_burc=url_key(url)==url_key(primary_document(row)) and bool(
             re.search(r'\b(?:fonte\s*:\s*)?https?://(?:www\.)?burc\.regione\.campania\.it\b',body,re.I))
         for d,e in deadline_candidates(body,official_burc=is_burc).items():
@@ -170,7 +172,18 @@ def verify(row,parts,official_article=None):
         row.update(deadline=d,deadline_evidence=e,deadline_source=url)
     else:
         row.update(deadline=None,deadline_evidence=None,deadline_source=None)
+    primary = url_key(primary_document(row))
+    row['deadline_document_read'] = bool(consulted and (matches or not primary or primary in consulted))
     return row
+def semantic_review_current(review, today):
+    if review.get('deadline_document_read') is not True:
+        return False
+    if review.get('deadline'):
+        return review['deadline']>=today
+    conflicts=review.get('deadline_conflicts') or []
+    return not conflicts or any(item['date']>=today for item in conflicts)
+
+
 def set_status(row,today,seen):
     d=row.get('deadline')
     positions=row.get('positions',[])
@@ -182,6 +195,7 @@ def set_status(row,today,seen):
     elif positions and any(date>=today for date in position_dates):
         status='scadenza rilevata' if row.get('last_seen')==seen else 'da ricontrollare'
     elif positions and len(position_dates)==len(positions): status='scaduto'
+    elif not d and row.get('deadline_document_read') is False: status='documento da acquisire'
     elif row.get('validity_version')!=2 or not d or not row.get('deadline_source') or not row.get('deadline_evidence'): status='scadenza da verificare'
     elif row.get('last_seen')!=seen: status='da ricontrollare'
     else: status='scadenza rilevata'

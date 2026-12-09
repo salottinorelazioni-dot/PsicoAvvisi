@@ -65,3 +65,12 @@ test('archives only fully expired notices and preserves reopened or disputed dea
  assert.equal(isExpiredNotice({...late,replaced_by:{type:'riapertura'}},today,clock),false);
  assert.equal(isExpiredNotice({...late,deadline_conflicts:[{date:'2026-12-15'}]},today,clock),false);
 });
+
+test('AI review requires consulted documents and excludes candidates with elapsed dates',()=>{
+ const {semanticReviewCurrent}=require('../site/opportunities.js');
+ assert.equal(semanticReviewCurrent({},today,clock),false);
+ assert.equal(semanticReviewCurrent({deadline_document_read:true},today,clock),true);
+ assert.equal(semanticReviewCurrent({deadline_document_read:true,deadline:'2026-03-03'},today,clock),false);
+ assert.equal(semanticReviewCurrent({deadline_document_read:true,
+                    deadline_conflicts:[{date:'2026-03-03'},{date:'2026-03-04'}]},today,clock),false);
+});

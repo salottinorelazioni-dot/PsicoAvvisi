@@ -9,7 +9,7 @@ class ValidityTests(unittest.TestCase):
  def test_contract_end(self): self.assertEqual(deadline('Il contratto termina entro il 18 dicembre 2026'),(None,None))
  def test_no_date_from_discovery(self):
   r=verify(dict(url=URL,first_seen='2026-12-09',deadline='2026-12-18'),[])
-  self.assertIsNone(r['deadline']);self.assertEqual(set_status(r,'2026-12-09',None)['status'],'scadenza da verificare')
+  self.assertIsNone(r['deadline']);self.assertEqual(set_status(r,'2026-12-09',None)['status'],'documento da acquisire')
  def test_annex(self): self.assertIsNone(verify(dict(url=URL,documents=['https://example.edu.it/allegato-A.pdf']),[('https://example.edu.it/allegato-A.pdf','Le domande entro il 18 dicembre 2026')])['deadline'])
  def test_old(self):
   r=verify(dict(url=URL,last_seen='now'),[(URL,'Le domande entro il 18 dicembre 2023')])

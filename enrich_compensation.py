@@ -8,8 +8,8 @@ from scanner import Crawler, ROOT, rejected
 from version import VERSION
 from compensation import collect_hourly
 from notice_details import extract_details
-from dedup import deduplicate
-from validity import apply_reviewed_deadlines, verify, set_status
+from dedup import deduplicate, primary_document
+from validity import apply_reviewed_deadlines, semantic_review_current, verify, set_status
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -18,19 +18,28 @@ def enrich_group(rows):
     try:
         for row in rows:
             parts=[]; errors=0
-            urls=list(dict.fromkeys([row['url']]+row.get('documents',[])))[:6]
+            urls=list(dict.fromkeys(filter(None,[row['url'],primary_document(row),*row.get('documents',[])])))[:6]
             for url in urls:
                 try:
                     obj=c.get(url)
                     if obj and obj[1] and (obj[0] in ('pdf','docx') or (obj[0]=='html' and len(obj[2])<=140)):
                         parts.append((url,obj[1]))
                         if obj[3]!=url: parts.append((obj[3],obj[1]))
+                        if url==row['url'] and obj[0]=='html' and not primary_document(row):
+                            linked_notice=c.notice_page_primary.get(obj[3])
+                            if linked_notice:
+                                row['primary_document_url']=linked_notice
+                                if linked_notice not in row.setdefault('documents',[]):
+                                    row['documents'].append(linked_notice)
+                                if linked_notice not in urls and len(urls)<6:
+                                    urls.append(linked_notice)
                 except Exception:
                     errors+=1
             if parts:
                 row['hourly_rates']=collect_hourly(parts)
-            if parts:
+            if parts or not row.get('deadline'):
                 verify(row,parts)
+            if parts:
                 row['compensation_checked']=True
                 row['notice_details']=extract_details(parts,row.get('deadline_evidence'))
             row['compensation_backfill_attempted']=True
@@ -64,6 +73,7 @@ def main():
     print('Duplicati documentali rimossi:',before-len(data['notices']),flush=True)
     today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
     print('Scadenze documentali già verificate:',apply_reviewed_deadlines(data['notices'],today,ROOT/'deadline_reviews.json'),flush=True)
+    data['semantic_reviews']=[review for review in data.get('semantic_reviews',[]) if semantic_review_current(review,today)]
     last_scan=data.get('last_scan')
     latest_by_source={diag['id']:diag.get('last_scan',last_scan) for diag in data.get('sources',[])}
     for row in data['notices']:

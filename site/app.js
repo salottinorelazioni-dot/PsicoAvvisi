@@ -50,6 +50,8 @@ function render(){const root=$('results'), monitor=$('monitor-content');root.rep
    if(status==='all')return true;
    if(status==='expired')return noticeOpportunities.isExpiredNotice(r,today(),italyTime());
    if(status==='open')return verified(r)&&!!p.deadline&&!expired(p);
+   if(status==='document')return r.status==='documento da acquisire';
+   if(r.status==='documento da acquisire')return false;
    return !expired(r)&&(r.replaced_by||!expired(p))&&!(verified(r)&&p.deadline&&p.deadline_evidence);
   }};
  const scores=new Map();
@@ -65,6 +67,7 @@ function render(){const root=$('results'), monitor=$('monitor-content');root.rep
    (tab==='saved'?0:noticeFeedback.penalty(feedback,learned,a)-noticeFeedback.penalty(feedback,learned,b))||
    scores.get(b.id)-scores.get(a.id)|| (a.deadline||'9999').localeCompare(b.deadline||'9999'));
  const reviews=tab==='list'&&status==='unknown'?(data.semantic_reviews||[]).filter(r=>
+  noticeOpportunities.semanticReviewCurrent(r,today(),italyTime())&&
   (!province||r.province===province)&&(!sector||r.sector===sector)&&
   noticeFilters.matches({...r,document_evidence:{passage:{value:r.passage}}},query,pay,access,{...criteria,acceptPosition:null})):[];
  const total=rows.length+reviews.length;
@@ -298,7 +301,7 @@ function renderMatches(r,matches){
 function renderNotice(r,matches=[]){
  const c=el('article',null,'notice '+(r.sector==='Scuole'?'school-card':'other-card'));c.id='psico-notice-'+r.id;
  const top=el('div',null,'notice-top');
- const status=closedStatuses[r.status]||(r.deadline_conflicts?.length?'Scadenze in conflitto':expired(r)?'Scaduto':verified(r)?'Non scaduto':'Da verificare');
+ const status=closedStatuses[r.status]||(r.deadline_conflicts?.length?'Scadenze in conflitto':expired(r)?'Scaduto':verified(r)?'Non scaduto':r.status==='documento da acquisire'?'Documento da acquisire':'Da verificare');
  const tag=el('span',status,'status-chip '+(expired(r)?'expired':status==='Non scaduto'?'active':'unknown'));
  const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(isSaved(r)));heart.onclick=()=>{toggleSaved(r);heart.setAttribute('aria-pressed',String(isSaved(r)));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render()};
  top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));
@@ -312,7 +315,7 @@ function renderNotice(r,matches=[]){
  const durations=[...new Set([...(details.durations||[]).map(x=>x.hours+' ore'),...(details.months||[]).map(x=>x.months+' mesi'),...(details.weekly||[]).map(x=>(x.minimum?'Almeno ':'')+x.hours+' ore/settimana')])];
  if(durations.length)facts.append(infoRow('clock',durations.join(' / ')));
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
- facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':'Scadenza da verificare','deadline-fact'));c.append(facts);
+ facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?'Manca una fonte consultabile per la scadenza':'Scadenza da verificare','deadline-fact'));c.append(facts);
  if(matches.length)c.append(renderMatches(r,matches));
  const more=el('details',null,'notice-details'),sum=el('summary','Dettagli e documenti');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
  if(r.deadline_source&&r.deadline_evidence)more.append(el('p',r.deadline_evidence,'meta'),link('Fonte scadenza',r.deadline_source));

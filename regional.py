@@ -15,7 +15,7 @@ from scanner import Crawler, ROOT, rejected, retain_notice
 from render_public import BrowserBudget
 from semantic import SemanticAssessor
 from schools import refresh, site_key
-from validity import apply_reviewed_deadlines, set_status
+from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
 
 
@@ -166,7 +166,7 @@ def main():
     unique_reviews={}
     for row in sorted(reviews,key=lambda r:(-r['margin'],r['url'])):
         key=url_key(row['url'])
-        if key and key not in known_urls and url_key(row['source']) not in known_urls:
+        if semantic_review_current(row,today) and key and key not in known_urls and url_key(row['source']) not in known_urls:
             unique_reviews.setdefault(key,row)
     last_scan = previous.get('last_scan') if args.institutions_only else now
     request_count = previous.get('requests',0) if args.institutions_only else count
