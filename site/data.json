@@ -1,5 +1,5 @@
 {
-  "version": "0.5.3",
+  "version": "0.5.4",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -57188,6 +57188,43 @@
       "status": "scaduto"
     },
     {
+      "id": "0403e514813949215383",
+      "title": "FIRMATO_Avviso di Selezione Procedura Agenda Sud_DM 175_Percorsi di mentoring con allegati",
+      "entity": "IPIA Michele Niglio – Frattamaggiore",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf",
+      "documents": [],
+      "relevance": "da verificare",
+      "category": "Mentoring",
+      "match_reason": "Selezione professionale nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "12:00"
+      },
+      "deadline": "2026-03-03",
+      "deadline_evidence": "candidatura, a pena di esclusione, entro e non oltre le ore 12,00 del 03/03/2026",
+      "source_id": "niglio",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf",
+      "first_seen": "2026-12-09T10:04:34.380354+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "Napoli|ipia michele niglio frattamaggiore|firmato procedura agenda sud dm 175 percorsi mentoring con allegati",
+      "status": "scaduto",
+      "compensation_backfill_attempted": true,
+      "deadline_review": {
+        "section": "Articolo 6",
+        "page": 4,
+        "publication_url": "https://www.isniglio.edu.it/categoria/comunicazioni-del-ds/2832/decreto-avvio-procedura-e-avviso-di-selezione-con-allegati-agenda-sud-dm-175-25-percorsi-di-mentoring/"
+      }
+    },
+    {
       "id": "e1ee85739e8db97caee6",
       "title": "Avviso di selezione pubblica, per titoli e colloquio, per l’assegnazione di n. 2 borse di studio della durata di 12 mesi, eventualmente rinnovabili, da destinare a n. 2 candidati in possesso della Laurea Magistrale in Psicologia, nell’ambito della Linea Progettuale L1 PDTA Pazienti Cronici – D.G.R.C. n. 424/2024, da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
       "entity": "AOU San Giovanni di Dio e Ruggi d’Aragona",
@@ -58114,107 +58151,6 @@
       "compensation_backfill_attempted": true
     },
     {
-      "id": "0403e514813949215383",
-      "title": "FIRMATO_Avviso di Selezione Procedura Agenda Sud_DM 175_Percorsi di mentoring con allegati",
-      "entity": "IPIA Michele Niglio – Frattamaggiore",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf",
-      "documents": [],
-      "relevance": "da verificare",
-      "category": "Mentoring",
-      "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": false,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": "12:00"
-      },
-      "deadline": "2026-03-03",
-      "deadline_evidence": "candidatura, a pena di esclusione, entro e non oltre le ore 12,00 del 03/03/2026",
-      "source_id": "niglio",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf",
-      "first_seen": "2026-12-09T10:04:34.380354+00:00",
-      "last_seen": "2026-12-09T10:04:34.380354+00:00",
-      "related_key": "Napoli|ipia michele niglio frattamaggiore|firmato procedura agenda sud dm 175 percorsi mentoring con allegati",
-      "status": "scaduto",
-      "compensation_backfill_attempted": true,
-      "deadline_review": {
-        "section": "Articolo 6",
-        "page": 4,
-        "publication_url": "https://www.isniglio.edu.it/categoria/comunicazioni-del-ds/2832/decreto-avvio-procedura-e-avviso-di-selezione-con-allegati-agenda-sud-dm-175-25-percorsi-di-mentoring/"
-      }
-    },
-    {
-      "id": "1ffccebd9824a06814d7",
-      "title": "2024 25 Lug Avviso esterno per ATTIVITA’ DI MENTORING NEL PNRR DISPERSIONE Avviso esterno per ATTIVITA' DI MENTORING NEL PNRR DISPERSIONE",
-      "entity": "I.T \"E. MATTEI\"",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.itmattei.edu.it/pnrr-futura/avviso-esterno-per-attivita-di-mentoring-nel-pnrr-dispersione/",
-      "documents": [
-        "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf"
-      ],
-      "relevance": "da verificare",
-      "deadline": "2024-08-09",
-      "deadline_evidence": "richieste di partecipazione, indirizzate al dirigente scolastico di questa istituzione e gli allegati compilati dovranno pervenire all’istituto entro e non oltre le ore 14:00 del 09/08/2024",
-      "source_id": "school-716662f883103143",
-      "first_seen": "2026-12-08T22:51:20.015134+00:00",
-      "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scaduto",
-      "category": "Mentoring",
-      "match_reason": "Selezione professionale nel titolo",
-      "filter_version": 2,
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "compensation_backfill_attempted": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": "14:00"
-      },
-      "related_key": "Napoli|i t e mattei|2024 25 lug esterno attivita mentoring nel pnrr dispersione esterno attivita mentoring nel pnrr dispersione",
-      "validity_version": 2,
-      "publication_year_hint": 2024,
-      "deadline_source": "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf"
-    },
-    {
-      "id": "fe1f05c0023f7d55fcb0",
-      "title": "avviso pubblico di selezione per conferimento incarico professionale di esperto psicologo",
-      "entity": "LICEO STATALE \"ETTORE MAJORANA\"",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/",
-      "documents": [],
-      "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "school-3645e5e704908df9",
-      "first_seen": "2026-12-08T22:51:20.015134+00:00",
-      "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "compensation_backfill_attempted": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "related_key": "Napoli|liceo statale ettore majorana|conferimento incarico professionale esperto psicologo",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null
-    },
-    {
       "id": "dafe5352e275ddce603e",
       "title": "Avviso pubblico per l’individuazione di un professionista psicologo per il servizio di psicologia scolastica per l’anno scolastico 2024-2025",
       "entity": "DANTE ALIGHIERI",
@@ -58228,12 +58164,12 @@
         "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Informativa-bando-psicologo-scolastico.pdf"
       ],
       "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2025-01-31",
+      "deadline_evidence": "candidatura per il conferimento dell’incarico di psicologo per il servizio di psicologia scolastica anno 2024-25” a pena di esclusione, entro le ore 14.00 del giorno 31 gennaio 2025",
       "source_id": "school-51d69d67d8cc2fd0",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
@@ -58252,12 +58188,12 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "14:00"
       },
       "related_key": "Caserta|dante alighieri|l individuazione professionista psicologo servizio psicologia scolastica l anno scolastico 2024 2025",
       "validity_version": 2,
       "publication_year_hint": 2025,
-      "deadline_source": null
+      "deadline_source": "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf"
     },
     {
       "id": "a5247e7eefd353e92f29",
@@ -58270,12 +58206,12 @@
         "https://www.giordanicaserta.edu.it/wp-content/uploads/2025/07/timbro_AVVISO-INTEGRATO-RIVOLTO-A-FIGURE-PROFESSIONALI-ESTERNE-Mentoring-DM19-.pdf"
       ],
       "relevance": "da verificare",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2025-07-28",
+      "deadline_evidence": "istanze di partecipazione, redatte sull’allegato modello a, debitamente firmata in … secondo il modello europeo (anche esse debitamente firmate), e da un documento di identità in corso di validità devono pervenire, entro le ore 12:00 del 28/07/2025",
       "source_id": "school-85e2c238fd5280e3",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
@@ -58294,12 +58230,12 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "12:00"
       },
       "related_key": "Caserta|francesco giordani|2025 14 lug integrato rivolto figure professionali interne esterne mentoring dm 19 24 integrato rivolto figure professionali interne esterne mentoring dm 19 24 allegati b c",
       "validity_version": 2,
       "publication_year_hint": 2025,
-      "deadline_source": null
+      "deadline_source": "https://www.giordanicaserta.edu.it/wp-content/uploads/2025/07/timbro_AVVISO-INTEGRATO-RIVOLTO-A-FIGURE-PROFESSIONALI-ESTERNE-Mentoring-DM19-.pdf"
     },
     {
       "id": "69a9d7e65e6bc536e7fb",
@@ -58312,12 +58248,12 @@
         "https://www.icmirabellaeclano.edu.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-psicologo-IC-R.-Guarini-Mirabella-2-signed-3.pdf"
       ],
       "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2025-01-28",
+      "deadline_evidence": "candidatura per il conferimento dell’incarico di psicologo per il servizio di psicologia scolastica anno 2024-25” a pena di esclusione, entro le ore 23.59 del giorno 28/01/2025",
       "source_id": "school-de4f29e8b831c50b",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
@@ -58336,43 +58272,12 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "23:59"
       },
       "related_key": "Avellino|i c r guarini|l individuazione professionista psicologo servizio psicologia",
       "validity_version": 2,
       "publication_year_hint": 2025,
-      "deadline_source": null
-    },
-    {
-      "id": "42d7cbf3f175abcdf57a",
-      "title": "Avviso 179 Sportello d'ascolto",
-      "entity": "I.S.I.S. \"L. DE' MEDICI\" OTTAVIANO",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.isisdemedici.edu.it/categoria/le-notizie/3053/avviso-179-sportello-d-ascolto/",
-      "documents": [],
-      "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "school-2e377a916c703656",
-      "first_seen": "2026-12-08T22:51:20.015134+00:00",
-      "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "compensation_backfill_attempted": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "related_key": "Napoli|i s i s l de medici ottaviano|179 sportello d ascolto",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null
+      "deadline_source": "https://www.icmirabellaeclano.edu.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-psicologo-IC-R.-Guarini-Mirabella-2-signed-3.pdf"
     },
     {
       "id": "2737fac08d6328e49272",
@@ -58387,12 +58292,12 @@
         "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/ALLEGATO-B-–-Griglia-di-Autovalutazione.pdf"
       ],
       "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2026-06-08",
+      "deadline_evidence": "istanze di partecipazione, redatte sull’allegato modello a, debitamente firmata in … la segreteria amministrativa della scrivente istituzione scolastica o tramite posta certificata naic871003@pec.istruzione.it, entro le ore 13 del giorno 8 giugno 2026",
       "source_id": "school-480540728e6821ea",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
@@ -58433,12 +58338,45 @@
             "evidence": "durata complessiva di 25 ore"
           }
         ],
-        "deadline_time": null
+        "deadline_time": "13:00"
       },
       "related_key": "Napoli|meta i c buonocore fienga|reclutamento psicologo e o psicoterapeuta rivolto figure professionali esperti interni ed esterni progetto emozioni in movimento pr campania fse 2021 2027 priorita 2 obiettivo specifico eso 4 6 azione 2 f 1 cup h33c26000030006 codice ufficio surf op 27754 25010ap000000112 id istanza n 347",
       "validity_version": 2,
       "publication_year_hint": 2026,
-      "deadline_source": null
+      "deadline_source": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf"
+    },
+    {
+      "id": "1ffccebd9824a06814d7",
+      "title": "2024 25 Lug Avviso esterno per ATTIVITA’ DI MENTORING NEL PNRR DISPERSIONE Avviso esterno per ATTIVITA' DI MENTORING NEL PNRR DISPERSIONE",
+      "entity": "I.T \"E. MATTEI\"",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.itmattei.edu.it/pnrr-futura/avviso-esterno-per-attivita-di-mentoring-nel-pnrr-dispersione/",
+      "documents": [
+        "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf"
+      ],
+      "relevance": "da verificare",
+      "deadline": "2024-08-09",
+      "deadline_evidence": "richieste di partecipazione, indirizzate al dirigente scolastico di questa istituzione e gli allegati compilati dovranno pervenire all’istituto entro e non oltre le ore 14:00 del 09/08/2024",
+      "source_id": "school-716662f883103143",
+      "first_seen": "2026-12-08T22:51:20.015134+00:00",
+      "last_seen": "2026-12-08T22:51:20.015134+00:00",
+      "status": "scaduto",
+      "category": "Mentoring",
+      "match_reason": "Selezione professionale nel titolo",
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "14:00"
+      },
+      "related_key": "Napoli|i t e mattei|2024 25 lug esterno attivita mentoring nel pnrr dispersione esterno attivita mentoring nel pnrr dispersione",
+      "validity_version": 2,
+      "publication_year_hint": 2024,
+      "deadline_source": "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf"
     },
     {
       "id": "0c1c84920424c773ffe0",
@@ -58451,12 +58389,12 @@
         "https://www.icmontecorvinorovella.edu.it/wp-content/uploads/2025/03/timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf"
       ],
       "relevance": "da verificare",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2025-03-26",
+      "deadline_evidence": "istanze di partecipazione, redatte sull’allegato modello a, debitamente firmata in … secondo il modello europeo (anche esse debitamente firmate), e da un documento di identità in corso di validità devono pervenire, entro le ore 13:00 del 26/03/2025",
       "source_id": "school-0fb1a6c8f12d6a3c",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scadenza da verificare",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
@@ -58475,11 +58413,73 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "13:00"
       },
       "related_key": "Salerno|ic montecorvino rovella|2025 18 mar determina avvio procedura reclutamento e percorsi singoli alunni azioni recupero compe determina avvio procedura reclutamento e percorsi singoli alunni azioni recupero competenze base mentoring dm 19 2024",
       "validity_version": 2,
       "publication_year_hint": 2025,
+      "deadline_source": "https://www.icmontecorvinorovella.edu.it/wp-content/uploads/2025/03/timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf"
+    },
+    {
+      "id": "fe1f05c0023f7d55fcb0",
+      "title": "avviso pubblico di selezione per conferimento incarico professionale di esperto psicologo",
+      "entity": "LICEO STATALE \"ETTORE MAJORANA\"",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/",
+      "documents": [],
+      "relevance": "alta",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "school-3645e5e704908df9",
+      "first_seen": "2026-12-08T22:51:20.015134+00:00",
+      "last_seen": "2026-12-08T22:51:20.015134+00:00",
+      "status": "scadenza da verificare",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "related_key": "Napoli|liceo statale ettore majorana|conferimento incarico professionale esperto psicologo",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null
+    },
+    {
+      "id": "42d7cbf3f175abcdf57a",
+      "title": "Avviso 179 Sportello d'ascolto",
+      "entity": "I.S.I.S. \"L. DE' MEDICI\" OTTAVIANO",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.isisdemedici.edu.it/categoria/le-notizie/3053/avviso-179-sportello-d-ascolto/",
+      "documents": [],
+      "relevance": "alta",
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "school-2e377a916c703656",
+      "first_seen": "2026-12-08T22:51:20.015134+00:00",
+      "last_seen": "2026-12-08T22:51:20.015134+00:00",
+      "status": "scadenza da verificare",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "related_key": "Napoli|i s i s l de medici ottaviano|179 sportello d ascolto",
+      "validity_version": 2,
+      "publication_year_hint": null,
       "deadline_source": null
     },
     {
