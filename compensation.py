@@ -6,7 +6,7 @@ NUMBER=r'(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[,.]\d{1,2})?)(?!\
 CURRENCY=r'(?:€|eur(?:o)?\b)'
 QUAL=r'(?:lord[oaie](?:\s+stato|\s+dipendente)?|netti?|netto|netta|omnicomprensiv[oaie]|onnicomprensiv[oaie])'
 HOURLY=r"(?:/\s*(?:h\b|or[ae]\b)|\b(?:all['’]\s*ora|l['’]\s*ora|(?:per|ad|a)\s+(?:ogni\s+)?ora\b|orar[ioae]\b))"
-PAY=r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|emolument\w*|cost[oi]\s+orari\w*|psicolog\w*|psicoterap\w*|mentor\w*|counsell?\w*|espert\w*|professionist\w*)\b'
+PAY=r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|emolument\w*|import[oi]\s+orar\w*|cost[oi]\s+orari\w*|psicolog\w*|psicoterap\w*|mentor\w*|counsell?\w*|espert\w*|professionist\w*)\b'
 PATTERNS=[
  re.compile(r'(?P<amount>'+NUMBER+r')\s*'+CURRENCY+r'\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(CURRENCY+r'\s*(?P<amount>'+NUMBER+r')\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
