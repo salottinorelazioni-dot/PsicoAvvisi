@@ -52,11 +52,11 @@ def passages(body):
     return [item[2] for item in candidates]
 
 
-def prepare_model(folder):
+def prepare_model(folder, base_url=MODEL_URL, files=MODEL_FILES):
     import requests
 
     folder.mkdir(parents=True,exist_ok=True)
-    for name,(remote,expected,maximum) in MODEL_FILES.items():
+    for name,(remote,expected,maximum) in files.items():
         dest=folder/name
         if dest.exists():
             if dest.stat().st_size<=maximum:
@@ -67,7 +67,7 @@ def prepare_model(folder):
         digest=hashlib.sha256()
         size=0
         try:
-            with requests.get(MODEL_URL+remote,timeout=(8,40),stream=True) as response:
+            with requests.get(base_url+remote,timeout=(8,40),stream=True) as response:
                 response.raise_for_status()
                 with temporary.open('wb') as output:
                     for part in response.iter_content(64*1024):
@@ -94,6 +94,7 @@ class SemanticAssessor:
         options.intra_op_num_threads=2
         options.inter_op_num_threads=1
         self.model=rt.InferenceSession(str(folder/'model.onnx'),sess_options=options,providers=['CPUExecutionProvider'])
+        self.input_names={entry.name for entry in self.model.get_inputs()}
         self.tokenizer=Tokenizer.from_file(str(folder/'tokenizer.json'))
         self.tokenizer.enable_truncation(max_length=256)
         self.tokenizer.enable_padding(pad_id=1,pad_token='<pad>')
@@ -110,7 +111,10 @@ class SemanticAssessor:
         tokens=self.tokenizer.encode_batch(texts)
         mask=np.asarray([sample.attention_mask for sample in tokens],dtype=np.int64)
         encoded=np.asarray([sample.ids for sample in tokens],dtype=np.int64)
-        values=self.model.run(None,{'input_ids':encoded,'attention_mask':mask,'token_type_ids':np.zeros_like(encoded)})[0]
+        inputs={'input_ids':encoded,'attention_mask':mask}
+        if 'token_type_ids' in self.input_names:
+            inputs['token_type_ids']=np.zeros_like(encoded)
+        values=self.model.run(None,inputs)[0]
         averaged=(values*mask[:,:,None]).sum(axis=1)/np.maximum(mask.sum(axis=1)[:,None],1)
         return averaged/np.maximum(np.linalg.norm(averaged,axis=1,keepdims=True),1e-12)
 

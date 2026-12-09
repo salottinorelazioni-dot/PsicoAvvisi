@@ -11,6 +11,7 @@ on:
       - 'render_public.py'
       - 'semantic.py'
       - 'compare_semantic.py'
+      - 'compare_models.py'
       - 'requirements-semantic.txt'
       - 'scanner.py'
       - 'regional.py'
@@ -217,6 +218,7 @@ jobs:
             cp validation/risultato-semantic-046.json site/confronto-ai.json
           fi
           jq .scores site/confronto-ai.json
+          cp validation/risultato-modelli-048.json site/confronto-modelli.json
       - uses: actions/configure-pages@v5
         if: steps.scan-mode.outputs.mode != 'skip'
       - uses: actions/upload-pages-artifact@v3

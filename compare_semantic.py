@@ -8,7 +8,7 @@ from scanner import RECRUIT, classify_detail, hit, review_allowed, title_route
 from semantic import REVIEW_MARGIN, SemanticAssessor
 
 
-def measure(cases,engine):
+def measure(cases,engine,threshold=REVIEW_MARGIN,model='multilingual-e5-small'):
     start=perf_counter()
     results=[]
     for case in cases:
@@ -16,7 +16,7 @@ def measure(cases,engine):
         rules=bool(route and classify_detail(case['title'],case['body']))
         before=route=='regular' and hit(RECRUIT,case['title']) and rules
         candidate=engine.assess(case['title'],case['body']) if not rules and review_allowed(case['title'],case['body']) else None
-        review=bool(candidate and candidate['margin']>=REVIEW_MARGIN)
+        review=bool(candidate and candidate['margin']>=threshold)
         results.append({'id':case['id'],'source':case['source'],'expected':case['expected'],
                         'standard':bool(before),'expanded_rules':rules,'expanded_and_review':rules or review,
                         'review':review,'margin':candidate['margin'] if candidate else None})
@@ -26,7 +26,7 @@ def measure(cases,engine):
             'relevant_found':sum(row['expected'] and row[field] for row in results),
             'false_positives':sum(not row['expected'] and row[field] for row in results),
         }
-    return {'model':'multilingual-e5-small','margin_threshold':REVIEW_MARGIN,
+    return {'model':model,'margin_threshold':threshold,
             'relevant':sum(case['expected'] for case in cases),'controls':sum(not case['expected'] for case in cases),
             'inference_documents':engine.scored,'evaluation_seconds':round(perf_counter()-start,3),
             'scores':scores,'cases':results}

@@ -67,3 +67,18 @@ test('a local profile restores filters and tolerates unavailable storage',()=>{
  assert.equal(filters.readProfile(null),null);
  assert.equal(filters.saveProfile(null,saved),false);
 });
+
+test('matching evidence stays with the same position and requires official excerpts',()=>{
+ const source='https://www.ente.it/bando.pdf';
+ const degree={value:'LM-51',evidence:'Laurea magistrale LM-51',source};
+ const row={title:'Bando',positions:[
+  {title:'Psicologo',document_evidence:{degree,external_access:{value:'conditional',evidence:'Esterni in subordine',source}}},
+  {title:'Contabile',document_evidence:{external_access:{value:'allowed',evidence:'Avviso aperto',source}}},
+  {title:'Educatore',document_evidence:{degree:{value:'LM-51'}}}
+ ]};
+ const matches=filters.matchingEvidence(row,'','all','all',{education:'psychology'});
+ assert.deepEqual(matches,[{title:'Psicologo',facts:[
+  {name:'external_access',value:'conditional',evidence:'Esterni in subordine',source},{name:'degree',...degree}
+ ]}]);
+ assert.deepEqual(filters.matchingEvidence(row,'','all','allowed',{education:'psychology'}),[]);
+});

@@ -60,6 +60,24 @@ const noticeFilters = (() => {
   return Math.max(-1,...positions.filter(p=>!criteria.acceptPosition||criteria.acceptPosition(p,row))
    .map(p=>scoreOne(p,row,terms,pay,access,criteria)));
  }
+ const requirementLabels={education:'degree',register:'register',specialty:'specialization',experience:'experience'};
+ function matchingEvidence(row,query,pay,access,criteria){
+  const positions=row.positions?.length?row.positions:[row];
+  const terms=Array.isArray(query)?query:words(query);
+  return positions.flatMap(position=>{
+   if((criteria.acceptPosition&&!criteria.acceptPosition(position,row))||scoreOne(position,row,terms,pay,access,criteria)<0)return [];
+   const names=new Set(['external_access']);
+   for(const [key,name] of Object.entries(requirementLabels)){
+    if(criteria[key]){
+     if(key==='specialty'&&criteria[key]==='not-required')names.add('specialization_status');
+     else if(key==='experience'&&criteria[key]==='junior'&&!verifiedField(position,name))names.add('experience_status');
+     else names.add(name);
+    }
+   }
+   const facts=[...names].map(name=>({name,...field(position,name)})).filter(item=>item.source&&item.evidence);
+   return [{title:position.title,facts}];
+  });
+ }
  function readProfile(storage){
   try{
    const profile=JSON.parse(storage.getItem(profileKey));
@@ -72,7 +90,7 @@ const noticeFilters = (() => {
    return true;
   }catch{return false;}
  }
- return {words,score,matches:(...args)=>score(...args)>=0,readProfile,saveProfile,profileFields};
+ return {words,score,matchingEvidence,matches:(...args)=>score(...args)>=0,readProfile,saveProfile,profileFields};
 })();
 
 if(typeof module!=='undefined')module.exports=noticeFilters;

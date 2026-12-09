@@ -60,9 +60,10 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
   (!province||r.province===province)&&(!sector||r.sector===sector)&&
   noticeFilters.matches({...r,document_evidence:{passage:{value:r.passage}}},query,pay,access,{...criteria,acceptPosition:null})):[];
  if(!rows.length&&!reviews.length)root.append(el('div',data.last_scan?'Nessun bando corrisponde ai filtri selezionati.':'La prima scansione deve essere eseguita.','empty'));
+ const matches=r=>noticeFilters.matchingEvidence(r,query,pay,access,criteria);
  const grouped=new Map();
  for(const r of rows){const key=r.related_key||r.id;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}
- for(const group of grouped.values())root.append(group.length===1?renderNotice(group[0]):renderRelated(group));
+ for(const group of grouped.values())root.append(group.length===1?renderNotice(group[0],matches(group[0])):renderRelated(group,matches));
  for(const row of reviews){
   const card=el('article',null,'notice');
   card.append(el('span','Segnalazione AI da verificare','status-chip unknown'),el('h3',row.title),el('p',`${row.entity} · ${row.province}`,'entity-name'),
@@ -156,7 +157,26 @@ function renderPositions(rows){
  return list;
 }
 
-function renderNotice(r){
+const matchLabels={degree:'Titolo di studio',register:'Albo',specialization:'Specializzazione',
+ specialization_status:'Specializzazione',experience:'Esperienza',experience_status:'Esperienza',external_access:'Accesso esterni'};
+const matchAccess={allowed:'Aperto agli esterni',conditional:'Esterni ammessi a condizione',restricted:'Riservato agli interni',conflict:'Clausole discordanti'};
+function renderMatches(r,matches){
+ const panel=el('details',null,'notice-details matched-evidence');
+ panel.append(el('summary',r.positions?.length?'Incarichi compatibili con i filtri':'Requisiti documentati'));
+ for(const match of matches){
+  if(r.positions?.length)panel.append(el('h4',match.title));
+  if(!match.facts.some(fact=>fact.name==='external_access'))panel.append(el('p','Accesso per esterni da verificare','meta'));
+  for(const fact of match.facts){
+   const value=fact.name==='external_access'?matchAccess[fact.value]||'Da verificare':fact.evidence;
+   panel.append(el('p',matchLabels[fact.name]+' · '+value,'meta'));
+   if(value!==fact.evidence)panel.append(el('p',fact.evidence,'meta'));
+   panel.append(link('Fonte ufficiale',fact.source));
+   if(fact.other_source)panel.append(el('p',fact.other_evidence,'meta'),link('Seconda clausola',fact.other_source));
+  }
+ }
+ return panel;
+}
+function renderNotice(r,matches=[]){
  const c=el('article',null,'notice '+(r.sector==='Scuole'?'school-card':'other-card'));c.id='psico-notice-'+r.id;
  const top=el('div',null,'notice-top'),brand=el('img');brand.src='icon.svg';brand.alt='';brand.width=30;brand.height=30;
  const status=r.status==='revocato'?'Revocato':r.deadline_conflicts?.length?'Scadenze in conflitto':expired(r)?'Scaduto':verified(r)?'Non scaduto':'Da verificare';
@@ -173,6 +193,7 @@ function renderNotice(r){
  facts.append(infoRow('clock',durations.length?durations.join(' / '):'Durata non rilevata'));
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
  facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':'Scadenza da verificare','deadline-fact'));c.append(facts);
+ if(matches.length)c.append(renderMatches(r,matches));
  const more=el('details',null,'notice-details'),sum=el('summary','Leggi tutto');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
  if(r.deadline_source&&r.deadline_evidence)more.append(el('p',r.deadline_evidence,'meta'),link('Fonte scadenza',r.deadline_source));
  for(const item of r.deadline_conflicts||[])more.append(el('p',fmt(item.date)+' · '+item.evidence,'meta'),link('Fonte della data',item.source));
@@ -200,10 +221,10 @@ function renderNotice(r){
  c.append(more);const a=link('Vedi bando',r.url);a.classList.add('view-notice');c.append(a);return c
 }
 
-function renderRelated(group){
+function renderRelated(group,matches){
  const d=el('details',null,'notice related-card'),s=el('summary',null,'related-summary'),r=group[0];
  s.append(el('span',r.entity+' · '+r.province,'meta'),el('h3',prettyTitle(r.title)),el('span',group.length+' avvisi collegati · Apri per confrontarli','chip'));
- d.append(s);const list=el('div',null,'related-list');for(const item of group)list.append(renderNotice(item));d.append(list);return d
+ d.append(s);const list=el('div',null,'related-list');for(const item of group)list.append(renderNotice(item,matches(item)));d.append(list);return d
 }
 
 function renderFeedback(row){

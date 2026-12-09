@@ -1,0 +1,567 @@
+{
+  "sample_date": "2026-12-09",
+  "deployment": "shadow",
+  "models": {
+    "small": {
+      "model": "small",
+      "margin_threshold": 0.035,
+      "relevant": 8,
+      "controls": 8,
+      "inference_documents": 2,
+      "evaluation_seconds": 0.014,
+      "scores": {
+        "standard": {
+          "relevant_found": 3,
+          "false_positives": 0
+        },
+        "expanded_rules": {
+          "relevant_found": 6,
+          "false_positives": 0
+        },
+        "expanded_and_review": {
+          "relevant_found": 6,
+          "false_positives": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "unina-bs36",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/BANDO-BORSA-DI-RICERCA-BS_36_2026-RESP.-SCIENT.-PROF.SSA-M.C.-ZURLO_signed.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-bs16",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/02/BANDO-BORSA-DI-RICERCA-BS_16_2026-RESP.-SCIENT.-PROF.SSA-M.C.-ZURLO-signed.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-bs04",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/02/BANDO-BORSA-DI-RICERCA-BS_4_2026-resp.-scient.-Prof.ssa-D.-CASO.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-cp03",
+          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "c09",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0297c0101aac45b68fccf897e5440367",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "prima",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=38e140fa86e14392a99a9bbbd6ab2f7f",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": 0.0238
+        },
+        {
+          "id": "asl-sa",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734#page=12",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": 0.0063
+        },
+        {
+          "id": "ruggi-l3",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-sociologia",
+          "source": "https://www.unina.it/documents/20117/6684182/BR_SSOC_2026_9_bando.pdf/587e6371-6161-a8e6-353f-d928b560c026#page=2",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "n23-interni",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=89f3f046509644ba9162adbebd5a4bcb",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-graduatoria",
+          "source": "https://www.unina.it/documents/d/guest/lm_psicologia_clinica_26-27_scorr_05",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "rummo-ascoltami",
+          "source": "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "sele-contabile",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "pascale-prova",
+          "source": "https://www.oprc.it/news/concorso-dirigente-psicologo-irccs-fondazione-g-pascale-nessuna-banca-dati-prevista-per-la-prova-preselettiva/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "asl-sa-graduatoria",
+          "source": "https://www.aslsalerno.it/archivio10_notizie_0_1567.html",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "procura-variazione",
+          "source": "https://oprc.it/news/variazione-turni-esperti-psicologi-ottobre-novembre-e-dicembre-2026/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        }
+      ],
+      "model_setup_seconds": 0.598,
+      "peak_rss_mib": 495.0,
+      "inference_controls": 0
+    },
+    "base": {
+      "model": "base",
+      "margin_threshold": 0.035,
+      "relevant": 8,
+      "controls": 8,
+      "inference_documents": 2,
+      "evaluation_seconds": 0.026,
+      "scores": {
+        "standard": {
+          "relevant_found": 3,
+          "false_positives": 0
+        },
+        "expanded_rules": {
+          "relevant_found": 6,
+          "false_positives": 0
+        },
+        "expanded_and_review": {
+          "relevant_found": 6,
+          "false_positives": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "unina-bs36",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/BANDO-BORSA-DI-RICERCA-BS_36_2026-RESP.-SCIENT.-PROF.SSA-M.C.-ZURLO_signed.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-bs16",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/02/BANDO-BORSA-DI-RICERCA-BS_16_2026-RESP.-SCIENT.-PROF.SSA-M.C.-ZURLO-signed.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-bs04",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/02/BANDO-BORSA-DI-RICERCA-BS_4_2026-resp.-scient.-Prof.ssa-D.-CASO.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-cp03",
+          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "c09",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0297c0101aac45b68fccf897e5440367",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "prima",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=38e140fa86e14392a99a9bbbd6ab2f7f",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": 0.0245
+        },
+        {
+          "id": "asl-sa",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734#page=12",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": 0.025
+        },
+        {
+          "id": "ruggi-l3",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-sociologia",
+          "source": "https://www.unina.it/documents/20117/6684182/BR_SSOC_2026_9_bando.pdf/587e6371-6161-a8e6-353f-d928b560c026#page=2",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "n23-interni",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=89f3f046509644ba9162adbebd5a4bcb",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-graduatoria",
+          "source": "https://www.unina.it/documents/d/guest/lm_psicologia_clinica_26-27_scorr_05",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "rummo-ascoltami",
+          "source": "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "sele-contabile",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "pascale-prova",
+          "source": "https://www.oprc.it/news/concorso-dirigente-psicologo-irccs-fondazione-g-pascale-nessuna-banca-dati-prevista-per-la-prova-preselettiva/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "asl-sa-graduatoria",
+          "source": "https://www.aslsalerno.it/archivio10_notizie_0_1567.html",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "procura-variazione",
+          "source": "https://oprc.it/news/variazione-turni-esperti-psicologi-ottobre-novembre-e-dicembre-2026/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        }
+      ],
+      "model_setup_seconds": 0.726,
+      "peak_rss_mib": 648.4,
+      "inference_controls": 0
+    },
+    "gte": {
+      "model": "gte",
+      "margin_threshold": 0.5,
+      "relevant": 8,
+      "controls": 8,
+      "inference_documents": 2,
+      "evaluation_seconds": 0.214,
+      "scores": {
+        "standard": {
+          "relevant_found": 3,
+          "false_positives": 0
+        },
+        "expanded_rules": {
+          "relevant_found": 6,
+          "false_positives": 0
+        },
+        "expanded_and_review": {
+          "relevant_found": 8,
+          "false_positives": 0
+        }
+      },
+      "cases": [
+        {
+          "id": "unina-bs36",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/BANDO-BORSA-DI-RICERCA-BS_36_2026-RESP.-SCIENT.-PROF.SSA-M.C.-ZURLO_signed.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-bs16",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/02/BANDO-BORSA-DI-RICERCA-BS_16_2026-RESP.-SCIENT.-PROF.SSA-M.C.-ZURLO-signed.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-bs04",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/02/BANDO-BORSA-DI-RICERCA-BS_4_2026-resp.-scient.-Prof.ssa-D.-CASO.pdf#page=2",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-cp03",
+          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "c09",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0297c0101aac45b68fccf897e5440367",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "prima",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=38e140fa86e14392a99a9bbbd6ab2f7f",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": true,
+          "review": true,
+          "margin": 0.6171
+        },
+        {
+          "id": "asl-sa",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734#page=12",
+          "expected": true,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": true,
+          "review": true,
+          "margin": 0.6143
+        },
+        {
+          "id": "ruggi-l3",
+          "source": "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+          "expected": true,
+          "standard": true,
+          "expanded_rules": true,
+          "expanded_and_review": true,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-sociologia",
+          "source": "https://www.unina.it/documents/20117/6684182/BR_SSOC_2026_9_bando.pdf/587e6371-6161-a8e6-353f-d928b560c026#page=2",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "n23-interni",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=89f3f046509644ba9162adbebd5a4bcb",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "unina-graduatoria",
+          "source": "https://www.unina.it/documents/d/guest/lm_psicologia_clinica_26-27_scorr_05",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "rummo-ascoltami",
+          "source": "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "sele-contabile",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "pascale-prova",
+          "source": "https://www.oprc.it/news/concorso-dirigente-psicologo-irccs-fondazione-g-pascale-nessuna-banca-dati-prevista-per-la-prova-preselettiva/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "asl-sa-graduatoria",
+          "source": "https://www.aslsalerno.it/archivio10_notizie_0_1567.html",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        },
+        {
+          "id": "procura-variazione",
+          "source": "https://oprc.it/news/variazione-turni-esperti-psicologi-ottobre-novembre-e-dicembre-2026/",
+          "expected": false,
+          "standard": false,
+          "expanded_rules": false,
+          "expanded_and_review": false,
+          "review": false,
+          "margin": null
+        }
+      ],
+      "model_setup_seconds": 1.189,
+      "peak_rss_mib": 1176.0,
+      "inference_controls": 0
+    }
+  }
+}
