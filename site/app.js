@@ -35,18 +35,57 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
   for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));
   monitor.append(c);
  }return}
- const q=$('q').value,province=$('province').value,sector=$('sector').value,status=$('status').value,pay=$('pay').value,access=$('access').value;
- let rows=data.notices.filter(r=>noticeFilters.matches(r,q,pay,access)&&(tab!=='saved'||isSaved(r))&&(!province||r.province===province)&&(!sector||r.sector===sector)&&(status==='all'||(status==='unknown'?!expired(r)&&!verified(r):verified(r))));
+ const province=$('province').value,sector=$('sector').value,status=$('status').value,pay=$('pay').value,access=$('access').value;
+ const query=noticeFilters.words($('q').value);
+ const criteria={minimum:$('min-pay').disabled?0:$('min-pay').value,education:$('education').value,
+  register:$('register-filter').value,specialty:$('specialty').value,experience:$('experience').value,
+  acceptPosition:(p,r)=>status==='all'||(status==='open'?(verified(r)&&!!p.deadline&&!expired(p)):
+    !expired(p)&&!(verified(r)&&p.deadline&&p.deadline_evidence))};
+ const scores=new Map();
+ const rows=data.notices.filter(r=>{
+  if((tab==='saved'&&!isSaved(r))||(province&&r.province!==province)||(sector&&r.sector!==sector))return false;
+  const score=noticeFilters.score(r,query,pay,access,criteria);
+  if(score<0)return false;
+  scores.set(r.id,score);
+  return true;
+ });
  const learned=noticeFeedback.profiles(feedback);
  rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||
    (tab==='saved'?0:noticeFeedback.penalty(feedback,learned,a)-noticeFeedback.penalty(feedback,learned,b))||
-   (a.deadline||'9999').localeCompare(b.deadline||'9999'));
- if(!rows.length)root.append(el('div',data.last_scan?'Nessun bando con scadenza verificata. Questo non significa che non esistano opportunità: alcune fonti non sono ancora leggibili.':'Nessun dato reale ancora acquisito. La prima scansione deve essere eseguita.','empty'));
+   scores.get(b.id)-scores.get(a.id)|| (a.deadline||'9999').localeCompare(b.deadline||'9999'));
+ if(!rows.length)root.append(el('div',data.last_scan?'Nessun bando corrisponde ai filtri selezionati.':'La prima scansione deve essere eseguita.','empty'));
  const grouped=new Map();
  for(const r of rows){const key=r.related_key||r.id;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}
  for(const group of grouped.values())root.append(group.length===1?renderNotice(group[0]):renderRelated(group));
 }
-for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{tab=b.dataset.tab;const menu=b.closest('.settings-menu');if(menu)menu.open=false;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b));render()};for(const id of ['q','province','sector','status','pay','access'])$(id).addEventListener('input',render);
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{tab=b.dataset.tab;const menu=b.closest('.settings-menu');if(menu)menu.open=false;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b));render()};for(const id of noticeFilters.profileFields)$(id).addEventListener('input',updateFilters);
+function updateFilters(){
+ $('min-pay').disabled=!['hourly','total','annual'].includes($('pay').value);
+ render();
+}
+function browserStorage(){try{return window.localStorage;}catch{return null;}}
+function restoreProfile(profile){
+ for(const [key,value] of Object.entries(profile||{})){
+  const input=$(key);
+  if(input.tagName!=='SELECT'||Array.from(input.options,o=>o.value).includes(value))input.value=value;
+ }
+ updateFilters();
+}
+const defaultProfile=Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
+const profileMessage=$('profile-message');
+$('save-profile').onclick=()=>{
+ const profile=Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
+ const saved=noticeFilters.saveProfile(browserStorage(),profile);
+ $('load-profile').disabled=!saved;
+ profileMessage.textContent=saved?'Profilo salvato su questo dispositivo.':'Salvataggio locale non disponibile.';
+};
+$('load-profile').onclick=()=>{
+ restoreProfile(noticeFilters.readProfile(browserStorage()));
+ profileMessage.textContent='Profilo applicato.';
+};
+$('reset-profile').onclick=()=>{restoreProfile(defaultProfile);profileMessage.textContent='Filtri ripristinati.';};
+$('load-profile').disabled=!noticeFilters.readProfile(browserStorage());
+restoreProfile(noticeFilters.readProfile(browserStorage()));
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;$('updated').textContent=d.last_scan?'Ultima scansione: '+new Date(d.last_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'})+' · '+d.requests+' richieste':'Prima scansione non ancora eseguita';if(d.last_institutional_scan)$('updated').textContent+=' · Fonti istituzionali: '+new Date(d.last_institutional_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'});$('total').textContent=d.notices.length;$('valid').textContent=d.notices.filter(verified).length;$('sources').textContent=d.sources.filter(s=>s.status==='ok').length+' / '+d.sources.length;render()}).catch(()=>{$('updated').textContent='Errore di caricamento dei dati. Nessuna scansione confermata.';render()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 

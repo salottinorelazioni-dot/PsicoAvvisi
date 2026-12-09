@@ -55,3 +55,15 @@ class DocumentaryEvidenceTests(TestCase):
         self.assertEqual(set_status(rows[0],'2026-12-09',None)['status'],'revocato')
         self.assertNotIn('replaced_by',rows[1])
         self.assertNotIn('replaced_by',rows[2])
+
+
+class ProfessionalProfileEvidenceTests(TestCase):
+    def test_explicit_alternatives_and_junior_requirements(self):
+        url='https://ente.example.it/avviso.pdf'
+        d=extract_evidence([(url,'Titoli di studio ammessi: LM-51 oppure laurea in Sociologia. Non è richiesta esperienza pregressa.')])
+        self.assertEqual(d['degree_scope']['value'],'related')
+        self.assertEqual(d['experience_status']['value'],'not-required')
+        self.assertEqual(d['degree_scope']['source'],url)
+        sparse=extract_evidence([(url,'Il progetto prevede psicologia ed educazione. L’esperienza è valutata.')])
+        self.assertNotIn('degree_scope',sparse)
+        self.assertNotIn('experience',sparse)

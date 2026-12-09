@@ -19,3 +19,10 @@ nav{align-items:center;gap:8px}.settings-menu{margin-left:auto;position:relative
 .positions { margin-top: 1rem; }
 .position { padding: .55rem 0; border-top: 1px solid currentColor; }
 .position summary { cursor: pointer; font-weight: 600; }
+
+.advanced-filters { grid-column: 1 / -1; }
+.advanced-filters > summary { cursor: pointer; font-weight: 650; }
+.advanced-filter-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 12px; margin: 12px 0; }
+.advanced-filter-fields label:first-child { grid-column: auto; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#profile-message:empty { display: none; }

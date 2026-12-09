@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.4.3 — beta indipendente
+# PsicoAvvisi 0.4.4 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -201,3 +201,16 @@ in comune valgono per le posizioni della stessa procedura. Convocazioni e
 termini per candidarsi restano distinti. L’OCR esteso è limitato a un fascicolo
 di specialistica ambulatoriale dell’ASL Salerno per scansione, fino a 16 pagine.
 L’annuncio originale e gli atti collegati esplicitamente restano consultabili.
+
+
+## Ricerca e profilo locale 0.4.4
+
+I filtri combinano attività, qualifiche, accesso e compenso sul singolo incarico.
+Una soglia monetaria si applica al tipo di compenso scelto, con priorità agli
+importi documentati. Gli importi indicati solo come massimi restano visibili
+quando il filtro non imposta un minimo. Il profilo di ricerca si salva sul
+browser da «Filtri professionali e profilo».
+
+La ricerca riconosce le varianti italiane e le sigle più comuni. Il ranking dà
+precedenza ai termini nel profilo e nei requisiti. Il modello E5 resta uno
+strumento di confronto locale fino a misure indipendenti su un campione reale.

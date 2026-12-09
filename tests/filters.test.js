@@ -27,3 +27,43 @@ test('access filter requires documentary evidence and distinguishes conditional 
  assert.equal(filters.matches(make('conflict'),'','all','unknown'),true);
  assert.equal(filters.matches({document_evidence:{eligibility:{value:'esterni'}}},'','all','allowed'),false);
 });
+
+test('professional filters and the pay threshold apply to the same position',()=>{
+ const doc=(value)=>({value,evidence:'clausola',source:'https://example.test/atto'});
+ const row={title:'Avviso per psicologo ed educatore',positions:[
+  {title:'Psicologo',document_evidence:{external_access:doc('allowed'),degree:doc('LM-51')},hourly_rates:[{amount:35}]},
+  {title:'Educatore',document_evidence:{external_access:doc('restricted')},hourly_rates:[{amount:60}]},
+ ]};
+ assert.equal(filters.matches(row,'psicologo','hourly','allowed',{minimum:45}),false);
+ assert.equal(filters.matches(row,'psicologia','hourly','allowed',{minimum:30,education:'psychology'}),true);
+ assert.equal(filters.matches(row,'educatore','hourly','allowed'),false);
+ assert.equal(filters.matches(row,'psicologo','hourly','allowed',{acceptPosition:p=>p.title==='Educatore'}),false);
+ assert.equal(filters.matches({hourly_rates:[{amount:80,kind:'massimo'}]},'','hourly','all',{minimum:35}),false);
+});
+
+test('explicit qualifications keep related degrees and junior roles distinct from unknowns',()=>{
+ const doc=value=>({value,evidence:'requisito',source:'https://example.test/bando'});
+ const row={document_evidence:{degree:doc('LM-51'),degree_scope:doc('related'),experience_status:doc('not-required')}};
+ assert.equal(filters.matches(row,'','all','all',{education:'related',experience:'junior'}),true);
+ assert.equal(filters.matches(row,'','all','all',{education:'exclusive'}),false);
+ assert.equal(filters.matches({},'','all','all',{experience:'junior'}),false);
+});
+
+test('Italian synonyms match documented terms and title matches rank first',()=>{
+ const title={title:'Supervisione in Analisi Applicata del Comportamento'};
+ const evidence={title:'Avviso aperto',document_evidence:{activity:{value:'Supervisione ABA'}}};
+ assert.ok(filters.score(title,'supervisione ABA')>filters.score(evidence,'supervisione ABA'));
+ assert.equal(filters.matches({title:'Attività di counselling'},'counseling','all','all'),true);
+ assert.equal(filters.matches({title:'Bando per psicoterapeuti'},'psicoterapia','all','all'),true);
+ assert.equal(filters.matches({title:'Piscina'},'psicologia','all','all'),false);
+});
+
+test('a local profile restores filters and tolerates unavailable storage',()=>{
+ const entries={};
+ const storage={getItem:k=>entries[k],setItem:(k,v)=>{entries[k]=v}};
+ const saved={q:'psicoterapeuta',province:'Napoli',access:'allowed','min-pay':'50',pay:'hourly'};
+ assert.equal(filters.saveProfile(storage,{...saved,unused:'ignored'}),true);
+ assert.deepEqual(filters.readProfile(storage),saved);
+ assert.equal(filters.readProfile(null),null);
+ assert.equal(filters.saveProfile(null,saved),false);
+});

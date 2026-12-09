@@ -27,12 +27,32 @@ def proof(match,url,value=None):
     return {'value':match[0] if value is None else value,'evidence':match[0],'source':url}
 
 
+EXPERIENCE_REQUIRED=re.compile(r'\b(?:almeno\s+\d{1,2}\s+(?:anni|mesi)\s+di\s+esperienza|esperienza (?:professionale )?(?:di )?(?:almeno )?\d{1,2}\s+(?:anni|mesi)|(?:documentata|comprovata) esperienza (?:in|nel\w*|professionale))\b',re.I)
+NO_EXPERIENCE=re.compile(r"\b(?:non (?:è |e )richiesta (?:alcuna )?esperienza(?: pregressa)?|nessun(?:a| requisito di) esperienza(?: pregressa)?|senza esperienza pregressa)\b",re.I)
+NO_SPECIALTY=re.compile(r"\b(?:non (?:è |e )richiesta (?:la )?specializzazione(?: in psicoterapia)?|specializzazione(?: in psicoterapia)? non richiesta)\b",re.I)
+DEGREE_ALTERNATIVES=re.compile(r"\b(?:requisiti(?: specifici)?|titol[oi] di studio(?: ammess[oi]| richiest[oi])?|(?:è |e )richiesta una laurea)\b[^.;]{0,80}(?:psicologia|lm\s*[-– ]?\s*51)\b\s*(?:[,/]|\bo\b|\boppure\b|\bovvero\b)\s*(?:(?:laurea(?: magistrale)? in )?(?:pedagogia|sociologia|servizio sociale|scienze dell[’' ]educazione|scienze pedagogiche)|lm\s*[-– ]?\s*(?:50|57|85|87|93))\b",re.I)
+DEGREE_EXCLUSIVE=re.compile(r"\b(?:requisiti|titoli di studio|possono partecipare)\b[^.;]{0,100}\b(?:esclusivamente|soltanto)\s+(?:laureat[ie] in|laurea(?: magistrale)? in|la classe)\s+(?:psicologia|lm\s*[-– ]?\s*51)\b",re.I)
+
+
+def profile_evidence(text,url):
+    fields={}
+    for key,pattern,value in (('experience',EXPERIENCE_REQUIRED,None),('experience_status',NO_EXPERIENCE,'not-required'),
+                              ('specialization_status',NO_SPECIALTY,'not-required'),('degree_scope',DEGREE_ALTERNATIVES,'related'),
+                              ('degree_scope',DEGREE_EXCLUSIVE,'exclusive')):
+        match=pattern.search(text)
+        if match and key not in fields:
+            fields[key]=proof(match,url,value)
+    return fields
+
+
 def extract_evidence(parts,municipality=None):
     result={}
     dates={}
     bulletin_dates={}
     for url,body in parts:
         text=' '.join(body.split())
+        for field,item in profile_evidence(text,url).items():
+            result.setdefault(field,item)
         for field,pattern in (('degree',DEGREE),('profession',PROFESSION),('register',REGISTER),('specialization',SPECIALTY),('activity',ACTIVITY_EVIDENCE)):
             match=pattern.search(text)
             if match and field not in result:

@@ -1,33 +1,78 @@
 'use strict';
 
 const noticeFilters = (() => {
- const normalize = value => String(value ?? '').normalize('NFD')
-  .replace(/\p{M}/gu,'').toLowerCase().replace(/\blm[-– ]?51\b/g,'lm 51').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-
- function searchable(row){
-  const evidence=Object.values(row.document_evidence||{}).flatMap(item=>[
-   item?.value,item?.evidence,item?.other_evidence
-  ]);
-  return normalize([row.title,row.entity,row.sector,row.category,row.match_reason,...evidence].join(' '));
+ const profileKey='psicoavvisi-search-profile-v1';
+ const profileFields=['q','province','sector','status','pay','access','min-pay','education','register-filter','specialty','experience'];
+ const normalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu,' ')
+  .replace(/\b(?:lm\s*51|58\s*s)\b/g,'lm51')
+  .replace(/\b(?:l\s*24)\b/g,'l24')
+  .replace(/\b(?:psycholog\w*|psicolog\w*)\b/g,'psicologia')
+  .replace(/\b(?:psicoterap\w*)\b/g,'psicoterapia')
+  .replace(/\bcounsell?(?:ing|or)\b/g,'counseling')
+  .replace(/\banalisi applicata del comportamento\b/g,'aba')
+  .replace(/\bsportell[oi] (?:di |d )?ascolto\b/g,'sportello ascolto')
+  .replace(/\s+/g,' ').trim();
+ const ignored=new Set(['a','al','con','d','da','dei','del','della','di','e','in','la','o','per']);
+ const words=value=>normalize(value).split(' ').filter(x=>x&&!ignored.has(x));
+ const units={hourly:row=>row.hourly_rates||[],total:row=>row.notice_details?.totals||[],annual:row=>row.notice_details?.annual||[]};
+ const field=(row,name)=>row.document_evidence?.[name];
+ const verifiedField=(row,name)=>{
+  const item=field(row,name);
+  return item?.source&&item?.evidence?item.value:null;
+ };
+ function profileMatches(row,criteria){
+  const {education,register,specialty,experience}=criteria;
+  if(education==='psychology'&&!verifiedField(row,'degree'))return false;
+  if(education==='related'&&verifiedField(row,'degree_scope')!=='related')return false;
+  if(education==='exclusive'&&verifiedField(row,'degree_scope')!=='exclusive')return false;
+  if(register==='required'&&!verifiedField(row,'register'))return false;
+  if(specialty==='psychotherapy'&&!/\bpsicoterapia\b/.test(normalize(verifiedField(row,'specialization'))))return false;
+  if(specialty==='not-required'&&verifiedField(row,'specialization_status')!=='not-required')return false;
+  if(experience==='required'&&!(verifiedField(row,'experience')&&!/^senza\s+esperienza/i.test(verifiedField(row,'experience'))))return false;
+  if(experience==='junior'&&verifiedField(row,'experience_status')!=='not-required'&&!/^senza\s+esperienza/i.test(verifiedField(row,'experience')||''))return false;
+  return true;
  }
-
- function matches(row,query,pay,access){
-  const words=normalize(query).split(' ').filter(Boolean);
-  if(words.length){
-   const text=searchable(row);
-   if(!words.every(word=>text.includes(word)))return false;
+ function scoreOne(row,parent,query,pay,access,criteria){
+  if(!profileMatches(row,criteria))return -1;
+  const min=Number(criteria.minimum)||0;
+  if(units[pay]&&!units[pay](row).some(item=>!min||(item.amount>=min&&item.kind!=='massimo')))return -1;
+  if(pay==='known'&&!Object.values(units).some(read=>read(row).length))return -1;
+  const external=verifiedField(row,'external_access')||'unknown';
+  if(access!=='all'&&(access==='unknown'?!['unknown','conflict'].includes(external):external!==access))return -1;
+  if(!query.length)return 0;
+  const title=words(row.title);
+  const evidence=words(Object.values(row.document_evidence||{}).flatMap(item=>[item?.value,item?.evidence,item?.other_evidence]).join(' '));
+  const context=words([parent.entity,parent.province,parent.sector,parent.category,...(row===parent?[row.match_reason]:[])].join(' '));
+  let relevance=0;
+  for(const word of query){
+   if(title.includes(word))relevance+=6;
+   else if(evidence.includes(word))relevance+=4;
+   else if(context.includes(word))relevance+=2;
+   else if(word.length>=4&&[...title,...evidence,...context].some(term=>term.startsWith(word)))relevance+=1;
+   else return -1;
   }
-  const details=row.notice_details||{};
-  if(pay==='hourly'&&!row.hourly_rates?.length)return false;
-  if(pay==='total'&&!details.totals?.length)return false;
-  if(pay==='annual'&&!details.annual?.length)return false;
-  if(pay==='known'&&!row.hourly_rates?.length&&!details.totals?.length&&!details.annual?.length)return false;
-  const evidence=row.document_evidence?.external_access;
-  const external=evidence?.source&&evidence?.evidence?evidence.value:'unknown';
-  return access==='all'||(access==='unknown'?['unknown','conflict'].includes(external):external===access);
+  return relevance;
  }
-
- return {matches};
+ function score(row,query,pay='all',access='all',criteria={}){
+  const terms=Array.isArray(query)?query:words(query);
+  const positions=row.positions?.length?row.positions:[row];
+  return Math.max(-1,...positions.filter(p=>!criteria.acceptPosition||criteria.acceptPosition(p,row))
+   .map(p=>scoreOne(p,row,terms,pay,access,criteria)));
+ }
+ function readProfile(storage){
+  try{
+   const profile=JSON.parse(storage.getItem(profileKey));
+   return profile&&typeof profile==='object'&&!Array.isArray(profile)?Object.fromEntries(profileFields.filter(k=>typeof profile[k]==='string').map(k=>[k,profile[k]])):null;
+  }catch{return null;}
+ }
+ function saveProfile(storage,profile){
+  try{
+   storage.setItem(profileKey,JSON.stringify(Object.fromEntries(profileFields.filter(k=>typeof profile[k]==='string').map(k=>[k,profile[k]]))));
+   return true;
+  }catch{return false;}
+ }
+ return {words,score,matches:(...args)=>score(...args)>=0,readProfile,saveProfile,profileFields};
 })();
 
 if(typeof module!=='undefined')module.exports=noticeFilters;
