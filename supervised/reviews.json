@@ -1940,6 +1940,155 @@
           "resolution": "entrambe le modalità indicate esplicitamente"
         }
       ]
+    },
+    {
+      "id": "review-042",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-5df22ace7e1d4448",
+      "school_code": "BNIC84500G",
+      "entity": "I.C. Federico Torre – Benevento",
+      "url": "https://ictorrebn.edu.it/2026/11/05/avviso_pubblico_-_individuzione_professionista_psicologo_per_la-s-_2026-2027/",
+      "document_url": null,
+      "document_filename": "timbrato_firmato_AVVISO_PUBBLICO_-_Individuzione_professionista_psicologo_per_la.s._2026-2027.pdf.pades_.pdf",
+      "title": "Avviso interno/esterno per individuazione professionista psicologo a.s. 2026/2027",
+      "provenance": "PDF ufficiale 6 pagine fornito dall'utente, pagina istituzionale identificata in verifica precedente; allegati 1 e 2 non inclusi",
+      "professional_relevance": "explicit",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica, sportello di ascolto",
+      "protocol_number": "6384/U",
+      "protocol_date": "2026-11-03",
+      "publication_date": "2026-11-05",
+      "deadline": "2026-11-12",
+      "deadline_time": "10:00",
+      "deadline_evidence": "le ore 10:00 del giorno 12/11/2026 per il personale esterno",
+      "deadline_scope": "external",
+      "application_deadlines": [
+        {
+          "audience": "internal_and_other_school_staff",
+          "date": "2026-11-09",
+          "time": "10:00"
+        },
+        {
+          "audience": "external",
+          "date": "2026-11-12",
+          "time": "10:00"
+        }
+      ],
+      "positions": null,
+      "project_end": null,
+      "project_end_qualification": "termine delle attività didattiche 2026/2027",
+      "compensation": {
+        "hourly_eur": 40,
+        "basis": "lordo omnicomprensivo di ritenuta d'acconto, IRPEF ed ogni altro onere",
+        "hours_max": 40,
+        "calculated_max_eur": 1600,
+        "payment": "al termine dell'incarico dopo registro, relazione finale, timesheet e fattura elettronica se titolare partita IVA o nota di addebito in regola col bollo secondo regime fiscale"
+      },
+      "mandatory_requirements": [
+        "Laurea in psicologia e documentata iscrizione all'Albo",
+        "Esperienze di lavoro nell'ambito della psicologia scolastica",
+        "Esperienze nel supporto a bambini in difficoltà di apprendimento e/o in situazione di disagio",
+        "Esperienze nel supporto a contesti familiari in difficoltà",
+        "Possesso partita IVA (se Associazione o Società/Ente) oppure lavoratore autonomo abituale, secondo formulazione art.6",
+        "Requisiti generali art.6"
+      ],
+      "minimum_registration_years": null,
+      "minimum_experience_years": null,
+      "vat_required": null,
+      "preferred_requirements": [
+        "Esperienza nello specifico ordine scolastico",
+        "Continuità del precedente progetto se non vi sono reclami scritti motivati"
+      ],
+      "scored_requirements": [
+        "Laurea specifica max 10; altra laurea pertinente 3",
+        "Specializzazione post-laurea in psicologia scolastica 5",
+        "Master annuale max 2; dottorato specifico max 2",
+        "Perfezionamento mediazione conflitti e laboratori max 2",
+        "Collaborazione con scuole max 6; esperienza BES max 2; formazione max 2; pubblicazioni max 3",
+        "Certificazioni disturbi alimentari infantili/adolescenziali 5; corsi prevenzione violenza minori 2; musicoterapia 2",
+        "Totale dichiarato 46"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "employment_type": "non subordinato",
+        "vat_condition": "formulazione differenziata per enti e autonomi; non etichettare partita IVA obbligatoria per tutti sulla sola base del bando",
+        "organizations_allowed": true,
+        "activity_mode": "in presenza",
+        "availability_constraint": "orario scolastico 08:00–16:00 su appuntamento",
+        "specific_incompatibility": "impegno a non stabilire altri rapporti professionali con personale, studenti e famiglie dell'istituto per la durata dell'incarico",
+        "general_incompatibility_with_private_practice": "not_stated",
+        "public_employee_authorization": "required if public employee"
+      },
+      "closure": {
+        "type": "graduatoria provvisoria",
+        "publication_date": "2026-11-17",
+        "verification": "pagina già individuata nel turno precedente; PDF graduatoria non acquisito",
+        "complaint_days": 5,
+        "final_ranking_verified": false
+      },
+      "discovery": {
+        "archive_present": false,
+        "classification": "recent_missing_reference",
+        "diagnostics": [
+          {
+            "url": "https://www.ictorrebn.gov.it/",
+            "status": "error",
+            "error": "robots.txt non accessibile o accesso non consentito"
+          },
+          {
+            "url": "https://www.ictorrebn.edu.it/",
+            "status": "error",
+            "error": "robots.txt non accessibile o accesso non consentito"
+          }
+        ],
+        "alternative_page_host": "ictorrebn.edu.it",
+        "root_cause": "errori accesso alle fonti censite; variante senza www accessibile alla ricerca pubblica, da verificare indipendentemente con robots e codice scuola; non prova assenza durante finestra di apertura"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Segnatura",
+          "text": "Prot. 0006384/U del 03/11/2026 08:59"
+        },
+        {
+          "page": 2,
+          "section": "Art.4",
+          "text": "Il servizio dovrà essere svolto in orario scolastico, dalle ore 8:00 alle ore 16:00, in presenza"
+        },
+        {
+          "page": 2,
+          "section": "Art.5–6",
+          "text": "compenso orario di € 40,00 (quaranta) lordi/ora, fino ad un massimo di 40 ore"
+        },
+        {
+          "page": 3,
+          "section": "Art.6",
+          "text": "Possesso partita IVA (se Associazione o Società/Ente) oppure lavoratore autonomo abituale; Diploma di laurea in psicologia e documentata iscrizione all’albo degli psicologi; Esperienze di lavoro nell’ambito della psicologia scolastica; Esperienze nel supporto a bambini in difficoltà di apprendimento e/o in situazione di disagio; Esperienze nel supporto a contesti familiari in difficoltà."
+        },
+        {
+          "page": 3,
+          "section": "Art.7",
+          "text": "Costituiscono ‘titoli preferenziali’ l’esperienza svolta nell’ordine di scuola per cui si richiede l’attività e la continuità al progetto psicologico sviluppato"
+        },
+        {
+          "page": 4,
+          "section": "Art.9",
+          "text": "1) le ore 10:00 del giorno 09/11/2026 per il personale interno e/o appartenente ad altre istituzioni scolastiche (collaborazioni plurime) 2) le ore 10:00 del giorno 12/11/2026 per il personale esterno."
+        },
+        {
+          "page": 5,
+          "section": "Art.9",
+          "text": "dichiarazione di impegno ... a non stabilire rapporti professionali di natura diversa rispetto a quelli oggetto del presente Avviso con il personale scolastico, con gli studenti, e loro familiari, di questa Istituzione scolastica per tutta la durata dell’incarico"
+        },
+        {
+          "page": 5,
+          "section": "Art.9",
+          "text": "autorizzazione rilasciata dal Dirigente dell’amministrazione di appartenenza, se trattasi di dipendente pubblico"
+        }
+      ],
+      "reason": "Bando pertinente e scaduto. Date distinte per categorie non sono conflitti; selezionare la scadenza esterni, conservare entrambe. Esperienza obbligatoria senza soglia temporale, non trasferire anzianità Albo di altri template. Vincoli fiscali e incompatibilità specifici. Non dedurre precedenza assoluta degli interni dalla sola differenza di scadenze.",
+      "split": "training_candidate"
     }
   ]
 }
