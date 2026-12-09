@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.5.2",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -6334,15 +6334,15 @@
       "acquisition": {
         "links": 1747,
         "documents_read": 0,
-        "reused": 0,
+        "reused": 48,
         "details_read": 48,
         "discarded": 48,
-        "pending": 1699
+        "pending": 1651
       },
       "province": "Campania",
       "sector": "Enti pubblici",
       "requests": 50,
-      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+      "last_scan": "2026-12-09T19:24:40.452591+00:00"
     },
     {
       "id": "school-4ffa8ae030800079",
@@ -48837,13 +48837,8 @@
       "pages": 6,
       "details": 20,
       "documents": 2,
-      "matches": 0,
+      "matches": 1,
       "errors": [
-        {
-          "stage": "detail",
-          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12167",
-          "error": "PDF non leggibile o senza testo estraibile"
-        },
         {
           "stage": "listing",
           "url": "https://aslsalerno.etrasparenza.it/",
@@ -48863,9 +48858,10 @@
       "acquisition": {
         "links": 1249,
         "documents_read": 19,
+        "reused": 1,
+        "reverified_pdf": 1,
         "details_read": 19,
-        "discarded": 20,
-        "detail_errors": 1,
+        "discarded": 19,
         "listing_errors": 2,
         "generic_read": 3
       },
@@ -48873,7 +48869,7 @@
       "sector": "Sanità",
       "requests": 30,
       "pilot": true,
-      "last_scan": "2026-12-09T18:55:42.740801+00:00"
+      "last_scan": "2026-12-09T19:24:40.452591+00:00"
     },
     {
       "id": "school-737e6a9e3671338f",
@@ -56573,74 +56569,6 @@
   ],
   "notices": [
     {
-      "id": "af568de26b0236501f62",
-      "title": "Rif. Cons. Prof. 03/2026 – Avviso pubblico Conferimento incarico…",
-      "entity": "Università Federico II – Dipartimento di Studi Umanistici",
-      "province": "Napoli",
-      "sector": "Enti pubblici",
-      "url": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
-      "documents": [
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-Commissione-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-app.atti-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-conf.incarico-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf"
-      ],
-      "relevance": "da verificare",
-      "category": "Psicologia",
-      "match_reason": "Requisito di psicologia rilevato nel documento",
-      "filter_version": 2,
-      "primary_hashes": [
-        "109cee09d0c3851af289a75f566aa564cd65a1438ace55640d3747cdccd63e31"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": "12:00",
-        "months": [
-          {
-            "months": 3,
-            "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
-            "evidence": "durata di 3 mesi"
-          }
-        ]
-      },
-      "deadline": "2026-11-09",
-      "deadline_evidence": "scadenza presentazione domande: entro il termine perentorio del giorno 09/11/2026, ore 12:00",
-      "source_id": "uni-federico-ii-studi-umanistici",
-      "positions_version": 1,
-      "validity_version": 2,
-      "publication_year_hint": 2026,
-      "deadline_source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
-      "document_evidence": {
-        "positions": {
-          "value": 1,
-          "evidence": "n.1 incarico",
-          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/"
-        },
-        "degree": {
-          "value": "Laurea Magistrale in Psicologia",
-          "evidence": "Laurea Magistrale in Psicologia",
-          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
-        },
-        "profession": {
-          "value": "Psicologi",
-          "evidence": "Psicologi",
-          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
-        },
-        "register": {
-          "value": "Iscrizione all’Albo degli Psicologi",
-          "evidence": "Iscrizione all’Albo degli Psicologi",
-          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
-        }
-      },
-      "first_seen": "2026-12-09T10:04:34.380354+00:00",
-      "last_seen": "2026-12-09T18:44:06.990417+00:00",
-      "related_key": "single:af568de26b0236501f62",
-      "status": "scaduto"
-    },
-    {
       "id": "a0eda6815c231eba52de",
       "title": "Avviso pubblicazione incarichi Specialistica ambulatoriale - IV trimestre 2026 - Dicembre",
       "entity": "ASL Salerno",
@@ -56922,9 +56850,77 @@
         }
       ],
       "first_seen": "2026-12-09T11:07:35.213699+00:00",
-      "last_seen": "2026-12-09T11:07:35.213699+00:00",
+      "last_seen": "2026-12-09T19:24:40.452591+00:00",
       "related_key": "single:a0eda6815c231eba52de",
-      "status": "da ricontrollare"
+      "status": "scadenza rilevata"
+    },
+    {
+      "id": "af568de26b0236501f62",
+      "title": "Rif. Cons. Prof. 03/2026 – Avviso pubblico Conferimento incarico…",
+      "entity": "Università Federico II – Dipartimento di Studi Umanistici",
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "url": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+      "documents": [
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-Commissione-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-app.atti-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-conf.incarico-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "109cee09d0c3851af289a75f566aa564cd65a1438ace55640d3747cdccd63e31"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "12:00",
+        "months": [
+          {
+            "months": 3,
+            "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
+            "evidence": "durata di 3 mesi"
+          }
+        ]
+      },
+      "deadline": "2026-11-09",
+      "deadline_evidence": "scadenza presentazione domande: entro il termine perentorio del giorno 09/11/2026, ore 12:00",
+      "source_id": "uni-federico-ii-studi-umanistici",
+      "positions_version": 1,
+      "validity_version": 2,
+      "publication_year_hint": 2026,
+      "deadline_source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+      "document_evidence": {
+        "positions": {
+          "value": 1,
+          "evidence": "n.1 incarico",
+          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/"
+        },
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        },
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        },
+        "register": {
+          "value": "Iscrizione all’Albo degli Psicologi",
+          "evidence": "Iscrizione all’Albo degli Psicologi",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        }
+      },
+      "first_seen": "2026-12-09T10:04:34.380354+00:00",
+      "last_seen": "2026-12-09T18:44:06.990417+00:00",
+      "related_key": "single:af568de26b0236501f62",
+      "status": "scaduto"
     },
     {
       "id": "d78693ba779d0573b8c2",
@@ -58888,10 +58884,10 @@
     "positive_signal": 0,
     "to_review": 0,
     "error": null,
-    "generic_reads": 6,
+    "generic_reads": 3,
     "generic_matches": 0
   },
-  "institutional_elapsed_seconds": 57.3,
-  "last_institutional_scan": "2026-12-09T18:55:42.740801+00:00",
-  "institutional_requests": 78
+  "institutional_elapsed_seconds": 50.1,
+  "last_institutional_scan": "2026-12-09T19:24:40.452591+00:00",
+  "institutional_requests": 80
 }
