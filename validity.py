@@ -206,8 +206,8 @@ def publication_hint(row):
     return min(years) if years else None
 
 # Hospital notice pages and the signed notice are complementary sources.
-HOSPITAL_PORTAL=re.compile(r'\bscade\s+il\s*'+DATE,r.I)
-HOSPITAL_HEADER=re.compile(r'\bdata\s+di\s+scadenza\s*:\s*'+DATE,r.I)
+HOSPITAL_PORTAL=re.compile(r'\bscade\s+il\s*'+DATE,re.I)
+HOSPITAL_HEADER=re.compile(r'\bdata\s+di\s+scadenza\s*:\s*'+DATE,re.I)
 RELATA_CLOSE=re.compile(r'\bscadenza\s+per\s+la\s+presentazione\s+delle\s+domande\s+di\s+partecipazione\s+[èe]\s+fissata\s+per\s+il\s+giorno\s+'+DATE,re.I)
 HOSPITAL_PUB=re.compile(r'\b(?:pubblicat[oa]\s+(?:sul\s+sito\s+web\s+aziendale\s+(?:https?://)?www\.[\w.-]+\s+in\s+data\s+|il\s+|in\s+data\s+)|data\s+di\s+pubblicazione\s*:\s*)'+DATE,re.I)
 HOSPITAL_REL=re.compile(r'\b(?:entro(?:\s+le\s+ore\s+\d{1,2}[:.]\d{2}(?:\s+e\s+59[’\x27″]*)?\s+del)?\s+(?:il\s+)?|disattivat[ao]\s+alle\s+ore\s+\d{1,2}[:.]\d{2}\s+del\s+)(?P<count>\d{1,2}\s*[°º]|'+ '|'.join(ORDINALS)+r')\s+giorno\s+(?:successivo\s+(?:a\s+quello\s+(?:di|della\s+data\s+di)|alla\s+data\s+di|dalla)|dalla\s+data\s+di)\s+pubblicazione\b',re.I)
