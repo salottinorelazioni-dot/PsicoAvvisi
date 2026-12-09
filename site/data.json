@@ -1,5 +1,5 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -55834,7 +55834,8 @@
       ],
       "alternate_urls": [],
       "related_key": "single:d78693ba779d0573b8c2",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "d1cfe7b608b9aa7451ee",
@@ -55865,7 +55866,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:d1cfe7b608b9aa7451ee",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "c399c622aa124de3ca34",
@@ -55898,7 +55900,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:c399c622aa124de3ca34",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "b1352c948825935752ea",
@@ -55931,7 +55934,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:b1352c948825935752ea",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "ae57e2520ddc9ca33faf",
@@ -55962,7 +55966,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:ae57e2520ddc9ca33faf",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "9f5b2219f61f0d35e3ea",
@@ -55996,7 +56001,40 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:9f5b2219f61f0d35e3ea",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
+    },
+    {
+      "id": "7dc223023c54565851c4",
+      "title": "Bando stabilizzazione Psicologi art. 20, co. 2, D. Lgs. n. 75 2017",
+      "entity": "Azienda Ospedaliera dei Colli",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ao-dei-colli",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "related_key": "single:7dc223023c54565851c4",
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "6ad4c5bcd32c59b4f73e",
@@ -56031,7 +56069,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:6ad4c5bcd32c59b4f73e",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "5b40fd5e90fce6c156f9",
@@ -56066,7 +56105,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:5b40fd5e90fce6c156f9",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "55e27b16c130a0acae5d",
@@ -56112,7 +56152,8 @@
       ],
       "alternate_urls": [],
       "related_key": "single:55e27b16c130a0acae5d",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "4fa57df919cc27c19dc2",
@@ -56147,7 +56188,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:4fa57df919cc27c19dc2",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "2aa32184a461840aa28d",
@@ -56178,7 +56220,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:2aa32184a461840aa28d",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "1e8793e8259205ff209e",
@@ -56203,6 +56246,14 @@
           "currency": "EUR",
           "basis": null,
           "kind": "indicato",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
+          "evidence": "€ 20,23/ ora"
+        },
+        {
+          "amount": 20.23,
+          "currency": "EUR",
+          "basis": null,
+          "kind": "indicato",
           "source": "https://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
           "evidence": "€ 20,23/ ora"
         }
@@ -56212,7 +56263,7 @@
         "totals": [
           {
             "amount": 3331.27,
-            "source": "https://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
+            "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
           }
         ],
         "durations": [],
@@ -56227,7 +56278,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:1e8793e8259205ff209e",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "16455cb345aff2c88e0a",
@@ -56261,7 +56313,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:16455cb345aff2c88e0a",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "0d08181bc05dff24c8c8",
@@ -56296,7 +56349,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:0d08181bc05dff24c8c8",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "082f4a4fc1d2b7287b84",
@@ -56330,7 +56384,42 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:082f4a4fc1d2b7287b84",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
+    },
+    {
+      "id": "07c98d7a06d94b22eedf",
+      "title": "Bando di Avviso Psicologo PNRR",
+      "entity": "Azienda Ospedaliera dei Colli",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [
+        "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ao-dei-colli",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "related_key": "single:07c98d7a06d94b22eedf",
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "b6cf8bcbf76b28aef596",
@@ -56365,38 +56454,8 @@
       ],
       "alternate_urls": [],
       "related_key": "single:b6cf8bcbf76b28aef596",
-      "status": "scadenza da verificare"
-    },
-    {
-      "id": "7dc223023c54565851c4",
-      "title": "Bando stabilizzazione Psicologi art. 20, co. 2, D. Lgs. n. 75 2017",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": false,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "ao-dei-colli",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:7dc223023c54565851c4",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "14717c997ce733c9d62e",
@@ -56427,40 +56486,8 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T00:21:08.556171+00:00",
       "related_key": "single:14717c997ce733c9d62e",
-      "status": "scadenza da verificare"
-    },
-    {
-      "id": "07c98d7a06d94b22eedf",
-      "title": "Bando di Avviso Psicologo PNRR",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [
-        "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": false,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "ao-dei-colli",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:07c98d7a06d94b22eedf",
-      "status": "scadenza da verificare"
+      "status": "scadenza da verificare",
+      "compensation_backfill_attempted": true
     },
     {
       "id": "1ffccebd9824a06814d7",
