@@ -431,6 +431,8 @@ class Crawler:
             detail.add(link); o=get(link,None if fingerprint else validator,stage='detail',expected_hash=fingerprint)
             text=''; attachments=[]; pay_parts=[]; official_article=None
             if o and o[0]=='unchanged':
+                if self.extended_ocr_url==link:
+                    self.extended_ocr_url=None
                 if fingerprint:
                     metrics['reverified_pdf']+=1
                 notices.append(dict(prior))

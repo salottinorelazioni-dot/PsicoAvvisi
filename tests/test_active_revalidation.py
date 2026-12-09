@@ -61,6 +61,31 @@ class ActiveRevalidationTests(unittest.TestCase):
         self.assertEqual(rows,[])
         get.assert_called_once_with(self.base)
 
+    def test_cached_specialty_preserves_extended_ocr_for_next_document(self):
+        base='https://www.aslsalerno.it/albo'
+        old_url='https://www.aslsalerno.it/files/first.pdf'
+        new_url='https://www.aslsalerno.it/files/next.pdf'
+        old_title='Avviso pubblicazione incarichi specialistica ambulatoriale'
+        new_title=old_title+' nuovi'
+        source={**self.source,'id':'asl-salerno','url':base}
+        identifier=notice_id('asl-salerno',old_url)
+        prior={**self.row,'id':identifier,'source_id':'asl-salerno','title':old_title,'url':old_url,
+               'documents':[old_url],'primary_document_url':old_url,'deadline_source':old_url}
+        crawl=self.crawler()
+
+        def fetch(url,**options):
+            if url==base:
+                return ('html','',[(new_title,new_url),(old_title,old_url)],url)
+            if url==old_url:
+                return ('unchanged','',[],url)
+            self.assertEqual(crawl.extended_ocr_url,new_url)
+            return ('pdf','',[],url)
+
+        with patch.object(crawl,'get',side_effect=fetch):
+            _,diag=crawl.scan(source,{identifier:prior})
+        self.assertEqual(diag['acquisition']['reverified_pdf'],1)
+        self.assertEqual(crawl.extended_ocr_url,new_url)
+
     def test_inpa_budget_preserves_new_entries_and_retries(self):
         entries=dict.fromkeys(('known','new','attempt','waiting'),'1')
         saved={'known':{'revision':'1','failures':0},'attempt':{'revision':'1','failures':1}}
