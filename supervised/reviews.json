@@ -2554,6 +2554,579 @@
       ],
       "reason": "Negativo per reclutamento professionale candidabile, positivo per rilevanza tematica e possibile segnale preparatorio. Destinatari del futuro avviso sono scuole, non psicologi. Non trasformare finanziamento in compenso, date di iter o pareri in scadenze di candidatura, né inferire posti o apertura futura certa.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-048",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-e2f6d64d84f0579a",
+      "entity": "ISIS Rosmini – Palma Campania",
+      "url": "https://www.trasparenza-pa.net/action/download.php?file_id=7417036",
+      "document_url": "https://www.trasparenza-pa.net/action/download.php?file_id=7417036",
+      "title": "Reclutamento psicologo scolastico",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica",
+      "deadline": "2026-03-16",
+      "deadline_time": "12:00",
+      "deadline_evidence": "Tutta la documentazione dovrà pervenire entro e non oltre le ore 12,00 del giorno 16/03/2026",
+      "mandatory_requirements": [
+        "Laurea Psicologia",
+        "Albo da almeno tre anni",
+        "Esperienza scolastica retribuita documentata",
+        "Partita IVA"
+      ],
+      "preferred_requirements": [],
+      "scored_requirements": [
+        "Voto laurea, alta formazione inclusa psicoterapia, esperienze scolastiche documentate"
+      ],
+      "position_scope": "Divieto rapporti professionali diversi con personale, studenti e famiglie della scuola; non divieto generale",
+      "signature_date": "2026-03-06",
+      "compensation": {
+        "hourly_eur": 40,
+        "basis": "onnicomprensivo",
+        "hours_max": 125,
+        "calculated_max_eur": 5000
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "Tutta la documentazione dovrà pervenire entro e non oltre le ore 12,00 del giorno 16/03/2026"
+        },
+        {
+          "section": "Compenso",
+          "text": "L’incarico si compone di massimo 125 ore; compenso orario onnicomprensivo, pari ad € 40,00."
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Divieto rapporti professionali diversi con personale, studenti e famiglie della scuola; non divieto generale",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-049",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-2279ae6150a2795d",
+      "entity": "Liceo De Carlo – Giugliano",
+      "url": "https://www.liceoscientificodecarlo.edu.it/circolare/avviso-pubblico-per-la-selezione-di-un-professionista-psicologo/",
+      "document_url": "https://www.liceoscientificodecarlo.edu.it/circolare/avviso-pubblico-per-la-selezione-di-un-professionista-psicologo/",
+      "title": "Reclutamento psicologo scolastico",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica",
+      "deadline": "2025-06-04",
+      "deadline_time": "12:00",
+      "deadline_evidence": "a pena di esclusione, entro le ore 12.00 del giorno 04.06.2025",
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo da almeno due anni",
+        "Regolarità quote e assenza sospensioni",
+        "Partita IVA",
+        "Requisiti generali",
+        "Polizza R.C. professionale valida"
+      ],
+      "preferred_requirements": [
+        "Esperienza di almeno due anni con famiglie e minori, anche non continuativi"
+      ],
+      "scored_requirements": [
+        "Voto laurea, alta formazione inclusa psicoterapia, esperienze scolastiche documentate"
+      ],
+      "protocol_date": "2025-05-28",
+      "protocol_number": "3094",
+      "duration_min_months": 6,
+      "procedure_id": "J99I25000390008",
+      "payer": "Ordine Psicologi Campania",
+      "discovery": "Circolari; OCR valuta corroborata da euro",
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "onnicomprensivo",
+        "hours_max": 100,
+        "calculated_max_eur": 5000
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "a pena di esclusione, entro le ore 12.00 del giorno 04.06.2025"
+        },
+        {
+          "section": "Compenso",
+          "text": "compenso orario pari ad £ 50,00 (cinquanta,00 euro) ... per un totale massimo di 100 ore"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Verificato documentalmente.",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-050",
+      "reviewed_on": "2026-12-09",
+      "source_id": "oprc",
+      "entity": "Liceo Silvestri – Portici",
+      "url": "https://www.oprc.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-per-lindividuazione-di-un-professionista-psicologo-per-il-servizio-di-psicologia-scolastica-per-a.s.-2024-25-signed-1.pdf",
+      "document_url": "https://www.oprc.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-per-lindividuazione-di-un-professionista-psicologo-per-il-servizio-di-psicologia-scolastica-per-a.s.-2024-25-signed-1.pdf",
+      "title": "Cambiare rotta – psicologia scolastica",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica",
+      "deadline": "2025-01-23",
+      "deadline_time": "12:00",
+      "deadline_evidence": "entro le ore 12,00 del giorno 23/01/2025",
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo da almeno due anni",
+        "Regolarità quote e assenza sospensioni",
+        "Partita IVA",
+        "Requisiti generali"
+      ],
+      "preferred_requirements": [
+        "Esperienza di almeno due anni con famiglie e minori, anche non continuativi"
+      ],
+      "scored_requirements": [
+        "Voto laurea, alta formazione inclusa psicoterapia, esperienze scolastiche documentate"
+      ],
+      "duration_min_months": 6,
+      "procedure_id": "F29G23001010009",
+      "surf": "23085AP000000001",
+      "payer": "Ordine Psicologi Campania",
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "onnicomprensivo",
+        "hours_max": 100,
+        "calculated_max_eur": 5000
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "entro le ore 12,00 del giorno 23/01/2025"
+        },
+        {
+          "section": "Compenso",
+          "text": "compenso orario € 50,00 (cinquanta) omnicomprensivo ... per un totale massimo di 100 ore"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Verificato documentalmente.",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-051",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-1c36ac2bf3092aa1",
+      "entity": "IC Nino Cortese – Casoria",
+      "url": "https://trasparenza-pa.net/?codcli=SC29079&node=995217",
+      "document_url": "https://trasparenza-pa.net/?codcli=SC29079&node=995217",
+      "title": "Selezione due psicologi scolastici",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica",
+      "deadline": "2025-01-24",
+      "deadline_time": "12:00",
+      "deadline_evidence": "a pena di esclusione, entro le ore 12:00 del giorno 24/01/2025",
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo da almeno due anni",
+        "Regolarità quote e assenza sospensioni",
+        "Partita IVA",
+        "Requisiti generali"
+      ],
+      "preferred_requirements": [
+        "Esperienza di almeno due anni con famiglie e minori, anche non continuativi"
+      ],
+      "scored_requirements": [
+        "Voto laurea, alta formazione inclusa psicoterapia, esperienze scolastiche documentate"
+      ],
+      "duration_min_months": 6,
+      "positions": 2,
+      "procedure_id": "F29G23001010009",
+      "surf": "23085AP000000001",
+      "payer": "Ordine Psicologi Campania",
+      "position_scope": "Autorizzazione richiesta se dipendente PA",
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "onnicomprensivo",
+        "hours_max": 50,
+        "calculated_max_eur": 2500,
+        "hours_per_position": 50,
+        "calculated_per_position_eur": 2500,
+        "calculated_all_positions_eur": 5000
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "a pena di esclusione, entro le ore 12:00 del giorno 24/01/2025"
+        },
+        {
+          "section": "Compenso",
+          "text": "compenso orario € 50,00 (cinquanta) ... totale massimo di 50 ore ciascuno"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Autorizzazione richiesta se dipendente PA",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-052",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-09c114e6d627b425",
+      "entity": "Liceo Virgilio Marone – Meta",
+      "url": "https://lnx.liceovirgiliometa.it/wp-content/uploads/2025/01/timbro_avviso-psicologo-signed.pdf",
+      "document_url": "https://lnx.liceovirgiliometa.it/wp-content/uploads/2025/01/timbro_avviso-psicologo-signed.pdf",
+      "title": "Equilibrio, Consapevolezza e Successo – psicologia scolastica",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica",
+      "deadline": "2025-01-26",
+      "deadline_time": "24:00",
+      "deadline_evidence": "entro le ore 24,00 del giorno 26/01/2025",
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo da almeno due anni",
+        "Regolarità quote e assenza sospensioni",
+        "Partita IVA",
+        "Requisiti generali"
+      ],
+      "preferred_requirements": [
+        "Esperienza di almeno due anni con famiglie e minori, anche non continuativi"
+      ],
+      "scored_requirements": [
+        "Voto laurea, alta formazione inclusa psicoterapia, esperienze scolastiche documentate"
+      ],
+      "duration_min_months": 6,
+      "publication_date": "2025-01-18",
+      "position_scope": "Domenica, non inferire proroga senza evidenza",
+      "activity_hours": [
+        50,
+        15,
+        15,
+        10,
+        10
+      ],
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "onnicomprensivo",
+        "hours_max": 100,
+        "calculated_max_eur": 5000,
+        "program_funding_eur": 300000
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "entro le ore 24,00 del giorno 26/01/2025"
+        },
+        {
+          "section": "Compenso",
+          "text": "compenso orario € 50,00 (cinquanta) ... totale massimo di 100 ore"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Domenica, non inferire proroga senza evidenza",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-054",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-3b008c968d89ca1c",
+      "entity": "Liceo Giannone – Caserta",
+      "url": "https://www.liceogiannonecaserta.edu.it/wp-content/uploads/2025/05/Avviso_selezione_professionista_esterno_potenziamento_psicologico_prot.pdf",
+      "document_url": "https://www.liceogiannonecaserta.edu.it/wp-content/uploads/2025/05/Avviso_selezione_professionista_esterno_potenziamento_psicologico_prot.pdf",
+      "title": "Integrazione Servizio di Psicologia Scolastica",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica",
+      "deadline": "2025-05-17",
+      "deadline_time": "12:00",
+      "deadline_evidence": "entro le ore 12.00 del giorno 17/05/2025",
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo da almeno due anni",
+        "Regolarità quote e assenza sospensioni",
+        "Partita IVA",
+        "Requisiti generali"
+      ],
+      "preferred_requirements": [
+        "Esperienza di almeno due anni con famiglie e minori, anche non continuativi"
+      ],
+      "scored_requirements": [
+        "Voto laurea, alta formazione inclusa psicoterapia, esperienze scolastiche documentate"
+      ],
+      "protocol_date": "2025-05-10",
+      "protocol_number": "1997",
+      "duration_min_months": 6,
+      "procedure_id": "F29G23001010009",
+      "surf": "23085AP000000001",
+      "position_scope": "Divieto rapporti diversi con utenti scuola; precedenza al più giovane a parità di punteggio",
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "onnicomprensivo",
+        "hours_max": 60,
+        "calculated_max_eur": 3000,
+        "program_funding_eur": 600000,
+        "project_funding_eur": 3000
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "entro le ore 12.00 del giorno 17/05/2025"
+        },
+        {
+          "section": "Compenso",
+          "text": "compenso orario € 50,00 (cinquanta) ... totale massimo di n. 60 ore"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Divieto rapporti diversi con utenti scuola; precedenza al più giovane a parità di punteggio",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-055",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-b83e67861e92411e",
+      "entity": "IC Carinola – Falciano",
+      "url": "https://www.iccarinolafalciano.edu.it/wp-content/uploads/2026/06/Manifestazione-di-interesse-ricerca-esperto-psicoterapeuta-Progetto-Emozioni-in-cerchio-Affettivita-e-uguaglianza-per-crescere.pdf",
+      "document_url": "https://www.iccarinolafalciano.edu.it/wp-content/uploads/2026/06/Manifestazione-di-interesse-ricerca-esperto-psicoterapeuta-Progetto-Emozioni-in-cerchio-Affettivita-e-uguaglianza-per-crescere.pdf",
+      "title": "Manifestazione di interesse – Emozioni in cerchio",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "formazione docenti",
+      "deadline": "2026-06-23",
+      "deadline_time": "13:00",
+      "deadline_evidence": "a pena di esclusione, non oltre le ore 13.00 del 23/06/2026",
+      "mandatory_requirements": [
+        "Requisiti professionali psicoterapeuta/formatore",
+        "Competenza specifica comprovata",
+        "Proposta formativa di 10 ore"
+      ],
+      "preferred_requirements": [],
+      "scored_requirements": [
+        "Efficacia, coerenza, innovatività della proposta"
+      ],
+      "protocol_date": "2026-06-19",
+      "protocol_number": "5939",
+      "procedure_id": "H69I26000060006",
+      "position_scope": "Possibile scelta senza graduatoria; tipo di contratto non precisato",
+      "compensation": {
+        "hourly_eur": 70,
+        "basis": "lordo Stato",
+        "hours_max": 10,
+        "calculated_max_eur": 700,
+        "hourly_employee_gross_eur": 52.75
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "a pena di esclusione, non oltre le ore 13.00 del 23/06/2026"
+        },
+        {
+          "section": "Compenso",
+          "text": "€ 70,00 (settanta euro) lordo stato, corrispondenti ad € 52,75 ... lordo dipendente ... € 700,00 ... 10 ore"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Possibile scelta senza graduatoria; tipo di contratto non precisato",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-056",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-55c5f815a490a9ea",
+      "entity": "IPSAR Le Streghe – Benevento",
+      "url": "https://ipsarlestreghe.edu.it/wp-content/uploads/2025/01/FIRMATO_Avviso-psicologo-ascuola.pdf",
+      "document_url": "https://ipsarlestreghe.edu.it/wp-content/uploads/2025/01/FIRMATO_Avviso-psicologo-ascuola.pdf",
+      "title": "Psicologia scolastica 2024-25",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica",
+      "deadline": "2025-01-23",
+      "deadline_time": "12:00",
+      "deadline_evidence": "entro le ore 12.00 del giorno 23/01/2025",
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo da almeno due anni",
+        "Regolarità quote e assenza sospensioni",
+        "Partita IVA",
+        "Requisiti generali"
+      ],
+      "preferred_requirements": [
+        "Esperienza di almeno due anni con famiglie e minori, anche non continuativi"
+      ],
+      "scored_requirements": [
+        "Voto laurea, alta formazione inclusa psicoterapia, esperienze scolastiche documentate"
+      ],
+      "protocol_date": "2025-01-13",
+      "protocol_number": "325",
+      "duration_min_months": 6,
+      "position_scope": "Dichiarazione assenza conflitto di interessi; non prova incompatibilità generale",
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "onnicomprensivo",
+        "hours_max": 100,
+        "calculated_max_eur": 5000
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "entro le ore 12.00 del giorno 23/01/2025"
+        },
+        {
+          "section": "Compenso",
+          "text": "compenso orario € 50,00 (cinquanta) ... totale massimo di 100 ore"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Dichiarazione assenza conflitto di interessi; non prova incompatibilità generale",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-057",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-b83e67861e92411e",
+      "entity": "IC Carinola – Falciano",
+      "url": "https://www.iccarinolafalciano.edu.it/wp-content/uploads/2026/06/Avviso_selezione_Esperti_Psicologo_Psicoterapeuta_e_Ginecologo_progetto_Emozioni_in_cerchio_affettivit__e_uguaglianza_per_crescere.pdf.pades_.pdf",
+      "document_url": "https://www.iccarinolafalciano.edu.it/wp-content/uploads/2026/06/Avviso_selezione_Esperti_Psicologo_Psicoterapeuta_e_Ginecologo_progetto_Emozioni_in_cerchio_affettivit__e_uguaglianza_per_crescere.pdf.pades_.pdf",
+      "title": "Selezione esperti Psicologo, Psicoterapeuta e Ginecologo",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "formazione ed educazione affettiva",
+      "deadline": "2026-07-14",
+      "deadline_time": "12:00",
+      "deadline_evidence": "improrogabilmente entro le ore 12.00 del 14 luglio 2026",
+      "mandatory_requirements": [
+        "Requisiti professionali e competenze per profilo specifico"
+      ],
+      "preferred_requirements": [
+        "Priorità collaborazioni plurime, esterni ammessi"
+      ],
+      "scored_requirements": [
+        "Esperienze scolastiche, mediazione familiare, docenza, alta formazione, pubblicazioni e traccia"
+      ],
+      "protocol_date": "2026-06-29",
+      "protocol_number": "6298",
+      "procedure_id": "H69I26000060006",
+      "project_end": "2026-12-31",
+      "position_scope": [
+        {
+          "role": "psicologo",
+          "hours": 15,
+          "max_eur": 1050,
+          "relevant": true
+        },
+        {
+          "role": "psicoterapeuta",
+          "hours": 10,
+          "max_eur": 700,
+          "relevant": true
+        },
+        {
+          "role": "ginecologo",
+          "hours": 10,
+          "max_eur": 700,
+          "relevant": false
+        }
+      ],
+      "document_conflicts": [
+        "Percorso docenti psicologo/psicoterapeuta vs art. 3 psicoterapeuta/formatore",
+        "Art. 9 cita sito Grazzanise"
+      ],
+      "compensation": {
+        "hourly_eur": 70,
+        "basis": "onnicomprensivo",
+        "relevant_positions_total_eur": 1750
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "improrogabilmente entro le ore 12.00 del 14 luglio 2026"
+        },
+        {
+          "section": "Compenso",
+          "text": "70,00 (settanta/00) euro/ora omnicomprensivo di tutte le eventuali spese, oneri e ritenute"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. Verificato documentalmente.",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    },
+    {
+      "id": "review-058",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-8f7c5c5793d34918",
+      "entity": "IC Santa Croce – Sapri",
+      "url": "https://www.icsantacroce.edu.it/avviso-esperto-esterno-psicologo-titolo-progetto-la-formazione-come-valore-aggiunto-per-il-pieno-successo-formativo-degli-studenti-titolo-del-modulo-leadership-educativa-e-gestione-del-gru/",
+      "document_url": "https://www.icsantacroce.edu.it/avviso-esperto-esterno-psicologo-titolo-progetto-la-formazione-come-valore-aggiunto-per-il-pieno-successo-formativo-degli-studenti-titolo-del-modulo-leadership-educativa-e-gestione-del-gru/",
+      "title": "Esperto psicologo – Leadership educativa e gestione gruppo classe",
+      "provenance": "PDF originale fornito dall'utente; URL pagina istituzionale o allegato",
+      "professional_relevance": "eligible",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "formazione docenti",
+      "deadline": "2026-10-20",
+      "deadline_time": "12:00",
+      "deadline_evidence": "entro le ore 12:00 del giorno 20 Ottobre 2026",
+      "mandatory_requirements": [
+        "Laurea Psicologia",
+        "Abilitazione e iscrizione Ordine",
+        "Regolarità quote e assenza sospensioni",
+        "Competenza informatica e autonomia piattaforma PN 21/27",
+        "Requisiti generali"
+      ],
+      "preferred_requirements": [],
+      "scored_requirements": [
+        "Psicoterapia, post lauream, esperienza scolastica, formazione, gruppi e conflitti"
+      ],
+      "protocol_date": "2026-10-10",
+      "protocol_number": "2906",
+      "procedure_id": "E54D26002190007",
+      "project_end": "2027-08-31",
+      "position_scope": "30 ore in compresenza con tutor; non subordinato; partita IVA non esplicitata",
+      "document_conflicts": [
+        "CUP E54D25000180007 nell'intestazione di altro progetto; CUP operativo E54D26002190007"
+      ],
+      "compensation": {
+        "hourly_eur": 70,
+        "basis": "onnicomprensivo",
+        "hours_max": 30,
+        "calculated_max_eur": 2100,
+        "project_funding_eur": 13805,
+        "module_funding_eur": 7460,
+        "total_max_eur": 2100
+      },
+      "evidence": [
+        {
+          "section": "Candidatura",
+          "text": "entro le ore 12:00 del giorno 20 Ottobre 2026"
+        },
+        {
+          "section": "Compenso",
+          "text": "30 ore × € 70,00/ora = € 2.100,00 (euro duemilacento/00)"
+        }
+      ],
+      "reason": "Reclutamento pertinente scaduto, assente nell'archivio corrente. 30 ore in compresenza con tutor; non subordinato; partita IVA non esplicitata",
+      "discovery_label": "missing_from_current_archive",
+      "split": "training_candidate"
+    }
+  ],
+  "pending_reviews": [
+    {
+      "id": "review-053",
+      "entity": "Liceo G.B. Vico",
+      "status": "unverified",
+      "reason": "PDF non recuperato; escluso da addestramento"
     }
   ]
 }
