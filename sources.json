@@ -4,7 +4,8 @@
     "name": "Ordine Psicologi Campania",
     "province": "Campania",
     "sector": "Ordine professionale",
-    "url": "https://oprc.it/servizi-ai-professionisti/lavoro/concorsi/"
+    "url": "https://oprc.it/servizi-ai-professionisti/lavoro/concorsi/",
+    "pilot": true
   },
   {
     "id": "na1",
@@ -14,56 +15,64 @@
     "url": "https://www.aslnapoli1centro.it/it/bandi-e-concorsi",
     "alternate_start_urls": [
       "https://www.aslna1.napoli.it/web/guest/turni-vacanti"
-    ]
+    ],
+    "pilot": true
   },
   {
     "id": "na2",
     "name": "ASL Napoli 2 Nord – concorsi attivi",
     "province": "Napoli",
     "sector": "Sanità",
-    "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso="
+    "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso=",
+    "pilot": true
   },
   {
     "id": "na3",
     "name": "ASL Napoli 3 Sud",
     "province": "Napoli",
     "sector": "Sanità",
-    "url": "https://www.aslnapoli3sud.it/it/concorsi"
+    "url": "https://www.aslnapoli3sud.it/it/concorsi",
+    "pilot": true
   },
   {
     "id": "niglio",
     "name": "IPIA Michele Niglio – Frattamaggiore",
     "province": "Napoli",
     "sector": "Scuole",
-    "url": "https://www.isniglio.edu.it/albo-online/"
+    "url": "https://www.isniglio.edu.it/albo-online/",
+    "pilot": true
   },
   {
     "id": "bassi",
     "name": "ISIS Melissa Bassi – Napoli",
     "province": "Napoli",
     "sector": "Scuole",
-    "url": "https://www.isismelissabassi.edu.it/albo-online"
+    "url": "https://www.isismelissabassi.edu.it/albo-online",
+    "pilot": true
   },
   {
     "id": "manzoni",
     "name": "Liceo Manzoni – Caserta",
     "province": "Caserta",
     "sector": "Scuole",
-    "url": "https://www.liceomanzonicaserta.edu.it/amministrazione-trasparente"
+    "url": "https://www.liceomanzonicaserta.edu.it/amministrazione-trasparente",
+    "pilot": true
   },
   {
     "id": "durante",
     "name": "Liceo Durante – Frattamaggiore",
     "province": "Napoli",
     "sector": "Scuole",
-    "url": "https://www.liceofrancescodurante.edu.it/servizio/albo-pretorio-2/"
+    "url": "https://www.liceofrancescodurante.edu.it/servizio/albo-pretorio-2/",
+    "pilot": true
   },
   {
     "id": "stanzione",
     "name": "Scuola Stanzione – Frattamaggiore",
     "province": "Napoli",
     "sector": "Scuole",
-    "url": "https://www.mediastanzionefratta.edu.it/"
+    "url": "https://www.mediastanzionefratta.edu.it/",
+    "pilot": true
   },
   {
     "id": "ce",
@@ -73,10 +82,12 @@
     "url": "https://www.aslcaserta.it/index.php/bandi-di-concorso/",
     "alternate_start_urls": [
       "https://aslcaserta.iscrizioneconcorsi.it/"
-    ]
+    ],
+    "pilot": true
   },
   {
     "id": "inpa",
+    "source_type": "inpa_sitemap",
     "name": "inPA – portale reclutamento",
     "province": "Campania",
     "sector": "Enti pubblici",
@@ -84,6 +95,7 @@
   },
   {
     "id": "burc",
+    "source_type": "burc_issues",
     "name": "BURC – Bollettino Ufficiale della Regione Campania",
     "province": "Campania",
     "sector": "Enti pubblici",
@@ -94,98 +106,112 @@
     "name": "ASL Avellino",
     "province": "Avellino",
     "sector": "Sanità",
-    "url": "https://www.aslavellino.it/index.php/it/concorsi-e-avvisi"
+    "url": "https://www.aslavellino.it/index.php/it/concorsi-e-avvisi",
+    "pilot": true
   },
   {
     "id": "asl-salerno",
     "name": "ASL Salerno",
     "province": "Salerno",
     "sector": "Sanità",
-    "url": "https://aslsalerno.etrasparenza.it/pagina639_bandi-di-concorso.html"
+    "url": "https://www.aslsalerno.it/pagina2518_avvisi-e-concorsi.html",
+    "pilot": true
   },
   {
     "id": "ao-cardarelli",
     "name": "Azienda Ospedaliera Antonio Cardarelli",
     "province": "Napoli",
     "sector": "Sanità",
-    "url": "https://aocardarelli.portaleamministrazionetrasparente.it/pagina639_bandi-di-concorso.html"
+    "url": "https://aocardarelli.portaleamministrazionetrasparente.it/pagina639_bandi-di-concorso.html",
+    "pilot": true
   },
   {
     "id": "ao-caserta",
     "name": "Azienda Ospedaliera Sant’Anna e San Sebastiano",
     "province": "Caserta",
     "sector": "Sanità",
-    "url": "https://www.ospedale.caserta.it/concorsiattivi.htm"
+    "url": "https://www.ospedale.caserta.it/concorsiattivi.htm",
+    "pilot": true
   },
   {
     "id": "ao-dei-colli",
     "name": "Azienda Ospedaliera dei Colli",
     "province": "Napoli",
     "sector": "Sanità",
-    "url": "https://www.ospedalideicolli.it/amministrazione-trasparente-old/concorsi/"
+    "url": "https://www.ospedalideicolli.it/amministrazione-trasparente-old/concorsi/",
+    "pilot": true
   },
   {
     "id": "uni-salerno",
     "name": "Università degli Studi di Salerno",
     "province": "Salerno",
     "sector": "Enti pubblici",
-    "url": "https://trasparenza.unisa.it/bandi-di-concorso"
+    "url": "https://trasparenza.unisa.it/bandi-di-concorso",
+    "pilot": true
   },
   {
     "id": "uni-sannio",
     "name": "Università degli Studi del Sannio",
     "province": "Benevento",
     "sector": "Enti pubblici",
-    "url": "https://www.unisannio.it/it/amministrazione/albo-online/concorsi/collaborazioni"
+    "url": "https://www.unisannio.it/it/amministrazione/albo-online/concorsi/collaborazioni",
+    "pilot": true
   },
   {
     "id": "uni-vanvitelli",
     "name": "Università degli Studi della Campania Luigi Vanvitelli",
     "province": "Caserta",
     "sector": "Enti pubblici",
-    "url": "https://www.pubblicazioni.unicampania.it/trasparenza/gare"
+    "url": "https://www.pubblicazioni.unicampania.it/trasparenza/gare",
+    "pilot": true
   },
   {
     "id": "comune-caserta",
     "name": "Comune di Caserta",
     "province": "Caserta",
     "sector": "Enti pubblici",
-    "url": "https://trasparenza.comune.caserta.it/page/5/bandi-di-concorso"
+    "url": "https://trasparenza.comune.caserta.it/page/5/bandi-di-concorso",
+    "pilot": true
   },
   {
     "id": "comune-salerno",
     "name": "Comune di Salerno",
     "province": "Salerno",
     "sector": "Enti pubblici",
-    "url": "https://amministrazionetrasparente.comune.salerno.it/index.php/amministrazioneTrasparente/bandi-di-concorso"
+    "url": "https://amministrazionetrasparente.comune.salerno.it/index.php/amministrazioneTrasparente/bandi-di-concorso",
+    "pilot": true
   },
   {
     "id": "ambito-a1",
     "name": "Ambito territoriale A1 – Piano sociale",
     "province": "Avellino",
     "sector": "Enti pubblici",
-    "url": "https://pianosociale-a1.it/it"
+    "url": "https://pianosociale-a1.it/it",
+    "pilot": true
   },
   {
     "id": "ambito-c08",
     "name": "Ambito territoriale C08 – Consorzio dei servizi sociali e sociosanitari",
     "province": "Caserta",
     "sector": "Enti pubblici",
-    "url": "https://www.ambitoterritorialec8.it/it-it/informazioni-/avvisi"
+    "url": "https://www.ambitoterritorialec8.it/it-it/informazioni-/avvisi",
+    "pilot": true
   },
   {
     "id": "ambito-s10",
     "name": "Ambito territoriale S10 – Consorzio Sociale Agorà",
     "province": "Salerno",
     "sector": "Enti pubblici",
-    "url": "https://www.agoras10.it/"
+    "url": "https://www.agoras10.it/",
+    "pilot": true
   },
   {
     "id": "ambito-s6",
     "name": "Ambito territoriale S6 – Consorzio Valle dell’Irno",
     "province": "Salerno",
     "sector": "Enti pubblici",
-    "url": "https://consorziovalleirnos6.it/"
+    "url": "https://consorziovalleirnos6.it/",
+    "pilot": true
   },
   {
     "id": "gazzetta",
@@ -209,14 +235,16 @@
     "url": "https://www.comune.frattamaggiore.na.it/albo-pretorio/",
     "alternate_start_urls": [
       "https://www.comune.frattamaggiore.na.it/novita/avvisi"
-    ]
+    ],
+    "pilot": true
   },
   {
     "id": "irccs-pascale",
     "name": "IRCCS Istituto Nazionale Tumori Fondazione Pascale",
     "province": "Napoli",
     "sector": "Sanità",
-    "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/pagina640_concorsi-attivi.html"
+    "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/pagina640_concorsi-attivi.html",
+    "pilot": true
   },
   {
     "id": "ao-ruggi",
@@ -224,7 +252,8 @@
     "province": "Salerno",
     "municipality": "Salerno",
     "sector": "Sanità",
-    "url": "https://sangiovannieruggi.patisweb.it/page/5/bandi-di-concorso"
+    "url": "https://sangiovannieruggi.patisweb.it/page/5/bandi-di-concorso",
+    "pilot": true
   },
   {
     "id": "uni-salerno-docenza",
@@ -232,6 +261,103 @@
     "name": "Università degli Studi di Salerno – Incarichi di insegnamento",
     "province": "Salerno",
     "sector": "Enti pubblici",
-    "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti"
+    "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti",
+    "pilot": true
+  },
+  {
+    "id": "asl-benevento",
+    "name": "ASL Benevento",
+    "province": "Benevento",
+    "sector": "Sanità",
+    "url": "https://www.enti33.it/ASLBENEVENTO/SchedeGeneriche/Lista/14/275",
+    "pilot": true
+  },
+  {
+    "id": "ao-san-pio",
+    "name": "Azienda Ospedaliera San Pio",
+    "province": "Benevento",
+    "sector": "Sanità",
+    "url": "https://www.aosanpio.it/amministrazione-trasparente/bandi-di-concorso/",
+    "pilot": true
+  },
+  {
+    "id": "aou-federico-ii",
+    "name": "Azienda Ospedaliera Universitaria Federico II",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://www.policlinico.unina.it/bandi-di-concorso-in-itinere",
+    "pilot": true
+  },
+  {
+    "id": "aou-vanvitelli",
+    "name": "Azienda Ospedaliera Universitaria Luigi Vanvitelli",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://policliniconapoli.isweb.it/page/75/concorsi-attivi.html",
+    "pilot": true
+  },
+  {
+    "id": "uni-federico-ii-studi-umanistici",
+    "name": "Università Federico II – Dipartimento di Studi Umanistici",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://www.studiumanistici.unina.it/category/amministrazione-trasparente/bandi-in-corso/",
+    "pilot": true
+  },
+  {
+    "id": "uni-parthenope",
+    "name": "Università degli Studi di Napoli Parthenope",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://amministrazionetrasparente.uniparthenope.it/page/75/concorsi-attivi.html",
+    "pilot": true
+  },
+  {
+    "id": "comune-benevento",
+    "name": "Comune di Benevento",
+    "province": "Benevento",
+    "sector": "Enti pubblici",
+    "url": "https://web.comune.benevento.it/c062008/zf/index.php/bandi-di-concorso",
+    "pilot": true
+  },
+  {
+    "id": "provincia-avellino",
+    "name": "Provincia di Avellino",
+    "province": "Avellino",
+    "sector": "Enti pubblici",
+    "url": "https://www.provincia.avellino.it/cprvnvll/zf/index.php/servizi-aggiuntivi/index/index/idtesto/28",
+    "pilot": true
+  },
+  {
+    "id": "ambito-a5",
+    "name": "Ambito territoriale A5 – Consorzio dei Servizi Sociali",
+    "province": "Avellino",
+    "sector": "Enti pubblici",
+    "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
+    "pilot": true
+  },
+  {
+    "id": "liceo-rummo-benevento",
+    "name": "Liceo Scientifico G. Rummo – Benevento",
+    "province": "Benevento",
+    "sector": "Scuole",
+    "url": "https://www.liceorummo.edu.it/tipologia-documento/albo-online/",
+    "pilot": true
+  },
+  {
+    "id": "colletta-avellino",
+    "name": "Istituto Superiore Pietro Colletta – Avellino",
+    "province": "Avellino",
+    "sector": "Scuole",
+    "url": "https://www.istitutosuperiorecolletta.edu.it/albo-pretorio-online/",
+    "pilot": true
+  },
+  {
+    "id": "tasso-salerno",
+    "name": "Istituto Comprensivo Torquato Tasso – Salerno",
+    "province": "Salerno",
+    "sector": "Scuole",
+    "url": "https://www.ictassosalerno.edu.it/tipologia-documento/albo-online/",
+    "pilot": true
   }
 ]

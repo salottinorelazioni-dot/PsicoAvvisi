@@ -46,7 +46,7 @@ def build_sources(manual, directory):
     return sources + [group for group in groups if group['id'] not in used]
 
 
-def run_group(sources,browser_budget=None,previous=None,semantic=None):
+def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None):
     rows = []
     diagnostics = []
     count = 0
@@ -54,18 +54,22 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None):
         if not src.get('url'):
             diag = {'id':src['id'],'name':src['name'],'url':'','status':'unavailable','pages':0,'details':0,
                     'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nelle anagrafi MIM e Indice PA'}]}
+            requests = 0
         else:
             crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic)
             try:
-                found, diag = crawler.scan(src,previous)
+                found, diag = crawler.scan(src,previous,(progress or {}).get(src['id']))
                 rows.extend(found)
             except Exception as exc:
                 diag = {'id':src['id'],'name':src['name'],'url':src['url'],'status':'error','pages':0,'details':0,
                         'documents':0,'matches':0,'errors':[{'url':src['url'],'error':str(exc)[:180]}]}
             finally:
-                count += crawler.count
+                requests = crawler.count
                 crawler.session.close()
-        diag.update(province=src['province'], sector=src['sector'])
+        count += requests
+        diag.update(province=src['province'], sector=src['sector'], requests=requests)
+        if src.get('pilot'):
+            diag['pilot'] = True
         if src.get('school_registry_id'):
             diag['school_registry_id'] = src['school_registry_id']
         diagnostics.append(diag)
@@ -77,7 +81,7 @@ def main():
     parser.add_argument('--workers', type=int, default=16)
     parser.add_argument('--previous-sources', type=Path, help='Limita il controllo alle fonti aggiunte o modificate.')
     parser.add_argument('--institutions-only', action='store_true',
-                        help='Aggiorna le fonti istituzionali selezionate e l’anagrafe, senza scansione delle scuole.')
+                        help='Aggiorna solo le fonti selezionate e l’anagrafe, senza scansione regionale.')
     parser.add_argument('--browser-pages', type=int, default=0, help='Numero massimo di albi JavaScript nel run.')
     parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
     parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
@@ -92,16 +96,21 @@ def main():
         return
 
     manual = json.loads((ROOT/'sources.json').read_text())
+    sources=build_sources(manual,directory)
     if args.previous_sources and args.institutions_only:
         previous_sources={source['id']:source for source in json.loads(args.previous_sources.read_text())}
-        sources=[source for source in manual if previous_sources.get(source['id'])!=source]
-    else:
-        sources=[src for src in manual if src['sector']!='Scuole'] if args.institutions_only else build_sources(manual,directory)
+        changed={source['id'] for source in manual if previous_sources.get(source['id'])!=source}
+        sources=[source for source in sources if source['id'] in changed]
+    elif args.institutions_only:
+        selected={source['id'] for source in manual}
+        sources=[source for source in sources if source['id'] in selected]
     groups = defaultdict(list)
     for source in sources:
         groups[host(source.get('url','')) or source['id']].append(source)
     path = ROOT/'site/data.json'
     previous = json.loads(path.read_text()) if path.exists() else {}
+    state_path = ROOT/'portal_state.json'
+    progress = json.loads(state_path.read_text()) if state_path.exists() else {}
     old = {row['id']:row for row in previous.get('notices',[]) if args.institutions_only or retain_notice(row)}
     now = datetime.now(timezone.utc).isoformat()
     today = datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
@@ -118,7 +127,7 @@ def main():
             semantic_error=str(exc)[:180]
             print('Modello semantico non disponibile:',semantic_error,flush=True)
     with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as executor:
-        futures = [executor.submit(run_group,batch,browser_budget,old,semantic) for batch in groups.values()]
+        futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress) for batch in groups.values()]
         for future in as_completed(futures):
             rows, diags, requests = future.result()
             count += requests
@@ -132,8 +141,13 @@ def main():
             if len(diagnostics)%50 < len(diags):
                 print('Fonti elaborate',len(diagnostics),'/',len(sources),'richieste',count,flush=True)
     completed = {diag['id'] for diag in diagnostics}
+    for diag in diagnostics:
+        checkpoint = diag.pop('portal_checkpoint',None)
+        if checkpoint is not None:
+            progress[diag['id']] = checkpoint
     if args.institutions_only:
-        diagnostics.extend(diag for diag in previous.get('sources',[]) if diag['id'] not in completed)
+        replaced_schools={diag['school_registry_id'] for diag in diagnostics if diag.get('school_registry_id')}
+        diagnostics.extend(diag for diag in previous.get('sources',[]) if diag['id'] not in completed|replaced_schools)
     for key, row in old.items():
         found.setdefault(key,row)
     apply_amendments(found.values(),diagnostics)
@@ -156,6 +170,7 @@ def main():
     if args.institutions_only:
         data['last_institutional_scan'] = now
         data['institutional_requests'] = count
+    state_path.write_text(json.dumps(progress,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Esito fonti:',dict(Counter(d['status'] for d in diagnostics if d['id'] in completed)),flush=True)
 

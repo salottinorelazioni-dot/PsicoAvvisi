@@ -8,9 +8,11 @@ from xml.etree import ElementTree
 
 GOV_HOST = 'www.gazzettaufficiale.it'
 BURC_HOST = 'burc.regione.campania.it'
+BURC_HOSTS = (BURC_HOST, 'www.'+BURC_HOST)
 INPA_HOSTS = ('inpa.gov.it', 'www.inpa.gov.it')
 INPA_SITEMAP = 'https://www.inpa.gov.it/sitemap-bandi.xml'
 INPA_DETAIL_LIMIT = 48
+BURC_ISSUE_LIMIT = 3
 UNISA_TEACHING = '/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti'
 ACADEMIC_TOPIC = re.compile(r'\b(?:psicolog\w*|psicometr\w*|psicoterap\w*|ergonomia cognitiva|neuropsicolog\w*|psic\s*-\s*0[1-4]/[a-z])\b',re.I)
 UNISA_CLOSING = re.compile(r'^\d{1,2}\s+[a-z]+\s+20\d{2}\s+alle ore [0-2]\d:[0-5]\d$',re.I)
@@ -122,7 +124,7 @@ def gazzetta_page(soup, url):
     return links, entries
 
 
-def inpa_sitemap_links(content):
+def inpa_sitemap_entries(content):
     """Use only the URLs explicitly advertised in inPA's public sitemap."""
     namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     root = ElementTree.fromstring(content)
@@ -138,12 +140,30 @@ def inpa_sitemap_links(content):
         identifiers = parse_qs(parsed.query).get('concorso_id', [])
         if len(identifiers) == 1 and re.fullmatch(r'[a-zA-Z0-9]{16,64}', identifiers[0]):
             target = f'https://www.inpa.gov.it{parsed.path}?concorso_id={identifiers[0]}'
-            # Last modification is useful for ordering only.
-            links[target] = entry.findtext(namespace+'lastmod') or ''
-    return sorted(links, key=links.get, reverse=True)
+            stamp = (entry.findtext(namespace+'lastmod') or '').strip()[:40]
+            links[target] = max(stamp, links.get(target, ''))
+    # This date is a crawl checkpoint and never a publication date.
+    return dict(sorted(links.items(), key=lambda item: item[1], reverse=True))
 
 
-def inpa_metadata(soup):
+def pending_entries(entries, saved, limit):
+    """Prioritize unseen or changed records and reserve a share for failed reads."""
+    checkpoint = {url: row for url, row in saved.items()
+                  if url in entries and row['revision'] == entries[url]}
+    fresh = [url for url in entries if url not in checkpoint]
+    retry = sorted((url for url, row in checkpoint.items() if row['failures']),
+                   key=lambda url: checkpoint[url]['failures'])
+    reserve = min(len(retry), max(1, limit//4))
+    batch = fresh[:limit-reserve] + retry[:max(reserve, limit-len(fresh))]
+    return batch, checkpoint, len(fresh)+len(retry)
+
+
+def record_read(checkpoint, url, revision, successful):
+    count = checkpoint.get(url, {}).get('failures', 0)
+    checkpoint[url] = {'revision': revision, 'failures': 0 if successful else count+1}
+
+
+def inpa_metadata(soup, *, include_other_regions=False):
     article = soup.select_one('article')
     heading = article.select_one('h1') if article else None
     if not heading:
@@ -155,12 +175,16 @@ def inpa_metadata(soup):
             labels[text(label).lower().rstrip(':')] = text(value)
     status = article.select_one('.concorso-status')
     area = labels.get('area geografica', '')
+    if not area:
+        return None
     provinces = {p.title() for p in PROVINCES.findall(area)}
-    if not provinces and not re.search(r'\bcampania\b', area, re.I):
+    campania = bool(provinces or re.search(r'\bcampania\b', area, re.I))
+    if not campania and not include_other_regions:
         return None
     province = next(iter(provinces)) if len(provinces) == 1 and ',' not in area else 'Campania'
     return {
         'title': text(heading), 'province': province, 'name': labels.get('ente di riferimento', '')[:300] or 'inPA',
+        'campania': campania,
         'closing': labels.get('data chiusura candidature', ''),
         'closed': bool(status and re.search(r'\b(?:chius[oa]|sospes[oa]|revocat[oa]|annullat[oa])\b',text(status),re.I)),
     }
@@ -168,14 +192,15 @@ def inpa_metadata(soup):
 
 def burc_pdf(url):
     parsed = urlsplit(url)
-    return parsed.hostname == BURC_HOST and bool(BURC_PDF_PATH.fullmatch(parsed.path))
+    return parsed.hostname in BURC_HOSTS and bool(BURC_PDF_PATH.fullmatch(parsed.path))
 
 
 def burc_links(soup, url):
     for anchor in soup.select('a[href]'):
-        target = official_url(url, anchor['href'].split(';jsessionid=', 1)[0], BURC_HOST)
-        if target and burc_pdf(target):
-            yield 'Fascicolo BURC', target
+        target = urljoin(url, anchor['href'].split(';jsessionid=', 1)[0])
+        parsed = urlsplit(target)
+        if parsed.scheme == 'https' and parsed.netloc in BURC_HOSTS and burc_pdf(target):
+            yield 'Fascicolo BURC', f'{parsed.scheme}://{parsed.netloc}{parsed.path}'
 
 
 def burc_pages(data):

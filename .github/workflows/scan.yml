@@ -174,7 +174,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json site/schools.json
+          git add site/data.json site/schools.json portal_state.json
           if ! git diff --cached --quiet; then
             git commit -m 'Aggiorna indice bandi'
             git push origin "HEAD:$GITHUB_REF"

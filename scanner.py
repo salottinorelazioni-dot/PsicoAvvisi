@@ -1,5 +1,6 @@
 """Bounded institutional crawler. No API keys, no paywall bypass."""
 import argparse, hashlib, ipaddress, json, re, time, unicodedata
+from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -15,8 +16,10 @@ from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_p
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from render_public import render_public
 from institutional_portals import (
-    GOV_HOST, BURC_HOST, MAX_BURC_BYTES, MAX_BURC_PAGES, INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT,
-    gazzetta_page, inpa_sitemap_links, inpa_metadata, burc_pdf, burc_links, burc_pages, burc_notices, PROVINCES,
+    GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
+    INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT, PROVINCES,
+    gazzetta_page, inpa_sitemap_entries, inpa_metadata, burc_pdf, burc_links, burc_pages, burc_notices,
+    pending_entries, record_read,
 )
 from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
@@ -186,7 +189,7 @@ class Crawler:
             if data[:5]==b'%PDF-' and burc_pdf(url):
                 obj=('gazette_pdf',burc_pages(data),[],url)
             elif urlsplit(url).hostname in INPA_HOSTS and urlsplit(url).path=='/sitemap-bandi.xml':
-                obj=('inpa_sitemap','',inpa_sitemap_links(data),url)
+                obj=('inpa_sitemap','',inpa_sitemap_entries(data),url)
             else:
                 content_type=r.headers.get('Content-Type','').lower()
                 fingerprint=hashlib.sha256(data).hexdigest()
@@ -239,10 +242,10 @@ class Crawler:
                     official_links, entries=gazzetta_page(soup,url)
                     links=official_links or links
                     self.listing_entries[url]=entries
-                elif hostname==BURC_HOST:
+                elif hostname in BURC_HOSTS:
                     links.extend(burc_links(soup,url))
                 elif hostname in INPA_HOSTS:
-                    self.inpa_metadata[url]=inpa_metadata(soup)
+                    self.inpa_metadata[url]=inpa_metadata(soup,include_other_regions=True)
                 elif hostname=='web.unisa.it' and urlsplit(url).path==UNISA_TEACHING:
                     self.unisa_entries[url]=unisa_teaching_page(soup,url)
                 content=soup.select_one('.dettaglio_atto_testo pre') if hostname==GOV_HOST else None
@@ -254,18 +257,30 @@ class Crawler:
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
             self.cache[url]=obj; return obj
-    def scan(self,src,previous=None):
+    def scan(self,src,previous=None,progress=None):
         previous=previous or {}
         errors=[]; notices=[]; amendments=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
-        failed=set()
-        def get(url,etag=None):
+        failed=set(); observed=set(); documents_read=set(); metrics=Counter()
+        checkpoint=None
+        def problem(stage,url,message):
+            metrics[f'{stage}_errors']+=1
+            errors.append({'stage':stage,'url':url,'error':message})
+        def get(url,etag=None,stage='listing'):
             if url in failed:
                 return None
-            try: return self.get(url,etag=etag) if etag else self.get(url)
+            try:
+                result=self.get(url,etag=etag) if etag else self.get(url)
             except Exception as e:
                 failed.add(url)
-                errors.append({'url':url,'error':str(e)[:180]})
+                problem(stage,url,str(e)[:180])
                 return None
+            if result[0] in ('pdf','docx','zip','gazette_pdf'):
+                documents_read.add(result[3])
+            if stage=='detail' and result[0]!='unchanged':
+                metrics['details_read']+=1
+            if result[0]=='unchanged':
+                metrics['reused']+=1
+            return result
         def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None,primary_url=None,amendment=None,academic=None):
             metadata=metadata or {}
             decision=classify_detail(title,body)
@@ -273,7 +288,9 @@ class Crawler:
                 decision=('da verificare','Insegnamento','Insegnamento affine alla psicologia indicato nel portale di ateneo')
             if self.semantic and body and hit(RECRUIT,title) and not rejected(title) and not hit(EXCLUSIVE_INTERNAL,body):
                 self.semantic.evaluate(title,body,bool(decision))
-            if not decision: return
+            if not decision:
+                metrics['discarded']+=1
+                return
             rating,category,evidence=decision
             d,e=deadline(body)
             ident=notice_id(src['id'],url)
@@ -296,6 +313,8 @@ class Crawler:
                 final=self.cache[primary][3]
                 parts.extend((primary,t) for u,t in pay_parts if u==final and u!=primary)
             verify(row,parts,official_article=official_article)
+            if not row.get('deadline_source'):
+                metrics['missing_deadline']+=1
             trusted={url,primary,official_article}
             evidence_parts=[(part_url,text) for part_url,text in parts if part_url in trusted]
             fields=extract_evidence(evidence_parts,src.get('municipality'))
@@ -306,8 +325,9 @@ class Crawler:
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
             notices.append(row)
         is_gazzetta=src['id']=='gazzetta'
-        is_burc=src['id']=='burc'
-        if src['id']=='inpa':
+        is_burc=src.get('source_type')=='burc_issues' or src['id']=='burc'
+        is_inpa=src.get('source_type')=='inpa_sitemap' or src['id']=='inpa'
+        if is_inpa:
             queue=[(INPA_SITEMAP,0)]
         page_limit=10 if is_gazzetta else 7
         detail_limit=24 if is_gazzetta else 18
@@ -315,9 +335,17 @@ class Crawler:
         while queue and pages<page_limit and self.count<self.max_requests:
             url,depth=queue.pop(0)
             if url in visited: continue
-            visited.add(url); obj=get(url)
+            visited.add(url)
+            issue=is_burc and checkpoint is not None and depth==1
+            obj=get(url,stage='document' if issue else 'listing')
+            if issue and (not obj or obj[0]!='gazette_pdf'):
+                record_read(checkpoint,url,'',False)
+                if obj:
+                    problem('document',url,'Fascicolo BURC senza PDF riconoscibile')
+                continue
             if not obj: continue
             pages+=1; kind,body,links,actual=obj
+            observed.update(links if kind=='inpa_sitemap' else (target for _,target in links))
             if src.get('source_type')=='unisa_teaching' and actual in self.unisa_entries:
                 reads_official_listing=True
                 today=datetime.now(ZoneInfo('Europe/Rome')).date()
@@ -336,10 +364,10 @@ class Crawler:
                     primary=None
                     for attachment in entry['documents']:
                         if not self.allowed(attachment):
-                            errors.append({'url':attachment,'error':'Allegato escluso da robots.txt'})
+                            problem('document',attachment,'Allegato escluso da robots.txt')
                             continue
                         docs.add(attachment)
-                        document=get(attachment)
+                        document=get(attachment,stage='document')
                         if document and document[0]=='pdf':
                             parts.append((attachment,document[1]))
                             primary=attachment
@@ -349,16 +377,23 @@ class Crawler:
                 continue
             if kind=='inpa_sitemap':
                 reads_official_listing=True
-                if len(links)>INPA_DETAIL_LIMIT:
-                    errors.append({'url':actual,'error':f'Sitemap nazionale: letti fino a {INPA_DETAIL_LIMIT} avvisi recenti'})
-                for link in links[:INPA_DETAIL_LIMIT]:
+                batch,checkpoint,pending=pending_entries(links,progress or {},INPA_DETAIL_LIMIT)
+                metrics['reused']+=len(links)-pending
+                for link in batch:
+                    if self.count>=self.max_requests:
+                        break
                     detail.add(link)
-                    item=get(link)
-                    if not item:
+                    item=get(link,stage='detail')
+                    metadata=self.inpa_metadata.get(item[3]) if item else None
+                    record_read(checkpoint,link,links[link],metadata is not None)
+                    if not metadata:
+                        if item:
+                            problem('detail',link,'Scheda inPA senza area geografica riconoscibile')
                         continue
+                    pending-=1
                     _, passage, _, final=item
-                    metadata=self.inpa_metadata.get(final)
-                    if not metadata or metadata['closed']:
+                    if not metadata['campania'] or metadata['closed']:
+                        metrics['discarded']+=1
                         continue
                     # Cite the labelled official field, never the sitemap timestamp.
                     closing=metadata['closing']
@@ -367,19 +402,21 @@ class Crawler:
                     if evidence:
                         pay_parts.append((final,evidence))
                     add(metadata['title'],link,passage,[],pay_parts,metadata)
+                metrics['pending']=pending
                 continue
             if kind=='gazette_pdf':
-                reads_official_listing=True
                 if len(body)>MAX_BURC_PAGES+1:
-                    errors.append({'url':actual,'error':'Fascicolo BURC letto fino a pagina 1000'})
+                    problem('document',actual,'Fascicolo BURC letto fino a pagina 1000')
+                if issue:
+                    record_read(checkpoint,url,'',True)
+                    metrics['pending']-=1
                 docs.add(actual)
                 for number,title,passage,context in burc_notices(body):
-                    if rejected(title) or not classify_detail(title,passage):
-                        continue
                     permalink=f'{actual}#page={number}'
                     province=PROVINCES.search(context)
                     metadata={'province':province[1].title()} if province else {}
                     detail.add(permalink)
+                    metrics['details_read']+=1
                     add(title,permalink,passage,[],[(permalink,passage)],metadata)
                 continue
             if kind in ('pdf','docx','zip'): continue
@@ -395,8 +432,15 @@ class Crawler:
             if is_gazzetta and urlsplit(actual).path=='/gazzetta/concorsi/caricaDettaglio':
                 reads_official_listing=True
             if is_burc:
-                latest=next((link for title,link in links if title=='Fascicolo BURC'),None)
-                if latest: queue.append((latest,depth+1))
+                issues=dict.fromkeys((link for title,link in links if title=='Fascicolo BURC'),'')
+                if depth==0 and issues:
+                    reads_official_listing=True
+                    batch,checkpoint,pending=pending_entries(issues,progress or {},BURC_ISSUE_LIMIT)
+                    metrics['reused']+=len(issues)-pending
+                    metrics['pending']=pending
+                    for issue in batch:
+                        queue.append((issue,depth+1))
+                    continue
             for title,link in sorted(links,key=lambda pair: (not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
                 if is_gazzetta and title=='Sommario Gazzetta':
                     queue.append((link,depth+1))
@@ -421,7 +465,7 @@ class Crawler:
                         or set(prior.get('documents',[]))!={link}
                         or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION):
                     validator=None
-                detail.add(link); o=get(link,validator); text=''; attachments=[]; pay_parts=[]; official_article=None
+                detail.add(link); o=get(link,validator,stage='detail'); text=''; attachments=[]; pay_parts=[]; official_article=None
                 if o and o[0]=='unchanged':
                     notices.append(dict(prior))
                     continue
@@ -439,7 +483,7 @@ class Crawler:
                             pay_parts.append((final,text))
                         for at,al in sub:
                             if is_gazzetta and at=='Testo ufficiale Gazzetta':
-                                official=get(al)
+                                official=get(al,stage='document')
                                 if official and official[1]:
                                     text+=' '+official[1]
                                     official_article=official[3]
@@ -451,7 +495,7 @@ class Crawler:
                     if al==link or (al not in docs and len(docs)>=16):
                         continue
                     docs.add(al)
-                    doc=get(al)
+                    doc=get(al,stage='document')
                     if doc and doc[0] in ('pdf','docx','zip'):
                         attachments.append(al)
                         text+=' '+doc[1]
@@ -467,9 +511,14 @@ class Crawler:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
         if pages and not detail and not reads_official_listing and not errors:
             errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
-        if queue or (src['id'] not in ('inpa','burc') and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
-        status='error' if pages==0 else 'partial' if errors else 'ok'
-        return notices,{'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20],'amendments':amendments}
+        if queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        status='error' if pages==0 else 'partial' if errors or metrics['pending'] else 'ok'
+        diagnostic={'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,
+                    'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20],
+                    'amendments':amendments,'acquisition':{'links':len(observed),'documents_read':len(documents_read),**metrics}}
+        if checkpoint is not None:
+            diagnostic['portal_checkpoint']=checkpoint
+        return notices,diagnostic
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--max-requests',type=int,default=180); p.add_argument('--sources',type=Path,default=ROOT/'sources.json'); p.add_argument('--out',type=Path,default=ROOT/'site/data.json'); a=p.parse_args()

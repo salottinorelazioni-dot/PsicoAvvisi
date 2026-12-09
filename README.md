@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.4.1 — beta indipendente
+# PsicoAvvisi 0.4.2 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -63,7 +63,7 @@ degli enti campani riconosciuti. Il BURC legge la prima pagina di ciascun avviso
 riconoscibile nel fascicolo pubblico più recente, fino a 56 MB e 1.000 pagine,
 con Poppler. Le edizioni prive di testo e le scadenze riportate solo nelle pagine
 successive possono sfuggire. Una fonte consultabile può restituire zero avvisi pertinenti.
-inPA usa la sitemap pubblica e le schede HTML, con un limite di 48 avvisi nazionali recenti per scansione. La campionatura non copre tutti i bandi del portale. ANAC resta in diagnostica quando l’accesso automatizzato è limitato.
+inPA usa la sitemap pubblica e le schede HTML. Elabora fino a 48 schede nazionali per scansione e riprende le voci non lette o aggiornate. Le date della sitemap servono esclusivamente per la rilettura. ANAC resta in diagnostica quando l’accesso automatizzato è limitato.
 Il catalogo ANAC riguarda appalti e non è una fonte di assunzioni.
 
 `python regional.py --institutions-only` aggiorna le fonti selezionate e l’anagrafe,
@@ -176,3 +176,18 @@ compenso distingue tariffe orarie, importi per incarico e importi annui. Il
 filtro per esterni si basa su clausole esplicite e mostra separatamente accesso
 condizionato, riserva interna e casi da verificare. I bandi precedenti senza
 una clausola registrata rientrano nei casi da verificare.
+
+## Copertura istituzionale 0.4.2
+
+Il catalogo comprende 40 fonti pilota regionali, oltre ai quattro portali di
+ricerca trasversale. Il rilascio verifica le fonti configurate su un runner
+standard. La diagnostica distingue pagine, schede, documenti, errori e avvisi
+accettati. Raggiungere la pagina di una fonte indica che il sito risponde,
+mentre leggere schede e documenti misura la copertura effettiva.
+
+inPA e BURC salvano in `portal_state.json` quali voci sono state lette con
+successo e quali restano da riprovare. Il BURC elabora fino a tre fascicoli
+per scansione, a partire dai PDF pubblicati nella pagina ufficiale.
+Lo stato di rilettura viene salvato con l’archivio nello stesso commit e
+resta fuori dai file distribuiti su Pages. Le riletture istituzionali non
+riavviano il controllo regionale.

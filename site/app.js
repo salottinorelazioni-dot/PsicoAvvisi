@@ -15,7 +15,26 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
  if(data.semantic?.documents>0)monitor.append(el('p','Analisi semantica sperimentale · '+data.semantic.documents+' documenti esaminati · '+data.semantic.to_review+' segnali da valutare.','meta'));
  if(data.semantic?.error)monitor.append(el('p','Analisi semantica: '+data.semantic.error,'meta'));
  if(!data.sources.length)monitor.append(el('div','Nessuna scansione ancora eseguita. Il monitoraggio inizierà dopo l’attivazione del workflow.','empty'));
- for(const s of data.sources){let c=el('article',null,'source');c.append(el('h3',s.name),el('div',s.province||'','meta'),el('span',s.status==='ok'?'Senza errori rilevati':s.status==='partial'?'Parziale':s.status==='unavailable'?'Sito mancante':'Non consultata','chip'),el('p',s.pages+' pagine · '+s.details+' avvisi analizzati · '+s.matches+' corrispondenze','meta'),link('Fonte originale',s.url));for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));monitor.append(c)}return}
+ const pilots=data.sources.filter(s=>s.pilot);
+ if(pilots.length){
+  const reached=pilots.filter(s=>s.pages>0).length;
+  const complete=pilots.filter(s=>s.status==='ok').length;
+  monitor.append(el('p',`Fonti pilota: ${reached} su ${pilots.length} raggiunte, ${complete} senza errori rilevati.`,'meta'));
+ }
+ for(const s of data.sources){
+  const c=el('article',null,'source');
+  c.append(el('h3',s.name),el('div',s.province||'','meta'),el('span',s.status==='ok'?'Senza errori rilevati':s.status==='partial'?'Parziale':s.status==='unavailable'?'Sito mancante':'Non consultata','chip'));
+  const a=s.acquisition;
+  c.append(el('p',a?`${s.pages} pagine · ${a.links} link rilevati · ${a.details_read||0} schede lette · ${a.documents_read} documenti letti · ${s.matches} corrispondenze`:`${s.pages} pagine · ${s.details} avvisi analizzati · ${s.matches} corrispondenze`,'meta'));
+  if(a){
+   const steps=[['listing_errors','errori nelle pagine'],['detail_errors','errori nelle schede'],['document_errors','errori nei documenti'],['discarded','avvisi esclusi'],['missing_deadline','senza scadenza verificata'],['reused','letture riutilizzate'],['pending','letture da recuperare']];
+   const details=steps.filter(([key])=>a[key]).map(([key,label])=>`${a[key]} ${label}`);
+   if(details.length)c.append(el('p',details.join(' · '),'meta'));
+  }
+  if(s.url)c.append(link('Fonte originale',s.url));
+  for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));
+  monitor.append(c);
+ }return}
  const q=$('q').value,province=$('province').value,sector=$('sector').value,status=$('status').value,pay=$('pay').value,access=$('access').value;
  let rows=data.notices.filter(r=>noticeFilters.matches(r,q,pay,access)&&(tab!=='saved'||isSaved(r))&&(!province||r.province===province)&&(!sector||r.sector===sector)&&(status==='all'||(status==='unknown'?!expired(r)&&!verified(r):verified(r))));
  const learned=noticeFeedback.profiles(feedback);

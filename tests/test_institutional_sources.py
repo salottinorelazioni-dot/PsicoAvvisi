@@ -6,7 +6,10 @@ from bs4 import BeautifulSoup
 from openpyxl import Workbook
 
 from dedup import notice_id
-from institutional_portals import GOV_HOST, INPA_SITEMAP, burc_links, burc_notices, gazzetta_page, inpa_metadata, inpa_sitemap_links
+from institutional_portals import (
+    GOV_HOST, INPA_SITEMAP, burc_links, burc_notices, gazzetta_page, inpa_metadata,
+    inpa_sitemap_entries, pending_entries, record_read,
+)
 from institutional_registry import ipa_school_sites
 from regional import build_sources
 from scanner import Crawler
@@ -124,7 +127,9 @@ class InstitutionalPortalTests(TestCase):
           <url><loc>https://unrelated.it/?concorso_id={newer}</loc></url>
           <url><loc>{url}?concorso_id={newer}</loc><lastmod>2026-12-02T10:00:00Z</lastmod></url>
         </urlset>'''.encode()
-        self.assertEqual([link.split('=')[-1] for link in inpa_sitemap_links(raw)],[newer,older])
+        entries=inpa_sitemap_entries(raw)
+        self.assertEqual([link.split('=')[-1] for link in entries],[newer,older])
+        self.assertEqual(next(iter(entries.values())),'2026-12-02T10:00:00Z')
 
     def test_inpa_uses_public_html_geography_and_official_closing_field(self):
         url='https://www.inpa.gov.it/bandi-e-avvisi/'
@@ -142,7 +147,7 @@ class InstitutionalPortalTests(TestCase):
         self.addCleanup(crawler.session.close)
         crawler.inpa_metadata[item]=inpa_metadata(html(markup))
         pages={
-            INPA_SITEMAP:('inpa_sitemap','',[item],INPA_SITEMAP),
+            INPA_SITEMAP:('inpa_sitemap','',{item:'2026-12-09'},INPA_SITEMAP),
             item:('html','Selezione pubblica per dirigente psicologo.',[],item),
         }
         source=dict(id='inpa',name='inPA',province='Campania',sector='Enti pubblici',url=url)
@@ -152,3 +157,42 @@ class InstitutionalPortalTests(TestCase):
         self.assertEqual((rows[0]['entity'],rows[0]['deadline'],rows[0]['deadline_source']),
                          ('ASL Salerno','2027-01-09',item))
         self.assertEqual(rows[0]['notice_details']['deadline_time'],'18:00')
+        self.assertEqual(diagnostic['portal_checkpoint'][item]['failures'],0)
+        with patch.object(crawler,'get',side_effect=pages.__getitem__) as read:
+            rows, next_diagnostic=crawler.scan(source,progress=diagnostic['portal_checkpoint'])
+        self.assertFalse(rows)
+        read.assert_called_once_with(INPA_SITEMAP)
+        self.assertEqual(next_diagnostic['acquisition']['reused'],1)
+
+    def test_change_retries_and_obsolete_entries(self):
+        saved={}
+        record_read(saved,'same','1',True)
+        record_read(saved,'changed','1',True)
+        record_read(saved,'failed','1',False)
+        record_read(saved,'removed','1',True)
+        batch,checkpoint,pending=pending_entries({'new':'1','changed':'2','same':'1','failed':'1'},saved,2)
+        self.assertEqual(batch,['new','failed'])
+        self.assertEqual(pending,3)
+        self.assertEqual(set(checkpoint),{'same','failed'})
+
+    def test_burc_reads_distinct_issues_and_keeps_failures_pending(self):
+        start='https://burc.regione.campania.it/eBurcWeb/publicContent/home/index.iface'
+        root='https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/'
+        first=root+'Burc_2026_12_7_16_19.pdf'
+        second=root+'Burc_2026_11_30_17_7.pdf'
+        listing=[('Fascicolo BURC',url) for url in (first,first,second)]
+        results={start:('html','',listing,start),first:('gazette_pdf',[],[],first)}
+        crawler=Crawler()
+        self.addCleanup(crawler.session.close)
+        source=dict(id='burc',name='BURC',province='Campania',sector='Enti pubblici',url=start)
+        with patch.object(crawler,'get',side_effect=results.__getitem__):
+            _, diagnostic=crawler.scan(source)
+        self.assertEqual(diagnostic['acquisition']['documents_read'],1)
+        self.assertEqual(diagnostic['acquisition']['document_errors'],1)
+        self.assertEqual(diagnostic['acquisition']['pending'],1)
+        self.assertEqual(diagnostic['portal_checkpoint'][second]['failures'],1)
+        results[second]=('gazette_pdf',[],[],second)
+        with patch.object(crawler,'get',side_effect=results.__getitem__) as read:
+            _, retried=crawler.scan(source,progress=diagnostic['portal_checkpoint'])
+        self.assertEqual([call.args[0] for call in read.call_args_list],[start,second])
+        self.assertEqual(retried['acquisition']['pending'],0)
