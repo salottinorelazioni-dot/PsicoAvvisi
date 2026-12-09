@@ -807,6 +807,108 @@
       ],
       "reason": "Bando pertinente, scaduto, esterni subordinati a collaborazione plurima. I 10 percorsi non provano 10 persone distinte. Tabella e art.8 indicano tariffa 42 euro, mentre totale dichiarato 420 è incompatibile con 20 ore: 840 calcolato, conflitto da segnalare. Titolo prioritario diverso da obbligatorio esclusivo. Avviso interno precedente non è il protocollo corrente.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-034",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-51d69d67d8cc2fd0",
+      "url": "https://www.scuoladantecaserta.edu.it/avviso-pubblico-per-lindividuazione-di-un-professionista-psicologo-per-il-servizio-di-psicologia-scolastica-per-lanno-scolastico-2024-2025/",
+      "document_url": "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf",
+      "entity": "I.C. Dante Alighieri – Caserta",
+      "title": "Avviso pubblico per l'individuazione di un professionista psicologo per il servizio di psicologia scolastica 2024-25",
+      "provenance": "PDF ufficiale fornito dall'utente, 5 pagine",
+      "professional_relevance": "explicit",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "incarico libero-professionale di psicologia scolastica, sportello di ascolto",
+      "protocol_date": "2025-01-16",
+      "protocol_number": "0000593/U",
+      "publication_date": null,
+      "deadline": "2025-01-31",
+      "deadline_time": "14:00",
+      "deadline_evidence": "a pena di esclusione, entro le ore 14.00 del giorno 31 gennaio 2025",
+      "positions": 1,
+      "project_end": "2025-12-31",
+      "project_end_qualification": "attività eventualmente protratte all'anno scolastico successivo, non oltre l'anno solare 2025",
+      "duration_min_months": 6,
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "omnicomprensivo di tutti gli oneri accessori (cassa professionale ed imposta di bollo se dovuta)",
+        "hours_max": 100,
+        "calculated_max_eur": 5000,
+        "payer": "Ordine degli Psicologi",
+        "payment": "al termine dell'incarico dopo registro, relazione finale, timesheet e fattura elettronica intestata all'Ordine",
+        "additional_tasks_without_additional_hours": true
+      },
+      "mandatory_requirements": [
+        "Laurea in psicologia",
+        "Iscrizione all'Albo professionale degli Psicologi da almeno due anni",
+        "Regolarità quote annuali e assenza di sospensione deontologica/amministrativa",
+        "Titolarità di Partita IVA",
+        "Cittadinanza italiana o UE, diritti civili e politici, requisiti penali e idoneità fisica come da art.4"
+      ],
+      "minimum_experience_years": null,
+      "minimum_registration_years": 2,
+      "vat_required": true,
+      "preferred_requirements": [
+        "Esperienza professionale di almeno 2 anni anche non continuativi con famiglie e minori, incluse eventuali esperienze scolastiche"
+      ],
+      "scored_requirements": [
+        "Voto laurea magistrale LM-51, specialistica LS-58 o vecchio ordinamento: max 10 punti",
+        "Alta formazione: max 10 punti; dottorato in psicologia 3, master annuale pertinente 1, perfezionamento universitario pertinente con esame finale 0.5, specializzazione conclusa in psicologia o psicoterapia 2, corsi non universitari pertinenti con diploma dopo esame finale e durata almeno 1 mese 0.1",
+        "Esperienze pregresse documentate in istituti scolastici per psicologia scolastica: max 5 punti"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "priority": null,
+        "general_incompatibility_with_private_practice": "not_stated",
+        "employment_type": "non subordinato",
+        "vat_required": true
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Segnatura",
+          "text": "Prot. 0000593/U del 16/01/2025"
+        },
+        {
+          "page": 1,
+          "section": "Art.1",
+          "text": "Le attività del Servizio dovranno avere carattere di continuità per una durata minima di almeno 6 mesi. Pertanto, le attività del Servizio di Psicologia Scolastica potranno eventualmente protrarsi anche nel successivo anno scolastico e non oltre l’anno solare 2025."
+        },
+        {
+          "page": 2,
+          "section": "Art.3",
+          "text": "L’incarico non costituisce rapporto di impiego subordinato. Per l’attività professionale oggetto dell’incarico sarà corrisposto un compenso orario € 50,00 (cinquanta) omnicomprensivo di tutti gli oneri accessori (cassa professionale ed imposta di bollo se dovuta), per un totale massimo di 100 ore."
+        },
+        {
+          "page": 2,
+          "section": "Art.3",
+          "text": "sarà erogato solo a seguito di presentazione di fattura elettronica intestata all’Ordine degli Psicologi, il quale Ordine provvederà alla liquidazione degli importi in fattura."
+        },
+        {
+          "page": 2,
+          "section": "Art.4",
+          "text": "Diploma di laurea in psicologia; Essere iscritti da almeno due anni all’albo professionale degli Psicologi; Essere in regola con il versamento delle quote annuali di iscrizione all’Ordine degli Psicologi e non risultare sospesi a seguito di provvedimenti deontologici e/o amministrativi; Essere titolari di Partita IVA."
+        },
+        {
+          "page": 3,
+          "section": "Art.5",
+          "text": "a pena di esclusione, entro le ore 14.00 del giorno 31 gennaio 2025"
+        },
+        {
+          "page": 3,
+          "section": "Art.7",
+          "text": "Specializzazione post-laurea specifica in psicologia o psicoterapia (incluse scuole di formazione riconosciute dal MIUR, percorso concluso): punti 2"
+        },
+        {
+          "page": 5,
+          "section": "Art.7",
+          "text": "costituisce titolo preferenziale l’esperienza professionale di almeno 2 anni, anche non continuativi, con famiglie e minori ivi incluse quelle eventualmente assolte all’interno delle istituzioni scolastiche."
+        }
+      ],
+      "reason": "Bando pertinente e scaduto; accessibile ai liberi professionisti con Partita IVA. Due anni di iscrizione all'Albo obbligatori non equivalgono a due anni di esperienza professionale, che sono preferenziali. Il massimo economico è derivato da 50 x 100, non dichiarato come totale garantito. Il pagatore è l'Ordine.",
+      "split": "training_candidate"
     }
   ]
 }
