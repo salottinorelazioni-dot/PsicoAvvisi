@@ -23,6 +23,7 @@ on:
       - 'version.py'
       - 'tests/**'
       - 'validity.py'
+      - 'deadline_reviews.json'
       - 'dedup.py'
       - 'notice_details.py'
       - 'compensation.py'
@@ -83,6 +84,7 @@ jobs:
         run: |
           mode=publish_only
           reverify=false
+          reverify_schools=false
           if [[ "$EVENT" == schedule ]]; then
             mode=scan
             if python3 schedule_guard.py site/data.json; then
@@ -107,6 +109,9 @@ jobs:
             if ! git diff --quiet "$BEFORE" HEAD -- documents.py; then
               reverify=true
             fi
+            if ! git diff --quiet "$BEFORE" HEAD -- validity.py; then
+              reverify_schools=true
+            fi
             if ! git diff --quiet "$BEFORE" HEAD -- sources.json; then
               mode=institutions
               git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
@@ -114,6 +119,7 @@ jobs:
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "reverify=$reverify" >> "$GITHUB_OUTPUT"
+          echo "reverify_schools=$reverify_schools" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.scan-mode.outputs.mode != 'skip'
         with:
@@ -196,10 +202,14 @@ jobs:
         timeout-minutes: 18
         env:
           REVERIFY: ${{ steps.scan-mode.outputs.reverify }}
+          REVERIFY_SCHOOLS: ${{ steps.scan-mode.outputs.reverify_schools }}
         run: |
           arguments=()
           if [[ "$REVERIFY" == true ]]; then
             arguments+=(--reverify-documents)
+          fi
+          if [[ "$REVERIFY_SCHOOLS" == true ]]; then
+            arguments+=(--reverify-school-deadlines)
           fi
           python enrich_compensation.py "${arguments[@]}"
           git config user.name 'github-actions[bot]'

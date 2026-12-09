@@ -54,3 +54,14 @@ test('profile alerts respect the same position, confirmed eligibility and recenc
  assert.equal(unread([row],events[0].keys,criteria).length,0);
  assert.equal(unread([row],[],{...criteria,matched:(_,position)=>position===internal}).length,0);
 });
+
+test('archives only fully expired notices and preserves reopened or disputed deadlines',()=>{
+ const {isExpiredNotice}=require('../site/opportunities.js');
+ const late={...base,deadline:today,notice_details:{deadline_time:'12:00'}};
+ assert.equal(isExpiredNotice(late,today,clock),true);
+ assert.equal(isExpiredNotice({...late,notice_details:{}},today,clock),false);
+ assert.equal(isExpiredNotice({...late,positions:[late,base]},today,clock),false);
+ assert.equal(isExpiredNotice({...late,positions:[late,{...late,deadline:null}]},today,clock),false);
+ assert.equal(isExpiredNotice({...late,replaced_by:{type:'riapertura'}},today,clock),false);
+ assert.equal(isExpiredNotice({...late,deadline_conflicts:[{date:'2026-12-15'}]},today,clock),false);
+});

@@ -9,7 +9,7 @@ function link(text,url){try{let u=new URL(url);if(!['http:','https:'].includes(u
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const italyTime=()=>new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
 const closedStatuses={scaduto:'Scaduto',revocato:'Revocato',chiuso:'Chiuso',sospeso:'Sospeso',annullato:'Annullato'};
-const expired=r=>Object.hasOwn(closedStatuses,r.status)||r.deadline&&(r.deadline<today()||(r.deadline===today()&&r.notice_details?.deadline_time&&r.notice_details.deadline_time<italyTime()));
+const expired=r=>Object.hasOwn(closedStatuses,r.status)||noticeOpportunities.isExpiredNotice(r,today(),italyTime());
 const verified=r=>r.validity_version===2&&r.status==='scadenza rilevata'&&(r.positions?.length?r.positions.some(p=>p.deadline&&p.source&&p.deadline_evidence&&!expired(p)):!!r.deadline&&!!r.deadline_source&&!!r.deadline_evidence&&!expired(r));
 const fmt=v=>v?new Date(v.length===10?v+'T12:00:00':v).toLocaleDateString('it-IT'):'—';
 function render(){const root=$('results'), monitor=$('monitor-content');root.replaceChildren();monitor.replaceChildren();const schoolRoot=$('schools');schoolRoot.replaceChildren();$('filters').hidden=tab!=='list';root.hidden=tab!=='list'&&tab!=='saved';$('saved-updates').hidden=tab!=='saved';$('monitor').hidden=tab!=='monitor';$('profile').hidden=tab!=='profile';schoolRoot.hidden=tab!=='schools';if(tab==='profile'){renderUpdates($('profile-updates'));return;}if(tab==='saved')renderUpdates($('saved-updates'),true);if(tab==='schools'){renderSchools(schoolRoot);return}if(tab==='monitor'){
@@ -46,8 +46,12 @@ function render(){const root=$('results'), monitor=$('monitor-content');root.rep
  const {province,sector,status,pay,access}=current;
  const query=noticeFilters.words(current.q);
  const criteria={...professionalCriteria(current),
-  acceptPosition:(p,r)=>status==='all'||(status==='open'?(verified(r)&&!!p.deadline&&!expired(p)):
-    !expired(p)&&!(verified(r)&&p.deadline&&p.deadline_evidence))};
+  acceptPosition:(p,r)=>{
+   if(status==='all')return true;
+   if(status==='expired')return noticeOpportunities.isExpiredNotice(r,today(),italyTime());
+   if(status==='open')return verified(r)&&!!p.deadline&&!expired(p);
+   return !expired(r)&&(r.replaced_by||!expired(p))&&!(verified(r)&&p.deadline&&p.deadline_evidence);
+  }};
  const scores=new Map();
  const rows=data.notices.filter(r=>{
   if((tab==='saved'&&!isSaved(r))||(province&&r.province!==province)||(sector&&r.sector!==sector))return false;
@@ -312,6 +316,11 @@ function renderNotice(r,matches=[]){
  if(matches.length)c.append(renderMatches(r,matches));
  const more=el('details',null,'notice-details'),sum=el('summary','Dettagli e documenti');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
  if(r.deadline_source&&r.deadline_evidence)more.append(el('p',r.deadline_evidence,'meta'),link('Fonte scadenza',r.deadline_source));
+ if(r.deadline_review){
+  const review=r.deadline_review;
+  more.append(el('p',`Scadenza verificata sul documento · ${review.section}, pagina ${review.page}`,'meta'),
+   link('Pubblicazione ufficiale',review.publication_url));
+ }
  for(const item of r.deadline_conflicts||[])more.append(el('p',fmt(item.date)+' · '+item.evidence,'meta'),link('Fonte della data',item.source));
  const evidenceLabels={profession:'Profilo riportato',degree:'Titolo di studio',register:'Iscrizione all’albo',specialization:'Specializzazione',eligibility:'Ammissibilità indicativa',external_access:'Accesso per esterni',academic_subject:'Insegnamento',activity:'Attività',positions:'Posti o incarichi',publication:'Data di pubblicazione',portal_publication:'Pubblicazione sul portale',municipality:'Comune'};
  for(const [key,item] of Object.entries(r.document_evidence||{})){

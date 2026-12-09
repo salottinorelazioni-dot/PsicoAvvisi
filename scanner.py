@@ -13,7 +13,7 @@ from positions import apply_position_scope, position_scope
 from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment
-from validity import deadline, verify, set_status
+from validity import apply_reviewed_deadlines, deadline, verify, set_status
 from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing, institutional_listing
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from render_public import render_public
@@ -702,6 +702,7 @@ def main():
         if k not in found: found[k]=r
     apply_amendments(found.values(),diagnostics)
     merged=deduplicate(found.values())
+    apply_reviewed_deadlines(merged,today,ROOT/'deadline_reviews.json')
     for r in merged:
         set_status(r,today,now)
     data={'version':VERSION,'last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}

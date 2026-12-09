@@ -1,4 +1,5 @@
 """Application deadline verification; discovery date is never publication date."""
+import json
 import re
 from datetime import date,timedelta
 from urllib.parse import urlsplit,unquote
@@ -8,10 +9,14 @@ DATE=r'(?P<day>\d{1,2})(?:\s*[./-]\s*(?P<month>\d{1,2})\s*[./-]\s*|\s+(?P<word>'
 APPLICATION=r'(?:domand[ae](?:\s+di\s+(?:partecipazione|ammissione))?|candidatur[ae]|istanz[ae](?:\s+di\s+partecipazione)?|richiest[ae]\s+di\s+partecipazione)'
 # No generic "scadenza" or "termine" labels: publication end dates and contract durations are not application deadlines.
 ANCHOR=r'(?:'+APPLICATION+r'[^;]{0,240}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre)|(?:termine(?:\s+ultimo|\s+perentorio)?|scadenza)\s+(?:per\s+la\s+presentazione\s+(?:delle|della)\s+'+APPLICATION+r'|(?:del|della|delle)\s+(?:bando|'+APPLICATION+r')))'
-QUAL=r'\s*[:\-]?\s*(?:(?:il|giorno|del|le|alle|entro)\s+)*(?:(?:le\s+)?ore\s+\d{1,2}[:.]\d{2}\s*(?:del|di|il|giorno)?\s*)?'
+CLOCK_HOUR=r'[01]?\d|2[0-3]'
+CLOCK_MINUTE=r'[0-5]\d'
+CLOCK=rf'(?:{CLOCK_HOUR})\s*[:.,]\s*(?:{CLOCK_MINUTE})'
+TIME_MENTION=rf'\b(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+)({CLOCK_HOUR})\s*[:.,]\s*({CLOCK_MINUTE})\b'
+QUAL=rf'\s*[:\-]?\s*(?:(?:il|giorno|del|le|alle|entro)\s+)*(?:(?:ore|h)\s+{CLOCK}\s*(?:del|di|il|giorno)?\s*)?'
 PAT=re.compile(ANCHOR+QUAL+DATE,re.I)
 APPLICATION_CLOSE=re.compile(
-    r'\bscadenza\s+(?:per\s+)?(?:invio|presentazione)\s+(?:dell[ae]\s+)?'+APPLICATION
+    r'\b(?:scadenza\s+(?:per\s+)?(?:invio|presentazione)|termin[ei]\s+(?:di|per\s+la)\s+presentazione)\s+(?:dell[ae]\s+)?'+APPLICATION
     +QUAL+r'(?:(?:il\s+)?termine\s+perentorio\s+(?:del\s+giorno\s+)?)?'+DATE,re.I,
 )
 AVAILABILITY_CLOSE=re.compile(r'\bdevono presentare,?\s+perentoriamente,?\s+dal\s+\d{1,2}(?:\s+[a-zà]+(?:\s+20\d{2})?)?\s+al\s+'+DATE+r'\s+inclus[oi]\s+comunicazione di disponibilit[àa]',re.I)
@@ -36,7 +41,7 @@ def deadline_candidates(body,official_burc=False):
         try:
             d=parsed_date(m)
             tail=text[m.end():]
-            hour=re.match(r'(?:\s*,)?\s+(?:alle\s+)?(?:ore\s+)?(?:[01]?\d|2[0-3])[:.][0-5]\d\b',tail)
+            hour=re.match(rf'(?:\s*,)?\s+(?:(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK}|(?:{CLOCK_HOUR}):{CLOCK_MINUTE})\b',tail,re.I)
             dates[d.isoformat()]=(m[0]+(hour[0] if hour else ''))[:280]
         except ValueError: pass
     # Relative deadlines only when an explicit publication date occurs in the same notice.
@@ -74,6 +79,41 @@ def deadline_candidates(body,official_burc=False):
 def deadline(body):
     dates=deadline_candidates(body)
     return next(iter(dates.items())) if len(dates)==1 else (None,None)
+
+def application_time(evidence):
+    if not evidence:
+        return None
+    times = {f'{int(match[1]):02d}:{match[2]}' for match in re.finditer(TIME_MENTION,evidence,re.I)}
+    inpa_time = re.fullmatch(rf'data chiusura candidature: .+ ({CLOCK_HOUR}):({CLOCK_MINUTE})',evidence,re.I)
+    if inpa_time:
+        times.add(f'{int(inpa_time[1]):02d}:{inpa_time[2]}')
+    elif not times:
+        after_date = re.search(rf'20\d{{2}}(?:\s*,)?\s+({CLOCK_HOUR}):({CLOCK_MINUTE})$',evidence)
+        if after_date:
+            times.add(f'{int(after_date[1]):02d}:{after_date[2]}')
+    return next(iter(times)) if len(times)==1 else None
+
+
+def apply_reviewed_deadlines(rows, today, path):
+    """Reuse documented historical dates where a crawler cannot read the original."""
+    reviews = json.loads(path.read_text(encoding='utf-8'))
+    reviewed = {(item['source_id'],url_key(item['url'])):item for item in reviews}
+    applied = 0
+    for row in rows:
+        item = reviewed.get((row.get('source_id'),url_key(row.get('url'))))
+        if (not item or row.get('deadline') or row.get('deadline_conflicts') or row.get('positions')
+                or row.get('replaced_by') or row.get('portal_status')):
+            continue
+        closing, evidence = deadline(item['evidence'])
+        if not closing or closing>=today:
+            continue
+        row.update(deadline=closing, deadline_evidence=evidence, deadline_source=item['url'],
+                   validity_version=2, deadline_review={'section':item['section'],'page':item['page'],
+                                                         'publication_url':item['publication_url']})
+        row.setdefault('notice_details',{})['deadline_time'] = application_time(evidence)
+        applied += 1
+    return applied
+
 
 def publication_hint(row):
     # Only a dated URL or an explicitly dated title is a hint, not proof of publication.

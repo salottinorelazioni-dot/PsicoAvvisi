@@ -15,7 +15,7 @@ from scanner import Crawler, ROOT, rejected, retain_notice
 from render_public import BrowserBudget
 from semantic import SemanticAssessor
 from schools import refresh, site_key
-from validity import set_status
+from validity import apply_reviewed_deadlines, set_status
 from version import VERSION
 
 
@@ -159,6 +159,7 @@ def main():
         found.setdefault(key,row)
     apply_amendments(found.values(),diagnostics)
     merged = deduplicate(found.values())
+    apply_reviewed_deadlines(merged,today,ROOT/'deadline_reviews.json')
     if args.institutions_only:
         reviews.extend(row for row in previous.get('semantic_reviews',[]) if row['source_id'] not in completed)
     known_urls={url_key(url) for row in merged for url in (row['url'],*row.get('alternate_urls',[]),*row.get('documents',[]))}

@@ -9,7 +9,7 @@ from version import VERSION
 from compensation import collect_hourly
 from notice_details import extract_details
 from dedup import deduplicate
-from validity import verify,set_status
+from validity import apply_reviewed_deadlines, verify, set_status
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -40,6 +40,7 @@ def enrich_group(rows):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--reverify-documents',action='store_true')
+    parser.add_argument('--reverify-school-deadlines',action='store_true')
     args=parser.parse_args()
     path=ROOT/'site/data.json'
     data=json.loads(path.read_text())
@@ -50,7 +51,10 @@ def main():
     for row in data.get('notices',[]):
         if row.get('positions'):
             continue
-        if ('notice_details' not in row or row.get('validity_version')!=2
+        needs_school_deadline = (args.reverify_school_deadlines and row.get('sector')=='Scuole'
+                                 and not row.get('deadline') and not row.get('deadline_conflicts')
+                                 and not row.get('replaced_by') and not row.get('portal_status'))
+        if (needs_school_deadline or 'notice_details' not in row or row.get('validity_version')!=2
                 or (args.reverify_documents and not row.get('deadline') and row.get('source_id') not in ('inpa','burc'))):
             groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
     if groups:
@@ -59,6 +63,7 @@ def main():
     data['notices']=deduplicate(data.get('notices',[]))
     print('Duplicati documentali rimossi:',before-len(data['notices']),flush=True)
     today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
+    print('Scadenze documentali già verificate:',apply_reviewed_deadlines(data['notices'],today,ROOT/'deadline_reviews.json'),flush=True)
     last_scan=data.get('last_scan')
     latest_by_source={diag['id']:diag.get('last_scan',last_scan) for diag in data.get('sources',[])}
     for row in data['notices']:

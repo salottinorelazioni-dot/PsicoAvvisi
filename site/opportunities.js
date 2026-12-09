@@ -10,6 +10,16 @@ const noticeOpportunities = (() => {
    return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';
   }catch{return '';}
  };
+ function deadlinePassed(entry,today,clock){
+  const date=entry.deadline,hour=entry.notice_details?.deadline_time;
+  return datePattern.test(date||'')&&(date<today||(date===today&&hourPattern.test(hour||'')&&hour<clock));
+ }
+ function isExpiredNotice(row,today,clock){
+  if(row.status==='scaduto')return true;
+  if(row.replaced_by||row.portal_status||row.deadline_conflicts?.length)return false;
+  const positions=row.positions?.length?row.positions:[row];
+  return positions.every(position=>!position.deadline_conflicts?.length&&deadlinePassed(position,today,clock));
+ }
  function verifiedDeadline(row,position,today,clock){
   const date=position.deadline,hour=position.notice_details?.deadline_time||'';
   const source=remote(position.deadline_source||position.source);
@@ -80,7 +90,7 @@ const noticeOpportunities = (() => {
   }
   return events;
  }
- return {calendar,amendment,unread,verifiedDeadline};
+ return {calendar,amendment,unread,verifiedDeadline,isExpiredNotice};
 })();
 
 if(typeof module!=='undefined')module.exports=noticeOpportunities;

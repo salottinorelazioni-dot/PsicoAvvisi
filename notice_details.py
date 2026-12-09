@@ -1,9 +1,9 @@
 """Extract only explicit contract amounts, hours and application times."""
 import re
 from compensation import NUMBER,CURRENCY,amount_value
+from validity import application_time
 TOTAL=r'\b(?:compenso|corrispettivo|importo|onorario)\s+(?:complessiv[oa]|total[ei]|per\s+(?:l[’\x27])?incarico)\s*(?:lord[oa]\s*)?(?:pari\s+a|di|:|=|\s)*'
 HOURS=r'\b(?:durata(?:\s+(?:complessiva|dell[’\x27]incarico))?|monte\s+ore(?:\s+complessivo)?|numero\s+(?:totale\s+)?di\s+ore|totale\s+(?:di\s+)?ore)\s*(?:previst[oa]|pari\s+a|di|n\.?|:|=|\s)*(\d{1,4})\s*(?:ore\b|h\b)?'
-TIME=r'\b(?:ore|h)\s+([01]?\d|2[0-3])[:.]([0-5]\d)\b'
 ANNUAL=r'\b(?:compenso|corrispettivo|importo|onorario)\s+annu(?:o|ale)\s*(?:lord[oa]\s*)?(?:pari\s+a|di|:|=|\s)*'
 WEEKLY=r'\b(?:(?P<minimum>non inferiore alle|almeno)\s+)?(?P<hours>\d{1,2})\s+ore\s+settimanali\b'
 MONTH_DURATION=r'\bdurata(?:\s+(?:complessiva|dell[’\x27]incarico))?\s+(?:di|pari a)\s+(\d{1,2})\s*(?:\([^()]{1,20}\)\s*)?mes[ei]\b'
@@ -38,13 +38,8 @@ def extract_details(parts,deadline_evidence=None):
             value=int(match['hours'])
             if 0<value<=80:
                 weekly.setdefault(value,{'hours':value,'source':url,'minimum':bool(match['minimum']),'evidence':match[0]})
-    times=set()
-    if deadline_evidence:
-        for m in re.finditer(TIME,deadline_evidence,re.I): times.add(f'{int(m[1]):02d}:{m[2]}')
-        inpa_time=re.fullmatch(r'data chiusura candidature: .+ ([01]?\d|2[0-3]):([0-5]\d)',deadline_evidence,re.I)
-        if inpa_time:
-            times.add(f'{int(inpa_time[1]):02d}:{inpa_time[2]}')
-    details={'totals':list(amounts.values())[:10],'durations':list(hours.values())[:10],'deadline_time':next(iter(times)) if len(times)==1 else None}
+    details={'totals':list(amounts.values())[:10],'durations':list(hours.values())[:10],
+             'deadline_time':application_time(deadline_evidence)}
     if annual:
         details['annual']=list(annual.values())[:10]
     if weekly:
