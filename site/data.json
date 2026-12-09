@@ -1,5 +1,5 @@
 {
-  "version": "0.4.6",
+  "version": "0.4.7",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -474,51 +474,29 @@
       "id": "ambito-a5",
       "name": "Ambito territoriale A5 – Consorzio dei Servizi Sociali",
       "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
-      "status": "partial",
-      "pages": 5,
-      "details": 7,
-      "documents": 16,
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
       "matches": 0,
       "errors": [
         {
-          "stage": "document",
-          "url": "https://www.servizisocialia5.com/wp-content/uploads/2026/08/MANIFESTAZIONE-DINTERESSE.pdf",
-          "error": "PDF non leggibile o senza testo estraibile"
-        },
-        {
-          "stage": "document",
-          "url": "https://www.servizisocialia5.com/wp-content/uploads/2026/08/ALLEGATO-A.doc",
-          "error": "ZIP non leggibile o senza testo estraibile"
-        },
-        {
           "stage": "listing",
-          "url": "https://halleyweb.com/cssaa6/zf/index.php/trasparenza/index/index",
-          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
-        },
-        {
-          "stage": "listing",
-          "url": "https://www.halleyweb.com/cssaa6/mc/mc_p_ricerca.php",
-          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
-        },
-        {
           "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
-          "error": "Raggiunto un limite di scansione; copertura non completa"
+          "error": "robots.txt: HTTPSConnectionPool(host='www.servizisocialia5.com', port=443): Max retries exceeded with url: /robo"
         }
       ],
       "amendments": [],
       "acquisition": {
-        "links": 121,
-        "documents_read": 14,
-        "details_read": 7,
-        "discarded": 7,
-        "document_errors": 2,
-        "listing_errors": 2
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
       },
       "province": "Avellino",
       "sector": "Enti pubblici",
-      "requests": 31,
+      "requests": 1,
       "pilot": true,
-      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+      "last_scan": "2026-12-09T18:55:42.740801+00:00"
     },
     {
       "id": "school-0f9ee2b5e4250587",
@@ -3020,35 +2998,35 @@
       "id": "colletta-avellino",
       "name": "Istituto Superiore Pietro Colletta – Avellino",
       "url": "https://www.istitutosuperiorecolletta.edu.it/albo-pretorio-online/",
-      "status": "partial",
-      "pages": 5,
+      "status": "error",
+      "pages": 0,
       "details": 0,
       "documents": 0,
       "matches": 0,
       "errors": [
         {
           "stage": "listing",
-          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SS28379",
-          "error": "robots.txt HTTP 403"
+          "url": "https://www.istitutosuperiorecolletta.edu.it/albo-pretorio-online/",
+          "error": "robots.txt: HTTPSConnectionPool(host='www.istitutosuperiorecolletta.edu.it', port=443): Max retries exceeded wit"
         },
         {
           "stage": "listing",
-          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SG29373",
-          "error": "robots.txt HTTP 403"
+          "url": "https://www.istitutosuperiorecolletta.edu.it/",
+          "error": "robots.txt: HTTPSConnectionPool(host='www.istitutosuperiorecolletta.edu.it', port=443): Max retries exceeded wit"
         }
       ],
       "amendments": [],
       "acquisition": {
-        "links": 230,
+        "links": 0,
         "documents_read": 0,
         "listing_errors": 2
       },
       "province": "Avellino",
       "sector": "Scuole",
-      "requests": 9,
+      "requests": 1,
       "pilot": true,
       "school_registry_id": "school-38f32622276c31d9",
-      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+      "last_scan": "2026-12-09T18:55:42.740801+00:00"
     },
     {
       "id": "school-42aa2ed35dfc0e7c",
@@ -5833,37 +5811,35 @@
       "id": "liceo-rummo-benevento",
       "name": "Liceo Scientifico G. Rummo – Benevento",
       "url": "https://www.liceorummo.edu.it/tipologia-documento/albo-online/",
-      "status": "partial",
-      "pages": 7,
-      "details": 2,
-      "documents": 2,
-      "matches": 1,
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
       "errors": [
         {
           "stage": "listing",
-          "url": "https://www.trasparenzascuole.it/Public/AmministrazioneTrasparenteV3.aspx?Customer_ID=cf678450-ee54-4def-b2bb-0776ca5b056a",
-          "error": "403 Client Error: Forbidden for url: https://www.trasparenzascuole.it/Public/AmministrazioneTrasparenteV3.aspx?Customer_ID=cf678450-ee54-4def-b2bb-0776ca5b056a"
+          "url": "https://www.liceorummo.edu.it/tipologia-documento/albo-online/",
+          "error": "robots.txt HTTP 200"
         },
         {
-          "url": "https://www.liceorummo.edu.it/tipologia-documento/albo-online/",
-          "error": "Raggiunto un limite di scansione; copertura non completa"
+          "stage": "listing",
+          "url": "https://www.liceorummo.edu.it/",
+          "error": "robots.txt HTTP 200"
         }
       ],
       "amendments": [],
       "acquisition": {
-        "links": 120,
-        "documents_read": 2,
-        "details_read": 2,
-        "missing_deadline": 1,
-        "listing_errors": 1,
-        "discarded": 1
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 2
       },
       "province": "Benevento",
       "sector": "Scuole",
-      "requests": 14,
+      "requests": 1,
       "pilot": true,
       "school_registry_id": "school-c6cf2ddab752153c",
-      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+      "last_scan": "2026-12-09T18:55:42.740801+00:00"
     },
     {
       "id": "school-18e511b79e917e03",
@@ -45679,24 +45655,36 @@
       "id": "uni-parthenope",
       "name": "Università degli Studi di Napoli Parthenope",
       "url": "https://amministrazionetrasparente.uniparthenope.it/page/75/concorsi-attivi.html",
-      "status": "ok",
+      "status": "partial",
       "pages": 5,
-      "details": 17,
-      "documents": 3,
+      "details": 21,
+      "documents": 6,
       "matches": 0,
-      "errors": [],
+      "errors": [
+        {
+          "stage": "detail",
+          "url": "https://titulus-uniparthenope.cineca.it/albo/viewer?view=files%2F002104546-UPARCLE-4e735362-671e-47a9-b6c1-e70488d507b5-000.pdf",
+          "error": "PDF non leggibile o senza testo estraibile"
+        },
+        {
+          "url": "https://amministrazionetrasparente.uniparthenope.it/page/75/concorsi-attivi.html",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
       "amendments": [],
       "acquisition": {
-        "links": 483,
-        "documents_read": 17,
-        "details_read": 17,
-        "discarded": 17
+        "links": 488,
+        "documents_read": 20,
+        "details_read": 20,
+        "discarded": 21,
+        "detail_errors": 1,
+        "generic_read": 3
       },
       "province": "Napoli",
       "sector": "Enti pubblici",
-      "requests": 27,
+      "requests": 34,
       "pilot": true,
-      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+      "last_scan": "2026-12-09T18:55:42.740801+00:00"
     },
     {
       "id": "school-de1a11c12ced168b",
@@ -48847,9 +48835,9 @@
       "url": "https://www.aslsalerno.it/pagina2536_delibere.html",
       "status": "partial",
       "pages": 6,
-      "details": 17,
+      "details": 20,
       "documents": 2,
-      "matches": 1,
+      "matches": 0,
       "errors": [
         {
           "stage": "detail",
@@ -48865,22 +48853,27 @@
           "stage": "listing",
           "url": "https://aslsalerno.etrasparenza.it/archivio19_regolamenti-e-documentazione_0_10737_0_1.html",
           "error": "robots.txt HTTP 403"
+        },
+        {
+          "url": "https://www.aslsalerno.it/pagina2536_delibere.html",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "amendments": [],
       "acquisition": {
         "links": 1249,
-        "documents_read": 16,
-        "details_read": 16,
-        "discarded": 16,
+        "documents_read": 19,
+        "details_read": 19,
+        "discarded": 20,
         "detail_errors": 1,
-        "listing_errors": 2
+        "listing_errors": 2,
+        "generic_read": 3
       },
       "province": "Salerno",
       "sector": "Sanità",
-      "requests": 27,
+      "requests": 30,
       "pilot": true,
-      "last_scan": "2026-12-09T11:07:35.213699+00:00"
+      "last_scan": "2026-12-09T18:55:42.740801+00:00"
     },
     {
       "id": "school-737e6a9e3671338f",
@@ -53892,7 +53885,7 @@
       "requests": 11,
       "pilot": true,
       "school_registry_id": "school-eb98e94c5dc42678",
-      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+      "last_scan": "2026-12-09T18:55:42.740801+00:00"
     },
     {
       "id": "school-7cc571f8b42b4158",
@@ -56931,7 +56924,7 @@
       "first_seen": "2026-12-09T11:07:35.213699+00:00",
       "last_seen": "2026-12-09T11:07:35.213699+00:00",
       "related_key": "single:a0eda6815c231eba52de",
-      "status": "scadenza rilevata"
+      "status": "da ricontrollare"
     },
     {
       "id": "d78693ba779d0573b8c2",
@@ -58898,7 +58891,7 @@
     "generic_reads": 6,
     "generic_matches": 0
   },
-  "institutional_elapsed_seconds": 33.5,
-  "last_institutional_scan": "2026-12-09T18:44:06.990417+00:00",
-  "institutional_requests": 69
+  "institutional_elapsed_seconds": 57.3,
+  "last_institutional_scan": "2026-12-09T18:55:42.740801+00:00",
+  "institutional_requests": 78
 }
