@@ -1,5 +1,5 @@
 {
-  "version": "0.5.6",
+  "version": "0.5.7",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -57071,67 +57071,6 @@
       "status": "scadenza rilevata"
     },
     {
-      "id": "55e27b16c130a0acae5d",
-      "title": "ASL Caserta: Avviso pubblico per 22 incarichi di Psicologo di Base e aggiornamento dell’Elenco biennale",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null,
-        "weekly": [
-          {
-            "hours": 36,
-            "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
-            "minimum": false,
-            "evidence": "36 ore settimanali"
-          }
-        ]
-      },
-      "deadline": "2026-10-27",
-      "deadline_evidence": "domanda di partecipazione deve essere presentata esclusivamente per via telematica entro e non oltre le ore 24:00 del 27 ottobre 2026",
-      "source_id": "oprc",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
-      "document_evidence": {
-        "degree": {
-          "value": "Laurea Magistrale in Psicologia",
-          "evidence": "Laurea Magistrale in Psicologia",
-          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
-        },
-        "profession": {
-          "value": "Psicologo",
-          "evidence": "Psicologo",
-          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
-        },
-        "eligibility": {
-          "value": "esterni",
-          "evidence": "libero-professionali",
-          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
-        },
-        "positions": {
-          "value": 22,
-          "evidence": "22 incarichi",
-          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
-        }
-      },
-      "first_seen": "2026-12-08T22:41:44.574605+00:00",
-      "last_seen": "2026-12-09T10:04:34.380354+00:00",
-      "related_key": "single:55e27b16c130a0acae5d",
-      "status": "scaduto"
-    },
-    {
       "id": "36d4b779c0fd46aaafb7",
       "title": "Avviso Pubblico Scuola Superiore Meridionale",
       "entity": "Ordine Psicologi Campania",
@@ -57520,50 +57459,6 @@
       "compensation_backfill_attempted": true
     },
     {
-      "id": "b6cf8bcbf76b28aef596",
-      "title": "Maxi Avviso ASMEL 2026 per Funzionario Psicologo – Opportunità di impiego negli Enti Locali",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "oprc",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "document_evidence": {
-        "degree": {
-          "value": "Laurea in Psicologia",
-          "evidence": "Laurea in Psicologia",
-          "source": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/"
-        },
-        "profession": {
-          "value": "Psicologo",
-          "evidence": "Psicologo",
-          "source": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/"
-        }
-      },
-      "first_seen": "2026-12-08T22:41:44.574605+00:00",
-      "last_seen": "2026-12-09T10:04:34.380354+00:00",
-      "related_key": "single:b6cf8bcbf76b28aef596",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
-    },
-    {
       "id": "b1352c948825935752ea",
       "title": "Avviso Pubblico a tempo determinato per n. 01 Dirigente Psicologo under 40 per le finalità del Progetto PNRR",
       "entity": "Azienda Ospedaliera dei Colli",
@@ -57861,7 +57756,12 @@
       "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:2aa32184a461840aa28d",
       "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "compensation_backfill_attempted": true,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "concorsi"
+      },
+      "deadline_document_read": true
     },
     {
       "id": "1e8793e8259205ff209e",
@@ -58151,6 +58051,45 @@
       "compensation_backfill_attempted": true
     },
     {
+      "id": "fe1f05c0023f7d55fcb0",
+      "title": "avviso pubblico di selezione per conferimento incarico professionale di esperto psicologo",
+      "entity": "LICEO STATALE \"ETTORE MAJORANA\"",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/",
+      "documents": [
+        "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf"
+      ],
+      "relevance": "alta",
+      "deadline": "2026-10-21",
+      "deadline_evidence": "gli interessati dovranno far pervenire al protocollo del liceo “e. majorana” entro e non oltre le ore 12:00 di giorno 21/10/2026",
+      "source_id": "school-3645e5e704908df9",
+      "first_seen": "2026-12-08T22:51:20.015134+00:00",
+      "last_seen": "2026-12-08T22:51:20.015134+00:00",
+      "status": "scaduto",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "compensation_backfill_attempted": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "12:00"
+      },
+      "related_key": "Napoli|liceo statale ettore majorana|conferimento incarico professionale esperto psicologo",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf",
+      "primary_document_url": "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf",
+      "deadline_document_read": false,
+      "deadline_review": {
+        "section": "Articolo 11",
+        "publication_url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/"
+      }
+    },
+    {
       "id": "dafe5352e275ddce603e",
       "title": "Avviso pubblico per l’individuazione di un professionista psicologo per il servizio di psicologia scolastica per l’anno scolastico 2024-2025",
       "entity": "DANTE ALIGHIERI",
@@ -58419,80 +58358,6 @@
       "validity_version": 2,
       "publication_year_hint": 2025,
       "deadline_source": "https://www.icmontecorvinorovella.edu.it/wp-content/uploads/2025/03/timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf"
-    },
-    {
-      "id": "fe1f05c0023f7d55fcb0",
-      "title": "avviso pubblico di selezione per conferimento incarico professionale di esperto psicologo",
-      "entity": "LICEO STATALE \"ETTORE MAJORANA\"",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/",
-      "documents": [
-        "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf"
-      ],
-      "relevance": "alta",
-      "deadline": "2026-10-21",
-      "deadline_evidence": "gli interessati dovranno far pervenire al protocollo del liceo “e. majorana” entro e non oltre le ore 12:00 di giorno 21/10/2026",
-      "source_id": "school-3645e5e704908df9",
-      "first_seen": "2026-12-08T22:51:20.015134+00:00",
-      "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "scaduto",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "compensation_backfill_attempted": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": "12:00"
-      },
-      "related_key": "Napoli|liceo statale ettore majorana|conferimento incarico professionale esperto psicologo",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf",
-      "primary_document_url": "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf",
-      "deadline_document_read": false,
-      "deadline_review": {
-        "section": "Articolo 11",
-        "publication_url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/"
-      }
-    },
-    {
-      "id": "42d7cbf3f175abcdf57a",
-      "title": "Avviso 179 Sportello d'ascolto",
-      "entity": "I.S.I.S. \"L. DE' MEDICI\" OTTAVIANO",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.isisdemedici.edu.it/categoria/le-notizie/3053/avviso-179-sportello-d-ascolto/",
-      "documents": [
-        "https://www.isisdemedici.edu.it/public/files/Avviso%20179%20Sportello%20d%27ascolto.pdf"
-      ],
-      "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "school-2e377a916c703656",
-      "first_seen": "2026-12-08T22:51:20.015134+00:00",
-      "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "compensation_backfill_attempted": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "related_key": "Napoli|i s i s l de medici ottaviano|179 sportello d ascolto",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "primary_document_url": "https://www.isisdemedici.edu.it/public/files/Avviso%20179%20Sportello%20d%27ascolto.pdf",
-      "deadline_document_read": false
     },
     {
       "id": "f9de0617554ba0482c38",
