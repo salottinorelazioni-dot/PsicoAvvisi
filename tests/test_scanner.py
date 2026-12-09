@@ -22,6 +22,15 @@ class ScannerTest(unittest.TestCase):
  def test_generic_role_requirement(self): self.assertEqual(classify('Avviso di selezione esperti esterni','Requisito: laurea in Psicologia'),'da verificare')
  def test_staff_assignment(self): self.assertIsNone(classify('Avviso interno per il personale ATA – mentoring'))
  def test_explicit_psychology_service(self): self.assertEqual(classify('Avviso pubblico per il servizio di supporto psicologico'),'alta')
+ def test_communication_about_resumed_pupil_service_is_not_a_job(self):
+  self.assertIsNone(classify('Servizio di sostegno psicologico per studentesse e studenti. Riapertura del servizio'))
+ def test_reopened_selection_for_psychology_service_is_a_job(self):
+  self.assertEqual(classify('Riapertura termini selezione psicologo per il servizio di ascolto'),'alta')
+ def test_peremptory_application_deadline_retains_hour_after_comma(self):
+  from notice_details import extract_details
+  d,e=deadline('Scadenza presentazione domande: entro il termine perentorio del giorno 09/11/2026, ore 12:00.')
+  self.assertEqual(d,'2026-11-09')
+  self.assertEqual(extract_details([],e)['deadline_time'],'12:00')
 if __name__=='__main__': unittest.main()
 
 

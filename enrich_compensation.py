@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
-from scanner import Crawler, ROOT
+from scanner import Crawler, ROOT, rejected
 from version import VERSION
 from compensation import collect_hourly
 from notice_details import extract_details
@@ -43,6 +43,9 @@ def main():
     args=parser.parse_args()
     path=ROOT/'site/data.json'
     data=json.loads(path.read_text())
+    filtered=[row for row in data.get('notices',[]) if not rejected(row['title'])]
+    print('Comunicazioni e avvisi esclusi:',len(data.get('notices',[]))-len(filtered),flush=True)
+    data['notices']=filtered
     groups=defaultdict(list)
     for row in data.get('notices',[]):
         if ('notice_details' not in row or row.get('validity_version')!=2

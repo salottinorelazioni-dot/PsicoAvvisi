@@ -57198,7 +57198,7 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null,
+        "deadline_time": "12:00",
         "months": [
           {
             "months": 3,
@@ -57207,12 +57207,12 @@
           }
         ]
       },
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2026-11-09",
+      "deadline_evidence": "scadenza presentazione domande: entro il termine perentorio del giorno 09/11/2026, ore 12:00",
       "source_id": "uni-federico-ii-studi-umanistici",
       "validity_version": 2,
       "publication_year_hint": 2026,
-      "deadline_source": null,
+      "deadline_source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
       "document_evidence": {
         "positions": {
           "value": 1,
@@ -57238,7 +57238,7 @@
       "first_seen": "2026-12-09T10:04:34.380354+00:00",
       "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:af568de26b0236501f62",
-      "status": "scadenza da verificare"
+      "status": "scaduto"
     },
     {
       "id": "ae57e2520ddc9ca33faf",

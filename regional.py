@@ -10,7 +10,7 @@ from pathlib import Path
 
 from dedup import deduplicate
 from evidence import apply_amendments
-from scanner import Crawler, ROOT, retain_notice
+from scanner import Crawler, ROOT, rejected, retain_notice
 from render_public import BrowserBudget
 from semantic import SemanticAssessor
 from schools import refresh, site_key
@@ -111,7 +111,8 @@ def main():
     previous = json.loads(path.read_text()) if path.exists() else {}
     state_path = ROOT/'portal_state.json'
     progress = json.loads(state_path.read_text()) if state_path.exists() else {}
-    old = {row['id']:row for row in previous.get('notices',[]) if args.institutions_only or retain_notice(row)}
+    old = {row['id']:row for row in previous.get('notices',[])
+           if (args.institutions_only and not rejected(row['title'])) or retain_notice(row)}
     now = datetime.now(timezone.utc).isoformat()
     today = datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
     found = {}

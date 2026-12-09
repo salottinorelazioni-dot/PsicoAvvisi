@@ -50,10 +50,14 @@ BODYROLE=r"""\b(?:incaric\w*|espert\w*|professionist\w*|selezion\w*|reclut\w*|in
 GENERIC=r"""\b(?:concors\w*|bors[ae] di studio|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
 DEGREE_LIST=r"\b(?:laure[ae]|titol[oi] di studio|classi di laurea)\s+(?:magistral\w*\s+)?(?:ammess\w*|richiest\w*)\s*[:–-]?\s*[^.;]{0,100}\b(?:psicologia|l\s*[-– ]?\s*24)\b"
 EXCLUSIVE_INTERNAL=r"\b(?:riservat[oaie] esclusivamente (?:a[lil]{0,2} )?|(?:esclusivamente|solo) (?:per )?)(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|in servizio presso (?:questo|questa|la presente|il presente))"
+SERVICE_UPDATE=r'\b(?:riapertura|attivazione|avvio|ripresa|prosecuzione|sospensione|chiusura)\b'
+PUBLIC_SERVICE=r'\b(?:sportell[oi]|servizi[oi]|sostegno|supporto)\b'
+RECRUITMENT_TERMS=r'\b(?:selezion\w*|reclut\w*|conferimento|incaric\w*|individuazione|candidatur\w*|scadenza|termini)\b'
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
-    return hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
+    return service_only or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
     if rejected(t) or not hit(RECRUIT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None

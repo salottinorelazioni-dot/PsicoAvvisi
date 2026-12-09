@@ -10,7 +10,10 @@ APPLICATION=r'(?:domand[ae](?:\s+di\s+(?:partecipazione|ammissione))?|candidatur
 ANCHOR=r'(?:'+APPLICATION+r'[^;]{0,240}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre)|(?:termine(?:\s+ultimo|\s+perentorio)?|scadenza)\s+(?:per\s+la\s+presentazione\s+(?:delle|della)\s+'+APPLICATION+r'|(?:del|della|delle)\s+(?:bando|'+APPLICATION+r')))'
 QUAL=r'\s*[:\-]?\s*(?:(?:il|giorno|del|le|alle|entro)\s+)*(?:(?:le\s+)?ore\s+\d{1,2}[:.]\d{2}\s*(?:del|di|il|giorno)?\s*)?'
 PAT=re.compile(ANCHOR+QUAL+DATE,re.I)
-APPLICATION_CLOSE=re.compile(r'\bscadenza\s+(?:per\s+)?(?:invio|presentazione)\s+(?:dell[ae]\s+)?'+APPLICATION+QUAL+DATE,re.I)
+APPLICATION_CLOSE=re.compile(
+    r'\bscadenza\s+(?:per\s+)?(?:invio|presentazione)\s+(?:dell[ae]\s+)?'+APPLICATION
+    +QUAL+r'(?:(?:il\s+)?termine\s+perentorio\s+(?:del\s+giorno\s+)?)?'+DATE,re.I,
+)
 BURC_PUBLICATION=re.compile(r'\bn\.\s*\d{1,3}\s+del\s+'+DATE,re.I)
 ORDINALS={'decimo':10,'quindicesimo':15,'ventesimo':20,'trentesimo':30,'quarantacinquesimo':45,'sessantesimo':60}
 BURC_RELATIVE=re.compile(
@@ -32,7 +35,7 @@ def deadline_candidates(body,official_burc=False):
         try:
             d=parsed_date(m)
             tail=text[m.end():]
-            hour=re.match(r'\s+(?:alle\s+)?(?:ore\s+)?(?:[01]?\d|2[0-3])[:.][0-5]\d\b',tail)
+            hour=re.match(r'(?:\s*,)?\s+(?:alle\s+)?(?:ore\s+)?(?:[01]?\d|2[0-3])[:.][0-5]\d\b',tail)
             dates[d.isoformat()]=(m[0]+(hour[0] if hour else ''))[:280]
         except ValueError: pass
     # Relative deadlines only when an explicit publication date occurs in the same notice.
