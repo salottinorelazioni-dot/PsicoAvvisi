@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-08T22:51:19.891089+00:00",
-  "fetched_epoch": 1796770279.891113,
+  "fetched_at": "2026-12-09T00:20:32.087737+00:00",
+  "fetched_epoch": 1796775632.0877302,
   "datasets": [
     {
       "kind": "statali",
@@ -2561,11 +2561,11 @@
       ]
     },
     {
-      "id": "school-140f2de24f398fb0",
+      "id": "school-50efce480dd2c193",
       "name": "I.C. BENEDETTO C ROCE",
       "province": "Avellino",
       "sector": "Scuole",
-      "url": "",
+      "url": "http://www.iccroceflumeri.edu.it/",
       "schools": [
         {
           "code": "AVEE807035",
@@ -2743,7 +2743,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-8721d3ebc40ef265",
@@ -3187,11 +3188,11 @@
       ]
     },
     {
-      "id": "school-1eed58866e262c40",
+      "id": "school-2a36bd6eeac2c90c",
       "name": "I.C. DI PRATOLA SERRA",
       "province": "Avellino",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icpratolaserra.edu.it/",
       "schools": [
         {
           "code": "AVAA85701V",
@@ -3313,7 +3314,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-6e25900a2ef4dd7d",
@@ -4582,23 +4584,6 @@
       ]
     },
     {
-      "id": "school-6fd595b8d08b7671",
-      "name": "I.OMN. MANZI MAFFUCCI CALITRI",
-      "province": "Avellino",
-      "sector": "Scuole",
-      "url": "https://www.istitutocomprensivocalitri..it/",
-      "schools": [
-        {
-          "code": "AVAA85405G",
-          "institution_code": "AVIC85400E",
-          "name": "PUCILLO ZOPPI MARIA TERESA",
-          "municipality": "CONZA DELLA CAMPANIA",
-          "grade": "SCUOLA INFANZIA",
-          "kind": "statali"
-        }
-      ]
-    },
-    {
       "id": "school-85f6d3e884a55683",
       "name": "I.OMN. MANZI MAFFUCCI CALITRI",
       "province": "Avellino",
@@ -4611,6 +4596,14 @@
           "name": "I.OMN. MANZI MAFFUCCI CALITRI",
           "municipality": "CALITRI",
           "grade": "ISTITUTO COMPRENSIVO",
+          "kind": "statali"
+        },
+        {
+          "code": "AVAA85405G",
+          "institution_code": "AVIC85400E",
+          "name": "PUCILLO ZOPPI MARIA TERESA",
+          "municipality": "CONZA DELLA CAMPANIA",
+          "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
       ]
@@ -6346,11 +6339,11 @@
       ]
     },
     {
-      "id": "school-eae491e99fbbd52a",
+      "id": "school-0817213493bd35c2",
       "name": "LICEO \"PAOLO EMILIO IMBRIANI\"",
       "province": "Avellino",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceoimbrianiavellino.edu.it/",
       "schools": [
         {
           "code": "AVPM040007",
@@ -6360,7 +6353,8 @@
           "grade": "ISTITUTO MAGISTRALE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-2946cfbcb18111e9",
@@ -7249,11 +7243,11 @@
       ]
     },
     {
-      "id": "school-17fc3268cc0aefb1",
+      "id": "school-ade2f94aea258b1d",
       "name": "\"R. LIVATINO\" SAN MARCO DEI CAVOTI",
       "province": "Benevento",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.iismedilivatino.edu.it/",
       "schools": [
         {
           "code": "BNPC00402T",
@@ -7279,7 +7273,8 @@
           "grade": "ISTITUTO SUPERIORE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-0939c610fac40e7a",
@@ -7823,11 +7818,11 @@
       ]
     },
     {
-      "id": "school-22a10010ce310b1b",
+      "id": "school-d9507522a5fa3ecd",
       "name": "I.C. \"A.MAZZARELLA\"",
       "province": "Benevento",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.istitutocomprensivocerretosannita.edu.it/",
       "schools": [
         {
           "code": "BNEE813038",
@@ -7933,7 +7928,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-94db88290acfe340",
@@ -10567,11 +10563,11 @@
       ]
     },
     {
-      "id": "school-503465b924842704",
+      "id": "school-6da5dc7b2b65645b",
       "name": "I.I.S. \"PALMIERI-RAMPONE-POLO\"",
       "province": "Benevento",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.palmieriramponepolo.edu.it/",
       "schools": [
         {
           "code": "BNIS027006",
@@ -10613,7 +10609,8 @@
           "grade": "IST PROF INDUSTRIA E ARTIGIANATO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-6b87ca6e476a229f",
@@ -10976,11 +10973,11 @@
       ]
     },
     {
-      "id": "school-f736d5144be0d7f8",
+      "id": "school-3c208fd538f29a71",
       "name": "I.O. S.MARCO DEI C.",
       "province": "Benevento",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ic-sanmarco.edu.it/",
       "schools": [
         {
           "code": "BNEE82604B",
@@ -11086,7 +11083,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-272ed0d3cb034107",
@@ -14339,11 +14337,11 @@
       ]
     },
     {
-      "id": "school-85d6580b883c6506",
+      "id": "school-e8ddb8469992e0a3",
       "name": "D. D. AVERSA TERZO",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.3circolodidatticoaversa.edu.it/",
       "schools": [
         {
           "code": "CEEE01206N",
@@ -14401,7 +14399,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-1f36a4ef1a450f96",
@@ -15723,11 +15722,11 @@
       ]
     },
     {
-      "id": "school-d32d5b7b2a51fdcf",
+      "id": "school-d915a4b04cad8114",
       "name": "G.PASCOLI-AVERSA-",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.pascoliaversa.edu.it/",
       "schools": [
         {
           "code": "CEMM8BF018",
@@ -15761,7 +15760,8 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-c903afee4c6f28ad",
@@ -18512,11 +18512,11 @@
       ]
     },
     {
-      "id": "school-d8b504bf69bca711",
+      "id": "school-bd1d8fc395b86f21",
       "name": "I.C. MATESE",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.istitutocomprensivomatese.edu.it/",
       "schools": [
         {
           "code": "CEMM8BG036",
@@ -18654,7 +18654,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-15f6dce57079dd87",
@@ -19402,11 +19403,11 @@
       ]
     },
     {
-      "id": "school-91b0503e462a39ce",
+      "id": "school-3e496442125d37c1",
       "name": "IC MONDRAGONE 1",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icmondragone1.edu.it/",
       "schools": [
         {
           "code": "CEAA8BH01Q",
@@ -19448,14 +19449,15 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
-      "id": "school-98027583fd4f023d",
+      "id": "school-bac2146002da7f86",
       "name": "IC MONDRAGONE 2",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icmondragone2.edu.it/",
       "schools": [
         {
           "code": "CEEE8BJ038",
@@ -19471,6 +19473,22 @@
           "name": "L'ISOLA FELICE MOND.2",
           "municipality": "MONDRAGONE",
           "grade": "SCUOLA INFANZIA",
+          "kind": "statali"
+        },
+        {
+          "code": "CEAA8BK01R",
+          "institution_code": "CEIC8BK00X",
+          "name": "MONDRAGONE-G.RODARI-D.D.3",
+          "municipality": "MONDRAGONE",
+          "grade": "SCUOLA INFANZIA",
+          "kind": "statali"
+        },
+        {
+          "code": "CEEE8BK012",
+          "institution_code": "CEIC8BK00X",
+          "name": "MONDRAGONE - S.ANGELO - MOND.3-",
+          "municipality": "MONDRAGONE",
+          "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         },
         {
@@ -19490,68 +19508,19 @@
           "kind": "statali"
         },
         {
-          "code": "CEMM8BJ015",
-          "institution_code": "CEIC8BJ004",
-          "name": "VINCI",
-          "municipality": "MONDRAGONE",
-          "grade": "SCUOLA PRIMO GRADO",
-          "kind": "statali"
-        },
-        {
-          "code": "CEEE8BJ016",
-          "institution_code": "CEIC8BJ004",
-          "name": "A.IZZO-MOND-2",
-          "municipality": "MONDRAGONE",
-          "grade": "SCUOLA PRIMARIA",
-          "kind": "statali"
-        },
-        {
-          "code": "CEAA8BJ011",
-          "institution_code": "CEIC8BJ004",
-          "name": "L'OASI-D.D.2-",
-          "municipality": "MONDRAGONE",
-          "grade": "SCUOLA INFANZIA",
-          "kind": "statali"
-        },
-        {
-          "code": "CEEE8BJ049",
-          "institution_code": "CEIC8BJ004",
-          "name": "B.CIARI MOND.2",
-          "municipality": "MONDRAGONE",
-          "grade": "SCUOLA PRIMARIA",
-          "kind": "statali"
-        }
-      ]
-    },
-    {
-      "id": "school-bac2146002da7f86",
-      "name": "IC MONDRAGONE 3",
-      "province": "Caserta",
-      "sector": "Scuole",
-      "url": "https://www.icmondragone2.edu.it/",
-      "schools": [
-        {
-          "code": "CEAA8BK01R",
-          "institution_code": "CEIC8BK00X",
-          "name": "MONDRAGONE-G.RODARI-D.D.3",
-          "municipality": "MONDRAGONE",
-          "grade": "SCUOLA INFANZIA",
-          "kind": "statali"
-        },
-        {
-          "code": "CEEE8BK012",
-          "institution_code": "CEIC8BK00X",
-          "name": "MONDRAGONE - S.ANGELO - MOND.3-",
-          "municipality": "MONDRAGONE",
-          "grade": "SCUOLA PRIMARIA",
-          "kind": "statali"
-        },
-        {
           "code": "CEAA8BK03V",
           "institution_code": "CEIC8BK00X",
           "name": "MONDRAGONE-GULLIVER-D.D.3-",
           "municipality": "MONDRAGONE",
           "grade": "SCUOLA INFANZIA",
+          "kind": "statali"
+        },
+        {
+          "code": "CEMM8BJ015",
+          "institution_code": "CEIC8BJ004",
+          "name": "VINCI",
+          "municipality": "MONDRAGONE",
+          "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         },
         {
@@ -19563,9 +19532,25 @@
           "kind": "statali"
         },
         {
+          "code": "CEEE8BJ016",
+          "institution_code": "CEIC8BJ004",
+          "name": "A.IZZO-MOND-2",
+          "municipality": "MONDRAGONE",
+          "grade": "SCUOLA PRIMARIA",
+          "kind": "statali"
+        },
+        {
           "code": "CEAA8BK02T",
           "institution_code": "CEIC8BK00X",
           "name": "TAGLIALATELA",
+          "municipality": "MONDRAGONE",
+          "grade": "SCUOLA INFANZIA",
+          "kind": "statali"
+        },
+        {
+          "code": "CEAA8BJ011",
+          "institution_code": "CEIC8BJ004",
+          "name": "L'OASI-D.D.2-",
           "municipality": "MONDRAGONE",
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
@@ -19587,6 +19572,14 @@
           "kind": "statali"
         },
         {
+          "code": "CEEE8BJ049",
+          "institution_code": "CEIC8BJ004",
+          "name": "B.CIARI MOND.2",
+          "municipality": "MONDRAGONE",
+          "grade": "SCUOLA PRIMARIA",
+          "kind": "statali"
+        },
+        {
           "code": "CEMM8BK011",
           "institution_code": "CEIC8BK00X",
           "name": "SMS MONDRAGONE TERZO",
@@ -19594,7 +19587,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-ef170836b3dc80d9",
@@ -19750,11 +19744,11 @@
       ]
     },
     {
-      "id": "school-195d2fa328b3256c",
+      "id": "school-248cf37b9594c3a7",
       "name": "IL PANDA",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "https://il-panda-scuola-dell'infanzia-paritaria./",
+      "url": "",
       "schools": [
         {
           "code": "CE1A29000P",
@@ -20243,11 +20237,11 @@
       ]
     },
     {
-      "id": "school-a2be940193b689aa",
+      "id": "school-c6e435cba92232fa",
       "name": "ISTITUTO COMPRENSIVO F. GESUE'",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "https://i.c.gesue'/",
+      "url": "https://www.icfgesue.edu.it/",
       "schools": [
         {
           "code": "CEMM869016",
@@ -20305,7 +20299,8 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-43b9a7aa375ec40a",
@@ -21491,11 +21486,11 @@
       ]
     },
     {
-      "id": "school-edf98ce1e4c2f293",
+      "id": "school-e4ad8c1ec8cccd2a",
       "name": "LE COCCOLE",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://it-it.facebook.com/lecoccoleteano/",
       "schools": [
         {
           "code": "CE1A30400B",
@@ -21542,11 +21537,11 @@
       ]
     },
     {
-      "id": "school-f18d5c6f7c305374",
+      "id": "school-978d2913a295bf7d",
       "name": "LEONARDO DA VINCI",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.istitutoistruzionesuperioreaversa.edu.it/",
       "schools": [
         {
           "code": "CESL031016",
@@ -21572,7 +21567,8 @@
           "grade": "ISTITUTO SUPERIORE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-667c3c58cd7b76b4",
@@ -21773,11 +21769,11 @@
       ]
     },
     {
-      "id": "school-afea12cd48247bb9",
+      "id": "school-0ee44c091b2bc057",
       "name": "LICEO GALILEO GALILEI PIEDIMONTE MATESE",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceopiedimontematese.edu.it/",
       "schools": [
         {
           "code": "CEPS040003",
@@ -21787,7 +21783,8 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-2e1b916efc4045ce",
@@ -21975,11 +21972,11 @@
       ]
     },
     {
-      "id": "school-96b0594756bf15fc",
+      "id": "school-930066548e59cc52",
       "name": "M. STANZIONE -ORTA DI ATELLA-",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.stanzione.edu.it/",
       "schools": [
         {
           "code": "CEMM07000A",
@@ -21989,7 +21986,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-56b14d6617404500",
@@ -23093,11 +23091,11 @@
       ]
     },
     {
-      "id": "school-7282bfe87a829dcf",
+      "id": "school-5e535867dd7c0b1d",
       "name": "P. GIANNONE - E. DE AMICIS",
       "province": "Caserta",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://icgiannonedeamicisce.edu.it/",
       "schools": [
         {
           "code": "CEAA8BC01L",
@@ -23155,7 +23153,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-309b25825b876ca0",
@@ -26089,11 +26088,11 @@
       ]
     },
     {
-      "id": "school-06a735692ea99d43",
+      "id": "school-a76bced0fa5ed802",
       "name": "1 G. MARCONI - DIANO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ic1marconidiano.edu.it/",
       "schools": [
         {
           "code": "NAAA8G903L",
@@ -26167,7 +26166,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-e0aec4a14258a1d1",
@@ -26705,11 +26705,11 @@
       ]
     },
     {
-      "id": "school-9e8da463af90a339",
+      "id": "school-72909b6ae89d8f80",
       "name": "AFRAGOLA 1 - MARCONI - ROCCO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.afragola1marconirocco.edu.it/",
       "schools": [
         {
           "code": "NAAA8HF01N",
@@ -26759,7 +26759,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-2b5568579bdf7c40",
@@ -26812,11 +26813,11 @@
       ]
     },
     {
-      "id": "school-bba06e58826896cd",
+      "id": "school-e1dcdc813290a3ef",
       "name": "AFRAGOLA IC 2 CASTALDO-NOSENG0",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ic2castaldo-nosengo.edu.it/",
       "schools": [
         {
           "code": "NAMM8DQ013",
@@ -26850,7 +26851,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-3e076033f246f870",
@@ -28920,11 +28922,11 @@
       ]
     },
     {
-      "id": "school-b1ff83bb83b85dcf",
+      "id": "school-986149e7aa0a5920",
       "name": "BELVEDERE",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.scuolamediabelvedere.edu.it/",
       "schools": [
         {
           "code": "NAMM005005",
@@ -28934,7 +28936,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-c418006f2f78bed6",
@@ -29972,11 +29975,11 @@
       ]
     },
     {
-      "id": "school-d79db9025d64b3cf",
+      "id": "school-833d92e116b13c90",
       "name": "CALVIZZANO I.C. MARCO POLO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.istitutocomprensivomarcopolo.it/scuole-napoli/",
       "schools": [
         {
           "code": "NAIC80200L",
@@ -30010,7 +30013,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-977820108afb418d",
@@ -35022,11 +35026,11 @@
       ]
     },
     {
-      "id": "school-9932cae25c572b6b",
+      "id": "school-053db6c185faf3ef",
       "name": "ERCOLANO 2-GIAMPAGLIA IACCARINO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.secondocircoloercolano.edu.it/",
       "schools": [
         {
           "code": "NAEE8GY01X",
@@ -35060,7 +35064,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-1bdb993396cc583f",
@@ -36542,11 +36547,11 @@
       ]
     },
     {
-      "id": "school-ebc05d7bcfc42715",
+      "id": "school-f307e58916cee33d",
       "name": "GIUGLIANO 8",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.8circologiugliano.edu.it/",
       "schools": [
         {
           "code": "NAEE362012",
@@ -36572,7 +36577,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-442e47acd53ebc06",
@@ -37669,23 +37675,6 @@
       ]
     },
     {
-      "id": "school-9bb034c90bd11412",
-      "name": "I.C. 29 MIRAGLIA-SOGLIANO",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://ic.29-miragliasogliano/",
-      "schools": [
-        {
-          "code": "NAMM8BY01T",
-          "institution_code": "NAIC8BY00R",
-          "name": "SOGLIANO A. - CD 29 -NAPOLI-",
-          "municipality": "NAPOLI",
-          "grade": "SCUOLA PRIMO GRADO",
-          "kind": "statali"
-        }
-      ]
-    },
-    {
       "id": "school-f6c1cb498ffa47a1",
       "name": "I.C. 29 MIRAGLIA-SOGLIANO",
       "province": "Napoli",
@@ -37706,6 +37695,14 @@
           "name": "MIRAGLIA -",
           "municipality": "NAPOLI",
           "grade": "SCUOLA INFANZIA",
+          "kind": "statali"
+        },
+        {
+          "code": "NAMM8BY01T",
+          "institution_code": "NAIC8BY00R",
+          "name": "SOGLIANO A. - CD 29 -NAPOLI-",
+          "municipality": "NAPOLI",
+          "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         },
         {
@@ -38085,6 +38082,14 @@
           "kind": "statali"
         },
         {
+          "code": "NAEE899022",
+          "institution_code": "NAIC89900V",
+          "name": "NA IC - ADELAIDE RISTORI",
+          "municipality": "NAPOLI",
+          "grade": "SCUOLA PRIMARIA",
+          "kind": "statali"
+        },
+        {
           "code": "NAMM89901X",
           "institution_code": "NAIC89900V",
           "name": "CONFALONIERI - RISTORI",
@@ -38098,23 +38103,6 @@
           "name": "I.C. CONFALONIERI-RISTORI",
           "municipality": "NAPOLI",
           "grade": "ISTITUTO COMPRENSIVO",
-          "kind": "statali"
-        }
-      ]
-    },
-    {
-      "id": "school-6421d8001db78166",
-      "name": "I.C. CONFALONIERI-RISTORI",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.confalonierinapoli.t/",
-      "schools": [
-        {
-          "code": "NAEE899022",
-          "institution_code": "NAIC89900V",
-          "name": "NA IC - ADELAIDE RISTORI",
-          "municipality": "NAPOLI",
-          "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
       ]
@@ -38605,11 +38593,11 @@
       ]
     },
     {
-      "id": "school-56e1bc16176b462d",
+      "id": "school-c706a2a93dad6a23",
       "name": "I.C. G.B. BASILE - DE FILIPPO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.scuolabasiledefilippo.edu.it/",
       "schools": [
         {
           "code": "NAIC8HG00L",
@@ -38643,7 +38631,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-40bed58a9c38ab17",
@@ -42433,11 +42422,11 @@
       ]
     },
     {
-      "id": "school-17dc17cd805fc6ba",
+      "id": "school-61978bc636520950",
       "name": "IC - S.S. VESUVIO - SALVEMINI",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.comprensivovesuviosalvemini.edu.it/",
       "schools": [
         {
           "code": "NAEE8HK03N",
@@ -42495,7 +42484,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-ce8733cffa55cff9",
@@ -42806,11 +42796,11 @@
       ]
     },
     {
-      "id": "school-9f0410d45e7f1073",
+      "id": "school-2abbb6a71601ce63",
       "name": "IC 2 FALCONE - GUARANO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ic2falconeguarano.edu.it/",
       "schools": [
         {
           "code": "NAIC8HB00D",
@@ -42852,7 +42842,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-c3928650d70c890c",
@@ -43499,11 +43490,11 @@
       ]
     },
     {
-      "id": "school-55982649d60a5a9d",
+      "id": "school-993216a7254ae468",
       "name": "IC AMMENDOLA-DE AMICIS - S.GIUS",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icammendoladeamicis.edu.it/",
       "schools": [
         {
           "code": "NAEE8HM017",
@@ -43553,7 +43544,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-cd9d8bcfa695ff0f",
@@ -43703,11 +43695,11 @@
       ]
     },
     {
-      "id": "school-2d4e61bae78f37e1",
+      "id": "school-3a324742ab10a927",
       "name": "IC DE CURTIS-RAGAZZI D'EUROPA",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icdecurtisragazzideuropa.edu.it/",
       "schools": [
         {
           "code": "NAEE8HJ01Q",
@@ -43789,7 +43781,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-db2e92360b9b3ff6",
@@ -44061,11 +44054,11 @@
       ]
     },
     {
-      "id": "school-349345e206e847eb",
+      "id": "school-bfbd957e7516cfd1",
       "name": "IC GABELLI-COLLETTA",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.gabellicolletta.edu.it/",
       "schools": [
         {
           "code": "NAEE8HL02C",
@@ -44147,7 +44140,8 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-8cb48bc03a9060d4",
@@ -44314,11 +44308,11 @@
       ]
     },
     {
-      "id": "school-a387ba309c5c99d2",
+      "id": "school-1a1faa433e86b532",
       "name": "IC LIZZADRI - RONCALLI",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.iclizzadrironcalli.edu.it/",
       "schools": [
         {
           "code": "NAEE8HS03N",
@@ -44384,7 +44378,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-8e8919374659368c",
@@ -44583,11 +44578,11 @@
       ]
     },
     {
-      "id": "school-60071ca14f696a2d",
+      "id": "school-97d850be04217c4e",
       "name": "IC MERLIANO TANSILLO-T. VITALE",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "http://www.icmerliano-tansillo-vitale.edu.it/",
       "schools": [
         {
           "code": "NAIC8HC009",
@@ -44629,7 +44624,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-a236323b6b2e8ba8",
@@ -44739,11 +44735,11 @@
       ]
     },
     {
-      "id": "school-5e974a7236787b52",
+      "id": "school-0534d8c5849b5d3e",
       "name": "IC PASCOLI - 2 SIANI",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icpascolisianitorreannunziata.edu.it/",
       "schools": [
         {
           "code": "NAAA8G801P",
@@ -44777,7 +44773,8 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-2d71da9578231125",
@@ -45868,11 +45865,11 @@
       ]
     },
     {
-      "id": "school-1b6dc56fd9189c53",
+      "id": "school-ad7a0cd40a1260f0",
       "name": "IC UNGARETTI - FUCINI",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icungarettifucini.edu.it/",
       "schools": [
         {
           "code": "NAIC8HR008",
@@ -45906,7 +45903,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-abef2d7e115a6084",
@@ -47023,11 +47021,11 @@
       ]
     },
     {
-      "id": "school-a1fa03c9c73f7fa1",
+      "id": "school-25af58900a2cc415",
       "name": "IPSSEOA \"C. RUSSO-U. TOGNAZZI\"",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ipsseoarussotognazzi.edu.it/",
       "schools": [
         {
           "code": "NARH280519",
@@ -47061,7 +47059,8 @@
           "grade": "IST PROF PER I SERVIZI ALBERGHIERI E RISTORAZIONE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-7be5c904b02c4fe0",
@@ -47280,11 +47279,11 @@
       ]
     },
     {
-      "id": "school-7434d7fc9597d190",
+      "id": "school-0b0c7a8843d9f9d6",
       "name": "IS.MAG.G.MAZZINI-NAPOLI-",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceomazzininapoli.edu.it/",
       "schools": [
         {
           "code": "NAPM02000R",
@@ -47294,7 +47293,8 @@
           "grade": "ISTITUTO MAGISTRALE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-d9565a4c48662e78",
@@ -47314,11 +47314,11 @@
       ]
     },
     {
-      "id": "school-c30c8b39e66f8522",
+      "id": "school-afa887efaccae71f",
       "name": "ISCHIA 2 - G.SCOTTI",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://icischia2scotti.edu.it/",
       "schools": [
         {
           "code": "NAEE8HN035",
@@ -47376,7 +47376,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-24529efc1dc126bf",
@@ -47827,23 +47828,6 @@
       ]
     },
     {
-      "id": "school-7b830a19a8f6c9b5",
-      "name": "IST. SUP.\" G.SIANI\"-NAPOLI-",
-      "province": "Napoli",
-      "sector": "Scuole",
-      "url": "https://www.iissiani.gov.it./",
-      "schools": [
-        {
-          "code": "NATD09950N",
-          "institution_code": "NAIS099003",
-          "name": "I. S.\" G.SIANI\"-NAPOLI- SERALE",
-          "municipality": "NAPOLI",
-          "grade": "IST TECNICO ECONOMICO E TECNOLOGICO",
-          "kind": "statali"
-        }
-      ]
-    },
-    {
       "id": "school-eecdc4d2e42a4115",
       "name": "IST. SUP.\" G.SIANI\"-NAPOLI-",
       "province": "Napoli",
@@ -47864,6 +47848,14 @@
           "name": "ITC GIAN.SIANI-NAPOLI-",
           "municipality": "NAPOLI",
           "grade": "ISTITUTO TECNICO COMMERCIALE",
+          "kind": "statali"
+        },
+        {
+          "code": "NATD09950N",
+          "institution_code": "NAIS099003",
+          "name": "I. S.\" G.SIANI\"-NAPOLI- SERALE",
+          "municipality": "NAPOLI",
+          "grade": "IST TECNICO ECONOMICO E TECNOLOGICO",
           "kind": "statali"
         },
         {
@@ -48574,11 +48566,11 @@
       ]
     },
     {
-      "id": "school-f8fefa89ce2a8098",
+      "id": "school-5ce676cecd2a6bc8",
       "name": "ISTITUTO ISTRUZ. SUPERIORE R.SCOTELLARO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.isroccoscotellaro.it/",
       "schools": [
         {
           "code": "NATD082519",
@@ -48620,7 +48612,8 @@
           "grade": "ISTITUTO MAGISTRALE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-5358a1b5512918ff",
@@ -49601,11 +49594,11 @@
       ]
     },
     {
-      "id": "school-f1c1e627ee49faec",
+      "id": "school-74be47d82d346a41",
       "name": "ITI L.GALVANI-GIUGLIANO-",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.itisgalvani.it/",
       "schools": [
         {
           "code": "NATF130009",
@@ -49615,7 +49608,8 @@
           "grade": "ISTITUTO TECNICO INDUSTRIALE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-d70e1096c4d4b17c",
@@ -50296,11 +50290,11 @@
       ]
     },
     {
-      "id": "school-b062b9cd1cab09b7",
+      "id": "school-d221fc4444c0565d",
       "name": "L.CL.A.DIAZ -OTTAVIANO-",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://liceodiazottaviano.edu.it/",
       "schools": [
         {
           "code": "NAPC39000D",
@@ -50310,7 +50304,8 @@
           "grade": "LICEO CLASSICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-577a9264574cd72f",
@@ -50398,11 +50393,11 @@
       ]
     },
     {
-      "id": "school-9f41078fd38d3e80",
+      "id": "school-3778a96b99f9a09d",
       "name": "L.CLAS.VICO DI NAPOLI",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceoviconapoli.edu.it/",
       "schools": [
         {
           "code": "NAPC09000V",
@@ -50420,14 +50415,15 @@
           "grade": "LICEO CLASSICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
-      "id": "school-ac97f72de6feab61",
+      "id": "school-3973df4d46a0d5f5",
       "name": "L.SC-DI GIACOMO.S.SEB.VESUVIO-",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceodigiacomo.edu.it/",
       "schools": [
         {
           "code": "NAPS97000L",
@@ -50445,7 +50441,8 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-4f18d490d093a2e6",
@@ -50575,11 +50572,11 @@
       ]
     },
     {
-      "id": "school-5f27e5ac95992d59",
+      "id": "school-ef356f231ccf6a9f",
       "name": "L.SC.F.SBORDONE-NAPOLI-",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceosbordone.edu.it/",
       "schools": [
         {
           "code": "NAPS92000G",
@@ -50589,14 +50586,15 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
-      "id": "school-aa52ee347647d4e7",
+      "id": "school-91fd2769ca13d2e8",
       "name": "L.SC.F.SILVESTRI-PORTICI-",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceosilvestri.edu.it/",
       "schools": [
         {
           "code": "NAPS03000A",
@@ -50606,7 +50604,8 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-9f1fada8008fc39d",
@@ -51834,11 +51833,11 @@
       ]
     },
     {
-      "id": "school-cf2b854b2f164b5e",
+      "id": "school-5434b5ec9314aaaf",
       "name": "LICEO SCIENT. E SC. UMANE S. CANTONE",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.cantone.edu.it/",
       "schools": [
         {
           "code": "NAPS99000T",
@@ -51848,7 +51847,8 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-bb4075fae2f84968",
@@ -52204,11 +52204,11 @@
       ]
     },
     {
-      "id": "school-f85f9ea36595bc0f",
+      "id": "school-65f632f31d80627e",
       "name": "LICEO STATALE E. PASCAL - POMPEI-",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceopascalpompei.edu.it/",
       "schools": [
         {
           "code": "NAPS12001N",
@@ -52226,7 +52226,8 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-a7ea733dc2d1c874",
@@ -53909,11 +53910,11 @@
       ]
     },
     {
-      "id": "school-ee4b810b7359d197",
+      "id": "school-3cea002fce9158fd",
       "name": "NA - I.C. 13 IGNAZIO DI LOYOLA",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ics13ignaziodiloyola.edu.it/",
       "schools": [
         {
           "code": "NAAA8GB01Q",
@@ -53947,7 +53948,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-7bec239fb34e7484",
@@ -54991,11 +54993,11 @@
       ]
     },
     {
-      "id": "school-bc0454f7113c5522",
+      "id": "school-39b0c012868f4c94",
       "name": "NA - I.C. CAPUOZZO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.istitutocomprensivocapuozzo.edu.it/",
       "schools": [
         {
           "code": "NAEE892016",
@@ -55045,7 +55047,8 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-2db678d5d2256cf0",
@@ -56513,11 +56516,11 @@
       ]
     },
     {
-      "id": "school-b759f87da772ec08",
+      "id": "school-8018f82330cf7f15",
       "name": "NA IC - TITO LIVIO-FIORELLI",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ictitoliviofiorelli.edu.it/",
       "schools": [
         {
           "code": "NAIC8G400E",
@@ -56551,14 +56554,15 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
-      "id": "school-470cba2eaf752b9a",
+      "id": "school-aef622a50d73cfa1",
       "name": "NA PROV.1 C/O\"TORRENTE\" CASAVA",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.cpianapoliprov1.edu.it/",
       "schools": [
         {
           "code": "NACT739004",
@@ -56656,7 +56660,8 @@
           "grade": "CENTRO TERRITORIALE",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-d953c4e87402fb1b",
@@ -58260,11 +58265,11 @@
       ]
     },
     {
-      "id": "school-c9610f1a3a669818",
+      "id": "school-91e0b1c51590697f",
       "name": "POGGIOMARINO 1 IC - CAPOLUOGO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ic1capoluogopoggiomarino.edu.it/",
       "schools": [
         {
           "code": "NAMM8F9014",
@@ -58298,7 +58303,8 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-e08143bd765ec34a",
@@ -60289,11 +60295,11 @@
       ]
     },
     {
-      "id": "school-1d53d9d7e0328aeb",
+      "id": "school-50a8e7e9cadb6907",
       "name": "S. ANASTASIA I.C. D'ASSISI-NICO",
       "province": "Napoli",
       "sector": "Scuole",
-      "url": "",
+      "url": "http://www.icdassisinicolaamore.edu.it/",
       "schools": [
         {
           "code": "NAEE8GU03P",
@@ -60367,7 +60373,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-05bb225eb3036d9a",
@@ -65824,11 +65831,11 @@
       ]
     },
     {
-      "id": "school-63a669340184615f",
+      "id": "school-1dbc062d3b9d745b",
       "name": "\"F. DE SANCTIS\" - SALERNO",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceoclassicodesanctis.edu.it/",
       "schools": [
         {
           "code": "SAPC040008",
@@ -65838,14 +65845,15 @@
           "grade": "LICEO CLASSICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
-      "id": "school-614d74e59023ae98",
+      "id": "school-0c71a31ce7bde678",
       "name": "\"F. SEVERI\" - SALERNO",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceoseverisalerno.edu.it/",
       "schools": [
         {
           "code": "SAPS06000L",
@@ -65855,7 +65863,8 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-6d84d2e6635941cd",
@@ -66141,11 +66150,11 @@
       ]
     },
     {
-      "id": "school-2f5ecaf818c5f1e9",
+      "id": "school-9af02a8c887c9fbf",
       "name": "\"GENOINO\" - CAVA D.T.",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.liceogenoino.edu.it/",
       "schools": [
         {
           "code": "SAPS09000C",
@@ -66155,7 +66164,8 @@
           "grade": "LICEO SCIENTIFICO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-abf25dbd85712c1a",
@@ -68204,11 +68214,11 @@
       ]
     },
     {
-      "id": "school-f14993e4862ba82f",
+      "id": "school-cf6835c79e3a244e",
       "name": "CALCEDONIA-S.TOMMASO D. SALERNO",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.iccalcedoniasalerno.it/",
       "schools": [
         {
           "code": "SAMM8CH01V",
@@ -68306,7 +68316,8 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-fba7e959054ae75b",
@@ -69348,11 +69359,11 @@
       ]
     },
     {
-      "id": "school-b52ec61ca9412903",
+      "id": "school-66308daa8eeb8115",
       "name": "I.C. \"A.MORO\" VALLO D.L.",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icaldomoro.edu.it/",
       "schools": [
         {
           "code": "SAEE8CG036",
@@ -69458,7 +69469,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-3b911a1f57af3271",
@@ -71665,11 +71677,11 @@
       ]
     },
     {
-      "id": "school-fc17190e47949901",
+      "id": "school-03bcc3a3702657b3",
       "name": "I.C. \"S. D. SAVIO\" SICIGNANO",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icsicignano.edu.it/",
       "schools": [
         {
           "code": "SAMM8AG01T",
@@ -71759,7 +71771,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-16c16a77b02a9e1e",
@@ -73290,11 +73303,11 @@
       ]
     },
     {
-      "id": "school-082aa86ad13ae6a7",
+      "id": "school-addd86f84a779aa1",
       "name": "I.C. SAN TOMMASO D'AQUINO",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.1circolomercatosanseverino.edu.it/",
       "schools": [
         {
           "code": "SAIC8CC00P",
@@ -73384,14 +73397,15 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
-      "id": "school-c8f1a2112a56a891",
+      "id": "school-de5b91192be4b365",
       "name": "I.C. SIANO - BRACIGLIANO",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icsianobracigliano.edu.it/",
       "schools": [
         {
           "code": "SAIC89800D",
@@ -73489,7 +73503,8 @@
           "grade": "SCUOLA PRIMARIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-02baa7de171de105",
@@ -74542,11 +74557,11 @@
       ]
     },
     {
-      "id": "school-bb23d308c6752335",
+      "id": "school-9e70b3e6322c9010",
       "name": "IC \"BARRA - MARI\" SALERNO",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icbarramari.edu.it/",
       "schools": [
         {
           "code": "SAAA8CE04A",
@@ -74628,14 +74643,15 @@
           "grade": "SCUOLA PRIMO GRADO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
-      "id": "school-0ed1cbb736498211",
+      "id": "school-87390e1d4319e9f9",
       "name": "IC \"CARDUCCI - TREZZA\" CAVA",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.ic-carduccitrezza.edu.it/",
       "schools": [
         {
           "code": "SAAA8A303C",
@@ -74693,7 +74709,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-accca62f1286246c",
@@ -75632,11 +75649,11 @@
       ]
     },
     {
-      "id": "school-52d978d29dc47400",
+      "id": "school-3ff9b395ab419fac",
       "name": "IC BALZICO-GIOVANNI XXIII CAVA",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icscuolabalzico.edu.it/",
       "schools": [
         {
           "code": "SAEE8BZ048",
@@ -75734,7 +75751,8 @@
           "grade": "ISTITUTO COMPRENSIVO",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-3e0f4a20c950272f",
@@ -77129,11 +77147,11 @@
       ]
     },
     {
-      "id": "school-6f6fdc44b01d5857",
+      "id": "school-8ffca0a398e73fcc",
       "name": "IC TROTULA DE RUGGIERO M.S.S.2",
       "province": "Salerno",
       "sector": "Scuole",
-      "url": "",
+      "url": "https://www.icmercatosanseverino2.edu.it/",
       "schools": [
         {
           "code": "SAAA8CD06L",
@@ -77255,7 +77273,8 @@
           "grade": "SCUOLA INFANZIA",
           "kind": "statali"
         }
-      ]
+      ],
+      "url_origin": "IPA"
     },
     {
       "id": "school-2b0434ddbcb2ecff",
@@ -82204,5 +82223,12 @@
       ]
     }
   ],
-  "error": null
+  "error": null,
+  "ipa": {
+    "dataset": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+    "fetched_at": "2026-12-09T00:20:32.087737+00:00",
+    "fetched_epoch": 1796775632.0877302,
+    "error": null,
+    "recovered_groups": 64
+  }
 }
