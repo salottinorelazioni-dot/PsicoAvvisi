@@ -703,6 +703,110 @@
       ],
       "reason": "Bando multiprofilo pertinente per percorso 1, scaduto, esterni ammessi con priorità agli interni. Conservare associazione riga-colonna della tabella, distinguere OR da AND nei requisiti, disponibilità oraria da incompatibilità e scadenza reclami da candidatura. Non assumere criteri di punteggio da allegato non acquisito.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-033",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-716662f883103143",
+      "url": "https://www.itmattei.edu.it/pnrr-futura/avviso-esterno-per-attivita-di-mentoring-nel-pnrr-dispersione/",
+      "document_url": "https://www.itmattei.edu.it/wp-content/uploads/2024/07/timbro_Avviso-ESTERNO-ATTIVITA-DI-MENTORING-signed.pdf",
+      "entity": "Istituto Tecnico Enrico Mattei – Casamicciola Terme",
+      "procedure_id": "H34D22005550006",
+      "title": "Avviso unico selezione docente esterno – esperti esterni, Ti aspetto a scuola!",
+      "provenance": "PDF ufficiale fornito dall'utente, 10 pagine, tabelle pp. 2, 5, 7 esaminate",
+      "professional_relevance": "explicit_priority_psychology",
+      "external_access": "yes_conditional_priority",
+      "temporal_validity": "expired",
+      "type": "mentoring individuale e orientamento",
+      "protocol_date": null,
+      "protocol_number": null,
+      "publication_date": null,
+      "publication_date_hint": "2024-07-25 (titolo nell'archivio)",
+      "deadline": "2024-08-09",
+      "deadline_time": "14:00",
+      "deadline_evidence": "pervenire all’istituto entro e non oltre le ore 14:00 del 09/08/2024 esclusivamente a mezzo PEC",
+      "positions": null,
+      "editions": 10,
+      "project_end": "2024-12-31",
+      "project_end_qualification": "salvo cause non imputabili all’amministrazione",
+      "compensation": {
+        "hourly_eur": 42,
+        "basis": "lordo Stato",
+        "hours_per_path": 20,
+        "declared_per_path_eur": 420,
+        "calculated_per_path_eur": 840,
+        "conflict": true,
+        "conflict_difference_eur": 420,
+        "payment": "in proporzione alle ore effettivamente svolte e rilevate tramite timesheet",
+        "resolution": "unresolved; display declared and calculated amounts, no silent correction"
+      },
+      "mandatory_requirements": [
+        "Requisiti generali art.3",
+        "Almeno un titolo di accesso; laurea magistrale in Psicologia titolo specifico prioritario; in subordine laurea in pedagogia, scienze dell'educazione, sociologia o altra laurea accompagnata da titoli coerenti rilasciati da università o enti accreditati",
+        "Allegato B indica A1 oppure A2 come titolo di accesso con elenco parzialmente diverso dall'art.3: conservare incongruenza, non escludere laurea magistrale in Psicologia",
+        "Autorizzazione dell'amministrazione di appartenenza per personale dipendente di altra scuola/amministrazione"
+      ],
+      "minimum_experience_years": null,
+      "scored_requirements": [
+        "Abilitazione all'insegnamento: 10 punti",
+        "Attestati INDIRE tutor/orientatore e competenze di base: 10 punti ciascuno",
+        "Docenza/educatore convitto: 1 punto/anno, max 10 anni",
+        "Facilitatore/valutatore, esperto o tutor in progetti europei: minimo 20 ore per esperienza valutabile, non requisito di accesso",
+        "Coordinamento, referente dispersione/inclusione/BES e certificazioni linguistiche/informatiche"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "priority": [
+          "docenti a tempo indeterminato in altre scuole (collaborazione plurima)",
+          "esperti esterni al comparto scuola"
+        ],
+        "general_incompatibility_with_private_practice": "not_stated",
+        "prior_internal_selection": "10 edizioni non assegnate per mancanza di docenti interni disponibili; precedente avviso prot.6286 del 10/07/2024"
+      },
+      "evidence": [
+        {
+          "page": 2,
+          "section": "Premesse e tabella",
+          "text": "non sono stati attribuiti n. 10 Edizioni dei Percorsi di Mentoring con gli studenti per mancanza di docenti interni disponibili ... Esperto in mentoring ... 10 | € 42,00 | € 420,00"
+        },
+        {
+          "page": 3,
+          "section": "Art.1",
+          "text": "reclutamento di docenti esperti di altre Istituzioni scolastiche ed esperti esterni per la realizzazione di n. 10 percorsi formativi di Mentoring e orientamento di 20 ore ciascuno"
+        },
+        {
+          "page": 3,
+          "section": "Art.2",
+          "text": "In caso di accertata assenza di candidature da parte del personale docente in servizio presso altre istituzioni scolastiche, si procederà con la selezione di candidature provenienti da personale esterno al comparto scuola, lavoratori autonomi o dipendenti"
+        },
+        {
+          "page": 4,
+          "section": "Art.3–4",
+          "text": "Titolo specifico: Laurea magistrale in psicologia ... In subordine: Laurea in pedagogia, scienze dell’educazione, sociologia ... Qualsiasi altra laurea accompagnata da titoli ... coerenti con la tematica del modulo. ... La selezione avverrà in primo luogo tra coloro che hanno il titolo specifico"
+        },
+        {
+          "page": 5,
+          "section": "Allegato B",
+          "text": "ISTRUZIONE e FORMAZIONE A1 oppure A2 costituiscono titolo di accesso ... A4. Abilitazione all’insegnamento 10"
+        },
+        {
+          "page": 6,
+          "section": "Art.5",
+          "text": "entro e non oltre le ore 14:00 del 09/08/2024 esclusivamente a mezzo PEC ... La candidatura sarà valida per tutti i percorsi e per più edizioni."
+        },
+        {
+          "page": 7,
+          "section": "Art.7 tabella",
+          "text": "Esperto in mentoring (modulo di orientamento con gli studenti) | 10 | 20 ore | € 42,00 | € 420,00"
+        },
+        {
+          "page": 8,
+          "section": "Art.8",
+          "text": "Importo orario Lordo stato € 42,00. Sui compensi, da corrispondere in proporzione alle ore effettivamente svolte e rilevate (attraverso timesheet)"
+        }
+      ],
+      "reason": "Bando pertinente, scaduto, esterni subordinati a collaborazione plurima. I 10 percorsi non provano 10 persone distinte. Tabella e art.8 indicano tariffa 42 euro, mentre totale dichiarato 420 è incompatibile con 20 ore: 840 calcolato, conflitto da segnalare. Titolo prioritario diverso da obbligatorio esclusivo. Avviso interno precedente non è il protocollo corrente.",
+      "split": "training_candidate"
     }
   ]
 }
