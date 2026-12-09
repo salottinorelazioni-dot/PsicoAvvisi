@@ -1144,6 +1144,146 @@
       ],
       "reason": "Negativo per opportunità accessibili a professionisti esterni; non confondere eventuale successiva procedura esterna con apertura della corrente. Albo è un titolo valutabile, non autorizza esterni. Anzianità docente distinta da esperienza psicologica.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-037",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-59f2de99ebb0633b",
+      "url": "https://www.icmarconibattipaglia.edu.it/wp-content/uploads/2024/01/SELEZIONE-ESPERTO-PSICOLOGO-CON-ALLEGATI.pdf",
+      "document_url": "https://www.icmarconibattipaglia.edu.it/wp-content/uploads/2024/01/SELEZIONE-ESPERTO-PSICOLOGO-CON-ALLEGATI.pdf",
+      "entity": "I.C. G. Marconi – Battipaglia",
+      "title": "Selezione esperto psicologo scolastico 2023/2024 – Esploriamo le storie: cineforum, benessere ed orientamento",
+      "provenance": "PDF ufficiale fornito dall'utente, 16 pagine, allegati inclusi",
+      "professional_relevance": "explicit",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "psicologia scolastica, cineforum e sportello di ascolto",
+      "protocol_date": "2023-12-28",
+      "protocol_number": "0011472",
+      "publication_date": null,
+      "deadline": "2024-01-12",
+      "deadline_time": "13:00",
+      "deadline_evidence": "entro le ore 13 del giorno 12 gennaio 2024",
+      "positions": 1,
+      "project_end": "2024-05-31",
+      "project_end_qualification": "fine di maggio come indicazione del periodo, non giorno esplicito",
+      "compensation": {
+        "declared_total_eur": 414.3,
+        "basis": "onnicomprensivo di ritenuta d'acconto, IRPEF ed ogni altro onere",
+        "hourly_eur": null,
+        "hours": null,
+        "project_funding_eur": 1189.59,
+        "payment": "al termine del servizio, con registro, relazione finale e timesheet"
+      },
+      "mandatory_requirements": [
+        "Laurea specialistica o magistrale in Psicologia",
+        "Art.2: almeno una tra anzianità Albo di tre anni, un anno di lavoro scolastico documentato e retribuito, formazione specifica di almeno un anno o 500 ore presso istituzioni formative pubbliche o private accreditate",
+        "Art.3: particolare e comprovata specializzazione universitaria correlata al contenuto della prestazione; portata non ulteriormente specificata",
+        "Disponibilità per cineforum il sabato e sportello su richiesta",
+        "Requisiti generali art.3"
+      ],
+      "requirement_logic": "laurea AND (albo>=3 anni OR lavoro scolastico>=1 anno OR formazione>=1 anno OR formazione>=500 ore); allegato 2 presenta condizione più restrittiva, da chiarire",
+      "minimum_experience_years": null,
+      "minimum_registration_years": null,
+      "scored_requirements": [
+        "Specializzazione in psicoterapia conclusa: 12 punti",
+        "Titoli formativi e scientifici: max 40",
+        "Titoli professionali dichiarati max 36; somma delle voci visibili 36",
+        "Sportello scolastico documentato e retribuito almeno 40 ore annue: max 15",
+        "Cineforum, PEI/PDP e formazione: punteggi per esperienza"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "employment_type": "non costituisce rapporto di impiego",
+        "general_incompatibility_with_private_practice": "not_stated",
+        "specific_incompatibility": "per tutta la durata dell'incarico vietati altri rapporti professionali con personale scolastico, studenti e loro familiari delle istituzioni servite",
+        "public_employee_authorization": "required if employed by PA or other administration"
+      },
+      "document_conflicts": [
+        {
+          "field": "registration_seniority",
+          "evidence": "Art.2 ammette condizioni alternative; Allegato 2 indica minimo tre anni di iscrizione all'Albo come criterio necessario",
+          "resolution": "non imporre automaticamente soglia cumulativa; segnalare conflitto"
+        }
+      ],
+      "discovery": {
+        "archive_present": false,
+        "classification": "historical_missing_reference",
+        "diagnostics": [
+          {
+            "source": "school-59f2de99ebb0633b",
+            "status": "partial",
+            "errors": [
+              "Portale Argo: robots.txt non accessibile o accesso non consentito",
+              "trasparenza-pa.net: robots.txt non accessibile o accesso non consentito",
+              "Nessun avviso candidato: struttura o copertura da verificare"
+            ]
+          },
+          {
+            "source": "school-62416f14adbc8995",
+            "status": "error",
+            "errors": [
+              "vecchio dominio gov.it: robots.txt non accessibile o accesso non consentito"
+            ]
+          }
+        ],
+        "root_cause": "not proven for this individual historical notice; source coverage partial, publication age may also explain absence",
+        "reference_id": "scuola-marconi"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Segnatura grafica",
+          "text": "Prot. 0011472 del 28/12/2023"
+        },
+        {
+          "page": 2,
+          "section": "Premesse",
+          "text": "destinatario di un finanziamento di € 1189.59"
+        },
+        {
+          "page": 2,
+          "section": "Oggetto",
+          "text": "Il presente avviso pubblico per la selezione di un esperto psicologo scolastico necessario alla realizzazione del Progetto Esploriamo le storie: cineforum, benessere ed orientamento ... nonchè per attività di sportello psicologico"
+        },
+        {
+          "page": 3,
+          "section": "Art.2",
+          "text": "UN MINIMO DI TRE ANNI DI ANZIANITÀ DI ISCRIZIONE ALL’ALBO DEGLI PSICOLOGI O ALMENO UN ANNO DI LAVORO IN AMBITO SCOLASTICO,DOCUMENTATO E RETRIBUITO OPPURE FORMAZIONE SPECIFICA ACQUISITA PRESSO ISTITUZIONI FORMATIVE PUBBLICHE O PRIVATE ACCREDITATE,DI DURATA NON INFERIORE AD UN ANNO O 500 ORE."
+        },
+        {
+          "page": 3,
+          "section": "Art.2",
+          "text": "l’impossibilità, per tutta la durata dell’incarico, da parte dello psicologo selezionato, di stabilire rapporti professionali di natura diversa rispetto a quelli oggetto del presente Protocollo con il personale scolastico e con gli studenti, e loro familiari, delle istituzioni scolastiche nelle quali prestano il supporto psicologico"
+        },
+        {
+          "page": 3,
+          "section": "Art.3",
+          "text": "entro le ore 13 del giorno 12 gennaio 2024"
+        },
+        {
+          "page": 3,
+          "section": "Art.3",
+          "text": "essere in possesso del requisito della particolare e comprovata specializzazione universitaria strettamente correlata al contenuto della prestazione richiesta"
+        },
+        {
+          "page": 4,
+          "section": "Art.8",
+          "text": "L’importo complessivo per il compenso disponibile in bilancio è pari a € 414,30 onnicomprensivi di ritenuta d’acconto, IRPEF ed ogni altro onere"
+        },
+        {
+          "page": 8,
+          "section": "Allegato 1",
+          "text": "Specializzazione in psicoterapia (solo percorso concluso) 12"
+        },
+        {
+          "page": 10,
+          "section": "Allegato 2",
+          "text": "Abilitazione alla professione di psicologo (criterio necessario, minimo da 3 anni l’iscrizione all’Albo)"
+        }
+      ],
+      "reason": "Bando pertinente, scaduto, assente dal campione archivio ma fonte già censita con copertura parziale. Non considerare la mancata presenza prova di un falso negativo attuale. Separare compenso dichiarato e finanziamento; non inferire ore o tariffa; condizioni alternative e conflitto allegato; incompatibilità circoscritta a soggetti e durata.",
+      "split": "training_candidate"
     }
   ]
 }
