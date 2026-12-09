@@ -1432,6 +1432,147 @@
       ],
       "reason": "Opportunità pertinente alla data di apertura, ora scaduta con graduatorie definitive. Non fondere bando esperti con tutor interni; seguire pagine progetto/notizie e allegati separatamente. Non attribuire 25 ore allo psicologo o inferire tariffa FSE. Usare CUP insieme a ruolo e procedimento, non come chiave unica.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-039",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-c1703081fffb6098",
+      "school_code": "NAIC8GF006",
+      "url": "https://www.istitutocomprensivotrecase.edu.it/categoria/progetti-regione-campania/3678/psicologo-per-il-servizio-di-psicologia-scolastica-anno-2024-25/",
+      "document_url": "https://www.istitutocomprensivotrecase.edu.it/public/files/2024_2025/Progetti/Progetto%20regione%20Campania/Psicologo/Avviso%20pubblico%20esperto%20psicologo%202024-25_signed%20(1).pdf",
+      "entity": "I.C. D’Angiò Via Vesuvio – Trecase",
+      "procedure_id": "F29G23001010009",
+      "title": "Avviso pubblico per l'individuazione di un professionista psicologo per il servizio di psicologia scolastica 2024-25",
+      "provenance": "PDF ufficiale fornito dall'utente, 8 pagine, verificato anche sul sito istituzionale",
+      "professional_relevance": "explicit",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "incarico libero-professionale di psicologia scolastica, sportello ascolto",
+      "protocol_number": "102",
+      "protocol_date": null,
+      "protocol_date_raw": "08/01/20",
+      "signature_date_reported": "2025-01-10",
+      "publication_date": "2025-01-08",
+      "page_last_revision": "2025-05-26",
+      "deadline": "2025-01-15",
+      "deadline_time": "14:00",
+      "deadline_evidence": "a pena di esclusione, entro le ore 14.00 del giorno15 gennaio 2025",
+      "positions": 1,
+      "project_end": "2025-12-31",
+      "project_end_qualification": "non oltre l'anno solare 2025",
+      "duration_min_months": 6,
+      "compensation": {
+        "hourly_eur": 50,
+        "basis": "omnicomprensivo di tutti gli oneri accessori",
+        "hours_max": 100,
+        "calculated_max_eur": 5000,
+        "payer": "Ordine degli Psicologi",
+        "invoice_recipient": "Ordine degli Psicologi",
+        "payment": "al termine dell’incarico, dopo registro, relazione finale, timesheet e fattura elettronica"
+      },
+      "mandatory_requirements": [
+        "Laurea in Psicologia",
+        "Iscrizione all'Albo professionale degli Psicologi da almeno due anni",
+        "Regolarità quote annuali e assenza di sospensione deontologica/amministrativa",
+        "Titolarità di Partita IVA",
+        "Requisiti generali art.4"
+      ],
+      "minimum_registration_years": 2,
+      "minimum_experience_years": null,
+      "vat_required": true,
+      "preferred_requirements": [
+        "Esperienza professionale di almeno 2 anni anche non continuativi con famiglie e minori"
+      ],
+      "scored_requirements": [
+        "Voto laurea: 10,8,6,4 punti secondo fasce allegato B; sovrapposizione sul voto 100",
+        "Dottorato 3 punti; master annuale pertinente 3 punti; perfezionamento 1 punto per corso max 2",
+        "Specializzazione conclusa in psicologia o psicoterapia 0,5 punti per titolo max 2 titoli; corsi non universitari 0,5 per corso max 2",
+        "Esperienze scolastiche documentate: 2,5 punti per esperienza, max 5 punti; dicitura max 2 anni"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "employment_type": "non subordinato",
+        "vat_required": true,
+        "general_incompatibility_with_private_practice": "not_stated"
+      },
+      "document_conflicts": [
+        {
+          "field": "protocol_date",
+          "evidence": "Prot. n.102 del 08/01/20; delibere del 19 dicembre 2024; firma riportata 10.01.2025; pagina pubblicata 8 gennaio 2025",
+          "resolution": "conservare data grezza; non inferire data esatta protocollo né alterare scadenza esplicita"
+        },
+        {
+          "field": "scoring",
+          "evidence": "Allegato B fasce da 100 a 105 e da 100 in giù",
+          "resolution": "segnalare sovrapposizione, non correggere arbitrariamente"
+        }
+      ],
+      "discovery": {
+        "archive_present": false,
+        "classification": "historical_missing_reference",
+        "registered_source": "https://www.istitutocomprensivotrecase.gov.it/",
+        "registered_source_status": "error",
+        "registered_source_error": "robots.txt non accessibile o accesso non consentito",
+        "verified_current_domain": "https://www.istitutocomprensivotrecase.edu.it/",
+        "page_structure": "Categoria Progetti Regione Campania; descrizione circolare attivazione; primo link con etichetta CLICCA e contesto testuale avviso pubblico; sezione Tutti gli allegati dichiara nessun allegato",
+        "root_cause": "disallineamento dominio verificato; etichetta generica e sezione allegati vuota sono rischi aggiuntivi, non prova del mancato rilevamento alla data di apertura",
+        "reference_id": "scuola-trecase"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Protocollo e oggetto",
+          "text": "Prot. n. 102 del 08/01/20 ... delibera n. 22 del Collegio dei docenti del 19 dicembre 2024"
+        },
+        {
+          "page": 1,
+          "section": "EMANA",
+          "text": "N.1 ESPERTO PSICOLOGO"
+        },
+        {
+          "page": 2,
+          "section": "Art.1",
+          "text": "durata minima di almeno 6 mesi ... non oltre l’anno solare 2025"
+        },
+        {
+          "page": 2,
+          "section": "Art.3",
+          "text": "compenso orario € 50,00 (cinquanta) omnicomprensivo di tutti gli oneri accessori ... per un totale massimo di 100 ore"
+        },
+        {
+          "page": 2,
+          "section": "Art.3",
+          "text": "il professionista emetterà fattura all'Ordine degli Psicologi che è il soggetto debitore"
+        },
+        {
+          "page": 2,
+          "section": "Art.4",
+          "text": "Essere iscritti da almeno due anni all’albo professionale degli Psicologi ... Essere titolari di Partita IVA"
+        },
+        {
+          "page": 2,
+          "section": "Art.5",
+          "text": "entro le ore 14.00 del giorno15 gennaio 2025"
+        },
+        {
+          "page": 3,
+          "section": "Art.7",
+          "text": "costituisce titolo preferenziale l’esperienza professionale di almeno 2 anni, anche non continuativi, con famiglie e minori"
+        },
+        {
+          "page": 4,
+          "section": "Firma riportata",
+          "text": "10.01.2025 12:35:05"
+        },
+        {
+          "page": 6,
+          "section": "Allegato B",
+          "text": "Specializzazione post-laurea specifica in psicologia o psicoterapia ... (0,5 punto per ogni corso fino a un max di 2 corsi)"
+        }
+      ],
+      "reason": "Bando pertinente e scaduto, fonte storica con dominio obsoleto; sito edu.it verificato con codice meccanografico coincidente. Seguire link generici in contesto anche quando sezione allegati vuota; non confondere comunicazione e avviso. CUP e SURF comuni al programma regionale non identificano univocamente il singolo incarico. Raggruppare con review-034 e 035, senza trasferire punteggi.",
+      "split": "training_candidate",
+      "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
     }
   ]
 }
