@@ -2089,6 +2089,152 @@
       ],
       "reason": "Bando pertinente e scaduto. Date distinte per categorie non sono conflitti; selezionare la scadenza esterni, conservare entrambe. Esperienza obbligatoria senza soglia temporale, non trasferire anzianità Albo di altri template. Vincoli fiscali e incompatibilità specifici. Non dedurre precedenza assoluta degli interni dalla sola differenza di scadenze.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-043-supplement",
+      "reviewed_on": "2026-12-09",
+      "school_code": "NAPC09000V",
+      "entity": "Liceo Statale G.B. Vico – Napoli",
+      "url": "https://trasparenza-pa.net/?codcli=SS16213&contentsPage=2&node=1662743",
+      "document_url": null,
+      "document_filename": "Avviso Piano estate 2026 - 2027-signed.pdf",
+      "procedure_id": "F64D26002130007",
+      "title": "Avviso unico tutor/esperti/referenti valutazione – Insieme si cresce – Piano Estate 2026/2027",
+      "provenance": "PDF ufficiale di 32 pagine fornito dall'utente; portale Trasparenza-PA indica pubblicazione 13/10/2026",
+      "publication_date": "2026-10-13",
+      "protocol_date": null,
+      "protocol_number": null,
+      "professional_relevance": "not_explicit_conditional_additional_competences",
+      "external_access": "yes_conditional_priority",
+      "temporal_validity": "expired_reported_deadline_inconsistent",
+      "type": "selezione esperti, tutor e referenti per moduli didattici Piano Estate",
+      "deadline": null,
+      "deadline_reported": "2025-10-22",
+      "deadline_time": "12:00",
+      "deadline_evidence": "entro e non oltre le ore 12:00 del giorno 22 ottobre 2025",
+      "project_end": "2027-12-31",
+      "positions": null,
+      "position_scope": [
+        {
+          "profile": "Esperto",
+          "positions": 15,
+          "hours_per_position": 30,
+          "hourly_eur": 70
+        },
+        {
+          "profile": "Tutor",
+          "positions": 15,
+          "hours_per_position": 30,
+          "hourly_eur": 30
+        },
+        {
+          "profile": "Referente valutazione",
+          "positions": 2,
+          "hours_per_position": 90,
+          "hourly_eur": null,
+          "hourly_conflicting_values": [
+            24.54,
+            25.54
+          ]
+        }
+      ],
+      "compensation": {
+        "project_funding_eur": 79884,
+        "hourly_eur": null,
+        "basis": "lordo Stato",
+        "excluded_amounts": [
+          {
+            "amount": 70,
+            "role": "esperto generico"
+          },
+          {
+            "amount": 30,
+            "role": "tutor"
+          },
+          {
+            "amount": 24.54,
+            "role": "referente valutazione, prima tabella"
+          },
+          {
+            "amount": 25.54,
+            "role": "referente valutazione, art.1 e art.6"
+          }
+        ]
+      },
+      "mandatory_requirements": [
+        "Requisiti generali art.3",
+        "Requisiti specifici per modulo e ruolo art.4: lettere, lingue, matematica, fisica, STEM, teatro, storia arte, attività sportive, produzione audiovisiva, progettazione esperienze educative urbane e gamificate",
+        "Proposta progettuale per esperti"
+      ],
+      "scored_requirements": [
+        "Titoli attinenti, esperienze professionali e proposta progettuale secondo griglia; nessuna anzianità Albo psicologi prevista"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "priority": [
+          "interni",
+          "collaborazione plurima",
+          "esterni"
+        ],
+        "general_incompatibility_with_private_practice": "not_stated"
+      },
+      "document_conflicts": [
+        {
+          "field": "deadline",
+          "evidence": "art.7: 22 ottobre 2025; avvio prot.13969 del 08.10.2026 e progetto autorizzato 16.06.2026",
+          "resolution": "non sostituire automaticamente 2025 con 2026; verificare rettifica; non mostrare come candidabile"
+        },
+        {
+          "field": "hourly_rate_evaluation",
+          "evidence": "24,54 a pagina 2; 25,54 a pagine 9 e 17",
+          "resolution": "conservare entrambi"
+        },
+        {
+          "field": "project_identity",
+          "evidence": "Art.1 a pagina 9: Tutti insieme al Vico – ESO4.6.A4.A-FSEPNCA-2025-1182; intestazione e premesse: Insieme si cresce – ESO4.6.A4.A-FSEPNCA-2026-1631 CUP F64D26002130007",
+          "resolution": "segnalare refuso; non deduplicare con progetto 2025"
+        },
+        {
+          "field": "positions",
+          "evidence": "Art.1 dichiara n.15 incarichi individuali; tabella elenca 15 esperti, 15 tutor, 2 referenti",
+          "resolution": "mantenere conteggi per profilo, non assumere numero totale di persone distinte"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Oggetto",
+          "text": "AVVISO UNICO per la SELEZIONE PERSONALE INTERNO/ESTERNO per il ruolo di TUTOR/ESPERTI/REFERENTI PER LA VALUTAZIONE ... Piano Estate 2026-2027"
+        },
+        {
+          "page": 2,
+          "section": "Premesse",
+          "text": "provvedimento di avvio della procedura di selezione prot. 13969 del 08.10.2026"
+        },
+        {
+          "page": 12,
+          "section": "Art.4 tabella",
+          "text": "Jennifer e le Altre Voci: qualifica professionale di esperto in drammaturgia, teatro contemporaneo e scrittura teatrale o laurea ... con comprovata esperienza nel settore teatrale"
+        },
+        {
+          "page": 13,
+          "section": "Art.4 tabella",
+          "text": "A occhi aperti: educare lo sguardo all'urbano: ... Esperto/a in progettazione e conduzione di esperienze educative urbane e gamificate ... Tutor didattico con esperienza nella gestione e nel coordinamento di attività educative e laboratoriali con studenti"
+        },
+        {
+          "page": 16,
+          "section": "Priorità",
+          "text": "ESPERTI ESTERNI ... lavoratori autonomi o dipendenti in possesso dei requisiti previsti dal presente Avviso pubblico e coerenti con il profilo professionale richiesto"
+        },
+        {
+          "page": 17,
+          "section": "Art.7",
+          "text": "entro e non oltre le ore 12:00 del giorno 22 ottobre 2025"
+        }
+      ],
+      "reason": "Bando reale ma non opportunità psicologica specifica; termini tematici di benessere e inclusione non bastano. Alcuni profili generici possono essere accessibili con competenze aggiuntive, quindi non etichettare come esclusione assoluta di qualsiasi psicologo. Conservare come caso difficile di pertinenza e incongruenza temporale, separato dal bando sportello ascolto.",
+      "split": "training_candidate",
+      "review_kind": "supplementary_hard_case"
     }
   ]
 }
