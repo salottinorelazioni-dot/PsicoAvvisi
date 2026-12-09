@@ -2100,10 +2100,10 @@
       "document_filename": "Avviso Piano estate 2026 - 2027-signed.pdf",
       "procedure_id": "F64D26002130007",
       "title": "Avviso unico tutor/esperti/referenti valutazione – Insieme si cresce – Piano Estate 2026/2027",
-      "provenance": "PDF ufficiale di 32 pagine fornito dall'utente; portale Trasparenza-PA indica pubblicazione 13/10/2026",
+      "provenance": "PDF ufficiale di 32 pagine fornito dall'utente; portale Trasparenza-PA indica pubblicazione 13/10/2026; versione protocollata fornita dall'utente, segnatura visiva p.1",
       "publication_date": "2026-10-13",
-      "protocol_date": null,
-      "protocol_number": null,
+      "protocol_date": "2026-10-08",
+      "protocol_number": "13972",
       "professional_relevance": "not_explicit_conditional_additional_competences",
       "external_access": "yes_conditional_priority",
       "temporal_validity": "expired_reported_deadline_inconsistent",
@@ -2230,6 +2230,11 @@
           "page": 17,
           "section": "Art.7",
           "text": "entro e non oltre le ore 12:00 del giorno 22 ottobre 2025"
+        },
+        {
+          "page": 1,
+          "section": "Segnatura visiva",
+          "text": "Prot. 0013972 del 08/10/2026 VI-1 (Uscita)"
         }
       ],
       "reason": "Bando reale ma non opportunità psicologica specifica; termini tematici di benessere e inclusione non bastano. Alcuni profili generici possono essere accessibili con competenze aggiuntive, quindi non etichettare come esclusione assoluta di qualsiasi psicologo. Conservare come caso difficile di pertinenza e incongruenza temporale, separato dal bando sportello ascolto.",
