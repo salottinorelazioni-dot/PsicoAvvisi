@@ -56652,6 +56652,73 @@
       "status": "scadenza rilevata"
     },
     {
+      "id": "af568de26b0236501f62",
+      "title": "Rif. Cons. Prof. 03/2026 – Avviso pubblico Conferimento incarico…",
+      "entity": "Università Federico II – Dipartimento di Studi Umanistici",
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "url": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+      "documents": [
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-Commissione-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-app.atti-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-conf.incarico-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "109cee09d0c3851af289a75f566aa564cd65a1438ace55640d3747cdccd63e31"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "12:00",
+        "months": [
+          {
+            "months": 3,
+            "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
+            "evidence": "durata di 3 mesi"
+          }
+        ]
+      },
+      "deadline": "2026-11-09",
+      "deadline_evidence": "scadenza presentazione domande: entro il termine perentorio del giorno 09/11/2026, ore 12:00",
+      "source_id": "uni-federico-ii-studi-umanistici",
+      "validity_version": 2,
+      "publication_year_hint": 2026,
+      "deadline_source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+      "document_evidence": {
+        "positions": {
+          "value": 1,
+          "evidence": "n.1 incarico",
+          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/"
+        },
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        },
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        },
+        "register": {
+          "value": "Iscrizione all’Albo degli Psicologi",
+          "evidence": "Iscrizione all’Albo degli Psicologi",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        }
+      },
+      "first_seen": "2026-12-09T10:04:34.380354+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:af568de26b0236501f62",
+      "status": "scaduto"
+    },
+    {
       "id": "7284f6deeea843991091",
       "title": "11 Test e misurazione in psicologia (Modulo di psicologia della motivazione e test e misurazione in psicologia) – Incarico di insegnamento",
       "entity": "Università degli Studi di Salerno – Incarichi di insegnamento",
@@ -57174,73 +57241,6 @@
       "status": "scadenza da verificare"
     },
     {
-      "id": "af568de26b0236501f62",
-      "title": "Rif. Cons. Prof. 03/2026 – Avviso pubblico Conferimento incarico…",
-      "entity": "Università Federico II – Dipartimento di Studi Umanistici",
-      "province": "Napoli",
-      "sector": "Enti pubblici",
-      "url": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
-      "documents": [
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-Commissione-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-app.atti-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
-        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-conf.incarico-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf"
-      ],
-      "relevance": "da verificare",
-      "category": "Psicologia",
-      "match_reason": "Requisito di psicologia rilevato nel documento",
-      "filter_version": 2,
-      "primary_hashes": [
-        "109cee09d0c3851af289a75f566aa564cd65a1438ace55640d3747cdccd63e31"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": "12:00",
-        "months": [
-          {
-            "months": 3,
-            "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
-            "evidence": "durata di 3 mesi"
-          }
-        ]
-      },
-      "deadline": "2026-11-09",
-      "deadline_evidence": "scadenza presentazione domande: entro il termine perentorio del giorno 09/11/2026, ore 12:00",
-      "source_id": "uni-federico-ii-studi-umanistici",
-      "validity_version": 2,
-      "publication_year_hint": 2026,
-      "deadline_source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
-      "document_evidence": {
-        "positions": {
-          "value": 1,
-          "evidence": "n.1 incarico",
-          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/"
-        },
-        "degree": {
-          "value": "Laurea Magistrale in Psicologia",
-          "evidence": "Laurea Magistrale in Psicologia",
-          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
-        },
-        "profession": {
-          "value": "Psicologi",
-          "evidence": "Psicologi",
-          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
-        },
-        "register": {
-          "value": "Iscrizione all’Albo degli Psicologi",
-          "evidence": "Iscrizione all’Albo degli Psicologi",
-          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
-        }
-      },
-      "first_seen": "2026-12-09T10:04:34.380354+00:00",
-      "last_seen": "2026-12-09T10:04:34.380354+00:00",
-      "related_key": "single:af568de26b0236501f62",
-      "status": "scaduto"
-    },
-    {
       "id": "ae57e2520ddc9ca33faf",
       "title": "AVVISO PUBBLICO FINALIZZATO ALLA ACQUISIZIONE DI MANIFESTAZIONE D’INTERESSE A SUPPORTO DEL PROGETTO: “Supporto psicologico al paziente con ipertensione polmonare”",
       "entity": "Azienda Ospedaliera dei Colli",
@@ -57269,46 +57269,6 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:ae57e2520ddc9ca33faf",
-      "status": "scadenza da verificare"
-    },
-    {
-      "id": "ab5f8ed559e36bcb63f6",
-      "title": "“AscoltaMI” – Servizio di sostegno psicologico per studentesse e studenti disponibile su Piattaforma Unica. Comunicazione di riapertura del servizio",
-      "entity": "Liceo Scientifico G. Rummo – Benevento",
-      "province": "Benevento",
-      "sector": "Scuole",
-      "url": "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/",
-      "documents": [
-        "https://www.liceorummo.edu.it/wp-content/uploads/2026/10/m_pi.AOODGSIP.REGISTRO_UFFICIALEU.0004705.13-10-2026.pdf"
-      ],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "liceo-rummo-benevento",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "document_evidence": {
-        "activity": {
-          "value": "sostegno psicologico",
-          "evidence": "sostegno psicologico",
-          "source": "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/"
-        }
-      },
-      "first_seen": "2026-12-09T10:04:34.380354+00:00",
-      "last_seen": "2026-12-09T10:04:34.380354+00:00",
-      "related_key": "Benevento|liceo scientifico g rummo benevento|ascoltami servizio sostegno psicologico studentesse e studenti disponibile su piattaforma unica comunicazione riapertura servizio",
       "status": "scadenza da verificare"
     },
     {
