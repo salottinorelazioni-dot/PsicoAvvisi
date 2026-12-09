@@ -314,14 +314,16 @@ function renderNotice(r,matches=[]){
  const pay=[...totals,...hourly];if(pay.length)facts.append(infoRow('euro',pay.join(' · '),'pay-fact'));
  const durations=[...new Set([...(details.durations||[]).map(x=>x.hours+' ore'),...(details.months||[]).map(x=>x.months+' mesi'),...(details.weekly||[]).map(x=>(x.minimum?'Almeno ':'')+x.hours+' ore/settimana')])];
  if(durations.length)facts.append(infoRow('clock',durations.join(' / ')));
+ const unread=r.documents?.length?'Allegato pubblicato · lettura automatica non disponibile':'Manca una fonte consultabile per la scadenza';
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
- facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?'Manca una fonte consultabile per la scadenza':'Scadenza da verificare','deadline-fact'));c.append(facts);
+ facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:'Scadenza da verificare','deadline-fact'));c.append(facts);
  if(matches.length)c.append(renderMatches(r,matches));
  const more=el('details',null,'notice-details'),sum=el('summary','Dettagli e documenti');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
  if(r.deadline_source&&r.deadline_evidence)more.append(el('p',r.deadline_evidence,'meta'),link('Fonte scadenza',r.deadline_source));
  if(r.deadline_review){
   const review=r.deadline_review;
-  more.append(el('p',`Scadenza verificata sul documento · ${review.section}, pagina ${review.page}`,'meta'),
+  const reference=[review.section,review.page?'pagina '+review.page:null].filter(Boolean).join(', ');
+  more.append(el('p',`Scadenza verificata sul documento · ${reference}`,'meta'),
    link('Pubblicazione ufficiale',review.publication_url));
  }
  for(const item of r.deadline_conflicts||[])more.append(el('p',fmt(item.date)+' · '+item.evidence,'meta'),link('Fonte della data',item.source));

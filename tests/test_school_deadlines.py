@@ -49,6 +49,25 @@ class SchoolDeadlinesTests(unittest.TestCase):
               'Art. 4 I rimborsi devono pervenire entro il giorno 8 giugno 2026.')
         self.assertEqual(deadline(body),(None,None))
 
+    def test_submission_deadline_before_the_application_object(self):
+        quote='Gli interessati dovranno inviare entro le ore 12:00 di giorno 21/10/2026 tramite PEC l’istanza di partecipazione.'
+        closing,evidence=deadline(quote)
+        self.assertEqual(closing,'2026-10-21')
+        self.assertEqual(extract_details([],evidence)['deadline_time'],'12:00')
+        self.assertEqual(deadline('Scade il: 21 ott 2026. Tipologia: Avviso di selezione.'),(None,None))
+        self.assertEqual(deadline(quote.replace('l’istanza di partecipazione','la relazione')),(None,None))
+        self.assertEqual(deadline(quote.replace('tramite PEC','la relazione. Art. 2')),(None,None))
+
+    def test_verified_deadline_uses_the_matching_primary_pdf(self):
+        reviewed=next(item for item in json.loads(self.reviews.read_text()) if item['section']=='Articolo 11')
+        row={'source_id':reviewed['source_id'],'url':reviewed['url'],'documents':[reviewed['document_url']]}
+        changed={**row,'documents':['https://www.liceoettoremajorana.edu.it/allegati/avviso-nuovo.pdf']}
+        self.assertEqual(apply_reviewed_deadlines([row,changed],'2026-12-09',self.reviews),1)
+        self.assertEqual(row['deadline_source'],reviewed['document_url'])
+        self.assertEqual(row['notice_details']['deadline_time'],'12:00')
+        self.assertEqual(set_status(row,'2026-12-09','scan')['status'],'scaduto')
+        self.assertNotIn('deadline',changed)
+
     def test_only_exact_historical_document_is_corrected_and_can_be_archived(self):
         row={'source_id':'niglio','url':self.review['url'],'deadline':None}
         other={**row,'source_id':'altra-scuola'}
