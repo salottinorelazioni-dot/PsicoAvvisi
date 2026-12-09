@@ -29,6 +29,26 @@ class SchoolDeadlinesTests(unittest.TestCase):
                 self.assertEqual(closing,'2026-12-18')
                 self.assertEqual(extract_details([],evidence)['deadline_time'],expected)
 
+    def test_deadline_after_document_checklist_reaches_archive(self):
+        checklist=' allegare copia del documento, curriculum e dichiarazione firmata,'*6
+        body=('Le istanze di partecipazione, redatte sul modello A,'+checklist
+              +' dovranno pervenire mediante posta certificata, entro le ore 13 del giorno 8 giugno 2026.')
+        closing,evidence=deadline(body)
+        self.assertEqual(closing,'2026-06-08')
+        self.assertEqual(extract_details([],evidence)['deadline_time'],'13:00')
+        self.assertIn('8 giugno 2026',evidence)
+        self.assertLessEqual(len(evidence),280)
+
+    def test_double_date_connector_after_time(self):
+        closing,evidence=deadline('La candidatura deve pervenire entro le ore 23.59 del giorno 28/01/2025.')
+        self.assertEqual(closing,'2025-01-28')
+        self.assertEqual(extract_details([],evidence)['deadline_time'],'23:59')
+
+    def test_checklist_cannot_borrow_a_date_from_the_next_article(self):
+        body=('Le istanze di partecipazione, redatte sul modello A, devono pervenire via PEC. '
+              'Art. 4 I rimborsi devono pervenire entro il giorno 8 giugno 2026.')
+        self.assertEqual(deadline(body),(None,None))
+
     def test_only_exact_historical_document_is_corrected_and_can_be_archived(self):
         row={'source_id':'niglio','url':self.review['url'],'deadline':None}
         other={**row,'source_id':'altra-scuola'}

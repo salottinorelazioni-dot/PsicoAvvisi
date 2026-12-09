@@ -8,16 +8,24 @@ MONTHS={x:i+1 for i,x in enumerate('gennaio febbraio marzo aprile maggio giugno 
 DATE=r'(?P<day>\d{1,2})(?:\s*[./-]\s*(?P<month>\d{1,2})\s*[./-]\s*|\s+(?P<word>'+'|'.join(MONTHS)+r')\s+)(?P<year>20\d{2})(?!\d)'
 APPLICATION=r'(?:domand[ae](?:\s+di\s+(?:partecipazione|ammissione))?|candidatur[ae]|istanz[ae](?:\s+di\s+partecipazione)?|richiest[ae]\s+di\s+partecipazione)'
 # No generic "scadenza" or "termine" labels: publication end dates and contract durations are not application deadlines.
-ANCHOR=r'(?:'+APPLICATION+r'[^;]{0,240}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre)|(?:termine(?:\s+ultimo|\s+perentorio)?|scadenza)\s+(?:per\s+la\s+presentazione\s+(?:delle|della)\s+'+APPLICATION+r'|(?:del|della|delle)\s+(?:bando|'+APPLICATION+r')))'
+SAME_SECTION=r'(?:(?!(?:[.!?]\s+(?:art\.|articolo)\s*\d|\b(?:art\.|articolo)\s*\d+\s*[-–—:]))[^;])'
+ANCHOR=r'(?:'+APPLICATION+SAME_SECTION+r'{0,240}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre)|(?:termine(?:\s+ultimo|\s+perentorio)?|scadenza)\s+(?:per\s+la\s+presentazione\s+(?:delle|della)\s+'+APPLICATION+r'|(?:del|della|delle)\s+(?:bando|'+APPLICATION+r')))'
 CLOCK_HOUR=r'[01]?\d|2[0-3]'
 CLOCK_MINUTE=r'[0-5]\d'
 CLOCK=rf'(?:{CLOCK_HOUR})\s*[:.,]\s*(?:{CLOCK_MINUTE})'
 TIME_MENTION=rf'\b(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+)({CLOCK_HOUR})\s*[:.,]\s*({CLOCK_MINUTE})\b'
-QUAL=rf'\s*[:\-]?\s*(?:(?:il|giorno|del|le|alle|entro)\s+)*(?:(?:ore|h)\s+{CLOCK}\s*(?:del|di|il|giorno)?\s*)?'
+DAY_WORDS=r'(?:(?:il|giorno|del|di|le|alle|entro)\s+)*'
+CLOCK_TO_DATE=rf'(?:(?:ore|h)\s+(?:{CLOCK}\s*{DAY_WORDS}|(?:{CLOCK_HOUR})\s+{DAY_WORDS}(?:del|di|il|giorno)\s+{DAY_WORDS}))?'
+QUAL=rf'\s*[:\-]?\s*{DAY_WORDS}{CLOCK_TO_DATE}'
 PAT=re.compile(ANCHOR+QUAL+DATE,re.I)
 APPLICATION_CLOSE=re.compile(
     r'\b(?:scadenza\s+(?:per\s+)?(?:invio|presentazione)|termin[ei]\s+(?:di|per\s+la)\s+presentazione)\s+(?:dell[ae]\s+)?'+APPLICATION
     +QUAL+r'(?:(?:il\s+)?termine\s+perentorio\s+(?:del\s+giorno\s+)?)?'+DATE,re.I,
+)
+SUBMITTED=re.compile(
+    rf'\b{APPLICATION}\s*,?\s+(?:redatt[ae]|compilat[ae]|corredat[ae]){SAME_SECTION}{{0,550}}?'
+    rf'\b(?:devono|dovrann[oa]|dovrà)\s+(?:pervenire|essere\s+(?:presentat[ae]|inviat[ae]|consegnat[ae]))'
+    rf'{SAME_SECTION}{{0,250}}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre){QUAL}{DATE}',re.I,
 )
 AVAILABILITY_CLOSE=re.compile(r'\bdevono presentare,?\s+perentoriamente,?\s+dal\s+\d{1,2}(?:\s+[a-zà]+(?:\s+20\d{2})?)?\s+al\s+'+DATE+r'\s+inclus[oi]\s+comunicazione di disponibilit[àa]',re.I)
 BURC_PUBLICATION=re.compile(r'\bn\.\s*\d{1,3}\s+del\s+'+DATE,re.I)
@@ -36,13 +44,17 @@ def deadline_candidates(body,official_burc=False):
     text=re.sub(r'\s+',' ',body or '').strip().lower()
     dates={}
     inpa_field=INPA_CLOSE.fullmatch(text)
-    absolute=[*PAT.finditer(text),*APPLICATION_CLOSE.finditer(text),*AVAILABILITY_CLOSE.finditer(text)]
+    absolute=[match for pattern in (PAT,APPLICATION_CLOSE,SUBMITTED,AVAILABILITY_CLOSE)
+              for match in pattern.finditer(text)]
     for m in ([inpa_field] if inpa_field else absolute):
         try:
             d=parsed_date(m)
             tail=text[m.end():]
             hour=re.match(rf'(?:\s*,)?\s+(?:(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK}|(?:{CLOCK_HOUR}):{CLOCK_MINUTE})\b',tail,re.I)
-            dates[d.isoformat()]=(m[0]+(hour[0] if hour else ''))[:280]
+            evidence=m[0]+(hour[0] if hour else '')
+            if len(evidence)>280:
+                evidence=evidence[:85].rsplit(' ',1)[0]+' … '+evidence[-170:].split(' ',1)[-1]
+            dates[d.isoformat()]=evidence
         except ValueError: pass
     # Relative deadlines only when an explicit publication date occurs in the same notice.
     if not dates:
@@ -51,7 +63,7 @@ def deadline_candidates(body,official_burc=False):
         for m in pub.finditer(text):
             try: publications.add(date(int(m['year']),int(m['month']) if m['month'] else MONTHS[m['word']],int(m['day'])))
             except ValueError: pass
-        rel=re.compile(APPLICATION+r'[^;]{0,180}?\bentro\s+(?:e\s+non\s+oltre\s+)?(\d{1,2})\s+giorni\s+(?:dalla|dalla\s+data\s+di|dalla\s+data\s+della)\s*pubblicazione',re.I)
+        rel=re.compile(APPLICATION+SAME_SECTION+r'{0,180}?\bentro\s+(?:e\s+non\s+oltre\s+)?(\d{1,2})\s+giorni\s+(?:dalla|dalla\s+data\s+di|dalla\s+data\s+della)\s*pubblicazione',re.I)
         if len(publications)==1:
             for m in rel.finditer(text):
                 days=int(m[1])
@@ -84,6 +96,9 @@ def application_time(evidence):
     if not evidence:
         return None
     times = {f'{int(match[1]):02d}:{match[2]}' for match in re.finditer(TIME_MENTION,evidence,re.I)}
+    whole_hour=re.search(rf'\b(?:ore|h)\s+({CLOCK_HOUR})\s+{DAY_WORDS}(?:del|di|il|giorno)\s+{DAY_WORDS}{DATE}',evidence,re.I)
+    if whole_hour:
+        times.add(f'{int(whole_hour[1]):02d}:00')
     inpa_time = re.fullmatch(rf'data chiusura candidature: .+ ({CLOCK_HOUR}):({CLOCK_MINUTE})',evidence,re.I)
     if inpa_time:
         times.add(f'{int(inpa_time[1]):02d}:{inpa_time[2]}')
