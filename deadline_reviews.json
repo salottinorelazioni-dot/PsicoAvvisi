@@ -142,5 +142,245 @@
     "reviewed_on": "2026-12-09",
     "protocol_date": "2023-12-01",
     "protocol_text": "Prot. 0002613/U del 01/12/2023 12:59"
+  },
+  {
+    "source_id": "ao-ruggi",
+    "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+    "publication_url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Pubblicazione BURC 23/11/2026; termine relativo di 30 giorni; portale indica 24/12. Conflitto da mantenere.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": null,
+      "publication": "2026-11-23",
+      "procedure": "Borsa di studio",
+      "dirigente": false,
+      "reference": "e1ee85739e8db97caee6"
+    }
+  },
+  {
+    "source_id": "ao-ruggi",
+    "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+    "publication_url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Verifica manuale: bando pertinente, termine 30 giorni dalla pubblicazione; non risolve il conflitto.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": null,
+      "publication": "2026-11-23",
+      "procedure": "Borsa di studio",
+      "dirigente": false,
+      "reference": "d29ee50e5b01be087bb5"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblicofinalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progettosupporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblicofinalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progettosupporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Avviso preinformativo non vincolante per sostegno al progetto, non reclutamento.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": null,
+      "publication": null,
+      "procedure": "Sponsorizzazione",
+      "dirigente": false,
+      "reference": "d1cfe7b608b9aa7451ee"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Concorso riservato per due dirigenti psicologi, delibera 108 del 19/02/2020; termine 15 giorni da pubblicazione.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2020-07-03",
+      "publication": "2020-06-18",
+      "procedure": "Stabilizzazione",
+      "dirigente": true,
+      "reference": "c399c622aa124de3ca34"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-a-tempo-determinato-per-n-01-dirigente-psicologo-under-40-per-le-finalita-del-progetto-pnrr/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-a-tempo-determinato-per-n-01-dirigente-psicologo-under-40-per-le-finalita-del-progetto-pnrr/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Dirigente psicologo under 40; graduatoria finale; termine quindicesimo giorno dalla pubblicazione.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2025-05-28",
+      "publication": "2025-05-13",
+      "procedure": "Concorso",
+      "dirigente": true,
+      "reference": "b1352c948825935752ea"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-finalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progetto-supporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-finalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progetto-supporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Portale: scade il 24/01/2019 alle 00:00; allegato chiede aziende sponsor.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2019-01-24",
+      "publication": "2019-01-09",
+      "procedure": "Sponsorizzazione",
+      "dirigente": false,
+      "reference": "ae57e2520ddc9ca33faf"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Relata di pubblicazione p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 03/06/2019; 10000 EUR budget lordo oneri, 12 mesi, 38 ore settimanali.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2019-06-03",
+      "publication": "2019-05-17",
+      "procedure": "Borsa di studio",
+      "dirigente": false,
+      "reference": "9f5b2219f61f0d35e3ea"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+    "publication_url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Stessa delibera 108 del 19/02/2020; concorso riservato per due dirigenti psicologi.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2020-07-03",
+      "publication": "2020-06-18",
+      "procedure": "Stabilizzazione",
+      "dirigente": true,
+      "reference": "7dc223023c54565851c4"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/concorso/avviso-pubblico-di-selezione-per-il-conferimento-di-una-borsa-di-studio-per-1-laureato-magistrale-in-psicologia-con-specializzazione-in-tecniche-del-comportamento-per-la-realizzazione-del-progetto/",
+    "publication_url": "https://www.ospedalideicolli.it/concorso/avviso-pubblico-di-selezione-per-il-conferimento-di-una-borsa-di-studio-per-1-laureato-magistrale-in-psicologia-con-specializzazione-in-tecniche-del-comportamento-per-la-realizzazione-del-progetto/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "PDF p. 1: DATA DI SCADENZA: 12/01/2022; 22000 EUR lordi, 12 mesi; master preferenziale.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2022-01-12",
+      "publication": null,
+      "procedure": "Borsa di studio",
+      "dirigente": false,
+      "reference": "5b40fd5e90fce6c156f9"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Delibera 433 del 10/05/2022; due CPS psicologi categoria D, riservato al personale precario, non dirigenziale.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2022-06-03",
+      "publication": "2022-05-18",
+      "procedure": "Stabilizzazione",
+      "dirigente": false,
+      "reference": "4fa57df919cc27c19dc2"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Pagina istituzionale: scade il 10/02/2020 alle 00:00; dirigente sanitario psicologo.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2020-02-10",
+      "publication": "2020-01-11",
+      "procedure": "Mobilità",
+      "dirigente": true,
+      "reference": "2aa32184a461840aa28d"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
+    "publication_url": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Relata p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 01/06/2019; 20,23 euro/ora; clausola giorno lavorativo e incompatibilità con altre attività retribuite.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2019-06-01",
+      "publication": "2019-05-17",
+      "procedure": "Incarico professionale",
+      "dirigente": false,
+      "reference": "1e8793e8259205ff209e"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-di-selezione-pubblica-per-titoli-ed-esame-colloquio-per-il-conferimento-di-incarichi-professionali-a-tempo-determinato-e-senza-vincolo-di-subordinazione-a-n-2-psicologi-per-la-durata-di-12/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-di-selezione-pubblica-per-titoli-ed-esame-colloquio-per-il-conferimento-di-incarichi-professionali-a-tempo-determinato-e-senza-vincolo-di-subordinazione-a-n-2-psicologi-per-la-durata-di-12/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Relata p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 30/04/2019; 25000 EUR lordi annui; esperienza almeno quinquennale.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2019-04-30",
+      "publication": "2019-04-15",
+      "procedure": "Incarico professionale",
+      "dirigente": false,
+      "reference": "16455cb345aff2c88e0a"
+    }
+  },
+  {
+    "source_id": "uni-salerno",
+    "url": "http://web.unisa.it/home/bandi/concorsi-selezioni/pta?anno=&bando=3571",
+    "publication_url": "http://web.unisa.it/home/bandi/concorsi-selezioni/pta?anno=&bando=3571",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "Archivio storico UniSA; documento non disponibile, scadenza non confermata.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": null,
+      "publication": "2020-07-29",
+      "procedure": "Concorso",
+      "dirigente": false,
+      "reference": "14717c997ce733c9d62e"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
+    "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "PDF con campi data vuoti; portale indica 18/01/2022; 25000 EUR per incarico, 12 mesi, psicoterapia preferenziale.",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2022-01-18",
+      "publication": "2022-01-03",
+      "procedure": "Incarico professionale",
+      "dirigente": false,
+      "reference": "082f4a4fc1d2b7287b84"
+    }
+  },
+  {
+    "source_id": "ao-dei-colli",
+    "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
+    "publication_url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
+    "section": "Secondo ciclo di verifica documentale",
+    "evidence": "PDF identico alla verifica 5 (SHA-256 a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e).",
+    "health_review": {
+      "reviewed_on": "2026-12-09",
+      "deadline": "2025-05-28",
+      "publication": "2025-05-13",
+      "procedure": "Concorso",
+      "dirigente": true,
+      "reference": "07c98d7a06d94b22eedf"
+    }
   }
 ]

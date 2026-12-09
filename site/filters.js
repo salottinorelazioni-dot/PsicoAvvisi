@@ -2,7 +2,7 @@
 
 const noticeFilters = (() => {
  const profileKey='psicoavvisi-search-profile-v1';
- const profileFields=['q','province','sector','status','pay','access','min-pay','education','register-filter','specialty','experience'];
+ const profileFields=['q','province','sector','status','pay','access','min-pay','education','register-filter','specialty','experience','role-filter'];
  const normalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu,' ')
   .replace(/\b(?:lm\s*51|58\s*s)\b/g,'lm51')
@@ -34,6 +34,8 @@ const noticeFilters = (() => {
   return true;
  }
  function scoreOne(row,parent,query,pay,access,criteria){
+  const dirigente=parent.category==='Dirigente psicologo'||/\bdirigent[ei]\s+(?:sanitari[oa]\s+)?psicolog[oaie]\b/i.test(row.title||'');
+  if(criteria.role==='dirigente'&&!dirigente||criteria.role==='other'&&dirigente)return -1;
   if(!profileMatches(row,criteria))return -1;
   const min=Number(criteria.minimum)||0;
   if(units[pay]&&!units[pay](row).some(item=>!min||(item.amount>=min&&item.kind!=='massimo')))return -1;

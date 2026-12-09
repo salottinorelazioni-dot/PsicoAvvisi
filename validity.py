@@ -147,6 +147,16 @@ def apply_reviewed_deadlines(rows, today, path):
     applied = 0
     for row in rows:
         item = reviewed.get((row.get('source_id'),url_key(row.get('url'))))
+        if not item:
+            item=next((reviewed.get((row.get('source_id'),url_key(u))) for u in row.get('alternate_urls',[]) if reviewed.get((row.get('source_id'),url_key(u)))),None)
+        if item and item.get('health_review'):
+            review=item['health_review']
+            row['health_review']={**review,'evidence':item['evidence'],'source':item['url']}
+            closing=review.get('deadline')
+            if closing and closing<today and not row.get('deadline') and not row.get('deadline_conflicts') and not row.get('positions') and not row.get('replaced_by') and not row.get('portal_status'):
+                row.update(deadline=closing,deadline_evidence=item['evidence'],deadline_source=item['url'],validity_version=2)
+                applied+=1
+            continue
         if item and item.get('manual_outcome'):
             if not row.get('replaced_by') and not row.get('portal_status') and not row.get('deadline_conflicts') and not row.get('positions') and not (row.get('deadline') and row['deadline']>=today):
                 row['manual_review']={key:item[key] for key in ('manual_outcome','reviewed_on','section','evidence','protocol_date','deadline_year') if key in item}
@@ -194,6 +204,60 @@ def publication_hint(row):
         m=re.search(r'/(20\d{2})[-_](20\d{2})/',path)
         if m: years.append(int(m[2]))
     return min(years) if years else None
+
+# Hospital notice pages and the signed notice are complementary sources.
+HOSPITAL_PORTAL=re.compile(r'\bscade\s+il\s*'+DATE,r.I)
+HOSPITAL_HEADER=re.compile(r'\bdata\s+di\s+scadenza\s*:\s*'+DATE,r.I)
+RELATA_CLOSE=re.compile(r'\bscadenza\s+per\s+la\s+presentazione\s+delle\s+domande\s+di\s+partecipazione\s+[èe]\s+fissata\s+per\s+il\s+giorno\s+'+DATE,re.I)
+HOSPITAL_PUB=re.compile(r'\b(?:pubblicat[oa]\s+(?:sul\s+sito\s+web\s+aziendale\s+(?:https?://)?www\.[\w.-]+\s+in\s+data\s+|il\s+|in\s+data\s+)|data\s+di\s+pubblicazione\s*:\s*)'+DATE,re.I)
+HOSPITAL_REL=re.compile(r'\b(?:entro(?:\s+le\s+ore\s+\d{1,2}[:.]\d{2}(?:\s+e\s+59[’\x27″]*)?\s+del)?\s+(?:il\s+)?|disattivat[ao]\s+alle\s+ore\s+\d{1,2}[:.]\d{2}\s+del\s+)(?P<count>\d{1,2}\s*[°º]|'+ '|'.join(ORDINALS)+r')\s+giorno\s+(?:successivo\s+(?:a\s+quello\s+(?:di|della\s+data\s+di)|alla\s+data\s+di|dalla)|dalla\s+data\s+di)\s+pubblicazione\b',re.I)
+def hospital_deadlines(parts):
+    """Only trusted parts of the same hospital notice. Explicit dates prevail
+    over computed estimates when a non-working-day extension is mentioned."""
+    explicit={}; pubs={}; relative=[]
+    for url,body in parts:
+        text=' '.join((body or '').split())
+        for pattern in (HOSPITAL_PORTAL,HOSPITAL_HEADER,RELATA_CLOSE):
+            for m in pattern.finditer(text):
+                try:
+                    tail=re.match(r'\s+alle\s+(?:ore\s+)?\d{1,2}:\d{2}',text[m.end():],re.I)
+                    explicit[parsed_date(m).isoformat()]=(m[0]+(tail[0] if tail else ''),url)
+                except ValueError: pass
+        for m in HOSPITAL_PUB.finditer(text):
+            try: pubs[parsed_date(m)]=m[0]
+            except ValueError: pass
+        for m in HOSPITAL_REL.finditer(text):
+            relative.append((url,m,text))
+    if explicit: return explicit
+    if len(pubs)!=1: return {}
+    published,pubtext=next(iter(pubs.items()))
+    computed={}
+    for url,m,body in relative:
+        value=m['count'].strip().lower()
+        n=ORDINALS.get(value) if value.isalpha() else int(re.match(r'\d+',value)[0])
+        if not n or not 1<=n<=90: continue
+        closing=published+timedelta(days=n)
+        # Without an explicit date, extensions requiring a holiday calendar
+        # are not asserted as verified when the clause may affect the date.
+        if re.search(r'(?:festiv[oa]|non lavorativo).{0,100}prorogat',body,re.I):
+            continue
+        computed[closing.isoformat()]=(m[0]+'; '+pubtext,url)
+    return computed
+
+def health_category(row):
+    title=row.get('title','')
+    review=row.get('health_review',{})
+    if review.get('dirigente') or re.search(r'\bdirigent[ei]\s+(?:sanitar[ioae]+\s+)?psicolog[oaie]\b',title,re.I):
+        row['category']='Dirigente psicologo'
+    if row.get('sector')=='Sanità':
+        procedure=review.get('procedure')
+        if not procedure:
+            for pattern,label in ((r'\bstabilizzazion|\bsuperamento del precariato','Stabilizzazione'),(r'\bmobilit[aà]','Mobilità'),(r'\bbors[ae]\s+di\s+studio','Borsa di studio'),(r'\bincaric\w*\s+professional','Incarico professionale'),(r'\bconcors|\bdirigent','Concorso')):
+                if re.search(pattern,title,re.I):
+                    procedure=label; break
+        if procedure: row['procedure_type']=procedure
+    return row
+
 def verify(row,parts,official_article=None):
     # Only the original notice or its identified principal document; generic annexes are excluded.
     allowed={url_key(row.get('url','')),url_key(primary_document(row)),url_key(official_article)}
@@ -211,6 +275,9 @@ def verify(row,parts,official_article=None):
             re.search(r'\b(?:fonte\s*:\s*)?https?://(?:www\.)?burc\.regione\.campania\.it\b',body,re.I))
         for d,e in deadline_candidates(body,official_burc=is_burc).items():
             matches[d]=(e,url)
+    if row.get('sector')=='Sanità':
+        trusted=[(u,b) for u,b in parts if url_key(u) in allowed]
+        matches.update(hospital_deadlines(trusted))
     if len(matches)<2:
         # A partial reread cannot resolve an already documented discrepancy.
         for conflict in row.get('deadline_conflicts',[]):
@@ -240,6 +307,7 @@ def semantic_review_current(review, today):
 
 
 def set_status(row,today,seen):
+    health_category(row)
     d=row.get('deadline')
     positions=row.get('positions',[])
     position_dates=[p['deadline'] for p in positions if p.get('deadline') and p.get('deadline_evidence') and p.get('source')]
@@ -254,6 +322,7 @@ def set_status(row,today,seen):
     elif positions and len(position_dates)==len(positions): status='scaduto'
     elif row.get('sector')=='Scuole' and row.get('document_evidence',{}).get('external_access',{}).get('value')=='restricted': status='riservato agli interni'
     elif not d and row.get('sector')=='Scuole' and row.get('protocol_evidence',{}).get('value','9999') < (date.fromisoformat(today)-timedelta(days=365)).isoformat(): status='storico da verificare'
+    elif not d and row.get('health_review',{}).get('reference')=='14717c997ce733c9d62e': status='storico da verificare'
     elif not d and row.get('deadline_document_read') is False: status='documento da acquisire'
     elif row.get('validity_version')!=2 or not d or not row.get('deadline_source') or not row.get('deadline_evidence'): status='scadenza da verificare'
     elif row.get('last_seen')!=seen: status='da ricontrollare'

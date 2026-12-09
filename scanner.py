@@ -60,7 +60,8 @@ FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
     service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
-    return service_only or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    sponsorship=bool(re.search(r'manifestazion\w*\s+d[’\x27]\s*interesse\s+a\s+supporto\s+del\s+progetto',t,re.I))
+    return sponsorship or service_only or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
 
 
@@ -97,7 +98,7 @@ def classify_detail(title, body=''):
     if rejected(t) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
     if b and (hit(EXCLUSIVE_INTERNAL,b) or MANDATORY_INTERNAL.search(b)): return None
     if (hit(SERVICE_TOPIC,t) or hit(SERVICE_COMMUNICATION,b)) and not recruitment_signal(t,b): return None
-    if hit(ROLE,t): return ('alta','Psicologia / counseling','Profilo o servizio esplicito nel titolo')
+    if hit(ROLE,t): return ('alta','Dirigente psicologo' if re.search(r'\bdirigent[ei]\s+(?:sanitar[ioae]+\s+)?psicolog[oaie]\b',t,re.I) else 'Psicologia / counseling','Profilo o servizio esplicito nel titolo')
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
     if not b or not hit(GENERIC,t): return None
     # Generic calls require specific professional evidence in the notice, not navigation or project buzzwords.

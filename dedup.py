@@ -48,6 +48,14 @@ def identity_keys(row):
         if k: keys.add('url:'+k)
     for h in row.get('primary_hashes',[]):
         if re.fullmatch(r'[a-f0-9]{64}',h): keys.add('pdf:'+h)
+    # Explicit reviewed pairs: same issuing procedure, not title similarity.
+    if row.get('source_id')=='ao-dei-colli':
+        for name,ids in (
+            ('delibera-108-2020',{'c399c622aa124de3ca34','7dc223023c54565851c4'}),
+            ('pnrr-alzheimer-2025',{'b1352c948825935752ea','07c98d7a06d94b22eedf'}),
+        ):
+            if ids.intersection({row.get('id'),*row.get('alias_ids',[])}):
+                keys.add('review:'+name)
     return keys
 
 def related_key(row):

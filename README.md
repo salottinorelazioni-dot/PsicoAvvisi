@@ -254,3 +254,6 @@ fonti» e in [validazione](validation/SEMANTICA.md).
 
 ## Verifica supervisionata scuole 0.5.8
 Undici esiti manuali del 9 dicembre 2026 sono registrati in deadline_reviews.json; un ZIP non disponibile resta da acquisire. Le date esatte provengono dalle clausole di candidatura; negli altri casi l'esito manuale è distinto dalla data di protocollo. Le intestazioni datate sono indizi di archivio, non prova automatica di scadenza. Le riserve obbligatorie agli interni prevalgono sul titolo; la sola priorità non è motivo di esclusione. I casi alimentano test di regressione, non un nuovo addestramento del modello E5. Nessun servizio a pagamento.
+
+## Verifica supervisionata sanità 0.5.9
+Sedici esiti raccolti il 9 dicembre 2026 in deadline_reviews.json. I conflitti BURC/portale del Ruggi restano aperti. Le scadenze esplicite delle relate e delle schede ospedaliere sono riconosciute; le date relative senza pubblicazione certa non vengono inventate. Due coppie di duplicati sono associate per procedura verificata. Profilo Dirigente psicologo distinto e filtro dedicato. Le verifiche sono regole e test, non riaddestramento del modello E5. Restano da migliorare la lettura delle incompatibilità e dei requisiti preferenziali, i formati ordinali non coperti e il calendario delle proroghe.

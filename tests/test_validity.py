@@ -61,3 +61,31 @@ class ReviewedSchoolTests(unittest.TestCase):
    self.assertEqual(set_status(r,'2026-12-09',None)['status'],'scaduto' if item['manual_outcome']=='expired' else 'riservato agli interni')
    if item.get('exact_deadline'): self.assertTrue(r.get('deadline'),item['url'])
    else: self.assertIsNone(r.get('deadline'))
+
+
+class ReviewedHospitalTests(unittest.TestCase):
+ def test_header_and_relata(self):
+  from validity import hospital_deadlines
+  self.assertIn('2022-01-12',hospital_deadlines([(URL,'DATA DI SCADENZA: 12/01/2022')]))
+  self.assertIn('2019-06-03',hospital_deadlines([(URL,'scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 03/06/2019')]))
+ def test_cross_document_relative(self):
+  from validity import hospital_deadlines
+  self.assertIn('2025-05-28',hospital_deadlines([(URL,'pubblicato il 13 maggio 2025'),(URL+'?pdf=1','disattivata alle ore 24.00 del QUINDICESIMO giorno successivo alla data di pubblicazione')]))
+ def test_no_publication_no_invented_date(self):
+  from validity import hospital_deadlines
+  self.assertEqual(hospital_deadlines([(URL,'DATA DI SCADENZA: ____; entro il 15° giorno dalla data di pubblicazione')]),{})
+ def test_portal_date(self):
+  from validity import hospital_deadlines
+  self.assertIn('2019-01-24',hospital_deadlines([(URL,'scade il 24/01/2019 alle 00:00')]))
+ def test_sponsorship(self):
+  from scanner import rejected
+  self.assertTrue(rejected('Avviso pubblico manifestazione d’interesse a supporto del progetto: supporto psicologico'))
+  self.assertFalse(rejected('Avviso di selezione per borsa di studio per psicologo'))
+ def test_dirigente_distinct(self):
+  from validity import health_category
+  self.assertEqual(health_category({'title':'Dirigente sanitario psicologo','sector':'Sanità'})['category'],'Dirigente psicologo')
+  self.assertNotEqual(health_category({'title':'CPS psicologo categoria D','sector':'Sanità'}).get('category'),'Dirigente psicologo')
+ def test_reviewed_duplicate(self):
+  from dedup import deduplicate
+  rows=[{'id':i,'source_id':'ao-dei-colli','url':URL+'?id='+i,'sector':'Sanità'} for i in ('b1352c948825935752ea','07c98d7a06d94b22eedf')]
+  self.assertEqual(len(deduplicate(rows)),1)

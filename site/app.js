@@ -135,7 +135,7 @@ function storeSetting(key,value){
 }
 function professionalCriteria(profile){
  return {minimum:['hourly','total','annual'].includes(profile.pay)?profile['min-pay']:0,
-  education:profile.education,register:profile['register-filter'],specialty:profile.specialty,experience:profile.experience};
+  education:profile.education,register:profile['register-filter'],specialty:profile.specialty,experience:profile.experience,role:profile['role-filter']};
 }
 function renderUpdates(panel,forSaved=false){
  panel.replaceChildren();
@@ -304,7 +304,7 @@ function renderNotice(r,matches=[]){
  const status=closedStatuses[r.status]||(r.deadline_conflicts?.length?'Scadenze in conflitto':expired(r)?'Scaduto':verified(r)?'Non scaduto':r.status==='documento da acquisire'?'Documento da acquisire':'Da verificare');
  const tag=el('span',status,'status-chip '+(expired(r)?'expired':status==='Non scaduto'?'active':'unknown'));
  const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(isSaved(r)));heart.onclick=()=>{toggleSaved(r);heart.setAttribute('aria-pressed',String(isSaved(r)));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render()};
- top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));
+ top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));if(r.procedure_type)c.append(el('p',r.procedure_type,'meta'));
  const place=r.document_evidence?.municipality?.value;
  const territory=place&&place!==r.province?`${place} (${r.province})`:r.province;
  c.append(el('p',r.entity,'entity-name'),infoRow('pin',territory,'location-strip'));
