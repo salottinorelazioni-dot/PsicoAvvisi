@@ -46,6 +46,14 @@ def build_sources(manual, directory):
         if source['id']=='colletta-avellino' and host(source['url'])=='istitutosuperiorecolletta.edu.it':
             source['url']='https://www.convittocolletta.edu.it/'
             source['name']='Convitto Nazionale Pietro Colletta – Avellino'
+        if source['id']=='oprc':
+            # Complementary official collections; use the existing bounded
+            # crawler and daily schedule, not a second regional scan.
+            source['alternate_start_urls']=list(dict.fromkeys([
+                *source.get('alternate_start_urls', []),
+                'https://oprc.it/servizio-di-psicologia-scolastica/',
+                'https://oprc.it/segnalazioni-bandi-psicologia-scolastica/',
+            ]))
         if source['sector'] == 'Scuole':
             candidates = [s for s in schools_by_host[host(source['url'])] if s['province'] == source['province']]
             matching = next((s for s in candidates if site_key(s['url']) == site_key(source['url'])), None)

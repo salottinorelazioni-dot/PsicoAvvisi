@@ -20,3 +20,8 @@ class DiscoverySupervisedTests(unittest.TestCase):
         result=build_sources([],directory)
         self.assertEqual(result[0]['url'],'https://www.istitutocomprensivotrecase.edu.it/')
         self.assertEqual(result[1]['url'],'https://other.example/')
+    def test_oprc_additional_sources(self):
+        src={'id':'oprc','name':'Ordine','sector':'Ordine professionale','province':'Campania','url':'https://oprc.it/servizi-ai-professionisti/lavoro/concorsi/'}
+        result=build_sources([src],{'groups':[]})[0]
+        self.assertIn('https://oprc.it/segnalazioni-bandi-psicologia-scolastica/',result['alternate_start_urls'])
+        self.assertIn('https://oprc.it/servizio-di-psicologia-scolastica/',result['alternate_start_urls'])

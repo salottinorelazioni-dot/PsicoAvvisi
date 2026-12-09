@@ -4,7 +4,7 @@ from dedup import url_key, primary_document
 
 def apply_supervised_archive(rows,today,path):
     reviews=json.loads(path.read_text(encoding='utf-8'))['reviews']
-    lookup={(r['source_id'],url_key(r['url'])):r for r in reviews}
+    lookup={(r['source_id'],url_key(r['url'])):r for r in reviews if r.get('source_id') and url_key(r.get('url'))}
     count=0
     for row in rows:
         item=lookup.get((row.get('source_id'),url_key(row.get('url',''))))
@@ -12,7 +12,7 @@ def apply_supervised_archive(rows,today,path):
             continue
         if row.get('deadline') and row['deadline']>=today:
             continue
-        source=item.get('document_url',item['url'])
+        source=item.get('document_url') or item['url']
         if url_key(source) not in {url_key(row.get('url','')),url_key(primary_document(row))}:
             continue
         end=item.get('deadline') or item.get('project_end')
