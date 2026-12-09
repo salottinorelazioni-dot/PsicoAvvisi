@@ -51,6 +51,15 @@ def extract_evidence(parts,municipality=None):
     bulletin_dates={}
     for url,body in parts:
         text=' '.join(body.split())
+        # Separate registration seniority, VAT and explicitly preferred
+        # experience from general experience mentions. Keep verbatim evidence.
+        for key,pattern in (
+            ('registration_seniority',r'\b(?:essere\s+)?iscritt[oi]\s+da\s+almeno\s+(?:\d{1,2}|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\s+ann[oi]\s+all[’\x27 ]*albo\s+professionale\s+degli\s+psicologi\b'),
+            ('vat_requirement',r'\bessere\s+titolar[ei]\s+di\s+partita\s+iva\b'),
+            ('preferred_experience',r'\btitolo\s+preferenziale\s+l[’\x27]esperienza\s+professionale\s+di\s+almeno\s+(?:\d{1,2}|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci)\s+anni\b[^.;]{0,140}'),
+        ):
+            match=re.search(pattern,text,re.I)
+            if match: result.setdefault(key,proof(match,url))
         for field,item in profile_evidence(text,url).items():
             result.setdefault(field,item)
         for field,pattern in (('degree',DEGREE),('profession',PROFESSION),('register',REGISTER),('specialization',SPECIALTY),('activity',ACTIVITY_EVIDENCE)):
@@ -128,6 +137,7 @@ def apply_amendments(rows,diagnostics):
 
 # These rules describe who can apply. A mention of freelance work or external
 # contractors elsewhere in the notice does not establish access to a selection.
+INTERNAL_ACCESS_REQUIRED=re.compile(r'\b(?:requisito\s+di\s+accesso[^.;]{0,150}?\bessere\s+docente\s+della\s+scuola\s+in\s+servizio|in\s+aggiunta,\s*essere\s+docente\s+interno\s+per\s+tutto\s+il\s+periodo\s+dell[’\x27]incarico)\b[^.;]{0,65}',re.I)
 MANDATORY_INTERNAL=re.compile(r'\b(?:essere\s+(?:personale\s+)?docente\s+in\s+servizio\s+presso|sono\s+ammess[oi]\s+a\s+partecipare\s+(?:solo|soltanto|esclusivamente)\s+(?:i\s+)?docenti\s+interni|possono\s+partecipare\s+(?:solo|soltanto|esclusivamente)\s+(?:i\s+)?docenti\s+interni)\b[^.;]{0,100}',re.I)
 EXTERNAL_GROUP = r'(?:candidat[oi]|personale|espert[oi]|soggetti|professionist[ei])\s+estern[oi]'
 EXTERNAL_RULES = {
@@ -148,8 +158,12 @@ EXTERNAL_RULES = {
 
 def external_access(parts):
     matches = {}
+    explicit_internal = None
     for url, body in parts:
         text = ' '.join(body.split())
+        strong=INTERNAL_ACCESS_REQUIRED.search(text)
+        if strong:
+            explicit_internal=proof(strong,url,'restricted')
         mandatory=MANDATORY_INTERNAL.search(text)
         if mandatory:
             matches.setdefault('restricted',proof(mandatory,url,'restricted'))
@@ -158,6 +172,10 @@ def external_access(parts):
             if match:
                 matches.setdefault(status,proof(match,url,status))
     opening = matches.get('conditional') or matches.get('allowed')
+    if explicit_internal and not opening:
+        return explicit_internal
+    if explicit_internal:
+        matches['restricted']=explicit_internal
     restriction = matches.get('restricted')
     if opening and restriction:
         if opening['value']!='conditional' or opening['source']!=restriction['source']:

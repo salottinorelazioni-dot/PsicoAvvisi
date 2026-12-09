@@ -28,6 +28,7 @@ on:
       - 'notice_details.py'
       - 'compensation.py'
       - 'enrich_compensation.py'
+      - 'supervised_archive.py'
       - 'site/index.html'
       - 'site/app.js'
       - 'site/feedback.js'

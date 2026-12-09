@@ -11,8 +11,8 @@ PATTERNS=[
  re.compile(r'(?P<amount>'+NUMBER+r')\s*'+CURRENCY+r'\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(CURRENCY+r'\s*(?P<amount>'+NUMBER+r')\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(CURRENCY+r'\s*'+HOURLY+r'\s*[:=]?\s*(?P<amount>'+NUMBER+r')',re.I),
- re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+a|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')',re.I),
- re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+a|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*(?P<amount>'+NUMBER+r')\s*'+CURRENCY,re.I),
+ re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|import[oi]|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+a|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')',re.I),
+ re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|import[oi]|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+a|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*(?P<amount>'+NUMBER+r')\s*'+CURRENCY,re.I),
 ]
 def amount_value(raw):
     try:
@@ -24,6 +24,13 @@ def amount_value(raw):
 
 def extract_hourly(body,url):
     text=re.sub(r'\s+',' ',body or '').strip()
+    # Dispositive section is authoritative when prior remuneration explicitly
+    # concerns appointments already made and the new selection states a rate.
+    start=re.search(r'\b(?:rende\s+noto|emana|determina)\s+(?:art(?:icolo)?\.?\s*\d+|di\s+avviare)',text,re.I)
+    if start and re.search(r'\bincarichi\s+(?:già\s+)?attribuiti\s+a\b',text[:start.start()],re.I):
+        operative=text[start.start():]
+        if any(p.search(operative) for p in PATTERNS):
+            text=operative
     out=[]
     for pat in PATTERNS:
         for m in pat.finditer(text):
@@ -38,7 +45,7 @@ def extract_hourly(body,url):
             # Only label tax treatment when explicitly adjacent to the hourly rate.
             qualifier=re.search(QUAL,m[0],re.I)
             if not qualifier:
-                qualifier=re.match(r'^\s*[,;(]?\s*('+QUAL+r')\b',after,re.I)
+                qualifier=re.match(r'^\s*(?:\([^)]{1,35}\)\s*)?[,;(]?\s*('+QUAL+r')\b',after,re.I)
             if not qualifier:
                 qualifier=re.search(r'('+QUAL+r')\s*[:=]?\s*$',before[-35:],re.I)
             basis=qualifier[0].strip(' ,;(:=') if qualifier else None

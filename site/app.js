@@ -311,14 +311,17 @@ function renderNotice(r,matches=[]){
  const facts=el('div',null,'facts'),details=r.notice_details||{},rates=r.hourly_rates||[];
  const hourly=[...new Set(rates.map(x=>(x.kind==='massimo'?'fino a ':'')+money(x.amount)+'/ora'+(x.basis?' ('+x.basis+')':'')))];
  const totals=[...new Set([...(details.totals||[]).map(x=>money(x.amount)+'/incarico'),...(details.annual||[]).map(x=>money(x.amount)+'/anno')])];
- const pay=[...totals,...hourly];if(pay.length)facts.append(infoRow('euro',pay.join(' · '),'pay-fact'));
+ const calculated=(details.calculated_totals||[]).map(x=>(x.kind==='maximum'?'Max calcolato: ':'Calcolato: ')+money(x.amount));
+ const pay=[...totals,...hourly,...calculated];if(pay.length)facts.append(infoRow('euro',pay.join(' · '),'pay-fact'));
  const durations=[...new Set([...(details.durations||[]).map(x=>x.hours+' ore'),...(details.months||[]).map(x=>x.months+' mesi'),...(details.weekly||[]).map(x=>(x.minimum?'Almeno ':'')+x.hours+' ore/settimana')])];
+ if(details.compensation_conflicts?.length)facts.append(el('p','Compenso incoerente nel documento: '+details.compensation_conflicts.map(x=>money(x.declared)+' dichiarati / '+money(x.calculated)+' calcolati').join(' · '),'meta'));
  if(durations.length)facts.append(infoRow('clock',durations.join(' / ')));
  const unread=r.documents?.length?'Allegato pubblicato · lettura automatica non disponibile':'Manca una fonte consultabile per la scadenza';
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
  facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:r.manual_review?.manual_outcome==='expired'?'Scaduto – verifica manuale, data esatta non disponibile':r.status==='storico da verificare'?'Documento datato – scadenza non verificata':'Scadenza da verificare','deadline-fact'));c.append(facts);
  if(matches.length)c.append(renderMatches(r,matches));
  const more=el('details',null,'notice-details'),sum=el('summary','Dettagli e documenti');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
+ if(r.supervised_review){const review=r.supervised_review;for(const [key,label] of [['mandatory_requirements','Requisiti obbligatori'],['preferred_requirements','Requisiti preferenziali'],['scored_requirements','Titoli valutabili']])for(const value of review[key]||[])more.append(el('p',label+' · '+value,'meta'));more.append(link('Fonte verifica supervisionata',review.source));}
  if(r.manual_review)more.append(el('p','Verifica manuale del '+fmt(r.manual_review.reviewed_on)+' · '+r.manual_review.evidence,'meta'));
  if(r.protocol_evidence)more.append(el('p','Data di protocollo: '+fmt(r.protocol_evidence.value)+' (non è la scadenza)','meta'),link('Fonte protocollo',r.protocol_evidence.source));
  if(r.deadline_source&&r.deadline_evidence)more.append(el('p',r.deadline_evidence,'meta'),link('Fonte scadenza',r.deadline_source));
@@ -329,7 +332,7 @@ function renderNotice(r,matches=[]){
    link('Pubblicazione ufficiale',review.publication_url));
  }
  for(const item of r.deadline_conflicts||[])more.append(el('p',fmt(item.date)+' · '+item.evidence,'meta'),link('Fonte della data',item.source));
- const evidenceLabels={profession:'Profilo riportato',degree:'Titolo di studio',register:'Iscrizione all’albo',specialization:'Specializzazione',eligibility:'Ammissibilità indicativa',external_access:'Accesso per esterni',academic_subject:'Insegnamento',activity:'Attività',positions:'Posti o incarichi',publication:'Data di pubblicazione',portal_publication:'Pubblicazione sul portale',municipality:'Comune'};
+ const evidenceLabels={profession:'Profilo riportato',degree:'Titolo di studio',register:'Iscrizione all’albo',specialization:'Specializzazione',eligibility:'Ammissibilità indicativa',external_access:'Accesso per esterni',academic_subject:'Insegnamento',activity:'Attività',positions:'Posti o incarichi',publication:'Data di pubblicazione',portal_publication:'Pubblicazione sul portale',municipality:'Comune',registration_seniority:'Anzianità Albo',vat_requirement:'Partita IVA',preferred_experience:'Esperienza preferenziale'};
  for(const [key,item] of Object.entries(r.document_evidence||{})){
   if(!evidenceLabels[key])continue;
   const accessLabels={allowed:'Aperto agli esterni',conditional:'Esterni ammessi a condizione',restricted:'Riservato al personale interno',conflict:'Clausole in conflitto'};
