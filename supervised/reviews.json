@@ -1723,6 +1723,113 @@
       "reason": "Bando pertinente e scaduto; non confondere manifestazione di interesse professionale con avviso di attivazione, soglie di affidamento con compenso, obblighi accessori con ore aggiuntive, copia OPRC con emittente. Raggruppare modello regionale con review-034,035,039; non dedurre punteggi non acquisiti.",
       "split": "training_candidate",
       "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
+    },
+    {
+      "id": "review-041",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-dd7751b34d5cd6a8",
+      "school_code": "SAEE09900B",
+      "entity": "Direzione Didattica Statale I Circolo – Agropoli",
+      "url": "https://nuvola.madisoft.it/bacheca-digitale/bacheca/SAEE09900B/7/0/94f1f978-8613-48df-a883-4234a48d610c/show?isBachecaPubblica=1",
+      "title": "Avviso selezione esperti esterni – Emozioni in corso",
+      "procedure_id": "J89I26000140002",
+      "protocol_number": "9369",
+      "protocol_date": "2026-11-04",
+      "publication_date": "2026-11-04",
+      "document_url": null,
+      "provenance": "Graduatoria provvisoria ufficiale fornita dall'utente, 3 pagine; bacheca Nuvola conferma data pubblicazione avviso e graduatoria; PDF originale avviso non acquisito",
+      "professional_relevance": "explicit_confirmed_by_ranking",
+      "external_access": "yes",
+      "temporal_validity": "closed_to_new_applications",
+      "type": "educazione affettiva e gestione emozioni FSE+",
+      "deadline": null,
+      "deadline_time": null,
+      "positions": null,
+      "mandatory_requirements": null,
+      "scored_requirements": null,
+      "compensation": {
+        "hourly_eur": null,
+        "declared_total_eur": null,
+        "hours": null,
+        "project_funding_eur": 5175
+      },
+      "closure": {
+        "type": "graduatoria provvisoria",
+        "protocol_number": "9996",
+        "protocol_date": "2026-11-22",
+        "publication_date": "2026-11-22",
+        "signature_date_reported": "2026-11-23",
+        "url": "https://nuvola.madisoft.it/bacheca-digitale/15581/documento/SAEE09900B/1",
+        "complaint_days": 15,
+        "complaint_anchor": "pubblicazione graduatoria",
+        "final_ranking_verified": false,
+        "aggregate_candidates": {
+          "psychologist": 9,
+          "writer_journalist": 3
+        }
+      },
+      "related_acts": [
+        {
+          "type": "decreto avvio",
+          "protocol_number": "9368",
+          "protocol_date": "2026-11-04"
+        },
+        {
+          "type": "verbale valutazione",
+          "protocol_number": "9995",
+          "protocol_date": "2026-11-22"
+        }
+      ],
+      "discovery": {
+        "archive_present": false,
+        "classification": "recent_missing_reference",
+        "diagnostics": [
+          {
+            "source_id": "school-dd7751b34d5cd6a8",
+            "url": "https://www.primocircoloagropoli.edu.it/",
+            "status": "error",
+            "error": "robots.txt non accessibile o accesso non consentito"
+          },
+          {
+            "source_id": "school-96fe241f1a226782",
+            "url": "https://www.primocircoloagropoli.gov.it/",
+            "status": "error",
+            "error": "robots.txt non accessibile o accesso non consentito"
+          }
+        ],
+        "verified_alternative_public_board": "https://nuvola.madisoft.it/bacheca-digitale/bacheca/SAEE09900B/7/0/94f1f978-8613-48df-a883-4234a48d610c/show?isBachecaPubblica=1",
+        "root_cause": "domini scolastici non acquisibili nell'ultima scansione; bacheca pubblica alternativa riscontrata, senza prova dell'assenza durante l'apertura del bando"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Oggetto",
+          "text": "Decreto di pubblicazione della graduatoria provvisoria di cui all’Avviso di selezione delle figure per la realizzazione del progetto – Esperti esterni, prot. 9369. del 4.11.2026"
+        },
+        {
+          "page": 1,
+          "section": "Tabella finanziamento",
+          "text": "J89I26000140002 ... Emozioni in corso ... € 5.175,00"
+        },
+        {
+          "page": 2,
+          "section": "Atti richiamati",
+          "text": "VISTO il decreto di avvio delle procedure di selezione, prot. 9368 4/11/2026; VISTO l’avviso di selezione, prot. 9369 del 4/11/2026"
+        },
+        {
+          "page": 3,
+          "section": "Dispositivo",
+          "text": "pubblicazione, in data odierna ... delle seguenti graduatorie provvisorie: CANDIDATURE ESPERTO PSICOLOGO/A ... CANDIDATURE ESPERTO SCRITTORE/TTRICE-GIORNALISTA"
+        },
+        {
+          "page": 3,
+          "section": "Reclami",
+          "text": "Avverso il presente provvedimento, si può proporre reclamo, nel termine di 15 giorni, che decorrono dalla data di pubblicazione della graduatoria medesima."
+        }
+      ],
+      "reason": "Evidenza positiva dell'esistenza di un avviso professionale, ma l'atto fornito è una graduatoria e non costituisce un nuovo bando. Collegare mediante codice scuola, protocollo dell'avviso e CUP; non scambiare reclami per candidature. Dati del bando non osservati restano null. Non conservare nominativi dei candidati.",
+      "split": "training_candidate",
+      "review_completeness": "partial_original_notice_missing"
     }
   ]
 }
