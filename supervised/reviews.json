@@ -454,6 +454,113 @@
       ],
       "reason": "Procedura storica 2025, bando esplicitamente rivolto agli esterni; nessuna abilitazione all'insegnamento indicata. Non determinare giorno esatto senza pubblicazione. Distinguere il bando ufficiale dagli allegati e valutare profilo e prerequisiti; laurea e docenza nella griglia di punteggio non sono automaticamente requisiti di ammissione.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-031",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-480540728e6821ea",
+      "url": "https://www.icbuonocorefiengameta.edu.it/pr_campania_fse20_27/avviso-per-reclutamento-psicologo-e-o-psicoterapeuta-rivolto-a-figure-professionali-esperti-interni-ed-esterni-progetto-emozioni-in-movimento-pr-campania-fse-2021-2027-priori/",
+      "document_url": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf",
+      "entity": "I.C. M. Buonocore – A. Fienga, Meta",
+      "procedure_id": "H33C26000030006",
+      "title": "Reclutamento psicologo e/o psicoterapeuta – Emozioni in Movimento",
+      "provenance": "PDF ufficiale fornito dall'utente, 6 pagine",
+      "professional_relevance": "explicit",
+      "external_access": "yes_conditional_priority",
+      "temporal_validity": "expired",
+      "type": "incarico psicologia scolastica, educazione affettiva e relazionale",
+      "protocol_date": "2026-05-22",
+      "protocol_number": "4609",
+      "publication_date": null,
+      "deadline": "2026-06-08",
+      "deadline_time": "13:00",
+      "deadline_evidence": "entro le ore 13 del giorno 8 giugno 2026",
+      "positions": 1,
+      "project_end": "2026-12-31",
+      "compensation": {
+        "hourly_eur": 70,
+        "basis": "omnicomprensivo di ogni onere e ritenuta",
+        "hours": 25,
+        "total_max_eur": 1750,
+        "project_funding_eur": 5175,
+        "excluded_amounts": [
+          {
+            "hourly_eur": 27,
+            "hours": 15,
+            "total_eur": 405,
+            "role": "DSGA",
+            "basis": "lordo dipendente",
+            "context": "incarico già attribuito"
+          },
+          {
+            "hourly_eur": 25.55,
+            "hours": 25,
+            "total_eur": 638.75,
+            "role": "Responsabile Esterno dell'Operazione (REO)",
+            "basis": "lordo dipendente",
+            "context": "incarico già attribuito"
+          }
+        ]
+      },
+      "mandatory_requirements": [
+        "Psicologo e/o psicoterapeuta; altre figure escluse",
+        "Proposta progettuale che dimostri capacità di sensibilizzazione e formazione su gestione delle emozioni, bullismo/cyberbullismo, DSA/difficoltà scolastiche, conduzione gruppi classe"
+      ],
+      "scored_requirements": [
+        "Laurea magistrale: punteggio per voto",
+        "Specializzazione o scuola di psicoterapia anche in corso: 15 punti",
+        "Formazione DSA con esperienze DSA, tutoraggio, gestione gruppi, centri diurni: 5 punti/anno, max 20",
+        "Tirocini professionalizzanti: 3 punti/anno; limite incongruente (10 in colonna, 19 nel testo)",
+        "Progetto tecnico: max 40 punti"
+      ],
+      "contract": {
+        "self_employment_allowed": true,
+        "priority": [
+          "interni",
+          "collaborazione plurima",
+          "lavoro autonomo/prestazione occasionale"
+        ],
+        "general_incompatibility_with_private_practice": "not_stated"
+      },
+      "evidence": [
+        {
+          "page": 2,
+          "section": "Premesse",
+          "text": "VISTI gli incarichi attribuiti a: DSGA ... per 15 ore, compenso orario di € 27,00 (lordo dipendente), per un totale complessivo di € 405,00. Docente ... Responsabile Esterno dell’Operazione (REO) ... per 25 ore, compenso orario di € 25,55 (lordo dipendente), per un totale complessivo di € 638,75."
+        },
+        {
+          "page": 2,
+          "section": "Premesse, tabella progetto",
+          "text": "Emozioni in Movimento ... Finanziamento € 5.175,00"
+        },
+        {
+          "page": 4,
+          "section": "Art. 2",
+          "text": "Per l’incarico affidato e per le ore previste (25) il compenso è quello definito nel progetto approvato, ovvero 70,00 euro/ora omnicomprensivi di ogni onere e ritenuta. Per un totale massimo corrisposto omnicomprensivo di 1.750,00 euro."
+        },
+        {
+          "page": 4,
+          "section": "Art. 3",
+          "text": "entro le ore 13 del giorno 8 giugno 2026"
+        },
+        {
+          "page": 4,
+          "section": "Art. 6",
+          "text": "Solo in caso di assenza di candidature INTERNE o in COLLOBORAZIONE PLURIMA, ritenute valide e ammesse, sarà escussa la graduatoria per esperti aventi presentato istanza di partecipazione come lavoro autonomo/prestazione occasionale."
+        },
+        {
+          "page": 5,
+          "section": "Criteri di valutazione",
+          "text": "Specializzazione o scuola di psicoterapia anche in corso 15"
+        },
+        {
+          "page": 5,
+          "section": "Art. 9",
+          "text": "Psicologo e/o Psicoterapeuta (Sono escluse altre figure professionali)"
+        }
+      ],
+      "reason": "Bando pertinente, scaduto, esterni ammessi con priorità subordinata. Compenso da sezione dispositiva e associato al profilo in selezione: non includere retribuzioni per altri ruoli già assegnati o finanziamenti. Titoli valutabili non sono automaticamente requisiti minimi.",
+      "split": "training_candidate"
     }
   ]
 }
