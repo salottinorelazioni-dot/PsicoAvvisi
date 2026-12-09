@@ -24,3 +24,11 @@ class ScannerTest(unittest.TestCase):
  def test_explicit_psychology_service(self): self.assertEqual(classify('Avviso pubblico per il servizio di supporto psicologico'),'alta')
 if __name__=='__main__': unittest.main()
 
+
+class ProfessionalQualificationTests(unittest.TestCase):
+ def test_generic_competition_accepts_exact_qualification(self):
+  self.assertEqual(classify('Concorso pubblico per due posti','Titoli di studio ammessi: Psicologia e Scienze dell’educazione.'),'da verificare')
+
+ def test_narrow_selection_remains_excluded_from_open_listings(self):
+  self.assertIsNone(classify('Avviso pubblico per lo sportello di ascolto',
+                            'La procedura è riservata esclusivamente ai docenti interni.'))

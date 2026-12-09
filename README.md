@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.3.2 — beta indipendente
+# PsicoAvvisi 0.3.3 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -89,3 +89,28 @@ impronta durante la scansione. Per i bandi con collegamento diretto a un
 documento e un ETag forte viene riusata l’evidenza archiviata quando il sito
 conferma che la copia è invariata. Il rilascio rilegge gli avvisi già indicizzati
 privi di scadenza senza rilanciare la scansione regionale.
+
+## Classificazione semantica locale 0.3.3
+
+La scansione regionale può analizzare fino a 48 documenti potenzialmente
+pertinenti con [Multilingual E5 Small](https://huggingface.co/intfloat/multilingual-e5-small)
+in ONNX int8 su CPU, usando i pesi MIT dell’autore, con revisione e impronte
+SHA-256 fissate. I pesi e il tokenizer occupano circa 130 MiB. Le richieste
+dei bandi non vengono inviate a un servizio di inferenza remoto.
+
+Il modello aggiunge un segnale sperimentale diagnostico. La sola somiglianza
+semantica non determina l’inclusione o la candidabilità. Nel campione preliminare
+di 12 casi misti sintetici e documentali il segnale positivo ha intercettato
+6/6 casi pertinenti e ha incluso 4/6 casi negativi al margine zero. Il picco
+locale è stato di circa 481 MiB, con caricamento inferiore a un secondo e
+30 ms circa per i 12 esempi brevi dopo il caricamento. Non sono misure di
+prestazione sul catalogo regionale. L’evidenza di un requisito esplicito, come
+LM-51 o un elenco di lauree ammesse, può confermare la pertinenza anche con
+un titolo generico.
+
+Per ripetere il benchmark con Python 3.12:
+
+```sh
+python -m pip install -r requirements.txt -r requirements-semantic.txt
+python semantic.py /tmp/psico-e5 --benchmark tests/fixtures/semantic_it.json
+```

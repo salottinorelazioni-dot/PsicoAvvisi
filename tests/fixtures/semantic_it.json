@@ -1,0 +1,14 @@
+[
+  {"id":"psicologo-ssn","title":"Avviso pubblico per dirigente psicologo","body":"Concorso per due incarichi a tempo determinato. Laurea in Psicologia e specializzazione in psicoterapia.","expected":true},
+  {"id":"laurea-requisito","title":"Selezione pubblica per due collaborazioni esterne","body":"Per presentare la domanda è necessario il possesso della laurea magistrale della classe LM 51. Il progetto riguarda i percorsi clinici multidisciplinari.","expected":true},
+  {"id":"orientamento","title":"Interpello per esperti esterni","body":"Requisiti di ammissione. Titoli di studio ammessi Psicologia e Scienze dell'educazione. Interventi di orientamento individuale.","expected":true},
+  {"id":"ascolto","title":"Bando per conferimento di un incarico professionale","body":"Sportello d'ascolto per studenti e famiglie, riservato ai professionisti iscritti all'albo degli psicologi.","expected":true},
+  {"id":"mentoring","title":"Selezione di esperti per mentoring","body":"Candidature di professionisti esterni per incontri individuali su motivazione e orientamento.","expected":true},
+  {"id":"ruggi-l3","title":"Selezione pubblica per due borse di studio","body":"È richiesta una laurea magistrale in Psicologia. Le borse riguardano il percorso di cure palliative e terapia del dolore.","expected":true},
+  {"id":"graduatoria","title":"Graduatoria definitiva della selezione di uno psicologo","body":"Approvazione degli esiti e della graduatoria della procedura per il sostegno psicologico scolastico.","expected":false},
+  {"id":"fornitura","title":"Avviso di gara per fornitura libri","body":"La scuola acquista manuali di psicologia e testo di orientamento per la biblioteca.","expected":false},
+  {"id":"docenti-interni","title":"Avviso di selezione per percorsi di mentoring","body":"La procedura è riservata esclusivamente ai docenti interni. I requisiti comprendono esperienza nel progetto di orientamento.","expected":false},
+  {"id":"alunni","title":"Avviso per adesione degli studenti","body":"Le famiglie possono iscrivere gli alunni al laboratorio di educazione emotiva e mentoring.","expected":false},
+  {"id":"infermieri","title":"Concorso per il reclutamento di personale sanitario","body":"Laurea in infermieristica e iscrizione all'albo. Attività nei reparti clinici di salute mentale.","expected":false},
+  {"id":"inclusione-educatori","title":"Selezione pubblica per incarichi di inclusione","body":"Requisito di accesso: laurea esclusivamente in scienze dell'educazione. Collaborazione con gli psicologi del servizio.","expected":false}
+]

@@ -42,7 +42,9 @@ INTERNAL=r"""\b(?:riservat[oaie]\s+(?:al|ai|a)\s+(?:personale|docenti|espert\w*)
 EXTERNAL=r"""\b(?:estern[oaie]|liber[oa]\s.profession\w*|apert[oa]\s+a\s+tutti)\b"""
 REQUIREMENT=r"""(?:\b(?:laurea|titolo\s+di\s+studio|requisit\w*|classe\s+di\s+laurea|iscrizion\w*\s+all['’ ]*albo)\b.{0,100}\b(?:psicologia|psicolog[oaie]|lm\s*[-– ]?\s*51|58\s*/\s*s)\b|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b)"""
 BODYROLE=r"""\b(?:incaric\w*|espert\w*|professionist\w*|selezion\w*|reclut\w*|individuazion\w*|conferimento|profil[oi]|figur[ae])\b.{0,95}"""
-GENERIC=r"""\b(?:espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
+GENERIC=r"""\b(?:concors\w*|bors[ae] di studio|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
+DEGREE_LIST=r"\b(?:laure[ae]|titol[oi] di studio|classi di laurea)\s+(?:magistral\w*\s+)?(?:ammess\w*|richiest\w*)\s*[:–-]?\s*[^.;]{0,100}\b(?:psicologia|l\s*[-– ]?\s*24)\b"
+EXCLUSIVE_INTERNAL=r"\b(?:riservat[oaie] esclusivamente (?:a[lil]{0,2} )?|(?:esclusivamente|solo) (?:per )?)(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|in servizio presso (?:questo|questa|la presente|il presente))"
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
@@ -50,11 +52,12 @@ def rejected(title):
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
     if rejected(t) or not hit(RECRUIT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
+    if b and hit(EXCLUSIVE_INTERNAL,b): return None
     if hit(ROLE,t): return ('alta','Psicologia / counseling','Profilo o servizio esplicito nel titolo')
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
     if not b or not hit(GENERIC,t): return None
     # Generic calls require specific professional evidence in the notice, not navigation or project buzzwords.
-    if hit(REQUIREMENT,b): return ('da verificare','Psicologia','Requisito di psicologia rilevato nel documento')
+    if hit(REQUIREMENT,b) or hit(DEGREE_LIST,b): return ('da verificare','Psicologia','Requisito di psicologia rilevato nel documento')
     if hit(BODYROLE+r'(?:'+ROLE+'|'+ACTIVITY+')',b):
         return ('da verificare','Mentoring / counseling' if hit(ACTIVITY,b) else 'Psicologia','Profilo o attività associati a una selezione nel documento')
     # A title specifying a generic recruitment may be confirmed by an explicit counseling project.
@@ -82,7 +85,7 @@ def strong_etag(value):
     return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180,browser_budget=None):
+    def __init__(self,max_requests=180,browser_budget=None,semantic=None):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
@@ -91,6 +94,7 @@ class Crawler:
         self.document_etags={}
         self.browser_budget=browser_budget
         self.render_attempted=False
+        self.semantic=semantic
         self.inpa_metadata={}
     def allowed(self,url):
         u=urlsplit(url); host=f'{u.scheme}://{u.netloc}'
@@ -229,6 +233,8 @@ class Crawler:
         def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None):
             metadata=metadata or {}
             decision=classify_detail(title,body)
+            if self.semantic and body and hit(RECRUIT,title) and not rejected(title) and not hit(EXCLUSIVE_INTERNAL,body):
+                self.semantic.evaluate(title,body,bool(decision))
             if not decision: return
             rating,category,evidence=decision
             d,e=deadline(body)

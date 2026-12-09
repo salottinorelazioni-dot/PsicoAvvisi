@@ -7,6 +7,8 @@ on:
       - 'acquisition.py'
       - 'documents.py'
       - 'render_public.py'
+      - 'semantic.py'
+      - 'requirements-semantic.txt'
       - 'scanner.py'
       - 'regional.py'
       - 'schools.py'
@@ -98,9 +100,31 @@ jobs:
           else
             echo "::warning::Chromium non disponibile. Prosegue l’acquisizione HTML."
           fi
+      - name: Cache del modello semantico
+        if: steps.scan-mode.outputs.mode == 'scan'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/psico-e5
+          key: psico-e5-614241f6-onnx-int8
+      - name: Caricamento modello CPU locale
+        if: steps.scan-mode.outputs.mode == 'scan'
+        timeout-minutes: 5
+        env:
+          MODEL_PATH: ${{ runner.temp }}/psico-e5
+        run: |
+          if pip install -r requirements-semantic.txt && python semantic.py "$MODEL_PATH"; then
+            echo "SEMANTIC_PATH=$MODEL_PATH" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Modello locale non disponibile. Prosegue la classificazione documentale."
+          fi
       - name: Scansione regionale
         if: steps.scan-mode.outputs.mode == 'scan'
-        run: python regional.py --workers 16 --browser-pages ${BROWSER_PAGES:-0}
+        run: |
+          arguments=(--workers 16 --browser-pages "${BROWSER_PAGES:-0}")
+          if [[ -n "${SEMANTIC_PATH:-}" ]]; then
+            arguments+=(--semantic-model "$SEMANTIC_PATH")
+          fi
+          python regional.py "${arguments[@]}"
       - name: Scansione delle fonti istituzionali
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18

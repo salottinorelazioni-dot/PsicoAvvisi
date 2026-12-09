@@ -6,10 +6,12 @@ from datetime import datetime, timezone
 import json
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
+from pathlib import Path
 
 from dedup import deduplicate
 from scanner import Crawler, ROOT, retain_notice
 from render_public import BrowserBudget
+from semantic import SemanticAssessor
 from schools import refresh, site_key
 from validity import set_status
 from version import VERSION
@@ -43,7 +45,7 @@ def build_sources(manual, directory):
     return sources + [group for group in groups if group['id'] not in used]
 
 
-def run_group(sources,browser_budget=None,previous=None):
+def run_group(sources,browser_budget=None,previous=None,semantic=None):
     rows = []
     diagnostics = []
     count = 0
@@ -52,7 +54,7 @@ def run_group(sources,browser_budget=None,previous=None):
             diag = {'id':src['id'],'name':src['name'],'url':'','status':'unavailable','pages':0,'details':0,
                     'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nelle anagrafi MIM e Indice PA'}]}
         else:
-            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget)
+            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic)
             try:
                 found, diag = crawler.scan(src,previous)
                 rows.extend(found)
@@ -75,6 +77,7 @@ def main():
     parser.add_argument('--institutions-only', action='store_true',
                         help='Aggiorna le fonti istituzionali selezionate e l’anagrafe, senza scansione delle scuole.')
     parser.add_argument('--browser-pages', type=int, default=0, help='Numero massimo di albi JavaScript nel run.')
+    parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
     parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
     args = parser.parse_args()
     directory = refresh(ROOT/'site/schools.json')
@@ -100,8 +103,16 @@ def main():
     diagnostics = []
     count = 0
     browser_budget=BrowserBudget(max(0,min(8,args.browser_pages)))
+    semantic=None
+    semantic_error=None
+    if args.semantic_model:
+        try:
+            semantic=SemanticAssessor(args.semantic_model)
+        except Exception as exc:
+            semantic_error=str(exc)[:180]
+            print('Modello semantico non disponibile:',semantic_error,flush=True)
     with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as executor:
-        futures = [executor.submit(run_group,batch,browser_budget,old) for batch in groups.values()]
+        futures = [executor.submit(run_group,batch,browser_budget,old,semantic) for batch in groups.values()]
         for future in as_completed(futures):
             rows, diags, requests = future.result()
             count += requests
@@ -128,6 +139,13 @@ def main():
     diagnostics.sort(key=lambda diag:(diag.get('province',''),diag['name']))
     data = {'version':VERSION,'last_scan':last_scan,'requests':request_count,'sources':diagnostics,
             'notices':sorted(merged,key=lambda row:row['last_seen'],reverse=True)[:3000],'school_registry':registry_info}
+    if semantic:
+        data['semantic']={'model':'multilingual-e5-small','documents':semantic.scored,
+                          'positive_signal':semantic.positive,'to_review':semantic.needs_review,'error':semantic.error}
+    elif semantic_error:
+        data['semantic']={'error':semantic_error}
+    elif args.institutions_only and 'semantic' in previous:
+        data['semantic']=previous['semantic']
     if args.institutions_only:
         data['last_institutional_scan'] = now
         data['institutional_requests'] = count
