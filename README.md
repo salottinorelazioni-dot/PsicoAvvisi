@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.3.3 — beta indipendente
+# PsicoAvvisi 0.3.4 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -114,3 +114,19 @@ Per ripetere il benchmark con Python 3.12:
 python -m pip install -r requirements.txt -r requirements-semantic.txt
 python semantic.py /tmp/psico-e5 --benchmark tests/fixtures/semantic_it.json
 ```
+
+## Evidenze e scadenze 0.3.4
+
+Le schede riportano i campi documentati, con URL della fonte per ciascun dato.
+Le scadenze esplicite discordanti e le scadenze relative BURC in conflitto con
+la pagina istituzionale sono visibili in archivio e richiedono verifica. La
+data di rilevazione resta separata dalla data di pubblicazione. Gli importi
+annui e le ore settimanali sono mostrati con l’unità dichiarata nell’avviso.
+Le revoche, rettifiche, proroghe e riaperture aggiornano il precedente avviso
+se l’atto dell’ente collega espressamente l’originale. Gli atti privi di un
+collegamento univoco richiedono verifica manuale.
+
+È stato aggiunto il portale dei concorsi AOU San Giovanni di Dio e Ruggi
+d’Aragona. Un aggiornamento a `sources.json` avvia una rilettura delle sole
+fonti introdotte o modificate. La modalità manuale `institutions` consulta
+tutte le fonti istituzionali selezionate.

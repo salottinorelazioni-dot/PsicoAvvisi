@@ -6,6 +6,7 @@ on:
       - '.github/workflows/scan.yml'
       - 'acquisition.py'
       - 'documents.py'
+      - 'evidence.py'
       - 'render_public.py'
       - 'semantic.py'
       - 'requirements-semantic.txt'
@@ -87,6 +88,7 @@ jobs:
             fi
             if ! git diff --quiet "$BEFORE" HEAD -- sources.json; then
               mode=institutions
+              git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
             fi
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
@@ -128,7 +130,12 @@ jobs:
       - name: Scansione delle fonti istituzionali
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18
-        run: python regional.py --institutions-only --workers 10
+        run: |
+          arguments=(--institutions-only --workers 10)
+          if [[ -f "$RUNNER_TEMP/previous-sources.json" ]]; then
+            arguments+=(--previous-sources "$RUNNER_TEMP/previous-sources.json")
+          fi
+          python regional.py "${arguments[@]}"
       - name: Salva archivio
         if: steps.scan-mode.outputs.mode != 'publish_only'
         run: |

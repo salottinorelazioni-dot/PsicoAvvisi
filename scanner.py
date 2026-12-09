@@ -8,7 +8,8 @@ import requests
 from bs4 import BeautifulSoup
 from compensation import collect_hourly
 from notice_details import extract_details
-from dedup import deduplicate,notice_id,primary_document
+from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
+from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment
 from validity import deadline, verify, set_status
 from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
@@ -90,6 +91,8 @@ class Crawler:
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.school_attachments={}
+        self.principal_links={}
+        self.content_link_count={}
         self.document_text={}
         self.document_etags={}
         self.browser_budget=browser_budget
@@ -188,6 +191,11 @@ class Crawler:
                 soup=BeautifulSoup(bytes(data),'xml' if is_feed else 'html.parser')
                 for el in soup(['script','style','noscript']): el.decompose()
                 links=[]
+                self.principal_links[url]={
+                    canonical(url,tag['href']) for tag in soup.select('a[href][title]')
+                    if attachment_names_principal(tag['title'])
+                    and (looks_like_attachment(tag['title']) or looks_like_attachment(tag['href']))
+                }
                 for title,href in public_links(soup,url):
                     if portal_kind(href):
                         # Preserve Argo hash router identifiers; never invent tenant codes.
@@ -215,12 +223,13 @@ class Crawler:
                     content=soup.select_one('article, main, [role=main], #content, .entry-content')
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
+                self.content_link_count[url]=len(content.select('a[href]')) if content else len(links)
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
             self.cache[url]=obj; return obj
     def scan(self,src,previous=None):
         previous=previous or {}
-        errors=[]; notices=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
+        errors=[]; notices=[]; amendments=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
         failed=set()
         def get(url,etag=None):
             if url in failed:
@@ -230,7 +239,7 @@ class Crawler:
                 failed.add(url)
                 errors.append({'url':url,'error':str(e)[:180]})
                 return None
-        def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None):
+        def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None,primary_url=None,amendment=None):
             metadata=metadata or {}
             decision=classify_detail(title,body)
             if self.semantic and body and hit(RECRUIT,title) and not rejected(title) and not hit(EXCLUSIVE_INTERNAL,body):
@@ -239,10 +248,14 @@ class Crawler:
             rating,category,evidence=decision
             d,e=deadline(body)
             ident=notice_id(src['id'],url)
-            primary=primary_document({'url':url,'documents':attachments})
+            primary=primary_document({'url':url,'documents':attachments,'primary_document_url':primary_url})
             cached=self.cache.get(primary) if primary else None
             fingerprint=self.pdf_hashes.get(cached[3] if cached else primary)
             row={'id':ident,'title':title[:400],'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']}
+            if primary_url:
+                row['primary_document_url']=primary_url
+            if amendment:
+                row['amendment']=amendment
             if url in self.document_etags:
                 row['document_etag']=self.document_etags[url]
             # Resolve the original URL after a redirect without losing the source link.
@@ -254,6 +267,11 @@ class Crawler:
                 final=self.cache[primary][3]
                 parts.extend((primary,t) for u,t in pay_parts if u==final and u!=primary)
             verify(row,parts,official_article=official_article)
+            trusted={url,primary,official_article}
+            evidence_parts=[(part_url,text) for part_url,text in parts if part_url in trusted]
+            fields=extract_evidence(evidence_parts,src.get('municipality'))
+            if fields:
+                row['document_evidence']=fields
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
             notices.append(row)
         is_gazzetta=src['id']=='gazzetta'
@@ -330,9 +348,12 @@ class Crawler:
                 if not (is_gazzetta or is_burc or portal_kind(actual)) and depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
                 if is_gazzetta and link not in entries: continue
                 if title.startswith('Albo pretorio ') and portal_kind(link): continue
-                if link in detail or len(detail)>=detail_limit or not hit(RECRUIT,title) or rejected(title): continue
-                if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
-                if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
+                update=bool(ANNOUNCEMENT.search(title[:100]) and hit(NOTICE,title))
+                if link in detail or len(detail)>=detail_limit: continue
+                if not update:
+                    if not hit(RECRUIT,title) or rejected(title): continue
+                    if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
+                    if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
                 prior=previous.get(notice_id(src['id'],link),{})
                 validator=prior.get('document_etag')
                 if (not strong_etag(validator) or prior.get('source_id')!=src['id']
@@ -352,7 +373,7 @@ class Crawler:
                             pay_parts.append((final,text))
                     else:
                         # Only use a document page, never the listing itself as evidence.
-                        if final in visited or len(sub)>140:
+                        if final in visited or self.content_link_count.get(final,len(sub))>140:
                             text=''
                         if text:
                             pay_parts.append((final,text))
@@ -376,14 +397,19 @@ class Crawler:
                         text+=' '+doc[1]
                         if doc[0] in ('pdf','docx'):
                             pay_parts.append((doc[3],doc[1]))
-                add(title,link,text,attachments,pay_parts,entries.get(link),official_article)
+                amended=linked_amendment(title,link,sub) if update and o and typ=='html' else None
+                if amended:
+                    amendments.append(amended)
+                named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
+                primary_url=next(iter(named)) if len(named)==1 else None
+                add(title,link,text,attachments,pay_parts,entries.get(link),official_article,primary_url,amended)
         if src['id']=='anac' and pages and not detail:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
         if pages and not detail and not reads_official_listing and not errors:
             errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
         if queue or (src['id'] not in ('inpa','burc') and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
         status='error' if pages==0 else 'partial' if errors else 'ok'
-        return notices,{'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20]}
+        return notices,{'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20],'amendments':amendments}
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--max-requests',type=int,default=180); p.add_argument('--sources',type=Path,default=ROOT/'sources.json'); p.add_argument('--out',type=Path,default=ROOT/'site/data.json'); a=p.parse_args()
@@ -396,6 +422,7 @@ def main():
             previous=old.get(r['id'],{}); r['first_seen']=previous.get('first_seen',now); r['last_seen']=now; found[r['id']]=r
     for k,r in old.items():
         if k not in found: found[k]=r
+    apply_amendments(found.values(),diagnostics)
     merged=deduplicate(found.values())
     for r in merged:
         set_status(r,today,now)

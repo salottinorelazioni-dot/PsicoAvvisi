@@ -6,7 +6,8 @@ function toggleSaved(r){if(isSaved(r)){saved.delete(r.id);for(const id of r.alia
 const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 function link(text,url){try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))return el('span','Link non valido');let a=el('a',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}catch{return el('span','Link non disponibile')}}
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const expired=r=>r.deadline&&r.deadline<today();
+const italyTime=()=>new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+const expired=r=>r.deadline&&(r.deadline<today()||(r.deadline===today()&&r.notice_details?.deadline_time&&r.notice_details.deadline_time<italyTime()));
 const verified=r=>r.validity_version===2&&!!r.deadline&&!!r.deadline_source&&!!r.deadline_evidence&&!expired(r)&&r.status==='scadenza rilevata';
 const fmt=v=>v?new Date(v.length===10?v+'T12:00:00':v).toLocaleDateString('it-IT'):'—';
 function render(){const root=$('results'), monitor=$('monitor');root.replaceChildren();monitor.replaceChildren();const schoolRoot=$('schools');schoolRoot.replaceChildren();$('filters').hidden=tab==='monitor'||tab==='schools';root.hidden=tab==='monitor'||tab==='schools';monitor.hidden=tab!=='monitor';schoolRoot.hidden=tab!=='schools';if(tab==='schools'){renderSchools(schoolRoot);return}if(tab==='monitor'){
@@ -52,7 +53,7 @@ function prettyTitle(t){return t===t.toLocaleUpperCase('it-IT')?t.charAt(0)+t.sl
 function renderNotice(r){
  const c=el('article',null,'notice '+(r.sector==='Scuole'?'school-card':'other-card'));
  const top=el('div',null,'notice-top'),brand=el('img');brand.src='icon.svg';brand.alt='';brand.width=30;brand.height=30;
- const status=expired(r)?'Scaduto':verified(r)?'Non scaduto':'Da verificare';
+ const status=r.status==='revocato'?'Revocato':r.deadline_conflicts?.length?'Scadenze in conflitto':expired(r)?'Scaduto':verified(r)?'Non scaduto':'Da verificare';
  const tag=el('span',status,'status-chip '+(expired(r)?'expired':status==='Non scaduto'?'active':'unknown'));
  const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(isSaved(r)));heart.onclick=()=>{toggleSaved(r);heart.setAttribute('aria-pressed',String(isSaved(r)));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render()};
  top.append(brand,el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));
@@ -60,16 +61,24 @@ function renderNotice(r){
  let summary=el('p',r.category?'Ambito: '+r.category+'.':'Profilo professionale da verificare.','notice-summary');c.append(summary);
  const facts=el('div',null,'facts'),details=r.notice_details||{},rates=r.hourly_rates||[];
  const hourly=[...new Set(rates.map(x=>(x.kind==='massimo'?'fino a ':'')+money(x.amount)+'/ora'+(x.basis?' ('+x.basis+')':'')))];
- const totals=[...new Set((details.totals||[]).map(x=>money(x.amount)+'/incarico'))];
+ const totals=[...new Set([...(details.totals||[]).map(x=>money(x.amount)+'/incarico'),...(details.annual||[]).map(x=>money(x.amount)+'/anno')])];
  const pay=[...totals,...hourly];facts.append(infoRow('euro',pay.length?pay.join(' · '):'Compenso non rilevato','pay-fact'));
- const durations=[...new Set((details.durations||[]).map(x=>x.hours+' ore'))];
+ const durations=[...new Set([...(details.durations||[]).map(x=>x.hours+' ore'),...(details.months||[]).map(x=>x.months+' mesi'),...(details.weekly||[]).map(x=>(x.minimum?'Almeno ':'')+x.hours+' ore/settimana')])];
  facts.append(infoRow('clock',durations.length?durations.join(' / '):'Durata non rilevata'));
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
  facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):'Scadenza da verificare','deadline-fact'));c.append(facts);
  const more=el('details',null,'notice-details'),sum=el('summary','Leggi tutto');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
  if(r.deadline_source&&r.deadline_evidence)more.append(el('p',r.deadline_evidence,'meta'),link('Fonte scadenza',r.deadline_source));
+ for(const item of r.deadline_conflicts||[])more.append(el('p',fmt(item.date)+' · '+item.evidence,'meta'),link('Fonte della data',item.source));
+ const evidenceLabels={profession:'Profilo riportato',degree:'Titolo di studio',register:'Iscrizione all’albo',specialization:'Specializzazione',eligibility:'Ammissibilità',positions:'Posti o incarichi',publication:'Data di pubblicazione',portal_publication:'Pubblicazione sul portale',municipality:'Comune'};
+ for(const [key,item] of Object.entries(r.document_evidence||{})){
+  if(!evidenceLabels[key])continue;
+  const value=key.endsWith('publication')?fmt(item.value):key==='eligibility'?item.evidence:item.value;
+  more.append(el('p',evidenceLabels[key]+' · '+value,'meta'),link('Fonte '+evidenceLabels[key].toLowerCase(),item.source));
+ }
+ if(r.replaced_by)more.append(link('Atto collegato · '+r.replaced_by.type,r.replaced_by.url));
  if(r.publication_year_hint)more.append(el('p','Anno indicativo del documento: '+r.publication_year_hint+' (non data di pubblicazione verificata)','meta'));
- if(rates.length||totals.length){more.append(el('p','Verificare il profilo e il trattamento fiscale degli importi indicati.','meta'));const sources=[...new Set([...rates,...(details.totals||[]),...(details.durations||[])].map(x=>x.source).filter(Boolean))];for(const [i,url] of sources.entries())more.append(link('Fonte dati '+(i+1),url))}
+ if(rates.length||totals.length){more.append(el('p','Verificare il profilo e il trattamento fiscale degli importi indicati.','meta'));const sources=[...new Set([...rates,...(details.totals||[]),...(details.annual||[]),...(details.durations||[]),...(details.months||[]),...(details.weekly||[])].map(x=>x.source).filter(Boolean))];for(const [i,url] of sources.entries())more.append(link('Fonte dati '+(i+1),url))}
  for(const [i,url] of (r.documents||[]).entries())if(url!==r.url)more.append(link('Allegato '+(i+1),url));
  for(const [i,url] of (r.alternate_urls||[]).entries())more.append(link('Altra pubblicazione '+(i+1),url));
  c.append(more);const a=link('Vedi bando',r.url);a.classList.add('view-notice');c.append(a);return c

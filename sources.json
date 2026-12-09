@@ -217,5 +217,13 @@
     "province": "Napoli",
     "sector": "Sanità",
     "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/pagina640_concorsi-attivi.html"
+  },
+  {
+    "id": "ao-ruggi",
+    "name": "AOU San Giovanni di Dio e Ruggi d’Aragona",
+    "province": "Salerno",
+    "municipality": "Salerno",
+    "sector": "Sanità",
+    "url": "https://sangiovannieruggi.patisweb.it/page/5/bandi-di-concorso"
   }
 ]

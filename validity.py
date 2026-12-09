@@ -10,15 +10,30 @@ APPLICATION=r'(?:domand[ae](?:\s+di\s+(?:partecipazione|ammissione))?|candidatur
 ANCHOR=r'(?:'+APPLICATION+r'[^;]{0,240}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre)|(?:termine(?:\s+ultimo|\s+perentorio)?|scadenza)\s+(?:per\s+la\s+presentazione\s+(?:delle|della)\s+'+APPLICATION+r'|(?:del|della|delle)\s+(?:bando|'+APPLICATION+r')))'
 QUAL=r'\s*[:\-]?\s*(?:(?:il|giorno|del|le|alle|entro)\s+)*(?:(?:le\s+)?ore\s+\d{1,2}[:.]\d{2}\s*(?:del|di|il|giorno)?\s*)?'
 PAT=re.compile(ANCHOR+QUAL+DATE,re.I)
+APPLICATION_CLOSE=re.compile(r'\bscadenza\s+(?:per\s+)?(?:invio|presentazione)\s+(?:dell[ae]\s+)?'+APPLICATION+QUAL+DATE,re.I)
+BURC_PUBLICATION=re.compile(r'\bn\.\s*\d{1,3}\s+del\s+'+DATE,re.I)
+ORDINALS={'decimo':10,'quindicesimo':15,'ventesimo':20,'trentesimo':30,'quarantacinquesimo':45,'sessantesimo':60}
+BURC_RELATIVE=re.compile(
+    r'(?:\bentro(?: e non oltre)?\s+(?:il\s+)?|\bdisattivat[ao]\s+alle ore\s+\d{1,2}[:.]\d{2}\s+del\s+)'
+    r'(?P<ordinal>\d{1,2}\s*[°º]|'+ '|'.join(ORDINALS)+r')\s+giorno successivo '
+    r'(?:alla data di|dalla) pubblicazione.{0,70}?\b(?:sul|nel)\s+(?:burc|bollettino ufficiale)',re.I,
+)
+
+def parsed_date(match):
+    return date(int(match['year']),int(match['month']) if match['month'] else MONTHS[match['word'].lower()],int(match['day']))
+
 INPA_CLOSE=re.compile(r'^data chiusura candidature:\s*'+DATE+r'(?:\s+\d{1,2}:\d{2})?$',re.I)
-def deadline(body):
+def deadline_candidates(body,official_burc=False):
     text=re.sub(r'\s+',' ',body or '').strip().lower()
     dates={}
     inpa_field=INPA_CLOSE.fullmatch(text)
-    for m in ([inpa_field] if inpa_field else PAT.finditer(text)):
+    absolute=[*PAT.finditer(text),*APPLICATION_CLOSE.finditer(text)]
+    for m in ([inpa_field] if inpa_field else absolute):
         try:
-            d=date(int(m['year']),int(m['month']) if m['month'] else MONTHS[m['word']],int(m['day']))
-            dates[d.isoformat()]=m[0][:280]
+            d=parsed_date(m)
+            tail=text[m.end():]
+            hour=re.match(r'\s+(?:alle\s+)?(?:ore\s+)?(?:[01]?\d|2[0-3])[:.][0-5]\d\b',tail)
+            dates[d.isoformat()]=(m[0]+(hour[0] if hour else ''))[:280]
         except ValueError: pass
     # Relative deadlines only when an explicit publication date occurs in the same notice.
     if not dates:
@@ -34,7 +49,28 @@ def deadline(body):
                 if 1<=days<=90 and not re.search(r'giorni\s+lavorativi',m[0]):
                     d=next(iter(publications))
                     dates[(d+timedelta(days=days)).isoformat()]=m[0]+'; pubblicazione esplicita: '+d.isoformat()
+    if official_burc:
+        publications={}
+        for match in BURC_PUBLICATION.finditer(text):
+            try:
+                publications[parsed_date(match)]=match[0]
+            except ValueError:
+                continue
+        if len(publications)==1:
+            published,evidence=next(iter(publications.items()))
+            for match in BURC_RELATIVE.finditer(text):
+                value=match['ordinal']
+                days=ORDINALS.get(value) if value.isalpha() else int(re.match(r'\d+',value)[0])
+                # This expression explicitly counts calendar days following publication.
+                if 1<=days<=90:
+                    limit=published+timedelta(days=days)
+                    dates.setdefault(limit.isoformat(),f'{match[0]}; {evidence}')
+    return dates
+
+def deadline(body):
+    dates=deadline_candidates(body)
     return next(iter(dates.items())) if len(dates)==1 else (None,None)
+
 def publication_hint(row):
     # Only a dated URL or an explicitly dated title is a hint, not proof of publication.
     title=row.get('title','')
@@ -57,9 +93,14 @@ def verify(row,parts,official_article=None):
     matches={}
     for url,body in parts:
         if url_key(url) not in allowed: continue
-        d,e=deadline(body)
-        if d: matches[d]=(e,url)
+        is_burc=url_key(url)==url_key(primary_document(row)) and bool(
+            re.search(r'\b(?:fonte\s*:\s*)?https?://(?:www\.)?burc\.regione\.campania\.it\b',body,re.I))
+        for d,e in deadline_candidates(body,official_burc=is_burc).items():
+            matches[d]=(e,url)
     row['validity_version']=2
+    row.pop('deadline_conflicts',None)
+    if len(matches)>1:
+        row['deadline_conflicts']=[{'date':d,'evidence':e,'source':url} for d,(e,url) in sorted(matches.items())]
     row['publication_year_hint']=publication_hint(row)
     if len(matches)==1:
         d,(e,url)=next(iter(matches.items()))
@@ -69,7 +110,9 @@ def verify(row,parts,official_article=None):
     return row
 def set_status(row,today,seen):
     d=row.get('deadline')
-    if d and d<today: status='scaduto'
+    if row.get('replaced_by'): status='revocato' if row['replaced_by']['type']=='revoca' else 'da ricontrollare'
+    elif d and d<today: status='scaduto'
+    elif row.get('deadline_conflicts'): status='scadenze in conflitto'
     elif row.get('validity_version')!=2 or not d or not row.get('deadline_source') or not row.get('deadline_evidence'): status='scadenza da verificare'
     elif row.get('last_seen')!=seen: status='da ricontrollare'
     else: status='scadenza rilevata'

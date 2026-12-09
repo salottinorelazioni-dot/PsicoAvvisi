@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from dedup import deduplicate
+from evidence import apply_amendments
 from scanner import Crawler, ROOT, retain_notice
 from render_public import BrowserBudget
 from semantic import SemanticAssessor
@@ -74,6 +75,7 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--workers', type=int, default=16)
+    parser.add_argument('--previous-sources', type=Path, help='Limita il controllo alle fonti aggiunte o modificate.')
     parser.add_argument('--institutions-only', action='store_true',
                         help='Aggiorna le fonti istituzionali selezionate e l’anagrafe, senza scansione delle scuole.')
     parser.add_argument('--browser-pages', type=int, default=0, help='Numero massimo di albi JavaScript nel run.')
@@ -90,7 +92,11 @@ def main():
         return
 
     manual = json.loads((ROOT/'sources.json').read_text())
-    sources = [src for src in manual if src['sector']!='Scuole'] if args.institutions_only else build_sources(manual,directory)
+    if args.previous_sources and args.institutions_only:
+        previous_sources={source['id']:source for source in json.loads(args.previous_sources.read_text())}
+        sources=[source for source in manual if previous_sources.get(source['id'])!=source]
+    else:
+        sources=[src for src in manual if src['sector']!='Scuole'] if args.institutions_only else build_sources(manual,directory)
     groups = defaultdict(list)
     for source in sources:
         groups[host(source.get('url','')) or source['id']].append(source)
@@ -130,6 +136,7 @@ def main():
         diagnostics.extend(diag for diag in previous.get('sources',[]) if diag['id'] not in completed)
     for key, row in old.items():
         found.setdefault(key,row)
+    apply_amendments(found.values(),diagnostics)
     merged = deduplicate(found.values())
     last_scan = previous.get('last_scan') if args.institutions_only else now
     request_count = previous.get('requests',0) if args.institutions_only else count

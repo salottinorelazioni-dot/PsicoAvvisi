@@ -20,13 +20,21 @@ def tokens(value):
     s=unicodedata.normalize('NFKD',value or '').lower()
     return re.findall(r'[a-z0-9]+',''.join(c for c in s if not unicodedata.combining(c)))
 
+def attachment_names_principal(value):
+    name=unquote(value).lower()
+    return bool(re.search(r'avviso|bando|selezione',name)
+                and not re.search(r'allegat|modul|istanza|domanda|griglia|informativa|curriculum|rettifica|proroga',name))
+
 def primary_document(row):
     url=row.get('url','')
+    explicit=row.get('primary_document_url')
+    if explicit and explicit in row.get('documents',[]):
+        return explicit
     if re.search(r'\.(?:pdf|docx|p7m)$',urlsplit(url).path,re.I): return url
     candidates=[]
     for doc in row.get('documents',[]):
-        name=unquote(urlsplit(doc).path.rsplit('/',1)[-1]).lower()
-        if re.search(r'avviso|bando|selezione',name) and not re.search(r'allegat|modul|istanza|domanda|griglia|informativa|curriculum|rettifica|proroga',name):
+        name=urlsplit(doc).path.rsplit('/',1)[-1]
+        if attachment_names_principal(name):
             candidates.append(doc)
     return candidates[0] if len(set(candidates))==1 else ''
 
