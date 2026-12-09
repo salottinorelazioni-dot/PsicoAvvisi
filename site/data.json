@@ -1,5 +1,5 @@
 {
-  "version": "0.5.5",
+  "version": "0.5.6",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -58431,12 +58431,12 @@
         "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf"
       ],
       "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2026-10-21",
+      "deadline_evidence": "gli interessati dovranno far pervenire al protocollo del liceo “e. majorana” entro e non oltre le ore 12:00 di giorno 21/10/2026",
       "source_id": "school-3645e5e704908df9",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
@@ -58446,14 +58446,18 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "12:00"
       },
       "related_key": "Napoli|liceo statale ettore majorana|conferimento incarico professionale esperto psicologo",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": null,
+      "deadline_source": "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf",
       "primary_document_url": "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf",
-      "deadline_document_read": false
+      "deadline_document_read": false,
+      "deadline_review": {
+        "section": "Articolo 11",
+        "publication_url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/"
+      }
     },
     {
       "id": "42d7cbf3f175abcdf57a",
