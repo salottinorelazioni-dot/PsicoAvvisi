@@ -1,0 +1,56 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const {test}=require('node:test');
+const {amendment,calendar,unread,verifiedDeadline}=require('../site/opportunities.js');
+
+const url='https://ente.example.it/bandi/32';
+const base={id:'a',title:'Psicologo, centro famiglie',entity:'Comune',url,
+ first_seen:'2026-12-09T08:13:00Z',deadline:'2026-12-11',deadline_source:url,
+ deadline_evidence:'Scadenza 11 dicembre',validity_version:2,status:'scadenza rilevata'};
+const today='2026-12-09',clock='16:00',now=Date.parse('2026-12-09T15:00:00Z');
+
+test('exports verified Roman time and leaves an unknown hour as a date',()=>{
+ const at={...base,notice_details:{deadline_time:'12:00'}};
+ const file=calendar(at,at,0,today,clock,new Date(now));
+ assert.match(file,/DTSTART;TZID=Europe\/Rome:20261211T120000/);
+ assert.match(file,/DTSTAMP:20261209T150000Z/);
+ assert.match(file,/SUMMARY:Scadenza candidatura · Psicologo\\, centro famiglie/);
+ assert.match(calendar(base,base,0,today,clock,new Date(now)),/DTSTART;VALUE=DATE:20261211/);
+ const long={...base,title:'è'.repeat(70)};
+ assert.ok(calendar(long,long,0,today,clock,new Date(now)).split('\r\n').every(line=>Buffer.byteLength(line)<=75));
+});
+
+test('excludes expired, revoked, conflicting and internal-only positions from reminders',()=>{
+ for(const patch of [{deadline:'2026-12-08'},{replaced_by:{type:'revoca'}},
+                     {deadline_conflicts:[{date:'2026-12-12'}]},
+                     {document_evidence:{external_access:{value:'restricted'}}}]){
+  const row={...base,...patch};
+  assert.equal(verifiedDeadline(row,row,today,clock),null);
+ }
+});
+
+test('saved updates keep original and new evidence while aliases deduplicate read events',()=>{
+ const next={...base,replaced_by:{type:'proroga',url:url+'/proroga',deadline:'2026-12-14',deadline_evidence:'Termine prorogato'}};
+ const alias={...next,id:'b',alias_ids:['a']};
+ const criteria={saved:()=>true,matched:()=>false,today,clock,now};
+ const events=unread([next,alias],[],criteria);
+ assert.equal(events.length,1);
+ assert.equal(events[0].previous,'2026-12-11');
+ assert.equal(events[0].next,'2026-12-14');
+ assert.equal(events[0].source,url+'/proroga');
+ assert.equal(unread([alias],events[0].keys,criteria).length,0);
+ assert.equal(amendment({...next,replaced_by:{...next.replaced_by,deadline_evidence:null}}).next,null);
+});
+
+test('profile alerts respect the same position, confirmed eligibility and recency',()=>{
+ const related={...base,source:url,notice_details:{deadline_time:'10:00'}};
+ const internal={...related,title:'Altro profilo',document_evidence:{external_access:{value:'restricted'}}};
+ const row={...base,positions:[related,internal]};
+ const criteria={saved:()=>false,matched:(_,position)=>position.title===related.title,today,clock,now};
+ const events=unread([row],[],criteria);
+ assert.equal(events[0].hour,'10:00');
+ assert.equal(unread([{...row,first_seen:'2026-11-29T10:00:00Z'}],[],criteria).length,0);
+ assert.equal(unread([row],events[0].keys,criteria).length,0);
+ assert.equal(unread([row],[],{...criteria,matched:(_,position)=>position===internal}).length,0);
+});

@@ -11,7 +11,7 @@ const italyTime=()=>new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour
 const expired=r=>r.status==='scaduto'||r.deadline&&(r.deadline<today()||(r.deadline===today()&&r.notice_details?.deadline_time&&r.notice_details.deadline_time<italyTime()));
 const verified=r=>r.validity_version===2&&r.status==='scadenza rilevata'&&(r.positions?.length?r.positions.some(p=>p.deadline&&p.source&&p.deadline_evidence&&!expired(p)):!!r.deadline&&!!r.deadline_source&&!!r.deadline_evidence&&!expired(r));
 const fmt=v=>v?new Date(v.length===10?v+'T12:00:00':v).toLocaleDateString('it-IT'):'—';
-function render(){const root=$('results'), monitor=$('monitor-content');root.replaceChildren();monitor.replaceChildren();const schoolRoot=$('schools');schoolRoot.replaceChildren();$('filters').hidden=tab!=='list'&&tab!=='saved';root.hidden=$('filters').hidden;$('monitor').hidden=tab!=='monitor';$('profile').hidden=tab!=='profile';schoolRoot.hidden=tab!=='schools';if(tab==='profile')return;if(tab==='schools'){renderSchools(schoolRoot);return}if(tab==='monitor'){
+function render(){const root=$('results'), monitor=$('monitor-content');root.replaceChildren();monitor.replaceChildren();const schoolRoot=$('schools');schoolRoot.replaceChildren();$('filters').hidden=tab!=='list';root.hidden=tab!=='list'&&tab!=='saved';$('saved-updates').hidden=tab!=='saved';$('monitor').hidden=tab!=='monitor';$('profile').hidden=tab!=='profile';schoolRoot.hidden=tab!=='schools';if(tab==='profile'){renderUpdates($('profile-updates'));return;}if(tab==='saved')renderUpdates($('saved-updates'),true);if(tab==='schools'){renderSchools(schoolRoot);return}if(tab==='monitor'){
  if(data.semantic?.documents>0)monitor.append(el('p','Analisi semantica sperimentale · '+data.semantic.documents+' documenti esaminati · '+data.semantic.to_review+' segnali da valutare.','meta'));
  if(data.semantic?.generic_reads)monitor.append(el('p',`Titoli generici analizzati: ${data.semantic.generic_reads} · Avvisi riconosciuti dalle regole: ${data.semantic.generic_matches}.`,'meta'));
  if(data.semantic?.error)monitor.append(el('p','Analisi semantica: '+data.semantic.error,'meta'));
@@ -38,10 +38,10 @@ function render(){const root=$('results'), monitor=$('monitor-content');root.rep
   for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));
   monitor.append(c);
  }return}
- const province=$('province').value,sector=$('sector').value,status=$('status').value,pay=$('pay').value,access=$('access').value;
- const query=noticeFilters.words($('q').value);
- const criteria={minimum:$('min-pay').disabled?0:$('min-pay').value,education:$('education').value,
-  register:$('register-filter').value,specialty:$('specialty').value,experience:$('experience').value,
+ const current=tab==='saved'?{...defaultProfile,status:'all'}:Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
+ const {province,sector,status,pay,access}=current;
+ const query=noticeFilters.words(current.q);
+ const criteria={...professionalCriteria(current),
   acceptPosition:(p,r)=>status==='all'||(status==='open'?(verified(r)&&!!p.deadline&&!expired(p)):
     !expired(p)&&!(verified(r)&&p.deadline&&p.deadline_evidence))};
  const scores=new Map();
@@ -63,7 +63,7 @@ function render(){const root=$('results'), monitor=$('monitor-content');root.rep
  $('result-count').textContent=total===1?'1 risultato':`${total} risultati`;
  renderActiveFilters();
  if(!total){
-  const empty=el('div',data.last_scan?'Nessun bando corrisponde ai filtri selezionati.':'Archivio in caricamento.','empty');
+  const empty=el('div',tab==='saved'?'Non hai ancora salvato bandi.':data.last_scan?'Nessun bando corrisponde ai filtri selezionati.':'Archivio in caricamento.','empty');
   if(tab==='list'&&status==='open'&&data.notices.length){
    const review=el('button','Vedi i bandi da verificare');
    review.onclick=()=>{$('status').value='unknown';updateFilters();};
@@ -114,6 +114,70 @@ function updateFilters(){
  render();
 }
 function browserStorage(){try{return window.localStorage;}catch{return null;}}
+const seenUpdatesKey='psicoavvisi-read-updates-v1';
+const alertOptionKey='psicoavvisi-profile-alerts-v1';
+function readSetting(key,fallback){
+ try{return JSON.parse(browserStorage().getItem(key))??fallback;}catch{return fallback;}
+}
+function storeSetting(key,value){
+ try{browserStorage().setItem(key,JSON.stringify(value));return true;}catch{return false;}
+}
+function professionalCriteria(profile){
+ return {minimum:['hourly','total','annual'].includes(profile.pay)?profile['min-pay']:0,
+  education:profile.education,register:profile['register-filter'],specialty:profile.specialty,experience:profile.experience};
+}
+function renderUpdates(panel,forSaved=false){
+ panel.replaceChildren();
+ const profile=noticeFilters.readProfile(browserStorage());
+ if(!forSaved&&(!$('profile-alerts').checked||!profile))return;
+ const term=profile&&noticeFilters.words(profile.q);
+ const criteria=profile&&professionalCriteria(profile);
+ const stored=readSetting(seenUpdatesKey,[]);
+ const seen=Array.isArray(stored)?stored:[];
+ const events=noticeOpportunities.unread(data.notices,seen,{
+  saved:row=>forSaved&&isSaved(row),
+  matched:(row,position)=>!forSaved&&(!profile.province||row.province===profile.province)&&
+   (!profile.sector||row.sector===profile.sector)&&
+   noticeFilters.matches({...row,positions:[position]},term,profile.pay,profile.access,criteria),
+  today:today(),clock:italyTime()
+ });
+ if(!events.length){
+  if(!forSaved)panel.append(el('p','Nessun nuovo bando per il profilo.','meta'));
+  return;
+ }
+ panel.append(el('h3',forSaved?'Aggiornamenti dei preferiti':'Nuovi bandi per il profilo'));
+ for(const event of events){
+  const item=el('div',null,'update-item');
+  item.append(el('strong',event.title),el('p',updateDescription(event),'meta'),link('Fonte ufficiale',event.source));
+  panel.append(item);
+ }
+ const clear=el('button','Segna come letti');
+ clear.onclick=()=>{
+  const keys=[...new Set([...seen,...events.flatMap(event=>event.keys)])].slice(-1500);
+  if(storeSetting(seenUpdatesKey,keys))renderUpdates(panel,forSaved);
+ };
+ panel.append(clear);
+}
+function updateDescription(event){
+ const labels={nuovo:'Nuovo bando',proroga:'Proroga',revoca:'Revoca',rettifica:'Rettifica',riapertura:'Riapertura'};
+ if(event.kind==='nuovo')return `Scadenza ${fmt(event.next)}${event.hour?' ore '+event.hour:''}`;
+ const oldTerm=event.previous?' · Termine originario '+fmt(event.previous):'';
+ const newTerm=event.next?' · Nuovo termine '+fmt(event.next):'';
+ return labels[event.kind]+oldTerm+newTerm;
+}
+function calendarButton(row,position,index){
+ if(!noticeOpportunities.verifiedDeadline(row,position,today(),italyTime()))return null;
+ const button=el('button','Aggiungi al calendario','calendar-button');
+ button.onclick=()=>{
+  const ics=noticeOpportunities.calendar(row,position,index,today(),italyTime());
+  if(!ics)return;
+  const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  const anchor=el('a');
+  anchor.href=url;anchor.download='psicoavvisi-scadenza.ics';anchor.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ return button;
+}
 function restoreProfile(profile){
  for(const [key,value] of Object.entries(profile||{})){
   const input=$(key);
@@ -123,11 +187,20 @@ function restoreProfile(profile){
 }
 const defaultProfile=Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
 const profileMessage=$('profile-message');
+const profileAlerts=$('profile-alerts');
+profileAlerts.checked=Boolean(readSetting(alertOptionKey,false));
+profileAlerts.onchange=()=>{
+ if(!storeSetting(alertOptionKey,profileAlerts.checked)){
+  profileMessage.textContent='Salvataggio locale non disponibile.';
+ }
+ renderUpdates($('profile-updates'));
+};
 $('save-profile').onclick=()=>{
  const profile=Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
  const saved=noticeFilters.saveProfile(browserStorage(),profile);
  $('load-profile').disabled=!saved;
  profileMessage.textContent=saved?'Profilo salvato su questo dispositivo.':'Salvataggio locale non disponibile.';
+ renderUpdates($('profile-updates'));
 };
 $('load-profile').onclick=()=>{
  restoreProfile(noticeFilters.readProfile(browserStorage()));
@@ -164,11 +237,11 @@ function ico(name){const span=el('span',null,'ico');span.setAttribute('aria-hidd
 const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
 function infoRow(icon,text,cls=''){let row=el('div',null,'fact '+cls);row.append(ico(icon),el('span',text));return row}
 function prettyTitle(t){return t===t.toLocaleUpperCase('it-IT')?t.charAt(0)+t.slice(1).toLocaleLowerCase('it-IT'):t}
-function renderPositions(rows){
+function renderPositions(notice){
  const list=el('section',null,'positions');list.append(el('h4','Incarichi nel documento'));
  const labels={profession:'Profilo',degree:'Titolo di studio',register:'Albo',specialization:'Specializzazione',activity:'Attività',experience:'Esperienza',positions:'Posti',municipality:'Comune',site:'Sede',destinations:'Sedi indicate',external_access:'Accesso esterni'};
  const access={allowed:'Aperto agli esterni',conditional:'Esterni ammessi a condizione',restricted:'Riservato al personale interno',conflict:'Clausole in conflitto'};
- for(const row of rows){
+ for(const [index,row] of notice.positions.entries()){
   const card=el('details',null,'position');card.append(el('summary',row.title));
   for(const [key,fact] of Object.entries(row.document_evidence||{})){
    if(!labels[key])continue;
@@ -189,6 +262,7 @@ function renderPositions(rows){
   }
   if(row.deadline)card.append(el('p',`Scadenza · ${fmt(row.deadline)}${details.deadline_time?' ore '+details.deadline_time:''}`,'meta'),el('p',row.deadline_evidence,'meta'),link('Fonte scadenza',row.source));
   for(const item of row.deadline_conflicts||[])card.append(el('p',`Data discordante · ${fmt(item.date)} · ${item.evidence}`,'meta'),link('Fonte della data',item.source));
+  const event=calendarButton(notice,row,index);if(event)card.append(event);
   list.append(card);
  }
  return list;
@@ -246,6 +320,8 @@ function renderNotice(r,matches=[]){
    if(item.other_source)more.append(el('p',item.other_evidence,'meta'),link('Seconda clausola',item.other_source));
   }
  }
+ const change=noticeOpportunities.amendment(r);
+ if(change)more.append(el('p',updateDescription(change),'meta'));
  for(const update of r.amendment_history||(r.replaced_by?[r.replaced_by]:[])){
   more.append(link('Atto collegato · '+update.type,update.url));
   if(update.deadline_evidence)more.append(el('p',update.deadline_evidence,'meta'));
@@ -254,7 +330,8 @@ function renderNotice(r,matches=[]){
  if(rates.length||totals.length){more.append(el('p','Verificare il profilo e il trattamento fiscale degli importi indicati.','meta'));const sources=[...new Set([...rates,...(details.totals||[]),...(details.annual||[]),...(details.durations||[]),...(details.months||[]),...(details.weekly||[])].map(x=>x.source).filter(Boolean))];for(const [i,url] of sources.entries())more.append(link('Fonte dati '+(i+1),url))}
  for(const [i,url] of (r.documents||[]).entries())if(url!==r.url)more.append(link('Allegato '+(i+1),url));
  for(const [i,url] of (r.alternate_urls||[]).entries())more.append(link('Altra pubblicazione '+(i+1),url));
- if(r.positions?.length)more.append(renderPositions(r.positions));
+ if(r.positions?.length)more.append(renderPositions(r));
+ else{const event=calendarButton(r,r,0);if(event)more.append(event);}
  more.append(renderFeedback(r));
  c.append(more);const a=link('Vedi bando',r.url);a.classList.add('view-notice');c.append(a);return c
 }

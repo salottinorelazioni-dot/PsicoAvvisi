@@ -1,0 +1,86 @@
+'use strict';
+
+const noticeOpportunities = (() => {
+ const datePattern=/^\d{4}-\d{2}-\d{2}$/;
+ const hourPattern=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
+ const updates=new Set(['proroga','revoca','riapertura','rettifica']);
+ const remote=value=>{
+  try{
+   const url=new URL(value);
+   return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';
+  }catch{return '';}
+ };
+ function verifiedDeadline(row,position,today,clock){
+  const date=position.deadline,hour=position.notice_details?.deadline_time||'';
+  const source=remote(position.deadline_source||position.source);
+  if(row.validity_version!==2||row.status!=='scadenza rilevata'||row.replaced_by||
+     !source||!position.deadline_evidence||position.deadline_conflicts?.length||
+     !datePattern.test(date||'')||date<today||(hour&&!hourPattern.test(hour))||
+     (date===today&&hour&&hour<clock)||
+     position.document_evidence?.external_access?.value==='restricted')return null;
+  return {date,hour,source};
+ }
+ const escapeText=value=>String(value??'').replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/[,;]/g,'\\$&');
+ function fold(line){
+  const encoder=new TextEncoder();
+  let length=0,result='';
+  for(const char of line){
+   const bytes=encoder.encode(char).length;
+   if(length+bytes>75){result+='\r\n ';length=1;}
+   result+=char;
+   length+=bytes;
+  }
+  return result;
+ }
+ const compactDate=value=>value.replace(/-/g,'');
+ const timezone=['BEGIN:VTIMEZONE','TZID:Europe/Rome','BEGIN:DAYLIGHT',
+  'DTSTART:19810329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+  'TZOFFSETFROM:+0100','TZOFFSETTO:+0200','END:DAYLIGHT','BEGIN:STANDARD',
+  'DTSTART:19961027T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+  'TZOFFSETFROM:+0200','TZOFFSETTO:+0100','END:STANDARD','END:VTIMEZONE'];
+ function calendar(row,position,index,today,clock,now=new Date()){
+  const term=verifiedDeadline(row,position,today,clock);
+  if(!term)return '';
+  const day=compactDate(term.date);
+  const start=term.hour?`DTSTART;TZID=Europe/Rome:${day}T${term.hour.replace(':','')}00`:`DTSTART;VALUE=DATE:${day}`;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PsicoAvvisi//Scadenze//IT','CALSCALE:GREGORIAN',
+          ...(term.hour?timezone:[]),'BEGIN:VEVENT',
+          'UID:'+escapeText(row.id+'-'+index+'@psicoavvisi'),
+          'DTSTAMP:'+now.toISOString().replace(/[-:]|\.\d{3}/g,''),start,
+          'SUMMARY:'+escapeText('Scadenza candidatura · '+position.title),
+          'DESCRIPTION:'+escapeText([row.entity,position.deadline_evidence].filter(Boolean).join('\n')),
+          'URL:'+term.source,'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+ }
+ function amendment(row){
+  const change=row.replaced_by;
+  const source=remote(change?.url);
+  if(!source||!updates.has(change.type))return null;
+  const next=change.deadline_evidence&&datePattern.test(change.deadline||'')?change.deadline:null;
+  const previous=row.deadline_source&&row.deadline_evidence&&datePattern.test(row.deadline||'')?row.deadline:null;
+  return {kind:change.type,source,next,previous,quote:change.deadline_evidence};
+ }
+ function unread(rows,seen,{saved,matched,today,clock,now=Date.now()}){
+  const registered=new Set(seen);
+  const events=[];
+  for(const row of rows){
+   const change=saved(row)?amendment(row):null;
+   const mark=Date.parse(row.first_seen);
+   const term=mark<=now&&mark>=now-7*86400000
+    ?(row.positions?.length?row.positions:[row]).filter(position=>matched(row,position))
+      .map(position=>verifiedDeadline(row,position,today,clock)).filter(Boolean)
+      .sort((a,b)=>(a.date+a.hour).localeCompare(b.date+b.hour))[0]
+    :null;
+   const event=change||term&&{kind:'nuovo',source:term.source,next:term.date,hour:term.hour};
+   if(!event)continue;
+   const version=event.kind==='nuovo'?`${event.next}|${event.hour}`:`${event.source}|${event.next||''}`;
+   const keys=[row.id,...(row.alias_ids||[])].map(id=>`${id}|${event.kind}|${version}`);
+   if(keys.some(key=>registered.has(key)))continue;
+   keys.forEach(key=>registered.add(key));
+   events.push({...event,title:row.title,keys});
+  }
+  return events;
+ }
+ return {calendar,amendment,unread,verifiedDeadline};
+})();
+
+if(typeof module!=='undefined')module.exports=noticeOpportunities;

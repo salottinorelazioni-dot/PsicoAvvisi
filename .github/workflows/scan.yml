@@ -31,6 +31,7 @@ on:
       - 'site/app.js'
       - 'site/feedback.js'
       - 'site/filters.js'
+      - 'site/opportunities.js'
       - 'notify_preview.py'
       - 'telegram_digest.py'
       - 'benchmark.py'
@@ -126,6 +127,7 @@ jobs:
         run: |
           python -m compileall -q .
           node --check site/app.js
+          node --check site/opportunities.js
           node --check site/filters.js
           node --check site/sw.js
       - if: steps.scan-mode.outputs.mode != 'skip'

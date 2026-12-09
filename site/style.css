@@ -151,3 +151,11 @@ footer { padding: 12px; text-align: center; font-size: 12px; color: var(--muted)
     --shadow: none;
   }
 }
+
+.inline-option { display: flex; flex-direction: row; align-items: center; gap: 8px; margin-top: 16px; }
+.inline-option input { width: 18px; min-height: 18px; accent-color: var(--brand); }
+.updates:not(:empty) { padding: 12px 0 16px; }
+.updates h3 { margin: 0 0 8px; }
+.update-item { border-left: 2px solid var(--brand); padding: 5px 10px; margin-bottom: 12px; }
+.update-item p { margin: 4px 0; }
+.calendar-button { margin: 6px 0; }
