@@ -159,3 +159,5 @@ footer { padding: 12px; text-align: center; font-size: 12px; color: var(--muted)
 .update-item { border-left: 2px solid var(--brand); padding: 5px 10px; margin-bottom: 12px; }
 .update-item p { margin: 4px 0; }
 .calendar-button { margin: 6px 0; }
+
+.reports { display: flex; flex-wrap: wrap; gap: 7px 16px; margin: 12px 0; }

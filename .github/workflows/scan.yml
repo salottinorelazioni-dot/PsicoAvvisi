@@ -36,6 +36,7 @@ on:
       - 'telegram_digest.py'
       - 'benchmark.py'
       - 'validate_sample.py'
+      - 'compare_coverage.py'
       - 'validation/**'
       - 'site/style.css'
       - 'site/sw.js'
@@ -214,6 +215,8 @@ jobs:
           python validate_sample.py site/data.json validation/campania-2026-12-09.json
           python benchmark.py site/data.json validation/campania-riferimenti-2026-12-09.json > site/benchmark.json
           jq .metrics site/benchmark.json
+          python compare_coverage.py site/data.json validation/campania-recente-2026-12-09.json --historical site/benchmark.json > site/confronto-campania.json
+          jq .metrics site/confronto-campania.json
           if [[ -n "${SEMANTIC_PATH:-}" ]]; then
             python compare_semantic.py "$SEMANTIC_PATH" validation/semantica-campania-2026-12-09.json > site/confronto-ai.json
           else

@@ -16,8 +16,11 @@ function render(){const root=$('results'), monitor=$('monitor-content');root.rep
  if(data.semantic?.generic_reads)monitor.append(el('p',`Titoli generici analizzati: ${data.semantic.generic_reads} · Avvisi riconosciuti dalle regole: ${data.semantic.generic_matches}.`,'meta'));
  if(data.semantic?.error)monitor.append(el('p','Analisi semantica: '+data.semantic.error,'meta'));
  if(!data.sources.length)monitor.append(el('div','Nessuna scansione ancora eseguita. Il monitoraggio inizierà dopo l’attivazione del workflow.','empty'));
- monitor.append(link('Risultati della validazione',new URL('benchmark.json',window.location.href).href));
- monitor.append(link('Confronto dei modelli IA',new URL('confronto-modelli.json',window.location.href).href));
+ const reports=el('div',null,'reports');
+ reports.append(link('Validazione storica',new URL('benchmark.json',window.location.href).href),
+  link('Confronto recente con Rivelio',new URL('confronto-campania.json',window.location.href).href),
+  link('Confronto dei modelli IA',new URL('confronto-modelli.json',window.location.href).href));
+ monitor.append(reports);
  const pilots=data.sources.filter(s=>s.pilot);
  if(pilots.length){
   const reached=pilots.filter(s=>s.pages>0).length;

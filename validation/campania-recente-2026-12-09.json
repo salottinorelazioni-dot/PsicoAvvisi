@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-09",
+  "as_of_time": "20:00",
+  "timezone": "Europe/Rome",
+  "rivelio_page": "https://rivelio.it/psicologi/offerte/campania",
+  "selection": "Finestra mirata: tre schede già osservate su Rivelio, un bando ASL verificato da fonte istituzionale e un nuovo caso inPA verificato sull’allegato.",
+  "positives": [
+    {
+      "id": "ruggi-pdta",
+      "official": [
+        "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+      ],
+      "title": "Borsa di psicologia in oncoematologia, AOU Ruggi",
+      "deadline_dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "deadline_conflict": true,
+      "compensation": {
+        "unit": "annual",
+        "amount": 25000
+      },
+      "group": "finestra-novembre-dicembre",
+      "sector": "Sanità",
+      "rivelio_visibility": "osservato"
+    },
+    {
+      "id": "ruggi-cure",
+      "official": [
+        "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+        "https://sangiovannieruggi.patisweb.it/page/5/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+      ],
+      "title": "Borsa di psicologia nelle cure palliative, AOU Ruggi",
+      "deadline_dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "deadline_conflict": true,
+      "compensation": {
+        "unit": "annual",
+        "amount": 25000
+      },
+      "group": "finestra-novembre-dicembre",
+      "sector": "Sanità",
+      "rivelio_visibility": "osservato"
+    },
+    {
+      "id": "unisa-ergonomia",
+      "official": [
+        "https://www.dipsum.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+        "https://www.dipsum.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf",
+        "https://web.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+        "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti?anno=2026&bando=15035"
+      ],
+      "title": "Contratto di insegnamento in ergonomia cognitiva, UniSA",
+      "deadline_dates": [
+        "2026-12-09"
+      ],
+      "deadline_time": "12:00",
+      "deadline_conflict": false,
+      "compensation": {
+        "unit": "totals",
+        "amount": 1400
+      },
+      "group": "finestra-novembre-dicembre",
+      "sector": "Università",
+      "rivelio_visibility": "osservato"
+    },
+    {
+      "id": "asl-sa-ambulatoriale",
+      "title": "ASL Salerno, incarichi ambulatoriali di psicologia",
+      "sector": "Sanità",
+      "group": "finestra-novembre-dicembre",
+      "official": [
+        "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+      ],
+      "deadline_dates": [
+        "2026-12-16"
+      ],
+      "deadline_conflict": false,
+      "position_pattern": "psicologia",
+      "publication_date": "2026-12-01",
+      "rivelio_visibility": "non-verificabile"
+    },
+    {
+      "id": "sele-centro-famiglia",
+      "title": "Due funzionari psicologi per il Centro Famiglia, Sele Inclusione",
+      "sector": "Servizi sociali",
+      "group": "finestra-novembre-dicembre",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+        "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+        "https://www.seleinclusione.it/2026/12/03/approvazione-del-bando-di-concorso-pubblico-per-esami-per-lassunzione-di-n-4-unita-di-personale-con-contratto-di-lavoro-a-tempo-parziale-18-h-e-determinato-36-mesi-da-destinare-al-centro-famig/"
+      ],
+      "deadline_dates": [
+        "2026-12-27"
+      ],
+      "deadline_time": "23:59",
+      "deadline_conflict": false,
+      "publication_date": "2026-11-27",
+      "rivelio_visibility": "non-verificabile"
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "inpa-n23",
+      "title": "Stabilizzazione del personale già in servizio presso l’Ambito N23",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=89f3f046509644ba9162adbebd5a4bcb"
+      ]
+    },
+    {
+      "id": "burc-linee-guida",
+      "title": "Approvazione delle linee guida sul servizio di psicologia scolastica",
+      "official": [
+        "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_7_16_19.pdf#page=50"
+      ]
+    }
+  ]
+}
