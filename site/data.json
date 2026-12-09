@@ -1,5 +1,5 @@
 {
-  "version": "0.5.7",
+  "version": "0.5.8",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -58373,7 +58373,7 @@
       "source_id": "school-2e377a916c703656",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "riservato agli interni",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
@@ -58389,7 +58389,20 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "restricted",
+        "reviewed_on": "2026-12-09",
+        "section": "Requisiti professionali / art. 5",
+        "evidence": "Essere personale docente in servizio presso l’I.S.I.S. “De’ Medici” di Ottaviano (Na)"
+      },
+      "document_evidence": {
+        "external_access": {
+          "value": "restricted",
+          "evidence": "Essere personale docente in servizio presso l’I.S.I.S. “De’ Medici” di Ottaviano (Na)",
+          "source": "https://www.isisdemedici.edu.it/public/files/FIRMATO_timbro_avvisocompdibasAGENDASUD.pdf"
+        }
+      }
     },
     {
       "id": "e2978b43e450b46d1654",
@@ -58400,28 +58413,47 @@
       "url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20moricino.pdf",
       "documents": [],
       "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2025-01-22",
+      "deadline_evidence": "candidature dovranno essere inviate entro e non oltre le ore 12.00 del 22/1/2025",
       "source_id": "school-bd96f25e54d72149",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
-      "hourly_rates": [],
+      "hourly_rates": [
+        {
+          "amount": 40,
+          "currency": "EUR",
+          "basis": null,
+          "kind": "indicato",
+          "source": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20moricino.pdf",
+          "evidence": "euro a € 40,00 all’ora"
+        }
+      ],
       "compensation_checked": false,
       "compensation_backfill_attempted": true,
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "12:00"
       },
       "related_key": "Napoli|i c c moricino borsellino|supporto psicologico",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_source": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20moricino.pdf",
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Art. 3 – Modalità di reclutamento",
+        "evidence": "Le candidature dovranno essere inviate entro e non oltre le ore 12.00 del 22/1/2025"
+      },
+      "deadline_review": {
+        "section": "Art. 3 – Modalità di reclutamento",
+        "publication_url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20moricino.pdf"
+      }
     },
     {
       "id": "cba1e2c20cf0f5156a0b",
@@ -58432,12 +58464,12 @@
       "url": "https://www.istitutocomprensivolusciano.edu.it/public/files/PNRR-_Avviso_di_selezione_per_mentoring_e_orientamento_cod._M4C1l1.4-2022-981.pdf.pades.PDF",
       "documents": [],
       "relevance": "da verificare",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2023-12-13",
+      "deadline_evidence": "tutti gli interessati dovranno far pervenire al protocollo dell’i.c. di lusciano entro e non oltre le ore 12:00 del 13 dicembre 2023",
       "source_id": "school-e587fc6e2e6d1569",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
@@ -58447,13 +58479,29 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "12:00"
       },
       "related_key": "Caserta|lusciano|pnrr mentoring e orientamento cod m4c1l1 4",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_source": "https://www.istitutocomprensivolusciano.edu.it/public/files/PNRR-_Avviso_di_selezione_per_mentoring_e_orientamento_cod._M4C1l1.4-2022-981.pdf.pades.PDF",
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Art. 5 – Presentazione delle domande",
+        "evidence": "Tutti gli interessati dovranno far pervenire al protocollo dell’I.C. di Lusciano entro e non oltre le ore 12:00 del 13 dicembre 2023 a mezzo pec […] con in calce la dicitura: DOMANDA PER IL CONFERIMENTO INCARICO PROFESSIONALE DI ESPERTO",
+        "protocol_date": "2023-11-28"
+      },
+      "protocol_evidence": {
+        "value": "2023-11-28",
+        "evidence": "Prot. 0006152/U del 28/11/2023",
+        "source": "https://www.istitutocomprensivolusciano.edu.it/public/files/PNRR-_Avviso_di_selezione_per_mentoring_e_orientamento_cod._M4C1l1.4-2022-981.pdf.pades.PDF"
+      },
+      "deadline_review": {
+        "section": "Art. 5 – Presentazione delle domande",
+        "publication_url": "https://www.istitutocomprensivolusciano.edu.it/public/files/PNRR-_Avviso_di_selezione_per_mentoring_e_orientamento_cod._M4C1l1.4-2022-981.pdf.pades.PDF"
+      }
     },
     {
       "id": "c1e2263037f3f8ddc935",
@@ -58464,12 +58512,12 @@
       "url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20borsellino.pdf",
       "documents": [],
       "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2025-01-22",
+      "deadline_evidence": "candidature dovranno essere inviate entro e non oltre le ore 12.00 del 22/1/2025",
       "source_id": "school-bd96f25e54d72149",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
@@ -58479,13 +58527,23 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": "12:00"
       },
       "related_key": "Napoli|i c c moricino borsellino|supporto psicologico",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_source": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20borsellino.pdf",
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Art. 3 – Modalità di reclutamento",
+        "evidence": "Le candidature dovranno essere inviate entro e non oltre le ore 12.00 del 22/1/2025"
+      },
+      "deadline_review": {
+        "section": "Art. 3 – Modalità di reclutamento",
+        "publication_url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20borsellino.pdf"
+      }
     },
     {
       "id": "b0f55222ffc037d816bb",
@@ -58496,12 +58554,12 @@
       "url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr_1.4/FIRMATO_SEGNATURA_1692973651_AVVISO%20PER%20LA%20SELEZIONE%20DELLA%20FIGURA%20DI%20Psicologo(1).pdf",
       "documents": [],
       "relevance": "alta",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2023-09-09",
+      "deadline_evidence": "candidature dovranno essere inviate all’indirizzo istituzionale di posta certificata entro il 9/9/2023",
       "source_id": "school-bd96f25e54d72149",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
@@ -58516,8 +58574,24 @@
       "related_key": "Napoli|i c c moricino borsellino|supporto psicologico",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_source": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr_1.4/FIRMATO_SEGNATURA_1692973651_AVVISO%20PER%20LA%20SELEZIONE%20DELLA%20FIGURA%20DI%20Psicologo(1).pdf",
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Art. 3 – Modalità di reclutamento",
+        "evidence": "Le candidature dovranno essere inviate all’indirizzo istituzionale di posta certificata entro il 9/9/2023",
+        "protocol_date": "2023-08-25"
+      },
+      "protocol_evidence": {
+        "value": "2023-08-25",
+        "evidence": "REGISTRO PROTOCOLLO - 0003866 - 25/08/2023",
+        "source": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr_1.4/FIRMATO_SEGNATURA_1692973651_AVVISO%20PER%20LA%20SELEZIONE%20DELLA%20FIGURA%20DI%20Psicologo(1).pdf"
+      },
+      "deadline_review": {
+        "section": "Art. 3 – Modalità di reclutamento",
+        "publication_url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr_1.4/FIRMATO_SEGNATURA_1692973651_AVVISO%20PER%20LA%20SELEZIONE%20DELLA%20FIGURA%20DI%20Psicologo(1).pdf"
+      }
     },
     {
       "id": "7f5b2917960be389d694",
@@ -58528,16 +58602,25 @@
       "url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Bando%20Mentoring%20e%20Orientamento.%281%29.pdf",
       "documents": [],
       "relevance": "da verificare",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2024-05-20",
+      "deadline_evidence": "candidatura entro il giorno 20.05.2024",
       "source_id": "school-6dd3bb93a2d0ded3",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
-      "hourly_rates": [],
+      "hourly_rates": [
+        {
+          "amount": 42,
+          "currency": "EUR",
+          "basis": null,
+          "kind": "indicato",
+          "source": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Bando%20Mentoring%20e%20Orientamento.%281%29.pdf",
+          "evidence": "costo orario 42.00"
+        }
+      ],
       "compensation_checked": false,
       "compensation_backfill_attempted": true,
       "notice_details": {
@@ -58548,8 +58631,25 @@
       "related_key": "Benevento|i c colle sannita|n 10 docenti interni o esperti esterni l affidamento incarico mentoring e orientamento",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_source": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Bando%20Mentoring%20e%20Orientamento.%281%29.pdf",
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Art. 2 e 3 – Presentazione della candidatura e requisiti",
+        "evidence": "I Docenti/esperti interessati devono presentare la propria candidatura entro il giorno 20.05.2024"
+      },
+      "document_evidence": {
+        "external_access": {
+          "value": "restricted",
+          "evidence": "sono ammessi a partecipare solo i docenti interni a tempo indeterminato",
+          "source": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Bando%20Mentoring%20e%20Orientamento.%281%29.pdf"
+        }
+      },
+      "deadline_review": {
+        "section": "Art. 2 e 3 – Presentazione della candidatura e requisiti",
+        "publication_url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Bando%20Mentoring%20e%20Orientamento.%281%29.pdf"
+      }
     },
     {
       "id": "7ea5637508dd69eca400",
@@ -58560,16 +58660,25 @@
       "url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Riapertura%20Bando%20Mentoring%20e%20Orientamento%20ok.pdf",
       "documents": [],
       "relevance": "da verificare",
-      "deadline": null,
-      "deadline_evidence": null,
+      "deadline": "2024-06-01",
+      "deadline_evidence": "candidatura entro il giorno 01.06.2024",
       "source_id": "school-6dd3bb93a2d0ded3",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
-      "hourly_rates": [],
+      "hourly_rates": [
+        {
+          "amount": 42,
+          "currency": "EUR",
+          "basis": null,
+          "kind": "indicato",
+          "source": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Riapertura%20Bando%20Mentoring%20e%20Orientamento%20ok.pdf",
+          "evidence": "costo orario 42.00"
+        }
+      ],
       "compensation_checked": false,
       "compensation_backfill_attempted": true,
       "notice_details": {
@@ -58580,8 +58689,25 @@
       "related_key": "Benevento|i c colle sannita|riapertura n 07docenti interni o esperti esterni l affidamento incarico mentoring e orientamento progetto non disperdiamoci contrasto al disagio e alla dispersione cup j74d22003890006 piano nazionale ripresa e resilienza missione 4 istruzione e ricerca componente potenziamento dell offerta servizi istruzione dagli asili nido alle universit",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_source": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Riapertura%20Bando%20Mentoring%20e%20Orientamento%20ok.pdf",
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Art. 2 e 3 – Presentazione della candidatura e requisiti",
+        "evidence": "I Docenti/esperti interessati devono presentare la propria candidatura entro il giorno 01.06.2024"
+      },
+      "document_evidence": {
+        "external_access": {
+          "value": "restricted",
+          "evidence": "sono ammessi a partecipare solo i docenti interni a tempo indeterminato",
+          "source": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Riapertura%20Bando%20Mentoring%20e%20Orientamento%20ok.pdf"
+        }
+      },
+      "deadline_review": {
+        "section": "Art. 2 e 3 – Presentazione della candidatura e requisiti",
+        "publication_url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Riapertura%20Bando%20Mentoring%20e%20Orientamento%20ok.pdf"
+      }
     },
     {
       "id": "542f5b683d6bc31d3500",
@@ -58597,7 +58723,7 @@
       "source_id": "school-978e23ab46ebf91e",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
@@ -58613,7 +58739,19 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Intestazione, prima pagina",
+        "evidence": "Prot. 0006162/U del 07/12/2023; esito scaduto secondo verifica manuale, giorno di scadenza non documentato nello screenshot",
+        "protocol_date": "2023-12-07"
+      },
+      "protocol_evidence": {
+        "value": "2023-12-07",
+        "evidence": "Prot. 0006162/U del 07/12/2023",
+        "source": "https://www.liceodivairano.edu.it/public/files/Avviso_selezione_incarichi_Percorsi_di_mentoring_ed_Orientamento-PNRR_Dispersione.pdf.pades.pdf"
+      }
     },
     {
       "id": "4b3679af0d244c4d56f1",
@@ -58629,7 +58767,7 @@
       "source_id": "school-1144a6e12eb8c970",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
@@ -58645,7 +58783,20 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Segnatura, prima pagina",
+        "evidence": "Prot. 0006280/U del 24/10/2024 14:23; scadenza nel 2024 secondo verifica manuale",
+        "protocol_date": "2024-10-24",
+        "deadline_year": 2024
+      },
+      "protocol_evidence": {
+        "value": "2024-10-24",
+        "evidence": "Prot. 0006280/U del 24/10/2024 14:23",
+        "source": "https://www.iisdefranchis.edu.it/public/files/avviso_di_selezione_integrato_%28personale_interno_in_collaborazione_plurima_ed_esterno%29__per_il_reclu%281%29.pdf"
+      }
     },
     {
       "id": "451d1b79f08ed50f56ef",
@@ -58693,7 +58844,7 @@
       "source_id": "school-6dd3bb93a2d0ded3",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
@@ -58709,7 +58860,20 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Intestazione, prima pagina",
+        "evidence": "Prot. n. 1023 IV.5.1-PNRR del 03.05.2024; scadenza nel 2024 secondo verifica manuale",
+        "protocol_date": "2024-05-03",
+        "deadline_year": 2024
+      },
+      "protocol_evidence": {
+        "value": "2024-05-03",
+        "evidence": "Prot. n. 1023 IV.5.1-PNRR del 03.05.2024",
+        "source": "https://www.iccollesannita.edu.it/public/files/2%20BANDO%20PSICOLOGO%2003.05.2024%20PNRR%281%29.pdf"
+      }
     },
     {
       "id": "0315e46eb39b01137462",
@@ -58725,7 +58889,7 @@
       "source_id": "school-8880de1969efdbfd",
       "first_seen": "2026-12-08T22:51:20.015134+00:00",
       "last_seen": "2026-12-08T22:51:20.015134+00:00",
-      "status": "documento da acquisire",
+      "status": "scaduto",
       "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
@@ -58741,7 +58905,19 @@
       "validity_version": 2,
       "publication_year_hint": 2024,
       "deadline_source": null,
-      "deadline_document_read": false
+      "deadline_document_read": false,
+      "manual_review": {
+        "manual_outcome": "expired",
+        "reviewed_on": "2026-12-09",
+        "section": "Intestazione, prima pagina",
+        "evidence": "Prot. 0002613/U del 01/12/2023 12:59; esito scaduto secondo verifica manuale, giorno di scadenza non documentato nello screenshot",
+        "protocol_date": "2023-12-01"
+      },
+      "protocol_evidence": {
+        "value": "2023-12-01",
+        "evidence": "Prot. 0002613/U del 01/12/2023 12:59",
+        "source": "https://www.ickennedy.edu.it/public/files/2023-2024/pnrr%20dispersione/FIRMATO_Avviso_esterno_mentoring_dispersione_PNRR_(1).PDF"
+      }
     }
   ],
   "school_registry": {
