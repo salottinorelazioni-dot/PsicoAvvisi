@@ -5,7 +5,7 @@ from datetime import date,timedelta
 from urllib.parse import urlsplit,unquote
 from dedup import primary_document,url_key
 MONTHS={x:i+1 for i,x in enumerate('gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split())}
-DATE=r'(?P<day>\d{1,2})(?:\s*[./-]\s*(?P<month>\d{1,2})\s*[./-]\s*|\s+(?P<word>'+'|'.join(MONTHS)+r')\s+)(?P<year>20\d{2})(?!\d)'
+DATE=r'(?P<day>\d{1,2})(?:\s*[./-]\s*(?P<month>\d{1,2})\s*[./-]\s*|\s+(?P<word>'+'|'.join(MONTHS)+r')\s+)(?P<year>20\d{2}|\d{2})(?!\d)'
 APPLICATION=r'(?:domand[ae](?:\s+di\s+(?:partecipazione|ammissione))?|candidatur[ae]|istanz[ae](?:\s+di\s+partecipazione)?|richiest[ae]\s+di\s+partecipazione)'
 # No generic "scadenza" or "termine" labels: publication end dates and contract durations are not application deadlines.
 SAME_SECTION=r'(?:(?!(?:[.!?]\s+(?:art\.|articolo)\s*\d|\b(?:art\.|articolo)\s*\d+\s*[-–—:]))[^;])'
@@ -28,10 +28,10 @@ SUBMITTED=re.compile(
     rf'{SAME_SECTION}{{0,250}}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre){QUAL}{DATE}',re.I,
 )
 APPLICANT_SUBMISSION=re.compile(
-    rf'\b(?:gli interessati|i candidati|gli aspiranti)\s+(?:devono|dovranno)\s+'
+    rf'\b(?:tutti\s+)?(?:gli interessati|i candidati|gli aspiranti)\s+(?:devono|dovranno)\s+'
     rf'(?:far\s+pervenire|consegnare|trasmettere|inviare|presentare){SAME_SECTION}{{0,150}}?'
     rf'\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre){QUAL}{DATE}'
-    rf'(?={SAME_SECTION}{{0,190}}?\b(?:candidatur[ae]|(?:istanz[ae]|domand[ae])\s+di\s+(?:partecipazione|ammissione))\b)',re.I,
+    rf'(?={SAME_SECTION}{{0,190}}?\b(?:candidatur[ae]|(?:istanz[ae]|domand[ae])\s+(?:di\s+(?:partecipazione|ammissione)|per\s+il\s+conferimento))\b)',re.I,
 )
 AVAILABILITY_CLOSE=re.compile(r'\bdevono presentare,?\s+perentoriamente,?\s+dal\s+\d{1,2}(?:\s+[a-zà]+(?:\s+20\d{2})?)?\s+al\s+'+DATE+r'\s+inclus[oi]\s+comunicazione di disponibilit[àa]',re.I)
 BURC_PUBLICATION=re.compile(r'\bn\.\s*\d{1,3}\s+del\s+'+DATE,re.I)
@@ -43,7 +43,26 @@ BURC_RELATIVE=re.compile(
 )
 
 def parsed_date(match):
-    return date(int(match['year']),int(match['month']) if match['month'] else MONTHS[match['word'].lower()],int(match['day']))
+    year=int(match['year'])
+    if len(match['year'])==2:
+        if not match['month']: raise ValueError('Anno abbreviato senza data numerica')
+        year+=2000
+    return date(year,int(match['month']) if match['month'] else MONTHS[match['word'].lower()],int(match['day']))
+
+
+APPLICATION_SECTION=re.compile(r'\b(?:art(?:icolo)?\.?\s*\d+\s*[-–—:.]?\s*)?(?:modalit[aà]\s+(?:di|per\s+la)\s+)?presentazione\s+(?:dell[ae]\s+|dell[’\x27]\s*)?(?:domand[ae]|candidatur[ae]|istanz[ae])\b|\bmodalit[aà]\s+(?:di\s+)?(?:candidatura|reclutamento)\b',re.I)
+NEXT_ARTICLE=re.compile(r'\b(?:art\.|articolo)\s*\d+\s*[-–—:.]?\s*(?=[a-zà])',re.I)
+SECTION_SUBMISSION=re.compile(r'\b(?:far\s+pervenire|presentar\w*|trasmetter\w*|inviar\w*|consegnar\w*|pervenire|essere\s+inviat\w*)'+SAME_SECTION+r'{0,220}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre)'+QUAL+DATE,re.I)
+PROTOCOL=re.compile(r'\b(?:prot(?:ocollo)?\.?|registro\s+protocollo)\s*(?:n\.?\s*)?[-–]?\s*\d[\w./-]*(?:\s+[\w./-]+){0,5}?\s*(?:del|[-–])\s*'+DATE,re.I)
+def protocol_evidence(body):
+    """The issuing header, not dates in recitals or project codes."""
+    head=re.split(r'\b(?:oggetto|il dirigente scolastico|considerato|visto|vista)\b',body or '',maxsplit=1,flags=re.I)[0][:2200]
+    head=' '.join(head.split())
+    matches={}
+    for m in PROTOCOL.finditer(head):
+        try: matches[parsed_date(m).isoformat()]=m[0]
+        except ValueError: continue
+    return next(iter(matches.items())) if len(matches)==1 else (None,None)
 
 INPA_CLOSE=re.compile(r'^data chiusura candidature:\s*'+DATE+r'(?:\s+\d{1,2}:\d{2})?$',re.I)
 def deadline_candidates(body,official_burc=False):
@@ -52,10 +71,16 @@ def deadline_candidates(body,official_burc=False):
     inpa_field=INPA_CLOSE.fullmatch(text)
     absolute=[match for pattern in (PAT,APPLICATION_CLOSE,SUBMITTED,APPLICANT_SUBMISSION,AVAILABILITY_CLOSE)
               for match in pattern.finditer(text)]
+    # Search application sections in addition to standalone phrases. Never use
+    # a date without a submission verb and a deadline connector.
+    for section in APPLICATION_SECTION.finditer(text):
+        segment=text[section.end():section.end()+1400]
+        segment=NEXT_ARTICLE.split(segment,maxsplit=1)[0]
+        absolute.extend(SECTION_SUBMISSION.finditer(segment))
     for m in ([inpa_field] if inpa_field else absolute):
         try:
             d=parsed_date(m)
-            tail=text[m.end():]
+            tail=m.string[m.end():]
             hour=re.match(rf'(?:\s*,)?\s+(?:(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK}|(?:{CLOCK_HOUR}):{CLOCK_MINUTE})\b',tail,re.I)
             evidence=m[0]+(hour[0] if hour else '')
             if len(evidence)>280:
@@ -122,6 +147,19 @@ def apply_reviewed_deadlines(rows, today, path):
     applied = 0
     for row in rows:
         item = reviewed.get((row.get('source_id'),url_key(row.get('url'))))
+        if item and item.get('manual_outcome'):
+            if not row.get('replaced_by') and not row.get('portal_status') and not row.get('deadline_conflicts') and not row.get('positions') and not (row.get('deadline') and row['deadline']>=today):
+                row['manual_review']={key:item[key] for key in ('manual_outcome','reviewed_on','section','evidence','protocol_date','deadline_year') if key in item}
+                if item.get('protocol_date'):
+                    row['protocol_evidence']={'value':item['protocol_date'],'evidence':item.get('protocol_text',item['evidence']),'source':item['url']}
+                if item.get('restricted'):
+                    row.setdefault('document_evidence',{})['external_access']={'value':'restricted','evidence':item['restricted'],'source':item['url']}
+                if item.get('hourly_amount') and not row.get('hourly_rates'):
+                    row['hourly_rates']=[{'amount':item['hourly_amount'],'currency':'EUR','basis':None,'kind':'indicato','source':item['url'],'evidence':item['hourly_evidence']}]
+            else:
+                row.pop('manual_review',None)
+            if not item.get('exact_deadline'):
+                continue
         if (not item or row.get('deadline') or row.get('deadline_conflicts') or row.get('positions')
                 or row.get('replaced_by') or row.get('portal_status')):
             continue
@@ -161,10 +199,14 @@ def verify(row,parts,official_article=None):
     allowed={url_key(row.get('url','')),url_key(primary_document(row)),url_key(official_article)}
     allowed.discard('')
     matches={}
+    protocols={}
     consulted=set()
     for url,body in parts:
         if url_key(url) not in allowed or not body.strip(): continue
         consulted.add(url_key(url))
+        protocol,quote=protocol_evidence(body)
+        if protocol:
+            protocols[protocol]={'value':protocol,'evidence':quote,'source':url}
         is_burc=url_key(url)==url_key(primary_document(row)) and bool(
             re.search(r'\b(?:fonte\s*:\s*)?https?://(?:www\.)?burc\.regione\.campania\.it\b',body,re.I))
         for d,e in deadline_candidates(body,official_burc=is_burc).items():
@@ -178,6 +220,8 @@ def verify(row,parts,official_article=None):
     if len(matches)>1:
         row['deadline_conflicts']=[{'date':d,'evidence':e,'source':url} for d,(e,url) in sorted(matches.items())]
     row['publication_year_hint']=publication_hint(row)
+    if len(protocols)==1:
+        row['protocol_evidence']=next(iter(protocols.values()))
     if len(matches)==1:
         d,(e,url)=next(iter(matches.items()))
         row.update(deadline=d,deadline_evidence=e,deadline_source=url)
@@ -203,9 +247,13 @@ def set_status(row,today,seen):
     elif row.get('portal_status') in ('chiuso','sospeso','revocato','annullato'): status=row['portal_status']
     elif d and d<today: status='scaduto'
     elif row.get('deadline_conflicts'): status='scadenze in conflitto'
+    elif row.get('manual_review',{}).get('manual_outcome')=='expired' and not d: status='scaduto'
+    elif row.get('manual_review',{}).get('manual_outcome')=='restricted': status='riservato agli interni'
     elif positions and any(date>=today for date in position_dates):
         status='scadenza rilevata' if row.get('last_seen')==seen else 'da ricontrollare'
     elif positions and len(position_dates)==len(positions): status='scaduto'
+    elif row.get('sector')=='Scuole' and row.get('document_evidence',{}).get('external_access',{}).get('value')=='restricted': status='riservato agli interni'
+    elif not d and row.get('sector')=='Scuole' and row.get('protocol_evidence',{}).get('value','9999') < (date.fromisoformat(today)-timedelta(days=365)).isoformat(): status='storico da verificare'
     elif not d and row.get('deadline_document_read') is False: status='documento da acquisire'
     elif row.get('validity_version')!=2 or not d or not row.get('deadline_source') or not row.get('deadline_evidence'): status='scadenza da verificare'
     elif row.get('last_seen')!=seen: status='da ricontrollare'

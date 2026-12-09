@@ -128,6 +128,7 @@ def apply_amendments(rows,diagnostics):
 
 # These rules describe who can apply. A mention of freelance work or external
 # contractors elsewhere in the notice does not establish access to a selection.
+MANDATORY_INTERNAL=re.compile(r'\b(?:essere\s+(?:personale\s+)?docente\s+in\s+servizio\s+presso|sono\s+ammess[oi]\s+a\s+partecipare\s+(?:solo|soltanto|esclusivamente)\s+(?:i\s+)?docenti\s+interni|possono\s+partecipare\s+(?:solo|soltanto|esclusivamente)\s+(?:i\s+)?docenti\s+interni)\b[^.;]{0,100}',re.I)
 EXTERNAL_GROUP = r'(?:candidat[oi]|personale|espert[oi]|soggetti|professionist[ei])\s+estern[oi]'
 EXTERNAL_RULES = {
     'conditional': re.compile(
@@ -149,6 +150,9 @@ def external_access(parts):
     matches = {}
     for url, body in parts:
         text = ' '.join(body.split())
+        mandatory=MANDATORY_INTERNAL.search(text)
+        if mandatory:
+            matches.setdefault('restricted',proof(mandatory,url,'restricted'))
         for status, pattern in EXTERNAL_RULES.items():
             match = pattern.search(text)
             if match:

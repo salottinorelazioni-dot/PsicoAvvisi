@@ -12,7 +12,7 @@ from notice_details import extract_details
 from positions import apply_position_scope, position_scope
 from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
-from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment
+from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
 from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing, institutional_listing
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
@@ -95,7 +95,7 @@ def retain_recruitment(row):
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
     if rejected(t) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
-    if b and hit(EXCLUSIVE_INTERNAL,b): return None
+    if b and (hit(EXCLUSIVE_INTERNAL,b) or MANDATORY_INTERNAL.search(b)): return None
     if (hit(SERVICE_TOPIC,t) or hit(SERVICE_COMMUNICATION,b)) and not recruitment_signal(t,b): return None
     if hit(ROLE,t): return ('alta','Psicologia / counseling','Profilo o servizio esplicito nel titolo')
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
@@ -125,7 +125,7 @@ def title_route(title):
 
 
 def review_allowed(title,body):
-    return bool(title_route(title) and body and recruitment_signal(title,body) and not hit(EXCLUSIVE_INTERNAL,body)
+    return bool(title_route(title) and body and recruitment_signal(title,body) and not hit(EXCLUSIVE_INTERNAL,body) and not MANDATORY_INTERNAL.search(body)
                 and not hit(r'\briservat[oaie] (?:al|ai|a) (?:sol[oi]|titolari|personale[^.;]{0,135}in servizio)\b',body))
 
 

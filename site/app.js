@@ -8,7 +8,7 @@ const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!=null)n.text
 function link(text,url){try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))return el('span','Link non valido');let a=el('a',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}catch{return el('span','Link non disponibile')}}
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const italyTime=()=>new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
-const closedStatuses={scaduto:'Scaduto',revocato:'Revocato',chiuso:'Chiuso',sospeso:'Sospeso',annullato:'Annullato'};
+const closedStatuses={scaduto:'Scaduto',revocato:'Revocato',chiuso:'Chiuso',sospeso:'Sospeso',annullato:'Annullato','riservato agli interni':'Riservato agli interni','storico da verificare':'Storico da verificare'};
 const expired=r=>Object.hasOwn(closedStatuses,r.status)||noticeOpportunities.isExpiredNotice(r,today(),italyTime());
 const verified=r=>r.validity_version===2&&r.status==='scadenza rilevata'&&(r.positions?.length?r.positions.some(p=>p.deadline&&p.source&&p.deadline_evidence&&!expired(p)):!!r.deadline&&!!r.deadline_source&&!!r.deadline_evidence&&!expired(r));
 const fmt=v=>v?new Date(v.length===10?v+'T12:00:00':v).toLocaleDateString('it-IT'):'—';
@@ -316,9 +316,11 @@ function renderNotice(r,matches=[]){
  if(durations.length)facts.append(infoRow('clock',durations.join(' / ')));
  const unread=r.documents?.length?'Allegato pubblicato · lettura automatica non disponibile':'Manca una fonte consultabile per la scadenza';
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
- facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:'Scadenza da verificare','deadline-fact'));c.append(facts);
+ facts.append(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:r.manual_review?.manual_outcome==='expired'?'Scaduto – verifica manuale, data esatta non disponibile':r.status==='storico da verificare'?'Documento datato – scadenza non verificata':'Scadenza da verificare','deadline-fact'));c.append(facts);
  if(matches.length)c.append(renderMatches(r,matches));
  const more=el('details',null,'notice-details'),sum=el('summary','Dettagli e documenti');more.append(sum,el('p',r.title),el('p',r.match_reason||'Verifica il profilo richiesto nel documento.','meta'),el('p','Prima rilevazione: '+fmt(r.first_seen)+' · Ultima rilevazione: '+fmt(r.last_seen),'meta'));
+ if(r.manual_review)more.append(el('p','Verifica manuale del '+fmt(r.manual_review.reviewed_on)+' · '+r.manual_review.evidence,'meta'));
+ if(r.protocol_evidence)more.append(el('p','Data di protocollo: '+fmt(r.protocol_evidence.value)+' (non è la scadenza)','meta'),link('Fonte protocollo',r.protocol_evidence.source));
  if(r.deadline_source&&r.deadline_evidence)more.append(el('p',r.deadline_evidence,'meta'),link('Fonte scadenza',r.deadline_source));
  if(r.deadline_review){
   const review=r.deadline_review;
