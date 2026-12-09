@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "description": "Archivio di evidenze supervisionate. Le 29 verifiche storiche sono conservate senza inferire etichette mancanti; non costituiscono un insieme di validazione indipendente.",
+  "legacy_source": "deadline_reviews.json",
+  "legacy_reviews": [
+    {
+      "source_id": "niglio",
+      "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf",
+      "publication_url": "https://www.isniglio.edu.it/categoria/comunicazioni-del-ds/2832/decreto-avvio-procedura-e-avviso-di-selezione-con-allegati-agenda-sud-dm-175-25-percorsi-di-mentoring/",
+      "section": "Articolo 6",
+      "page": 4,
+      "evidence": "la propria candidatura, a pena di esclusione, entro e non oltre le ore 12,00 del 03/03/2026"
+    },
+    {
+      "source_id": "school-3645e5e704908df9",
+      "url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/",
+      "document_url": "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf",
+      "publication_url": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/",
+      "section": "Articolo 11",
+      "evidence": "Tutti gli interessati dovranno far pervenire al protocollo del Liceo “E. Majorana” entro e non oltre le ore 12:00 di giorno 21/10/2026 a mezzo peo […] l’istanza di partecipazione"
+    },
+    {
+      "source_id": "school-2e377a916c703656",
+      "url": "https://www.isisdemedici.edu.it/public/files/FIRMATO_timbro_avvisocompdibasAGENDASUD.pdf",
+      "publication_url": "https://www.isisdemedici.edu.it/public/files/FIRMATO_timbro_avvisocompdibasAGENDASUD.pdf",
+      "section": "Requisiti professionali / art. 5",
+      "evidence": "Essere personale docente in servizio presso l’I.S.I.S. “De’ Medici” di Ottaviano (Na)",
+      "manual_outcome": "restricted",
+      "reviewed_on": "2026-12-09",
+      "restricted": "Essere personale docente in servizio presso l’I.S.I.S. “De’ Medici” di Ottaviano (Na)"
+    },
+    {
+      "source_id": "school-bd96f25e54d72149",
+      "url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20moricino.pdf",
+      "publication_url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20moricino.pdf",
+      "section": "Art. 3 – Modalità di reclutamento",
+      "evidence": "Le candidature dovranno essere inviate entro e non oltre le ore 12.00 del 22/1/2025",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "exact_deadline": true,
+      "hourly_amount": 40,
+      "hourly_evidence": "euro a € 40,00 all’ora"
+    },
+    {
+      "source_id": "school-e587fc6e2e6d1569",
+      "url": "https://www.istitutocomprensivolusciano.edu.it/public/files/PNRR-_Avviso_di_selezione_per_mentoring_e_orientamento_cod._M4C1l1.4-2022-981.pdf.pades.PDF",
+      "publication_url": "https://www.istitutocomprensivolusciano.edu.it/public/files/PNRR-_Avviso_di_selezione_per_mentoring_e_orientamento_cod._M4C1l1.4-2022-981.pdf.pades.PDF",
+      "section": "Art. 5 – Presentazione delle domande",
+      "evidence": "Tutti gli interessati dovranno far pervenire al protocollo dell’I.C. di Lusciano entro e non oltre le ore 12:00 del 13 dicembre 2023 a mezzo pec […] con in calce la dicitura: DOMANDA PER IL CONFERIMENTO INCARICO PROFESSIONALE DI ESPERTO",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "exact_deadline": true,
+      "protocol_date": "2023-11-28",
+      "protocol_text": "Prot. 0006152/U del 28/11/2023"
+    },
+    {
+      "source_id": "school-bd96f25e54d72149",
+      "url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20borsellino.pdf",
+      "publication_url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr%20d.m%2019%20borsellino/FIRMATO_timbro_Avviso%20selezione%20psicologo%20D.m.19%20borsellino.pdf",
+      "section": "Art. 3 – Modalità di reclutamento",
+      "evidence": "Le candidature dovranno essere inviate entro e non oltre le ore 12.00 del 22/1/2025",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "exact_deadline": true
+    },
+    {
+      "source_id": "school-bd96f25e54d72149",
+      "url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr_1.4/FIRMATO_SEGNATURA_1692973651_AVVISO%20PER%20LA%20SELEZIONE%20DELLA%20FIGURA%20DI%20Psicologo(1).pdf",
+      "publication_url": "https://www.icmoricino-borsellino.edu.it/public/files/pnrr_1.4/FIRMATO_SEGNATURA_1692973651_AVVISO%20PER%20LA%20SELEZIONE%20DELLA%20FIGURA%20DI%20Psicologo(1).pdf",
+      "section": "Art. 3 – Modalità di reclutamento",
+      "evidence": "Le candidature dovranno essere inviate all’indirizzo istituzionale di posta certificata entro il 9/9/2023",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "exact_deadline": true,
+      "protocol_date": "2023-08-25",
+      "protocol_text": "REGISTRO PROTOCOLLO - 0003866 - 25/08/2023"
+    },
+    {
+      "source_id": "school-6dd3bb93a2d0ded3",
+      "url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Bando%20Mentoring%20e%20Orientamento.%281%29.pdf",
+      "publication_url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Bando%20Mentoring%20e%20Orientamento.%281%29.pdf",
+      "section": "Art. 2 e 3 – Presentazione della candidatura e requisiti",
+      "evidence": "I Docenti/esperti interessati devono presentare la propria candidatura entro il giorno 20.05.2024",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "exact_deadline": true,
+      "restricted": "sono ammessi a partecipare solo i docenti interni a tempo indeterminato",
+      "hourly_amount": 42,
+      "hourly_evidence": "costo orario 42.00"
+    },
+    {
+      "source_id": "school-6dd3bb93a2d0ded3",
+      "url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Riapertura%20Bando%20Mentoring%20e%20Orientamento%20ok.pdf",
+      "publication_url": "https://www.iccollesannita.edu.it/public/files/1%20FIRMATO_Riapertura%20Bando%20Mentoring%20e%20Orientamento%20ok.pdf",
+      "section": "Art. 2 e 3 – Presentazione della candidatura e requisiti",
+      "evidence": "I Docenti/esperti interessati devono presentare la propria candidatura entro il giorno 01.06.2024",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "exact_deadline": true,
+      "restricted": "sono ammessi a partecipare solo i docenti interni a tempo indeterminato",
+      "hourly_amount": 42,
+      "hourly_evidence": "costo orario 42.00"
+    },
+    {
+      "source_id": "school-978e23ab46ebf91e",
+      "url": "https://www.liceodivairano.edu.it/public/files/Avviso_selezione_incarichi_Percorsi_di_mentoring_ed_Orientamento-PNRR_Dispersione.pdf.pades.pdf",
+      "publication_url": "https://www.liceodivairano.edu.it/public/files/Avviso_selezione_incarichi_Percorsi_di_mentoring_ed_Orientamento-PNRR_Dispersione.pdf.pades.pdf",
+      "section": "Intestazione, prima pagina",
+      "evidence": "Prot. 0006162/U del 07/12/2023; esito scaduto secondo verifica manuale, giorno di scadenza non documentato nello screenshot",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "protocol_date": "2023-12-07",
+      "protocol_text": "Prot. 0006162/U del 07/12/2023"
+    },
+    {
+      "source_id": "school-1144a6e12eb8c970",
+      "url": "https://www.iisdefranchis.edu.it/public/files/avviso_di_selezione_integrato_%28personale_interno_in_collaborazione_plurima_ed_esterno%29__per_il_reclu%281%29.pdf",
+      "publication_url": "https://www.iisdefranchis.edu.it/public/files/avviso_di_selezione_integrato_%28personale_interno_in_collaborazione_plurima_ed_esterno%29__per_il_reclu%281%29.pdf",
+      "section": "Segnatura, prima pagina",
+      "evidence": "Prot. 0006280/U del 24/10/2024 14:23; scadenza nel 2024 secondo verifica manuale",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "protocol_date": "2024-10-24",
+      "protocol_text": "Prot. 0006280/U del 24/10/2024 14:23",
+      "deadline_year": 2024
+    },
+    {
+      "source_id": "school-6dd3bb93a2d0ded3",
+      "url": "https://www.iccollesannita.edu.it/public/files/2%20BANDO%20PSICOLOGO%2003.05.2024%20PNRR%281%29.pdf",
+      "publication_url": "https://www.iccollesannita.edu.it/public/files/2%20BANDO%20PSICOLOGO%2003.05.2024%20PNRR%281%29.pdf",
+      "section": "Intestazione, prima pagina",
+      "evidence": "Prot. n. 1023 IV.5.1-PNRR del 03.05.2024; scadenza nel 2024 secondo verifica manuale",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "protocol_date": "2024-05-03",
+      "protocol_text": "Prot. n. 1023 IV.5.1-PNRR del 03.05.2024",
+      "deadline_year": 2024
+    },
+    {
+      "source_id": "school-8880de1969efdbfd",
+      "url": "https://www.ickennedy.edu.it/public/files/2023-2024/pnrr%20dispersione/FIRMATO_Avviso_esterno_mentoring_dispersione_PNRR_(1).PDF",
+      "publication_url": "https://www.ickennedy.edu.it/public/files/2023-2024/pnrr%20dispersione/FIRMATO_Avviso_esterno_mentoring_dispersione_PNRR_(1).PDF",
+      "section": "Intestazione, prima pagina",
+      "evidence": "Prot. 0002613/U del 01/12/2023 12:59; esito scaduto secondo verifica manuale, giorno di scadenza non documentato nello screenshot",
+      "manual_outcome": "expired",
+      "reviewed_on": "2026-12-09",
+      "protocol_date": "2023-12-01",
+      "protocol_text": "Prot. 0002613/U del 01/12/2023 12:59"
+    },
+    {
+      "source_id": "ao-ruggi",
+      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "publication_url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Pubblicazione BURC 23/11/2026; termine relativo di 30 giorni; portale indica 24/12. Conflitto da mantenere.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": null,
+        "publication": "2026-11-23",
+        "procedure": "Borsa di studio",
+        "dirigente": false,
+        "reference": "e1ee85739e8db97caee6"
+      }
+    },
+    {
+      "source_id": "ao-ruggi",
+      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "publication_url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Verifica manuale: bando pertinente, termine 30 giorni dalla pubblicazione; non risolve il conflitto.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": null,
+        "publication": "2026-11-23",
+        "procedure": "Borsa di studio",
+        "dirigente": false,
+        "reference": "d29ee50e5b01be087bb5"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblicofinalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progettosupporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblicofinalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progettosupporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Avviso preinformativo non vincolante per sostegno al progetto, non reclutamento.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": null,
+        "publication": null,
+        "procedure": "Sponsorizzazione",
+        "dirigente": false,
+        "reference": "d1cfe7b608b9aa7451ee"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Concorso riservato per due dirigenti psicologi, delibera 108 del 19/02/2020; termine 15 giorni da pubblicazione.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2020-07-03",
+        "publication": "2020-06-18",
+        "procedure": "Stabilizzazione",
+        "dirigente": true,
+        "reference": "c399c622aa124de3ca34"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-a-tempo-determinato-per-n-01-dirigente-psicologo-under-40-per-le-finalita-del-progetto-pnrr/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-a-tempo-determinato-per-n-01-dirigente-psicologo-under-40-per-le-finalita-del-progetto-pnrr/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Dirigente psicologo under 40; graduatoria finale; termine quindicesimo giorno dalla pubblicazione.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2025-05-28",
+        "publication": "2025-05-13",
+        "procedure": "Concorso",
+        "dirigente": true,
+        "reference": "b1352c948825935752ea"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-finalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progetto-supporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-finalizzato-alla-acquisizione-di-manifestazione-dinteresse-a-supporto-del-progetto-supporto-psicologico-al-paziente-con-ipertensione-polmonare/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Portale: scade il 24/01/2019 alle 00:00; allegato chiede aziende sponsor.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2019-01-24",
+        "publication": "2019-01-09",
+        "procedure": "Sponsorizzazione",
+        "dirigente": false,
+        "reference": "ae57e2520ddc9ca33faf"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Relata di pubblicazione p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 03/06/2019; 10000 EUR budget lordo oneri, 12 mesi, 38 ore settimanali.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2019-06-03",
+        "publication": "2019-05-17",
+        "procedure": "Borsa di studio",
+        "dirigente": false,
+        "reference": "9f5b2219f61f0d35e3ea"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+      "publication_url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Stessa delibera 108 del 19/02/2020; concorso riservato per due dirigenti psicologi.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2020-07-03",
+        "publication": "2020-06-18",
+        "procedure": "Stabilizzazione",
+        "dirigente": true,
+        "reference": "7dc223023c54565851c4"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/concorso/avviso-pubblico-di-selezione-per-il-conferimento-di-una-borsa-di-studio-per-1-laureato-magistrale-in-psicologia-con-specializzazione-in-tecniche-del-comportamento-per-la-realizzazione-del-progetto/",
+      "publication_url": "https://www.ospedalideicolli.it/concorso/avviso-pubblico-di-selezione-per-il-conferimento-di-una-borsa-di-studio-per-1-laureato-magistrale-in-psicologia-con-specializzazione-in-tecniche-del-comportamento-per-la-realizzazione-del-progetto/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "PDF p. 1: DATA DI SCADENZA: 12/01/2022; 22000 EUR lordi, 12 mesi; master preferenziale.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2022-01-12",
+        "publication": null,
+        "procedure": "Borsa di studio",
+        "dirigente": false,
+        "reference": "5b40fd5e90fce6c156f9"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Delibera 433 del 10/05/2022; due CPS psicologi categoria D, riservato al personale precario, non dirigenziale.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2022-06-03",
+        "publication": "2022-05-18",
+        "procedure": "Stabilizzazione",
+        "dirigente": false,
+        "reference": "4fa57df919cc27c19dc2"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Pagina istituzionale: scade il 10/02/2020 alle 00:00; dirigente sanitario psicologo.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2020-02-10",
+        "publication": "2020-01-11",
+        "procedure": "Mobilità",
+        "dirigente": true,
+        "reference": "2aa32184a461840aa28d"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
+      "publication_url": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Relata p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 01/06/2019; 20,23 euro/ora; clausola giorno lavorativo e incompatibilità con altre attività retribuite.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2019-06-01",
+        "publication": "2019-05-17",
+        "procedure": "Incarico professionale",
+        "dirigente": false,
+        "reference": "1e8793e8259205ff209e"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-di-selezione-pubblica-per-titoli-ed-esame-colloquio-per-il-conferimento-di-incarichi-professionali-a-tempo-determinato-e-senza-vincolo-di-subordinazione-a-n-2-psicologi-per-la-durata-di-12/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-di-selezione-pubblica-per-titoli-ed-esame-colloquio-per-il-conferimento-di-incarichi-professionali-a-tempo-determinato-e-senza-vincolo-di-subordinazione-a-n-2-psicologi-per-la-durata-di-12/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Relata p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 30/04/2019; 25000 EUR lordi annui; esperienza almeno quinquennale.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2019-04-30",
+        "publication": "2019-04-15",
+        "procedure": "Incarico professionale",
+        "dirigente": false,
+        "reference": "16455cb345aff2c88e0a"
+      }
+    },
+    {
+      "source_id": "uni-salerno",
+      "url": "http://web.unisa.it/home/bandi/concorsi-selezioni/pta?anno=&bando=3571",
+      "publication_url": "http://web.unisa.it/home/bandi/concorsi-selezioni/pta?anno=&bando=3571",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "Archivio storico UniSA; documento non disponibile, scadenza non confermata.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": null,
+        "publication": "2020-07-29",
+        "procedure": "Concorso",
+        "dirigente": false,
+        "reference": "14717c997ce733c9d62e"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
+      "publication_url": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "PDF con campi data vuoti; portale indica 18/01/2022; 25000 EUR per incarico, 12 mesi, psicoterapia preferenziale.",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2022-01-18",
+        "publication": "2022-01-03",
+        "procedure": "Incarico professionale",
+        "dirigente": false,
+        "reference": "082f4a4fc1d2b7287b84"
+      }
+    },
+    {
+      "source_id": "ao-dei-colli",
+      "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
+      "publication_url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
+      "section": "Secondo ciclo di verifica documentale",
+      "evidence": "PDF identico alla verifica 5 (SHA-256 a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e).",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2025-05-28",
+        "publication": "2025-05-13",
+        "procedure": "Concorso",
+        "dirigente": true,
+        "reference": "07c98d7a06d94b22eedf"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-030",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-f4f82c19b5eaef94",
+      "url": "https://www.defilippodondiana.edu.it/public/files/Avviso%20selezione%20esperti%20metoring%20ed%20orientamento_Filo%20di%20Arianna.zip",
+      "entity": "Istituto Omnicomprensivo Statale De Filippo – Don Diana",
+      "procedure_id": "C84D21000930006",
+      "title": "Avviso pubblico rivolto a esperti esterni per la selezione di docenti per percorsi di mentoring ed orientamento – Il Filo di Arianna",
+      "provenance": "Archivio ZIP originale fornito dall'utente, analisi del bando PDF e due allegati DOCX",
+      "professional_relevance": "eligible_if_specific_competences",
+      "external_access": "yes",
+      "temporal_validity": "expired",
+      "type": "mentoring e orientamento",
+      "protocol_date": "2025-04-28",
+      "protocol_number": "4127/4.5",
+      "publication_date": null,
+      "deadline": null,
+      "deadline_time": "13:00",
+      "relative_deadline_days": 15,
+      "deadline_evidence": "Gli interessati dovranno far pervenire la propria candidatura, a pena di esclusione entro e non oltre le ore 13.00 del quindicesimo giorno dalla pubblicazione del presente avviso",
+      "project_end": "2025-09-15",
+      "project_end_qualification": "salvo proroghe",
+      "compensation": {
+        "hourly_eur": 42,
+        "basis": "lordo Stato, tutti gli oneri inclusi",
+        "hours_per_path": 10,
+        "editions": 66,
+        "calculated_per_path_eur": 420
+      },
+      "mandatory_requirements": [
+        "Esperto in coaching e orientamento, strategie motivazionali, mentoring",
+        "esperienze pregresse in progettazione di interventi similari e o competenze specifiche nel settore",
+        "requisiti generali art. 2"
+      ],
+      "scored_requirements": [
+        "esperienze lavorative, di docenza e docenza universitaria",
+        "titoli formativi specifici",
+        "laurea coerente",
+        "pubblicazioni"
+      ],
+      "evidence": [
+        {
+          "section": "Art. 1",
+          "text": "Esperto in coaching e orientamento, strategie motivazionali, mentoring"
+        },
+        {
+          "section": "Art. 3",
+          "text": "Ai fini della partecipazione alla procedura di selezione in oggetto sono richieste esperienze pregresse in progettazione di interventi similari e o competenze specifiche nel settore."
+        },
+        {
+          "section": "Art. 4",
+          "text": "fino alla chiusura del progetto 15.09.2025, salvo proroghe."
+        },
+        {
+          "section": "Art. 5",
+          "text": "Il corrispettivo lordo per l’attività di mentoring e orientamento è stabilito in € 42,00 ... rapportato alle ore effettivamente prestate."
+        },
+        {
+          "section": "Allegato B",
+          "text": "RIVOLTO AI DOCENTI INTERNI",
+          "interpretation": "Incoerenza con bando ufficiale e allegato A rivolti a esterni; non prova una riserva agli interni."
+        }
+      ],
+      "reason": "Procedura storica 2025, bando esplicitamente rivolto agli esterni; nessuna abilitazione all'insegnamento indicata. Non determinare giorno esatto senza pubblicazione. Distinguere il bando ufficiale dagli allegati e valutare profilo e prerequisiti; laurea e docenza nella griglia di punteggio non sono automaticamente requisiti di ammissione.",
+      "split": "training_candidate"
+    }
+  ]
+}
