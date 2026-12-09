@@ -11,8 +11,8 @@ PATTERNS=[
  re.compile(r'(?P<amount>'+NUMBER+r')\s*'+CURRENCY+r'\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(CURRENCY+r'\s*(?P<amount>'+NUMBER+r')\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(CURRENCY+r'\s*'+HOURLY+r'\s*[:=]?\s*(?P<amount>'+NUMBER+r')',re.I),
- re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|import[oi]|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+a|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')',re.I),
- re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|import[oi]|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+a|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*(?P<amount>'+NUMBER+r')\s*'+CURRENCY,re.I),
+ re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|import[oi]|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+ad?|determinat[oa]\s+in|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')',re.I),
+ re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|import[oi]|cost[oi])\s+orar\w*\s*(?:'+QUAL+r'\s*)?(?:pari\s+ad?|determinat[oa]\s+in|di|previst[oaie]|massim[oaie]|è|e|:|=|\s){0,8}\s*(?P<amount>'+NUMBER+r')\s*'+CURRENCY,re.I),
 ]
 def amount_value(raw):
     try:
@@ -31,6 +31,8 @@ def extract_hourly(body,url):
         operative=text[start.start():]
         if any(p.search(operative) for p in PATTERNS):
             text=operative
+    # Repair a misread euro symbol only if explicit textual EUR corroboration exists.
+    text=re.sub(r'(\b(?:compenso|corrispettivo|tariffa)\s+orari[oa]\s+(?:pari\s+ad?\s+|di\s+)?)[£]\s*('+NUMBER+r')(?=\s*\([^)]{1,60}\beuro\b[^)]*\))',r'\1€ \2',text,flags=re.I)
     out=[]
     for pat in PATTERNS:
         for m in pat.finditer(text):
@@ -55,6 +57,13 @@ def extract_hourly(body,url):
             else: kind='indicato'
             item={'amount':value,'currency':'EUR','basis':basis,'kind':kind,'source':url,'evidence':m[0][:160]}
             if not any(x['amount']==value and x['basis']==basis and x['kind']==kind and x['source']==url for x in out): out.append(item)
+    # Preserve the second explicit gross basis of the same hourly rate.
+    for m in re.finditer(r'\b(?:corrispondent[ei]\s+ad?|equivalent[ei]\s+ad?)\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')\s*(?:\([^)]{1,60}\)\s*)?lordo\s+dipendente\b',text,re.I):
+        if not any(x['basis']=='lordo stato' for x in out):
+            continue
+        value=amount_value(m['amount'])
+        if value is not None and not any(x['amount']==value and x['basis']=='lordo dipendente' for x in out):
+            out.append({'amount':value,'currency':'EUR','basis':'lordo dipendente','kind':'indicato','source':url,'evidence':m[0][:160]})
     return out[:12]
 
 def collect_hourly(parts):

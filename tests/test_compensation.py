@@ -16,4 +16,10 @@ class CompensationTests(unittest.TestCase):
  def test_maximum(self): self.assertEqual(extract_hourly('Compenso massimo € 50/ora',URL)[0]['kind'],'massimo')
  def test_source(self): self.assertEqual(collect_hourly([(URL,'Compenso € 42/ora')])[0]['source'],URL)
  def test_sentence_period(self): self.assertEqual(self.amount('Compenso orario: € 42,00. Durata 30 ore.'),[42])
+ def test_ocr_euro_with_explicit_corroboration(self):
+  self.assertEqual(self.amount('compenso orario pari ad £ 50,00 (cinquanta,00 euro) omnicomprensivo'),[50])
+  self.assertEqual(self.amount('compenso orario pari ad £ 50,00 (cinquanta sterline)'),[])
+ def test_two_gross_bases(self):
+  rows=extract_hourly('Il compenso orario è determinato in € 70,00 (settanta euro) lordo stato, corrispondenti ad € 52,75 (cinquantadue/75 euro) lordo dipendente.',URL)
+  self.assertEqual({(r['amount'],r['basis']) for r in rows},{(70,'lordo stato'),(52.75,'lordo dipendente')})
 if __name__=='__main__': unittest.main()
