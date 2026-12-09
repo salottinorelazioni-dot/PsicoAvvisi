@@ -21,7 +21,7 @@ class ScannerTest(unittest.TestCase):
  def test_generic_dropout(self): self.assertIsNone(classify('Avviso pubblico Agenda Sud contrasto alla dispersione scolastica'))
  def test_generic_role_requirement(self): self.assertEqual(classify('Avviso di selezione esperti esterni','Requisito: laurea in Psicologia'),'da verificare')
  def test_staff_assignment(self): self.assertIsNone(classify('Avviso interno per il personale ATA – mentoring'))
- def test_explicit_psychology_service(self): self.assertEqual(classify('Avviso pubblico per il servizio di supporto psicologico'),'alta')
+ def test_explicit_psychology_service(self): self.assertIsNone(classify('Avviso pubblico per il servizio di supporto psicologico'))
  def test_communication_about_resumed_pupil_service_is_not_a_job(self):
   self.assertIsNone(classify('Servizio di sostegno psicologico per studentesse e studenti. Riapertura del servizio'))
  def test_reopened_selection_for_psychology_service_is_a_job(self):
@@ -41,3 +41,31 @@ class ProfessionalQualificationTests(unittest.TestCase):
  def test_narrow_selection_remains_excluded_from_open_listings(self):
   self.assertIsNone(classify('Avviso pubblico per lo sportello di ascolto',
                             'La procedura è riservata esclusivamente ai docenti interni.'))
+
+
+class RecruitmentIntentTests(unittest.TestCase):
+ def test_service_179(self):
+  from scanner import retain_recruitment,review_allowed,title_route
+  title="Avviso 179 Sportello d'ascolto"
+  body="A partire dal mese di febbraio sarà attivo presso il nostro Istituto uno spazio di ascolto. L’attività sarà a cura della referente dello Sportello d’ascolto. Gli studenti e le studentesse interessate potranno rivolgersi per le prenotazioni dei colloqui alle seguenti docenti."
+  self.assertIsNotNone(title_route(title))
+  self.assertIsNone(classify(title,body))
+  self.assertIsNone(classify(title))
+  self.assertFalse(review_allowed(title,body))
+  self.assertFalse(retain_recruitment({'title':title}))
+ def test_generic_service_real_call(self):
+  from scanner import recruitment_signal,retain_recruitment
+  title="Avviso 179 Sportello d'ascolto"
+  body="È indetta una selezione per il conferimento di un incarico professionale di psicologo. Le domande di partecipazione devono pervenire entro il 18 dicembre 2026."
+  self.assertEqual(classify(title,body),'alta')
+  evidence=recruitment_signal(title,body)
+  self.assertEqual(evidence['kind'],'document')
+  self.assertTrue(retain_recruitment({'title':title,'recruitment_evidence':evidence}))
+ def test_professional_call(self):
+  self.assertEqual(classify("Avviso di selezione esperto psicologo per sportello d’ascolto"),'alta')
+ def test_service_public_title_is_not_enough(self):
+  self.assertIsNone(classify("Avviso pubblico per il servizio di supporto psicologico","Lo sportello sarà attivo da febbraio. Gli studenti potranno prenotare i colloqui."))
+ def test_mentoring_information(self):
+  self.assertIsNone(classify("Avviso pubblico percorsi di mentoring","Gli studenti potranno rivolgersi al referente per gli incontri."))
+ def test_mentoring_selection(self):
+  self.assertEqual(classify("Avviso di selezione esperti esterni per percorsi di mentoring"),'da verificare')

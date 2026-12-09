@@ -63,10 +63,40 @@ def rejected(title):
     return service_only or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
 
+
+# A topic is not a recruitment procedure. Keep discovery permissive; require
+# evidence of a professional opportunity before entering the public archive.
+RECRUIT_INTENT=r"\b(?:selezion\w*|reclut\w*|conferimento|individuazion\w*|assunzion\w*|concors\w*|procedur\w*\s+comparativ\w*|manifestazion\w*\s+d(?:i|['’])\s*interesse|turni?\s+vacant\w*|mobilit[aà]\s+volontaria|stabilizzazion\w*|bors[ae]\s+di\s+(?:studio|ricerca)|incaric\w*\s+(?:professional\w*|di\s+insegnamento|specialistica\s+ambulatoriale)|avviso\s+(?:esterno|integrato))\b"
+DIRECT_CALL=r"\b(?:bando\s+(?:di\s+avviso\s+)?(?:per\s+)?|avviso\s+pubblico\s+per\s+(?:un[ao]?\s+)?)(?:n\.\s*\d+\s+)?(?:psicolog[oaie]|psicoterapeut[aei]|counsell?ors?|mentor)\b|\bavviso\s+pubblico\s+a\s+tempo\s+(?:determinato|indeterminato)\b"
+PROFESSIONAL_APPLICATION=r"\b(?:domand[ae]|istanz[ae]|candidatur[ae])\s+(?:di\s+partecipazione|di\s+ammissione|per\s+(?:l['’]\s*)?incaric\w*)\b|\b(?:presentar\w*|inviar\w*|trasmetter\w*)\s+(?:la\s+propria\s+)?candidatur\w*\b"
+SERVICE_COMMUNICATION=r"\b(?:sar[aà]|saranno|[eè]|sono)\s+(?:gi[aà]\s+)?attiv[oaie]\b|\b(?:attivit[aà]|servizi[oi]|sportell[oi])\s+sar[aà]\s+a\s+cura\b|\b(?:prenotazion\w*|prenotar\w*)\s+(?:dei\s+|de[gl]li\s+|per\s+i\s+)?(?:colloqui|incontri|appuntament\w*)\b|\b(?:gli\s+)?(?:studenti|studentesse|alunni|famiglie)\s+(?:interessat\w*\s+)?potranno\s+(?:rivolgersi|prenotar\w*|acceder\w*)\b"
+SERVICE_TOPIC=ROLE+'|'+ACTIVITY+'|'+r'\b(?:sportell[oi]|supporto psicologico|educazione emotiva|orientamento individuale)\b'
+def recruitment_signal(title,body=''):
+    t=norm(title).replace('_',' '); b=norm(body)
+    # A communication about a functioning service, without a professional call,
+    # cannot be promoted merely because it contains psychology vocabulary.
+    body_match=re.search(RECRUIT_INTENT+'|'+PROFESSIONAL_APPLICATION,b,re.I)
+    if hit(SERVICE_TOPIC,t+' '+b) and hit(SERVICE_COMMUNICATION,b) and not body_match:
+        return None
+    title_match=re.search(RECRUIT_INTENT+'|'+DIRECT_CALL,t,re.I)
+    if title_match:
+        return {'kind':'title','evidence':title_match[0]}
+    if body_match:
+        return {'kind':'document','evidence':body_match[0]}
+    return None
+
+def needs_recruitment_proof(title):
+    return hit(SERVICE_TOPIC,norm(title).replace('_',' ')) and not recruitment_signal(title)
+
+def retain_recruitment(row):
+    return (not needs_recruitment_proof(row['title'])
+            or row.get('recruitment_evidence',{}).get('kind')=='document')
+
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
     if rejected(t) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
     if b and hit(EXCLUSIVE_INTERNAL,b): return None
+    if (hit(SERVICE_TOPIC,t) or hit(SERVICE_COMMUNICATION,b)) and not recruitment_signal(t,b): return None
     if hit(ROLE,t): return ('alta','Psicologia / counseling','Profilo o servizio esplicito nel titolo')
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
     if not b or not hit(GENERIC,t): return None
@@ -95,7 +125,7 @@ def title_route(title):
 
 
 def review_allowed(title,body):
-    return bool(title_route(title) and body and not hit(EXCLUSIVE_INTERNAL,body)
+    return bool(title_route(title) and body and recruitment_signal(title,body) and not hit(EXCLUSIVE_INTERNAL,body)
                 and not hit(r'\briservat[oaie] (?:al|ai|a) (?:sol[oi]|titolari|personale[^.;]{0,135}in servizio)\b',body))
 
 
@@ -104,7 +134,7 @@ def classify(title, body=''):
     return result[0] if result else None
 def retain_notice(row):
     # Legacy records lacking document evidence must be verified again by the crawler.
-    if rejected(row['title']): return False
+    if rejected(row['title']) or not retain_recruitment(row): return False
     if row.get('filter_version')==FILTER_VERSION: return True
     return classify_detail(row['title']) is not None
 
@@ -366,7 +396,12 @@ class Crawler:
             if scope is None and previous.get(ident,{}).get('deadline_conflicts'):
                 checked['deadline_conflicts']=previous[ident]['deadline_conflicts']
             verify(checked,parts,official_article=official_article)
-            classification_body=' '.join(text for source,text in pay_parts if source in authority) if exploratory else body
+            trusted_body=' '.join(text for source,text in pay_parts if source in authority)
+            classification_body=trusted_body if exploratory or needs_recruitment_proof(title) else body
+            intent=recruitment_signal(title,trusted_body or classification_body)
+            if (needs_recruitment_proof(title) or hit(SERVICE_COMMUNICATION,trusted_body)) and not intent and not academic and scope is None:
+                metrics['discarded']+=1
+                return
             decision=classify_detail(title,classification_body) if scope is None else None
             if scope is not None and scope[0] and not rejected(title) and hit(RECRUIT,title):
                 decision=('alta','Psicologia','Profilo o requisito individuato nella sezione del singolo incarico')
@@ -398,6 +433,8 @@ class Crawler:
             d,e=deadline(body)
             fingerprint=self.pdf_hashes.get(resolved)
             row={'id':ident,'title':title[:400],'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id'],'positions_version':1}
+            if intent:
+                row['recruitment_evidence']=intent
             if primary_url:
                 row['primary_document_url']=primary_url
             if amendment:
