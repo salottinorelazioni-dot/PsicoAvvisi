@@ -134,7 +134,9 @@ def application_time(evidence):
     if not evidence:
         return None
     times = {f'{int(match[1]):02d}:{match[2]}' for match in re.finditer(TIME_MENTION,evidence,re.I)}
-    if re.search(r'\b(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+)24\s*[:.,]\s*00\b',evidence,re.I) or re.search(r'20\d{2}(?:\s*,)?\s+24:00(rf'\b(?:ore|h)\s+({CLOCK_HOUR})\s+{DAY_WORDS}(?:del|di|il|giorno)\s+{DAY_WORDS}{DATE}',evidence,re.I)
+    if re.search(r'\b(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+)24\s*[:.,]\s*00\b',evidence,re.I) or re.search(r'20\d{2}(?:\s*,)?\s+24:00$',evidence):
+        times.add('24:00')
+    whole_hour=re.search(rf'\b(?:ore|h)\s+({CLOCK_HOUR})\s+{DAY_WORDS}(?:del|di|il|giorno)\s+{DAY_WORDS}{DATE}',evidence,re.I)
     if whole_hour:
         times.add(f'{int(whole_hour[1]):02d}:00')
     inpa_time = re.fullmatch(rf'data chiusura candidature: .+ ({CLOCK_HOUR}):({CLOCK_MINUTE})',evidence,re.I)
