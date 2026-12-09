@@ -206,6 +206,19 @@ jobs:
         if: steps.scan-mode.outputs.mode != 'skip'
         with:
           path: site
+      - name: Attende l’indicizzazione dell’artefatto Pages
+        if: steps.scan-mode.outputs.mode != 'skip'
+        run: |
+          list="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --show-error --max-time 5 "$list" |
+              jq -e 'any(.artifacts[]; .name == "github-pages" and .expired == false)' >/dev/null; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo '::error::GitHub non ha indicizzato l’artefatto Pages dopo il caricamento.'
+          exit 1
       - uses: actions/deploy-pages@v4
         if: steps.scan-mode.outputs.mode != 'skip'
         id: deployment
