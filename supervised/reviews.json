@@ -561,6 +561,148 @@
       ],
       "reason": "Bando pertinente, scaduto, esterni ammessi con priorità subordinata. Compenso da sezione dispositiva e associato al profilo in selezione: non includere retribuzioni per altri ruoli già assegnati o finanziamenti. Titoli valutabili non sono automaticamente requisiti minimi.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-032",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-85e2c238fd5280e3",
+      "url": "https://www.giordanicaserta.edu.it/pnrr-futura/avviso-integrato-rivolto-a-figure-professionali-esterne-mentoring-dm-19-24/",
+      "document_url": "https://www.giordanicaserta.edu.it/wp-content/uploads/2025/07/timbro_AVVISO-INTEGRATO-RIVOLTO-A-FIGURE-PROFESSIONALI-ESTERNE-Mentoring-DM19-.pdf",
+      "entity": "Istituto Francesco Giordani – Caserta",
+      "procedure_id": "H24D21000850006",
+      "title": "Avviso integrato figure professionali interne/esterne – Scuola di artigianato emotivo",
+      "provenance": "PDF ufficiale fornito dall'utente, 6 pagine, tabella e segnatura visivamente esaminate",
+      "professional_relevance": "explicit_for_path_1",
+      "external_access": "yes_conditional_priority",
+      "temporal_validity": "expired",
+      "type": "mentoring individuale, orientamento, coaching motivazionale",
+      "protocol_date": "2025-07-11",
+      "protocol_number": "0011506",
+      "publication_date": "2025-07-14",
+      "publication_date_source": "titolo pagina in archivio, da confermare sulla pagina originale",
+      "deadline": "2025-07-28",
+      "deadline_time": "12:00",
+      "deadline_evidence": "devono pervenire, entro le ore 12:00 del 28/07/2025 esclusivamente a mezzo email",
+      "positions": 8,
+      "all_positions": 29,
+      "position_scope": [
+        {
+          "path": 1,
+          "profile": "Esperto Psicologo",
+          "positions": 8,
+          "hours_per_position": 16,
+          "relevance": "explicit"
+        },
+        {
+          "path": 2,
+          "profile": "Esperto Educatore/scienze della formazione e della comunicazione",
+          "positions": 2,
+          "hours_per_position": 16,
+          "relevance": "not_explicit_for_psychologists"
+        },
+        {
+          "path": 3,
+          "profile": "Esperto in supporto disciplinare – competenze di base Italiano",
+          "positions": 9,
+          "hours_per_position": 14,
+          "relevance": "not_targeted"
+        },
+        {
+          "path": 4,
+          "profile": "Esperto in supporto disciplinare – competenze di base Matematica",
+          "positions": 10,
+          "hours_per_position": 14,
+          "relevance": "not_targeted"
+        }
+      ],
+      "compensation": {
+        "hourly_eur": 42,
+        "basis": "lordo comprensivo di tasse, contributi e oneri anche a carico del datore di lavoro",
+        "hours_per_position": 16,
+        "calculated_per_position_eur": 672,
+        "project_funding_eur": 126677.67,
+        "possible_hours_increase_pct": 30,
+        "conditional_payment": "al termine del progetto e subordinatamente al finanziamento e all'attivazione del modulo"
+      },
+      "mandatory_requirements": [
+        "Profilo Esperto Psicologo per percorso 1, con titoli legalmente necessari per esercitare la professione",
+        "Art. 7: almeno uno fra laurea magistrale/equivalente inerente, abilitazione all'insegnamento per disciplina indicata, competenze certificate, iscrizione al relativo albo; clausola generale multiprofilo da non interpretare come deroga ai requisiti legali della professione",
+        "Una sola figura professionale per candidato",
+        "Disponibilità durante le ore curricolari; autorizzazione dell'amministrazione solo per esperti esterni dipendenti PA"
+      ],
+      "requirement_logic": "OR per elenco generico art.7, con vincoli professionali specifici separati",
+      "minimum_experience_years": null,
+      "scored_requirements": null,
+      "scoring_note": "Griglia allegato B non fornita; non inferire i criteri dettagliati",
+      "contract": {
+        "self_employment_allowed": true,
+        "priority": [
+          "interni",
+          "esterni art.2222 CC"
+        ],
+        "general_incompatibility_with_private_practice": "not_stated",
+        "availability_constraint": "liberi da impegni scolastici e professionali durante ore curricolari",
+        "public_employee_authorization": "required only for external candidates employed by PA"
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Segnatura grafica",
+          "text": "Prot. 0011506 del 11/07/2025"
+        },
+        {
+          "page": 2,
+          "section": "Art.1 tabella",
+          "text": "PERCORSI INDIVIDUALI DI MENTORING E ORIENTAMENTO COACHING MOTIVAZIONALE PERCORSO 1 | 8 edizioni | 8 figure | 16 ore di impegno per ciascuna figura | 16 durata | Esperto Psicologo"
+        },
+        {
+          "page": 2,
+          "section": "Premesse",
+          "text": "per un importo pari 126.677,67 € che costituisce formale autorizzazione all’avvio del progetto e contestuale autorizzazione alla spesa"
+        },
+        {
+          "page": 3,
+          "section": "Compenso",
+          "text": "Il compenso per gli incarichi affidati è di 42,00 euro lordi per ogni ora di lavoro."
+        },
+        {
+          "page": 3,
+          "section": "Art.2",
+          "text": "entro le ore 12:00 del 28/07/2025 esclusivamente a mezzo email"
+        },
+        {
+          "page": 3,
+          "section": "Art.2",
+          "text": "obbligatoria esclusivamente per i candidati esperti esterni dipendenti della Pubblica Amministrazione"
+        },
+        {
+          "page": 4,
+          "section": "Art.5",
+          "text": "le ore previste per ciascun incarico potranno essere incrementate fino a un massimo del 30%"
+        },
+        {
+          "page": 4,
+          "section": "Art.5",
+          "text": "1. Esperti interni 2. Esperti esterni contrattualizzati ai sensi dell’articolo 2222 del Codice Civile"
+        },
+        {
+          "page": 4,
+          "section": "Art.5",
+          "text": "Eventuali reclami potranno essere presentati entro 5 giorni dalla data di pubblicazione"
+        },
+        {
+          "page": 5,
+          "section": "Art.7",
+          "text": "requisiti di accesso (almeno uno tra quelli indicati): Essere in possesso di Laura magistrale o titolo equivalente inerente al percorso formativo; Essere in possesso dell'abilitazione all'insegnamento per la disciplina indicata nel bando; Essere in possesso di Competenze certificate in merito alla professionalità richiesta; Essere iscritti al relativo albo professionale"
+        },
+        {
+          "page": 5,
+          "section": "Art.8",
+          "text": "Gli esperti selezionati dovranno essere liberi da impegni scolastici e professionali durante le ore curriculari"
+        }
+      ],
+      "reason": "Bando multiprofilo pertinente per percorso 1, scaduto, esterni ammessi con priorità agli interni. Conservare associazione riga-colonna della tabella, distinguere OR da AND nei requisiti, disponibilità oraria da incompatibilità e scadenza reclami da candidatura. Non assumere criteri di punteggio da allegato non acquisito.",
+      "split": "training_candidate"
     }
   ]
 }
