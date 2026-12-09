@@ -1036,6 +1036,114 @@
       "reason": "Bando pertinente e scaduto, libero professionista con Partita IVA. Modello regionale quasi identico a review-034: non usare i due documenti in split distinti. Identità ente determinata dalle evidenze concordanti, non da refuso nel corpo. Durata di tre mesi riguarda punteggio e non ammissione. Compenso massimo derivato, non garantito. Protocollo e pagatore effettivo non esplicitamente identificati nel PDF.",
       "split": "training_candidate",
       "template_group": "campania-psicologia-scolastica-lr17-2023-as2024-25"
+    },
+    {
+      "id": "review-036",
+      "reviewed_on": "2026-12-09",
+      "source_id": "school-0fb1a6c8f12d6a3c",
+      "url": "https://www.icmontecorvinorovella.edu.it/pnrr-futura/determina-avvio-procedura-di-reclutamento-e-avviso-percorsi-singoli-alunni-azioni-di-recupero-compe/",
+      "document_url": "https://www.icmontecorvinorovella.edu.it/wp-content/uploads/2025/03/timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf",
+      "entity": "I.C. Montecorvino Rovella",
+      "procedure_id": "E74D21000860006",
+      "title": "Determina e avviso integrato rivolto a figure professionali interne",
+      "provenance": "PDF ufficiale fornito dall'utente, 12 pagine",
+      "professional_relevance": "related_activity_not_external_opportunity",
+      "external_access": "restricted",
+      "temporal_validity": "expired",
+      "type": "recupero competenze di base e motivazione/orientamento",
+      "protocol_date": "2025-03-18",
+      "protocol_number": "0003521",
+      "deadline": "2025-03-26",
+      "deadline_time": "13:00",
+      "deadline_evidence": "devono pervenire, entro le ore 13:00 del 26/03/2025",
+      "positions": 0,
+      "all_positions": 15,
+      "position_scope": [
+        {
+          "profile": "Esperto formatore italiano",
+          "positions": 3,
+          "hours_per_position": 20
+        },
+        {
+          "profile": "Esperto formatore inglese",
+          "positions": 2,
+          "hours_per_position": 20
+        },
+        {
+          "profile": "Esperto formatore matematica",
+          "positions": 2,
+          "hours_per_position": 20
+        },
+        {
+          "profile": "Esperto in motivazione orientamento supporto",
+          "positions": 8,
+          "hours_per_position": 20,
+          "relevance": "related_but_internal_only"
+        }
+      ],
+      "project_end": "2025-12-31",
+      "compensation": {
+        "hourly_eur": 42,
+        "basis": "omnicomprensivo di ogni onere e ritenuta",
+        "hours_per_position": 20,
+        "calculated_per_position_eur": 840,
+        "possible_hours_increase_pct": 30
+      },
+      "mandatory_requirements": [
+        "Essere docente della scuola in servizio da almeno 5 anni",
+        "Essere docente interno per tutto il periodo dell'incarico",
+        "Art.4 laurea come requisito di accesso per ruolo",
+        "Art.8 almeno due requisiti tra quelli elencati; non usare tale soglia per aggirare riserva interna"
+      ],
+      "minimum_experience_years": null,
+      "minimum_school_service_years": 5,
+      "scored_requirements": [
+        "Albi professionali pertinenti: 1 punto massimo",
+        "Titoli, certificazioni ed esperienze come da griglia allegato B"
+      ],
+      "contract": {
+        "self_employment_allowed": false,
+        "external_future_recruitment_only": true
+      },
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Oggetto e segnatura",
+          "text": "Prot. 0003521 del 18/03/2025 ... AVVISO INTEGRATO RIVOLTO A FIGURE PROFESSIONALI INTERNE ESPERTI"
+        },
+        {
+          "page": 3,
+          "section": "Art.1 tabella",
+          "text": "Esperto in motivazione orientamento supporto | 8 | 20 ... compenso è di 42,00 euro/ora omnicomprensivi di ogni onere e ritenuta"
+        },
+        {
+          "page": 4,
+          "section": "Art.2",
+          "text": "devono pervenire, entro le ore 13:00 del 26/03/2025"
+        },
+        {
+          "page": 5,
+          "section": "Art.5",
+          "text": "di reiterare l’avviso interno ovvero di adottare sistemi di reclutamento per le figure mancanti, all’esterno della istituzione scolastica"
+        },
+        {
+          "page": 5,
+          "section": "Art.8",
+          "text": "requisiti inderogabili di accesso (almeno due requisiti)"
+        },
+        {
+          "page": 6,
+          "section": "Art.8",
+          "text": "Il requisito di accesso per il conferimento dell’incarico in oggetto è essere docente della scuola in servizio da almeno 5 anni."
+        },
+        {
+          "page": 9,
+          "section": "Allegato B criteri di ammissione",
+          "text": "in aggiunta, essere docente interno per tutto il periodo dell’incarico"
+        }
+      ],
+      "reason": "Negativo per opportunità accessibili a professionisti esterni; non confondere eventuale successiva procedura esterna con apertura della corrente. Albo è un titolo valutabile, non autorizza esterni. Anzianità docente distinta da esperienza psicologica.",
+      "split": "training_candidate"
     }
   ]
 }
