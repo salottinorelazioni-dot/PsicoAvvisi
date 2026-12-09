@@ -1737,21 +1737,39 @@
       "protocol_date": "2026-11-04",
       "publication_date": "2026-11-04",
       "document_url": null,
-      "provenance": "Graduatoria provvisoria ufficiale fornita dall'utente, 3 pagine; bacheca Nuvola conferma data pubblicazione avviso e graduatoria; PDF originale avviso non acquisito",
-      "professional_relevance": "explicit_confirmed_by_ranking",
+      "provenance": "Bando ufficiale di 7 pagine e graduatoria provvisoria di 3 pagine forniti dall'utente; bacheca Nuvola verificata",
+      "professional_relevance": "explicit",
       "external_access": "yes",
-      "temporal_validity": "closed_to_new_applications",
+      "temporal_validity": "expired",
       "type": "educazione affettiva e gestione emozioni FSE+",
-      "deadline": null,
-      "deadline_time": null,
-      "positions": null,
-      "mandatory_requirements": null,
-      "scored_requirements": null,
+      "deadline": "2026-11-19",
+      "deadline_time": "24:00",
+      "positions": 1,
+      "mandatory_requirements": [
+        "Diploma di laurea in Psicologia",
+        "Iscrizione all'Albo professionale degli Psicologi da almeno due anni",
+        "Regolarità quote annuali e assenza di sospensione deontologica/amministrativa",
+        "Titolarità di Partita IVA"
+      ],
+      "scored_requirements": [
+        "Voto laurea: 4,3,2,1 secondo fasce; massimo di categoria indicato 10, incongruenza",
+        "Dottorato in psicologia 2 punti",
+        "Master annuale pertinente 3 punti",
+        "Perfezionamento universitario pertinente 2 punti",
+        "Specializzazione conclusa in psicologia o psicoterapia 2 punti",
+        "Corsi non universitari pertinenti almeno un mese con esame finale 1 punto",
+        "Esperienza sensibilizzazione contro violenza di genere, supporto a donne vittime di violenza, CAV: 1 punto per incarico, max 5"
+      ],
       "compensation": {
-        "hourly_eur": null,
-        "declared_total_eur": null,
-        "hours": null,
-        "project_funding_eur": 5175
+        "hourly_eur": 80,
+        "basis": "omnicomprensivo di ogni onere previdenziale e fiscale",
+        "hours_per_position": 23,
+        "calculated_per_position_eur": 1840,
+        "project_hours": 25,
+        "project_funding_eur": 5175,
+        "other_role_hours": 2,
+        "other_role_calculated_eur": 160,
+        "regional_program_funding_eur": 2000000
       },
       "closure": {
         "type": "graduatoria provvisoria",
@@ -1766,7 +1784,8 @@
         "aggregate_candidates": {
           "psychologist": 9,
           "writer_journalist": 3
-        }
+        },
+        "notice_complaint_days": 7
       },
       "related_acts": [
         {
@@ -1798,7 +1817,8 @@
           }
         ],
         "verified_alternative_public_board": "https://nuvola.madisoft.it/bacheca-digitale/bacheca/SAEE09900B/7/0/94f1f978-8613-48df-a883-4234a48d610c/show?isBachecaPubblica=1",
-        "root_cause": "domini scolastici non acquisibili nell'ultima scansione; bacheca pubblica alternativa riscontrata, senza prova dell'assenza durante l'apertura del bando"
+        "root_cause": "domini scolastici non acquisibili nell'ultima scansione; bacheca pubblica alternativa riscontrata, senza prova dell'assenza durante l'apertura del bando",
+        "original_notice_acquired_from_user": true
       },
       "evidence": [
         {
@@ -1825,11 +1845,101 @@
           "page": 3,
           "section": "Reclami",
           "text": "Avverso il presente provvedimento, si può proporre reclamo, nel termine di 15 giorni, che decorrono dalla data di pubblicazione della graduatoria medesima."
+        },
+        {
+          "page": 2,
+          "document": "bando",
+          "section": "Premesse",
+          "text": "VISTO che non vi è personale interno disponibile e dotato di titoli richiesti dal progetto; VISTA la proroga ... prot. 8851 del 22.10.2026"
+        },
+        {
+          "page": 3,
+          "document": "bando",
+          "section": "Tabella",
+          "text": "Laboratori di educazione affettiva | 23 | 1 | Psicologo; Incontro con giornalista/scrittore | 2 | 1"
+        },
+        {
+          "page": 3,
+          "document": "bando",
+          "section": "Art.2",
+          "text": "Il presente avviso è destinato esclusivamente a persone fisiche interne o in subordine esterne alla scuola."
+        },
+        {
+          "page": 4,
+          "document": "bando",
+          "section": "Art.3",
+          "text": "Diploma di laurea in psicologia; Essere iscritti da almeno due anni all’albo professionale degli Psicologi; Essere in regola ... Essere titolari di Partita IVA."
+        },
+        {
+          "page": 6,
+          "document": "bando",
+          "section": "Art.5",
+          "text": "Gli Esperti saranno pagati € 80,00 per ora omnicomprensivi di ogni onere previdenziale e fiscali."
+        },
+        {
+          "page": 6,
+          "document": "bando",
+          "section": "Art.6",
+          "text": "improrogabilmente entro le ore 24:00 del 19/11/2026"
+        },
+        {
+          "page": 6,
+          "document": "bando",
+          "section": "Art.7",
+          "text": "potranno produrre reclamo entro gg. 7 dalla pubblicazione."
         }
       ],
-      "reason": "Evidenza positiva dell'esistenza di un avviso professionale, ma l'atto fornito è una graduatoria e non costituisce un nuovo bando. Collegare mediante codice scuola, protocollo dell'avviso e CUP; non scambiare reclami per candidature. Dati del bando non osservati restano null. Non conservare nominativi dei candidati.",
+      "reason": "Bando pertinente, scaduto, esterni ammessi e assenza di personale interno idoneo dichiarata. Scadenza 24:00 da normalizzare al giorno successivo preservando la data nominale. Distinguere proroga del progetto da proroga candidature, compenso per profilo da finanziamento complessivo, e reclami da candidature. Non usare dati personali dei candidati.",
       "split": "training_candidate",
-      "review_completeness": "partial_original_notice_missing"
+      "review_completeness": "original_notice_and_provisional_ranking_reviewed",
+      "deadline_time_normalized": "2026-11-20T00:00:00+01:00",
+      "deadline_evidence": "improrogabilmente entro le ore 24:00 del 19/11/2026",
+      "all_positions": 2,
+      "position_scope": [
+        {
+          "profile": "Esperto Psicologo",
+          "positions": 1,
+          "hours_per_position": 23
+        },
+        {
+          "profile": "Esperto Scrittore/Giornalista",
+          "positions": 1,
+          "hours_per_position": 2,
+          "relevance": "not_targeted"
+        }
+      ],
+      "minimum_registration_years": 2,
+      "minimum_experience_years": null,
+      "vat_required": true,
+      "contract": {
+        "self_employment_allowed": true,
+        "vat_required": true,
+        "priority": [
+          "interni",
+          "esterni"
+        ],
+        "prior_internal_availability": "assente secondo premesse",
+        "general_incompatibility_with_private_practice": "not_stated",
+        "activity_mode": "in presenza"
+      },
+      "document_conflicts": [
+        {
+          "field": "complaint_days",
+          "notice_value": 7,
+          "ranking_value": 15,
+          "resolution": "conservare entrambi con fonte; non inferire termine definitivo senza ulteriore verifica"
+        },
+        {
+          "field": "scoring",
+          "evidence": "Voto laurea: massimo categoria 10, massimo fascia 4; sovrapposizione sul voto 100",
+          "resolution": "non normalizzare arbitrariamente"
+        },
+        {
+          "field": "application_channel",
+          "evidence": "ESCLUSIVAMENTE a mezzo PEC ... o a mezzo PEO",
+          "resolution": "entrambe le modalità indicate esplicitamente"
+        }
+      ]
     }
   ]
 }
