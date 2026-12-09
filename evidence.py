@@ -2,7 +2,7 @@
 import re
 
 from dedup import url_key
-from validity import BURC_PUBLICATION, DATE, parsed_date
+from validity import BURC_PUBLICATION, DATE, deadline, parsed_date
 
 DEGREE = re.compile(
     r'\b(?:laurea(?:\s+(?:magistrale|specialistica|triennale))?\s+(?:in|di)\s+(?:psicologia|scienze e tecniche psicologiche)'
@@ -69,23 +69,42 @@ def extract_evidence(parts,municipality=None):
     return result
 
 
-def linked_amendment(title,url,links):
+def linked_amendment(title,url,links,body=''):
     change=ANNOUNCEMENT.search(title[:100])
     if not change:
         return None
     originals={link for label,link in links if ORIGINAL_LINK.search(label) and url_key(link)!=url_key(url)}
     if len(originals)!=1:
         return None
-    return {'type':change[1].lower(),'title':title[:400],'url':url,'original':next(iter(originals))}
+    row={'type':change[1].lower(),'title':title[:400],'url':url,'original':next(iter(originals))}
+    date,quote=deadline(body)
+    if date and row['type']!='revoca':
+        row.update(deadline=date,deadline_evidence=quote)
+    publication=extract_evidence([(url,body)]).get('publication')
+    if publication:
+        row['publication']=publication
+    return row
 
 
 def apply_amendments(rows,diagnostics):
-    updates={(diag['id'],url_key(update['original'])):update
-             for diag in diagnostics for update in diag.get('amendments',[])}
+    updates={}
+    for diag in diagnostics:
+        for update in diag.get('amendments',[]):
+            updates.setdefault((diag['id'],url_key(update['original'])),[]).append(update)
     for row in rows:
-        key=row.get('source_id'),url_key(row.get('url'))
-        if key in updates:
-            row['replaced_by']=updates[key]
+        prior=row.get('amendment_history', [row['replaced_by']] if row.get('replaced_by') else [])
+        history={url_key(item['url']):item for item in prior}
+        for original in (row.get('url'),*row.get('alternate_urls',[])):
+            for item in updates.get((row.get('source_id'),url_key(original)),[]):
+                history[url_key(item['url'])]=item
+        if history:
+            items=sorted(history.values(),key=lambda item:(item.get('publication',{}).get('value',''),item['url']))
+            row['amendment_history']=items
+            # A revocation dominates when the order is unknown. A later notice still needs verification.
+            if any(not item.get('publication') for item in items):
+                row['replaced_by']=next((item for item in reversed(items) if item['type']=='revoca'),items[-1])
+            else:
+                row['replaced_by']=items[-1]
 
 # These rules describe who can apply. A mention of freelance work or external
 # contractors elsewhere in the notice does not establish access to a selection.

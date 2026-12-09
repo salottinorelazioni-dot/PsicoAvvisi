@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.4.2 — beta indipendente
+# PsicoAvvisi 0.4.3 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -191,3 +191,13 @@ per scansione, a partire dai PDF pubblicati nella pagina ufficiale.
 Lo stato di rilettura viene salvato con l’archivio nello stesso commit e
 resta fuori dai file distribuiti su Pages. Le riletture istituzionali non
 riavviano il controllo regionale.
+
+
+## Verifica per incarico 0.4.3
+
+Le tabelle elaborate nei PDF multiprofilo conservano i requisiti, i compensi e
+le scadenze nelle sezioni da cui sono stati estratti. Le scadenze documentate
+in comune valgono per le posizioni della stessa procedura. Convocazioni e
+termini per candidarsi restano distinti. L’OCR esteso è limitato a un fascicolo
+di specialistica ambulatoriale dell’ASL Salerno per scansione, fino a 16 pagine.
+L’annuncio originale e gli atti collegati esplicitamente restano consultabili.

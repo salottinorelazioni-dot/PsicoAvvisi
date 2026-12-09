@@ -9,6 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 from compensation import collect_hourly
 from notice_details import extract_details
+from positions import apply_position_scope, position_scope
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment
 from validity import deadline, verify, set_status
@@ -122,6 +123,8 @@ class Crawler:
         self.principal_links={}
         self.content_link_count={}
         self.document_text={}
+        self.document_layout={}
+        self.extended_ocr_url=None
         self.document_etags={}
         self.browser_budget=browser_budget
         self.render_attempted=False
@@ -197,20 +200,23 @@ class Crawler:
             else:
                 content_type=r.headers.get('Content-Type','').lower()
                 fingerprint=hashlib.sha256(data).hexdigest()
+                extended=url==self.extended_ocr_url
                 def ocr_with_budget(pdf):
                     if self.ocr_count>=2:
                         return ''
                     self.ocr_count+=1
-                    return ocr_pdf(pdf)
+                    return ocr_pdf(pdf,pages=16) if extended else ocr_pdf(pdf)
 
                 document=self.document_text.get(fingerprint)
                 if document is None:
-                    document=extract_document(bytes(data),url,content_type,ocr_with_budget)
+                    document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended)
                 if document:
                     kind, body=document
                     if not body.strip():
                         raise RuntimeError(f'{kind.upper()} non leggibile o senza testo estraibile')
                     self.document_text[fingerprint]=document
+                    if kind in ('pdf','docx'):
+                        self.document_layout[url]=body
                     if kind=='pdf':
                         self.pdf_hashes[url]=fingerprint
                     validator=r.headers.get('ETag','')
@@ -287,7 +293,13 @@ class Crawler:
             return result
         def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None,primary_url=None,amendment=None,academic=None):
             metadata=metadata or {}
-            decision=classify_detail(title,body)
+            primary=primary_document({'url':url,'documents':attachments,'primary_document_url':primary_url})
+            cached=self.cache.get(primary) if primary else None
+            resolved=cached[3] if cached else primary
+            scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality')) if resolved in self.document_layout and not academic else None
+            decision=classify_detail(title,body) if scope is None else None
+            if scope is not None and scope[0] and not rejected(title) and hit(RECRUIT,title):
+                decision=('alta','Psicologia','Profilo o requisito individuato nella sezione del singolo incarico')
             if academic and not rejected(title):
                 decision=('da verificare','Insegnamento','Insegnamento affine alla psicologia indicato nel portale di ateneo')
             if self.semantic and body and hit(RECRUIT,title) and not rejected(title) and not hit(EXCLUSIVE_INTERNAL,body):
@@ -298,10 +310,8 @@ class Crawler:
             rating,category,evidence=decision
             d,e=deadline(body)
             ident=notice_id(src['id'],url)
-            primary=primary_document({'url':url,'documents':attachments,'primary_document_url':primary_url})
-            cached=self.cache.get(primary) if primary else None
-            fingerprint=self.pdf_hashes.get(cached[3] if cached else primary)
-            row={'id':ident,'title':title[:400],'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']}
+            fingerprint=self.pdf_hashes.get(resolved)
+            row={'id':ident,'title':title[:400],'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id'],'positions_version':1}
             if primary_url:
                 row['primary_document_url']=primary_url
             if amendment:
@@ -317,8 +327,6 @@ class Crawler:
                 final=self.cache[primary][3]
                 parts.extend((primary,t) for u,t in pay_parts if u==final and u!=primary)
             verify(row,parts,official_article=official_article)
-            if not row.get('deadline_source'):
-                metrics['missing_deadline']+=1
             trusted={url,primary,official_article}
             evidence_parts=[(part_url,text) for part_url,text in parts if part_url in trusted]
             fields=extract_evidence(evidence_parts,src.get('municipality'))
@@ -327,7 +335,14 @@ class Crawler:
             if fields:
                 row['document_evidence']=fields
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
+            if scope is not None:
+                apply_position_scope(row,scope)
+            if not row.get('deadline_source'):
+                metrics['missing_deadline']+=1
             notices.append(row)
+        specialty=r'avviso (?:di )?pubblicazione incarichi specialistica ambulatoriale'
+        def is_specialty(title,link):
+            return src['id']=='asl-salerno' and urlsplit(link).hostname=='www.aslsalerno.it' and hit(specialty,title)
         is_gazzetta=src['id']=='gazzetta'
         is_burc=src.get('source_type')=='burc_issues' or src['id']=='burc'
         is_inpa=src.get('source_type')=='inpa_sitemap' or src['id']=='inpa'
@@ -445,7 +460,7 @@ class Crawler:
                     for issue in batch:
                         queue.append((issue,depth+1))
                     continue
-            for title,link in sorted(links,key=lambda pair: (not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
+            for title,link in sorted(links,key=lambda pair: (not is_specialty(*pair),not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
                 if is_gazzetta and title=='Sommario Gazzetta':
                     queue.append((link,depth+1))
                     continue
@@ -461,14 +476,17 @@ class Crawler:
                 if not update:
                     if not hit(RECRUIT,title) or rejected(title): continue
                     if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
-                    if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
+                    if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* specialistica ambulatoriale|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
                 prior=previous.get(notice_id(src['id'],link),{})
                 validator=prior.get('document_etag')
                 if (not strong_etag(validator) or prior.get('source_id')!=src['id']
                         or prior.get('url')!=link or prior.get('title')!=title[:400]
                         or set(prior.get('documents',[]))!={link}
-                        or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION):
+                        or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION
+                        or prior.get('positions_version')!=1):
                     validator=None
+                if self.extended_ocr_url is None and is_specialty(title,link):
+                    self.extended_ocr_url=link
                 detail.add(link); o=get(link,validator,stage='detail'); text=''; attachments=[]; pay_parts=[]; official_article=None
                 if o and o[0]=='unchanged':
                     notices.append(dict(prior))
@@ -505,11 +523,11 @@ class Crawler:
                         text+=' '+doc[1]
                         if doc[0] in ('pdf','docx'):
                             pay_parts.append((doc[3],doc[1]))
-                amended=linked_amendment(title,link,sub) if update and o and typ=='html' else None
+                amended=linked_amendment(title,link,sub,text) if update and o and typ=='html' else None
                 if amended:
                     amendments.append(amended)
                 named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
-                primary_url=next(iter(named)) if len(named)==1 else None
+                primary_url=link if o and typ in ('pdf','docx') else next(iter(named)) if len(named)==1 else None
                 add(title,link,text,attachments,pay_parts,entries.get(link),official_article,primary_url,amended)
         if src['id']=='anac' and pages and not detail:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})

@@ -14,6 +14,7 @@ APPLICATION_CLOSE=re.compile(
     r'\bscadenza\s+(?:per\s+)?(?:invio|presentazione)\s+(?:dell[ae]\s+)?'+APPLICATION
     +QUAL+r'(?:(?:il\s+)?termine\s+perentorio\s+(?:del\s+giorno\s+)?)?'+DATE,re.I,
 )
+AVAILABILITY_CLOSE=re.compile(r'\bdevono presentare,?\s+perentoriamente,?\s+dal\s+\d{1,2}(?:\s+[a-zà]+(?:\s+20\d{2})?)?\s+al\s+'+DATE+r'\s+inclus[oi]\s+comunicazione di disponibilit[àa]',re.I)
 BURC_PUBLICATION=re.compile(r'\bn\.\s*\d{1,3}\s+del\s+'+DATE,re.I)
 ORDINALS={'decimo':10,'quindicesimo':15,'ventesimo':20,'trentesimo':30,'quarantacinquesimo':45,'sessantesimo':60}
 BURC_RELATIVE=re.compile(
@@ -30,7 +31,7 @@ def deadline_candidates(body,official_burc=False):
     text=re.sub(r'\s+',' ',body or '').strip().lower()
     dates={}
     inpa_field=INPA_CLOSE.fullmatch(text)
-    absolute=[*PAT.finditer(text),*APPLICATION_CLOSE.finditer(text)]
+    absolute=[*PAT.finditer(text),*APPLICATION_CLOSE.finditer(text),*AVAILABILITY_CLOSE.finditer(text)]
     for m in ([inpa_field] if inpa_field else absolute):
         try:
             d=parsed_date(m)
@@ -113,9 +114,14 @@ def verify(row,parts,official_article=None):
     return row
 def set_status(row,today,seen):
     d=row.get('deadline')
+    positions=row.get('positions',[])
+    position_dates=[p['deadline'] for p in positions if p.get('deadline') and p.get('deadline_evidence') and p.get('source')]
     if row.get('replaced_by'): status='revocato' if row['replaced_by']['type']=='revoca' else 'da ricontrollare'
     elif d and d<today: status='scaduto'
     elif row.get('deadline_conflicts'): status='scadenze in conflitto'
+    elif positions and any(date>=today for date in position_dates):
+        status='scadenza rilevata' if row.get('last_seen')==seen else 'da ricontrollare'
+    elif positions and len(position_dates)==len(positions): status='scaduto'
     elif row.get('validity_version')!=2 or not d or not row.get('deadline_source') or not row.get('deadline_evidence'): status='scadenza da verificare'
     elif row.get('last_seen')!=seen: status='da ricontrollare'
     else: status='scadenza rilevata'

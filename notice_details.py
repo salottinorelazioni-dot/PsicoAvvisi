@@ -22,14 +22,14 @@ def extract_details(parts,deadline_evidence=None):
                             value=float(m[1].replace('.','').replace(',','.')) if ',' in m[1] else float(m[1].replace('.','') if re.fullmatch(r'\d{1,3}(?:\.\d{3})+',m[1]) else m[1])
                         except ValueError: continue
                     if 0<value<=1000000 and not re.match(r'\s*(?:/ora|/h|per ora|all[’\x27]ora)',text[m.end():],re.I):
-                        target.setdefault(value,{'amount':value,'source':url})
+                        target.setdefault(value,{'amount':value,'source':url,'evidence':m[0][:180]})
         for m in re.finditer(HOURS,text,re.I):
             value=int(m[1])
             if re.search(r'\b(?:inserire come|indicare come)\s*$',text[max(0,m.start()-45):m.start()],re.I):
                 continue
             # Require hours unit explicitly or a label which already denotes hours.
             if 0<value<=5000 and ('ore' in m[0].lower() or re.search(r'\bh\b',m[0],re.I)):
-                hours.setdefault(value,{'hours':value,'source':url})
+                hours.setdefault(value,{'hours':value,'source':url,'evidence':m[0][:180]})
         for match in re.finditer(MONTH_DURATION,text,re.I):
             value=int(match[1])
             if value:

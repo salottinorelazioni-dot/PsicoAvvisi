@@ -48,6 +48,8 @@ def main():
     data['notices']=filtered
     groups=defaultdict(list)
     for row in data.get('notices',[]):
+        if row.get('positions'):
+            continue
         if ('notice_details' not in row or row.get('validity_version')!=2
                 or (args.reverify_documents and not row.get('deadline') and row.get('source_id') not in ('inpa','burc'))):
             groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)

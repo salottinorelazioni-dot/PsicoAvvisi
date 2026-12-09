@@ -114,7 +114,8 @@
     "name": "ASL Salerno",
     "province": "Salerno",
     "sector": "Sanità",
-    "url": "https://www.aslsalerno.it/pagina2518_avvisi-e-concorsi.html",
+    "url": "https://www.aslsalerno.it/pagina2536_delibere.html",
+    "alternate_start_urls": ["https://www.aslsalerno.it/pagina2518_avvisi-e-concorsi.html"],
     "pilot": true
   },
   {

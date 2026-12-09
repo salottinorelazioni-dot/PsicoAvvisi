@@ -22,7 +22,7 @@ def looks_like_attachment(value):
     return bool(re.search(r'\.(?:' + FILE_EXTENSIONS + r')(?=$|[?&#;/\s])', unquote(value), re.I))
 
 
-def pdf_text(data, ocr):
+def pdf_text(data, ocr, extended=False):
     with TemporaryDirectory() as work:
         source=Path(work)/'notice.pdf'
         source.write_bytes(data)
@@ -42,10 +42,12 @@ def pdf_text(data, ocr):
                 text=fallback
         except (PyPdfError,ValueError,TypeError,KeyError,AttributeError):
             pass
-    if len(text.strip()) < 80:
+    pages=text.split('\f')
+    blank_majority=sum(len(page.strip())<30 for page in pages)>len(pages)//2
+    if len(text.strip()) < 80 or (extended and blank_majority):
         ocr_text=ocr(data)
         if len(ocr_text.strip())>len(text.strip()):
-            text=ocr_text
+            text='\n'.join(filter(None,(text.split('\f',1)[0].strip(),ocr_text))) if extended else ocr_text
     return text
 
 
@@ -72,10 +74,10 @@ def extract_signed(data):
         return result.read_bytes()
 
 
-def extract_document(data, url, content_type, ocr, nested=False):
+def extract_document(data, url, content_type, ocr, nested=False, extended=False):
     """Return kind and text, or None for HTML. Signed envelopes preserve their inner format."""
     if data.startswith(b'%PDF-') or 'application/pdf' in content_type:
-        return 'pdf',pdf_text(data,ocr)
+        return 'pdf',pdf_text(data,ocr,extended)
     if is_zipfile(BytesIO(data)):
         with ZipFile(BytesIO(data)) as archive:
             if 'word/document.xml' in archive.namelist():

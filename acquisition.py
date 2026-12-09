@@ -120,16 +120,16 @@ def load_robots(session,url):
         return denied,count,'robots.txt: '+str(e)[:100]
     return denied,count,'robots.txt redirect non verificabile'
 
-def ocr_pdf(data):
-    """Fallback only for unreadable PDFs; max first 3 pages, 160 dpi, subprocess deadlines."""
+def ocr_pdf(data, pages=3):
+    """Read a bounded number of pages while preserving the original line breaks."""
     if not shutil.which('pdftoppm') or not shutil.which('tesseract'): return ''
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp); (p/'source.pdf').write_bytes(data)
         try:
-            subprocess.run(['pdftoppm','-f','1','-l','3','-r','160','-gray','-png',str(p/'source.pdf'),str(p/'page')],check=True,timeout=18,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            subprocess.run(['pdftoppm','-f','1','-l',str(pages),'-r','160','-gray','-png',str(p/'source.pdf'),str(p/'page')],check=True,timeout=18,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             out=[]
             for image in sorted(p.glob('page-*.png')):
                 result=subprocess.run(['tesseract',str(image),'stdout','-l','ita','--psm','3'],capture_output=True,timeout=14,check=True)
                 out.append(result.stdout.decode('utf-8',errors='replace'))
-            return ' '.join(out)
+            return '\n\f\n'.join(out)
         except (subprocess.SubprocessError,OSError): return ''
