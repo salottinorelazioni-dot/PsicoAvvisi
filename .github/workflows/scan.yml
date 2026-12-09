@@ -177,7 +177,7 @@ jobs:
           git add site/data.json site/schools.json
           if ! git diff --cached --quiet; then
             git commit -m 'Aggiorna indice bandi'
-            git push
+            git push origin "HEAD:$GITHUB_REF"
           fi
       - name: Rilettura degli avvisi già presenti
         if: github.event_name == 'push'
@@ -195,7 +195,7 @@ jobs:
           git add site/data.json
           if ! git diff --cached --quiet; then
             git commit -m 'Integra compensi orari rilevati nei bandi'
-            git push
+            git push origin "HEAD:$GITHUB_REF"
           fi
       - name: Verifica il campione dei bandi
         if: steps.scan-mode.outputs.mode != 'skip'

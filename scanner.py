@@ -318,7 +318,7 @@ class Crawler:
             visited.add(url); obj=get(url)
             if not obj: continue
             pages+=1; kind,body,links,actual=obj
-            if actual in self.unisa_entries:
+            if src.get('source_type')=='unisa_teaching' and actual in self.unisa_entries:
                 reads_official_listing=True
                 today=datetime.now(ZoneInfo('Europe/Rome')).date()
                 for link,entry in self.unisa_entries[actual].items():

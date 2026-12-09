@@ -228,6 +228,7 @@
   },
   {
     "id": "uni-salerno-docenza",
+    "source_type": "unisa_teaching",
     "name": "Università degli Studi di Salerno – Incarichi di insegnamento",
     "province": "Salerno",
     "sector": "Enti pubblici",
