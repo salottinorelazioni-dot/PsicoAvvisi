@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -48843,27 +48843,22 @@
     {
       "id": "asl-salerno",
       "name": "ASL Salerno",
-      "url": "https://www.aslsalerno.it/pagina2518_avvisi-e-concorsi.html",
+      "url": "https://www.aslsalerno.it/pagina2536_delibere.html",
       "status": "partial",
-      "pages": 5,
-      "details": 16,
+      "pages": 6,
+      "details": 17,
       "documents": 2,
-      "matches": 0,
+      "matches": 1,
       "errors": [
-        {
-          "stage": "listing",
-          "url": "https://aslsalerno.etrasparenza.it/",
-          "error": "robots.txt HTTP 403"
-        },
-        {
-          "stage": "detail",
-          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12290",
-          "error": "PDF non leggibile o senza testo estraibile"
-        },
         {
           "stage": "detail",
           "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12167",
           "error": "PDF non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "listing",
+          "url": "https://aslsalerno.etrasparenza.it/",
+          "error": "robots.txt HTTP 403"
         },
         {
           "stage": "listing",
@@ -48873,18 +48868,18 @@
       ],
       "amendments": [],
       "acquisition": {
-        "links": 1246,
-        "documents_read": 14,
-        "listing_errors": 2,
-        "details_read": 14,
+        "links": 1249,
+        "documents_read": 16,
+        "details_read": 16,
         "discarded": 16,
-        "detail_errors": 2
+        "detail_errors": 1,
+        "listing_errors": 2
       },
       "province": "Salerno",
       "sector": "Sanità",
-      "requests": 25,
+      "requests": 27,
       "pilot": true,
-      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+      "last_scan": "2026-12-09T11:07:35.213699+00:00"
     },
     {
       "id": "school-737e6a9e3671338f",
@@ -56544,6 +56539,292 @@
   ],
   "notices": [
     {
+      "id": "a0eda6815c231eba52de",
+      "title": "Avviso pubblicazione incarichi Specialistica ambulatoriale - IV trimestre 2026 - Dicembre",
+      "entity": "ASL Salerno",
+      "province": "Salerno",
+      "sector": "Sanità",
+      "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+      "documents": [
+        "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+      ],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Profilo o requisito individuato nella sezione del singolo incarico",
+      "filter_version": 2,
+      "primary_hashes": [
+        "e884ae71a73d97b1fccc88ce4b95d54cf35e170a5f1bec1b68a54d3547fc066f"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "deadline_time": null
+      },
+      "deadline": "2026-12-16",
+      "deadline_evidence": "devono presentare, perentoriamente, dal 2 al 16 dicembre 2026 incluso comunicazione di disponibilità",
+      "source_id": "asl-salerno",
+      "positions_version": 1,
+      "primary_document_url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+      "document_evidence": {},
+      "positions": [
+        {
+          "title": "BRANCA PSICOLOGIA per PSICOLOGI · 4 incarichi di 2 ore settimanali",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+          "document_evidence": {
+            "profession": {
+              "value": "PSICOLOGI",
+              "evidence": "BRANCA PSICOLOGIA per PSICOLOGI",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "positions": {
+              "value": 4,
+              "evidence": "4 incarichi",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "site": {
+              "value": "Dipartimento Salute Mentale",
+              "evidence": "[ASL SALERNO - Dipartimento Salute Mentale.",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            }
+          },
+          "deadline": "2026-12-16",
+          "deadline_evidence": "devono presentare, perentoriamente, dal 2 al 16 dicembre 2026 incluso comunicazione di disponibilità",
+          "deadline_conflicts": [],
+          "notice_details": {
+            "totals": [],
+            "durations": [],
+            "deadline_time": null,
+            "weekly": [
+              {
+                "hours": 2,
+                "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+                "minimum": false,
+                "evidence": "2 ore settimanali"
+              }
+            ]
+          },
+          "hourly_rates": []
+        },
+        {
+          "title": "BRANCA PSICOLOGIA per PSICOLOGI · 2 incarichi di 2 ore settimanali",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+          "document_evidence": {
+            "profession": {
+              "value": "PSICOLOGI",
+              "evidence": "BRANCA PSICOLOGIA per PSICOLOGI",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "positions": {
+              "value": 2,
+              "evidence": "2 incarichi",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "site": {
+              "value": "Dipartimento Salute Mentale",
+              "evidence": "[ASL SALERNO - Dipartimento Salute Mentale.",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            }
+          },
+          "deadline": "2026-12-16",
+          "deadline_evidence": "devono presentare, perentoriamente, dal 2 al 16 dicembre 2026 incluso comunicazione di disponibilità",
+          "deadline_conflicts": [],
+          "notice_details": {
+            "totals": [],
+            "durations": [],
+            "deadline_time": null,
+            "weekly": [
+              {
+                "hours": 2,
+                "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+                "minimum": false,
+                "evidence": "2 ore settimanali"
+              }
+            ]
+          },
+          "hourly_rates": []
+        },
+        {
+          "title": "BRANCA PSICOLOGIA per PSICOLOGI · 4 incarichi di 2 ore settimanali",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+          "document_evidence": {
+            "profession": {
+              "value": "PSICOLOGI",
+              "evidence": "BRANCA PSICOLOGIA per PSICOLOGI",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "positions": {
+              "value": 4,
+              "evidence": "4 incarichi",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "site": {
+              "value": "Dipartimento Salute Mentale",
+              "evidence": "[ASL SALERNO - Dipartimento Salute Mentale.",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "destinations": {
+              "value": "sede di Sant'Arsenio",
+              "evidence": "sede di Sant'Arsenio",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            }
+          },
+          "deadline": "2026-12-16",
+          "deadline_evidence": "devono presentare, perentoriamente, dal 2 al 16 dicembre 2026 incluso comunicazione di disponibilità",
+          "deadline_conflicts": [],
+          "notice_details": {
+            "totals": [],
+            "durations": [],
+            "deadline_time": null,
+            "weekly": [
+              {
+                "hours": 2,
+                "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+                "minimum": false,
+                "evidence": "2 ore settimanali"
+              }
+            ]
+          },
+          "hourly_rates": []
+        },
+        {
+          "title": "BRANCA PSICOLOGIA per PSICOLOGI · 2 incarichi di 6 ore settimanali",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+          "document_evidence": {
+            "profession": {
+              "value": "PSICOLOGI",
+              "evidence": "BRANCA PSICOLOGIA per PSICOLOGI",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "positions": {
+              "value": 2,
+              "evidence": "2 incarichi",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "site": {
+              "value": "Distretto Sanitario 64 - UOSD Cure Palliative area Sud e Hospice Eboli",
+              "evidence": "[ASL SALERNO - Distretto Sanitario 64 - UOSD Cure Palliative area Sud e Hospice Eboli.",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "experience": {
+              "value": "esperienza in cure palliative per adulti e bambini",
+              "evidence": "esperienza in cure palliative per adulti e bambini",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            }
+          },
+          "deadline": "2026-12-16",
+          "deadline_evidence": "devono presentare, perentoriamente, dal 2 al 16 dicembre 2026 incluso comunicazione di disponibilità",
+          "deadline_conflicts": [],
+          "notice_details": {
+            "totals": [],
+            "durations": [],
+            "deadline_time": null,
+            "weekly": [
+              {
+                "hours": 6,
+                "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+                "minimum": false,
+                "evidence": "6 ore settimanali"
+              }
+            ]
+          },
+          "hourly_rates": []
+        },
+        {
+          "title": "BRANCA PSICOLOGIA per PSICOLOGI · 1 incarico di 6 ore settimanali",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+          "document_evidence": {
+            "profession": {
+              "value": "PSICOLOGI",
+              "evidence": "BRANCA PSICOLOGIA per PSICOLOGI",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "positions": {
+              "value": 1,
+              "evidence": "1 incarico",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "site": {
+              "value": "Distretto Sanitario 66 - UOSD Cure Palliative Area Nord e Hospice Salerno-Pagani - Hospice \"La casa di Lara\"",
+              "evidence": "‘ASL SALERNO - Distretto Sanitario 66 - UOSD Cure Palliative Area Nord e Hospice Salerno-Pagani - Hospice \"La casa di Lara\".",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "experience": {
+              "value": "comprovata esperienza nell'ambito delle cure palliative rivolte sia alla popolazione adulta sia a quella pediatrica",
+              "evidence": "comprovata esperienza nell'ambito delle cure palliative rivolte sia alla popolazione adulta sia a quella pediatrica",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            }
+          },
+          "deadline": "2026-12-16",
+          "deadline_evidence": "devono presentare, perentoriamente, dal 2 al 16 dicembre 2026 incluso comunicazione di disponibilità",
+          "deadline_conflicts": [],
+          "notice_details": {
+            "totals": [],
+            "durations": [],
+            "deadline_time": null,
+            "weekly": [
+              {
+                "hours": 6,
+                "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+                "minimum": false,
+                "evidence": "6 ore settimanali"
+              }
+            ]
+          },
+          "hourly_rates": []
+        },
+        {
+          "title": "BRANCA PSICOLOGIA per PSICOLOGI · 1 incarico di 6 ore settimanali",
+          "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+          "document_evidence": {
+            "profession": {
+              "value": "PSICOLOGI",
+              "evidence": "BRANCA PSICOLOGIA per PSICOLOGI",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "positions": {
+              "value": 1,
+              "evidence": "1 incarico",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "site": {
+              "value": "Distretto Sanitario 72 Sala Consilina - UO Hospice Sant'Arsenio",
+              "evidence": "|ASL SALERNO - Distretto Sanitario 72 Sala Consilina - UO Hospice Sant'Arsenio.",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            },
+            "experience": {
+              "value": "esperienza in cure palliative per adulti e bambini",
+              "evidence": "esperienza in cure palliative per adulti e bambini",
+              "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734"
+            }
+          },
+          "deadline": "2026-12-16",
+          "deadline_evidence": "devono presentare, perentoriamente, dal 2 al 16 dicembre 2026 incluso comunicazione di disponibilità",
+          "deadline_conflicts": [],
+          "notice_details": {
+            "totals": [],
+            "durations": [],
+            "deadline_time": null,
+            "weekly": [
+              {
+                "hours": 6,
+                "source": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12734",
+                "minimum": false,
+                "evidence": "6 ore settimanali"
+              }
+            ]
+          },
+          "hourly_rates": []
+        }
+      ],
+      "first_seen": "2026-12-09T11:07:35.213699+00:00",
+      "last_seen": "2026-12-09T11:07:35.213699+00:00",
+      "related_key": "single:a0eda6815c231eba52de",
+      "status": "scadenza rilevata"
+    },
+    {
       "id": "d78693ba779d0573b8c2",
       "title": "Selezione pubblica ASL Napoli 2 Nord: Avviso per 10 incarichi di Dirigente Psicologo",
       "entity": "Ordine Psicologi Campania",
@@ -58535,6 +58816,6 @@
       "recovered_groups": 64
     }
   },
-  "last_institutional_scan": "2026-12-09T10:04:34.380354+00:00",
-  "institutional_requests": 722
+  "last_institutional_scan": "2026-12-09T11:07:35.213699+00:00",
+  "institutional_requests": 27
 }
