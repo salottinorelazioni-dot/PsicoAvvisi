@@ -1,6 +1,6 @@
-# PsicoAvvisi 0.3.0 — beta indipendente
+# PsicoAvvisi 0.3.1 — beta indipendente
 
-Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le 11 fonti iniziali vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
+Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
 ## Pubblicazione su GitHub Pages
 
@@ -41,3 +41,25 @@ La schermata predefinita richiede una scadenza di candidatura esplicita, non tra
 
 ## Acquisizione 0.3.0
 Rilevamento dei collegamenti pubblici Argo, Nuvola, Spaggiari e Gecodoc (anche iframe), RSS pubblicizzati, maggiore profondità e limiti per fonte. Non sono ancora implementati rendering JavaScript o API specifiche dei gestionali. Robots.txt segue redirect sullo stesso sito, blocchi espliciti non aggirati. OCR locale Tesseract italiano per PDF illeggibili: massimo 2 documenti per fonte, prime 3 pagine. Scadenze relative solo con data di pubblicazione esplicita nello stesso testo. inPA e BURC aggiunti come fonti sperimentali; copertura da verificare. Nessuna API a pagamento, nessun modello AI integrato. Una sola scansione regionale giornaliera; rilettura archivio durante pubblicazione.
+
+## Fonti istituzionali 0.3.1
+
+L’anagrafe MIM resta la base per statali e paritarie. I siti mancanti delle statali
+sono integrati con [Enti, Indice PA (AgID, CC BY 4.0)](https://indicepa.gov.it/ipa-dati/dataset/enti)
+usando codici meccanografici esatti e conservando i siti MIM già presenti.
+Un URL in anagrafe indica un recapito istituzionale. La raggiungibilità del crawler
+è riportata separatamente nella diagnostica.
+
+Sono stati aggiunti elenchi di ASL, ospedali, università, comuni e ambiti sociali.
+La Gazzetta Ufficiale usa i sommari degli ultimi 30 giorni e il testo degli atti
+degli enti campani riconosciuti. Il BURC legge la prima pagina di ciascun avviso
+riconoscibile nel fascicolo pubblico più recente, fino a 56 MB e 1.000 pagine,
+con Poppler. Le edizioni prive di testo e le scadenze riportate solo nelle pagine
+successive possono sfuggire. Una fonte consultabile può restituire zero avvisi pertinenti.
+inPA usa la sitemap pubblica e le schede HTML, con un limite di 48 avvisi nazionali recenti per scansione. La campionatura non copre tutti i bandi del portale. ANAC resta in diagnostica quando l’accesso automatizzato è limitato.
+Il catalogo ANAC riguarda appalti e non è una fonte di assunzioni.
+
+`python regional.py --institutions-only` aggiorna le fonti selezionate e l’anagrafe,
+conservando l’archivio e la data della scansione regionale. Lo stesso controllo
+parte quando cambia `sources.json` e si può avviare con la modalità `institutions`.
+La scansione regionale programmata resta una al giorno, alle 08:00 Europe/Rome.

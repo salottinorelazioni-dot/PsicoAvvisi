@@ -20,20 +20,22 @@ function render(){const root=$('results'), monitor=$('monitor');root.replaceChil
  for(const group of grouped.values())root.append(group.length===1?renderNotice(group[0]):renderRelated(group));
 }
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{tab=b.dataset.tab;const menu=b.closest('.settings-menu');if(menu)menu.open=false;for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b));render()};for(const id of ['q','province','sector','status','pay'])$(id).addEventListener('input',render);
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;$('updated').textContent=d.last_scan?'Ultima scansione: '+new Date(d.last_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'})+' · '+d.requests+' richieste':'Prima scansione non ancora eseguita';$('total').textContent=d.notices.length;$('valid').textContent=d.notices.filter(verified).length;$('sources').textContent=d.sources.filter(s=>s.status==='ok').length+' / '+d.sources.length;render()}).catch(()=>{$('updated').textContent='Errore di caricamento dei dati. Nessuna scansione confermata.';render()});
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;$('updated').textContent=d.last_scan?'Ultima scansione: '+new Date(d.last_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'})+' · '+d.requests+' richieste':'Prima scansione non ancora eseguita';if(d.last_institutional_scan)$('updated').textContent+=' · Fonti istituzionali: '+new Date(d.last_institutional_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'});$('total').textContent=d.notices.length;$('valid').textContent=d.notices.filter(verified).length;$('sources').textContent=d.sources.filter(s=>s.status==='ok').length+' / '+d.sources.length;render()}).catch(()=>{$('updated').textContent='Errore di caricamento dei dati. Nessuna scansione confermata.';render()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 function renderSchools(root){
  const reg=data.school_registry||{};root.append(el('h2','Anagrafe scuole della Campania'));
  root.append(el('p',reg.fetched_at?'Fonte: MIM · '+(reg.datasets||[]).map(d=>d.kind+' '+d.year).join(' · ')+' · '+(reg.plessi||0)+' plessi censiti · '+(reg.groups||0)+' gruppi di pubblicazione':'Importazione anagrafe non ancora confermata.','meta'));
  if(reg.error||registry.error)root.append(el('p','Errore di aggiornamento dell’anagrafe: '+(reg.error||registry.error),'empty'));
- const diag=new Map(data.sources.map(s=>[s.id,s]));
+ if(reg.ipa?.recovered_groups)root.append(el('p','Siti recuperati tramite Indice PA: '+reg.ipa.recovered_groups+' gruppi scolastici.','meta'));
+ if(reg.ipa?.error)root.append(el('p','Indice PA: '+reg.ipa.error,'meta'));
+ const diag=new Map(data.sources.map(s=>[s.school_registry_id||s.id,s]));
  for(const p of ['Avellino','Benevento','Caserta','Napoli','Salerno']){
   const rows=(registry.groups||[]).filter(s=>s.province===p);
   const section=el('details',null,'source');const total=rows.reduce((n,s)=>n+s.schools.length,0);const ok=rows.filter(s=>diag.get(s.id)?.status==='ok').length;
   section.append(el('summary',p+' · '+total+' plessi · '+rows.length+' gruppi · '+ok+' senza errori rilevati'));
   section.addEventListener('toggle',()=>{if(!section.open||section.dataset.loaded)return;section.dataset.loaded='1';
-   for(const s of rows){const item=el('div',null,'schoolitem');let d=diag.get(s.id);item.append(el('h3',s.name),el('p',d?({ok:'Senza errori rilevati',partial:'Parziale',error:'Non consultabile',unavailable:'Sito mancante'}[d.status]||d.status):'Non ancora scansionata','meta'));if(s.url)item.append(link('Sito istituzionale',s.url));
+   for(const s of rows){const item=el('div',null,'schoolitem');let d=diag.get(s.id);item.append(el('h3',s.name),el('p',d && !(d.status==='unavailable' && s.url)?({ok:'Senza errori rilevati',partial:'Parziale',error:'Non consultabile',unavailable:'Sito mancante'}[d.status]||d.status):'Non ancora scansionata','meta'));if(s.url)item.append(link('Sito istituzionale',s.url));
     for(const x of s.schools)item.append(el('div',x.name+' · '+x.code+' · '+x.grade+' · '+x.municipality+' · '+x.kind,'meta'));section.append(item)}
   });root.append(section)
  }

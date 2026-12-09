@@ -11,14 +11,10 @@
     "name": "ASL Napoli 1 Centro",
     "province": "Napoli",
     "sector": "Sanità",
-    "url": "https://www.aslnapoli1centro.it/it/bandi-e-concorsi"
-  },
-  {
-    "id": "turni",
-    "name": "Comitato zonale Napoli – turni vacanti",
-    "province": "Napoli",
-    "sector": "Sanità",
-    "url": "https://www.aslna1.napoli.it/web/guest/turni-vacanti"
+    "url": "https://www.aslnapoli1centro.it/it/bandi-e-concorsi",
+    "alternate_start_urls": [
+      "https://www.aslna1.napoli.it/web/guest/turni-vacanti"
+    ]
   },
   {
     "id": "na2",
@@ -71,10 +67,13 @@
   },
   {
     "id": "ce",
-    "name": "ASL Caserta – portale candidature",
+    "name": "ASL Caserta",
     "province": "Caserta",
     "sector": "Sanità",
-    "url": "https://aslcaserta.iscrizioneconcorsi.it/"
+    "url": "https://www.aslcaserta.it/index.php/bandi-di-concorso/",
+    "alternate_start_urls": [
+      "https://aslcaserta.iscrizioneconcorsi.it/"
+    ]
   },
   {
     "id": "inpa",
@@ -85,9 +84,138 @@
   },
   {
     "id": "burc",
-    "name": "BURC – ultimi bollettini",
+    "name": "BURC – Bollettino Ufficiale della Regione Campania",
     "province": "Campania",
     "sector": "Enti pubblici",
-    "url": "https://burc.regione.campania.it/eBurcWeb/publicContent/ultimiBurc/lista.iface?links=false"
+    "url": "https://burc.regione.campania.it/eBurcWeb/publicContent/home/index.iface"
+  },
+  {
+    "id": "asl-avellino",
+    "name": "ASL Avellino",
+    "province": "Avellino",
+    "sector": "Sanità",
+    "url": "https://www.aslavellino.it/index.php/it/concorsi-e-avvisi"
+  },
+  {
+    "id": "asl-salerno",
+    "name": "ASL Salerno",
+    "province": "Salerno",
+    "sector": "Sanità",
+    "url": "https://aslsalerno.etrasparenza.it/pagina639_bandi-di-concorso.html"
+  },
+  {
+    "id": "ao-cardarelli",
+    "name": "Azienda Ospedaliera Antonio Cardarelli",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://aocardarelli.portaleamministrazionetrasparente.it/pagina639_bandi-di-concorso.html"
+  },
+  {
+    "id": "ao-caserta",
+    "name": "Azienda Ospedaliera Sant’Anna e San Sebastiano",
+    "province": "Caserta",
+    "sector": "Sanità",
+    "url": "https://www.ospedale.caserta.it/concorsiattivi.htm"
+  },
+  {
+    "id": "ao-dei-colli",
+    "name": "Azienda Ospedaliera dei Colli",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://www.ospedalideicolli.it/amministrazione-trasparente-old/concorsi/"
+  },
+  {
+    "id": "uni-salerno",
+    "name": "Università degli Studi di Salerno",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://trasparenza.unisa.it/bandi-di-concorso"
+  },
+  {
+    "id": "uni-sannio",
+    "name": "Università degli Studi del Sannio",
+    "province": "Benevento",
+    "sector": "Enti pubblici",
+    "url": "https://www.unisannio.it/it/amministrazione/albo-online/concorsi/collaborazioni"
+  },
+  {
+    "id": "uni-vanvitelli",
+    "name": "Università degli Studi della Campania Luigi Vanvitelli",
+    "province": "Caserta",
+    "sector": "Enti pubblici",
+    "url": "https://www.pubblicazioni.unicampania.it/trasparenza/gare"
+  },
+  {
+    "id": "comune-caserta",
+    "name": "Comune di Caserta",
+    "province": "Caserta",
+    "sector": "Enti pubblici",
+    "url": "https://trasparenza.comune.caserta.it/page/5/bandi-di-concorso"
+  },
+  {
+    "id": "comune-salerno",
+    "name": "Comune di Salerno",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://amministrazionetrasparente.comune.salerno.it/index.php/amministrazioneTrasparente/bandi-di-concorso"
+  },
+  {
+    "id": "ambito-a1",
+    "name": "Ambito territoriale A1 – Piano sociale",
+    "province": "Avellino",
+    "sector": "Enti pubblici",
+    "url": "https://pianosociale-a1.it/it"
+  },
+  {
+    "id": "ambito-c08",
+    "name": "Ambito territoriale C08 – Consorzio dei servizi sociali e sociosanitari",
+    "province": "Caserta",
+    "sector": "Enti pubblici",
+    "url": "https://www.ambitoterritorialec8.it/it-it/informazioni-/avvisi"
+  },
+  {
+    "id": "ambito-s10",
+    "name": "Ambito territoriale S10 – Consorzio Sociale Agorà",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://www.agoras10.it/"
+  },
+  {
+    "id": "ambito-s6",
+    "name": "Ambito territoriale S6 – Consorzio Valle dell’Irno",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://consorziovalleirnos6.it/"
+  },
+  {
+    "id": "gazzetta",
+    "name": "Gazzetta Ufficiale – Concorsi ed Esami",
+    "province": "Campania",
+    "sector": "Enti pubblici",
+    "url": "https://www.gazzettaufficiale.it/30giorni/concorsi"
+  },
+  {
+    "id": "anac",
+    "name": "ANAC – Banca dati nazionale dei contratti pubblici",
+    "province": "Campania",
+    "sector": "Enti pubblici",
+    "url": "https://pubblicitalegale.anticorruzione.it/bdncp"
+  },
+  {
+    "id": "comune-frattamaggiore",
+    "name": "Comune di Frattamaggiore – Albo e avvisi dell’Ambito N17",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://www.comune.frattamaggiore.na.it/albo-pretorio/",
+    "alternate_start_urls": [
+      "https://www.comune.frattamaggiore.na.it/novita/avvisi"
+    ]
+  },
+  {
+    "id": "irccs-pascale",
+    "name": "IRCCS Istituto Nazionale Tumori Fondazione Pascale",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/pagina640_concorsi-attivi.html"
   }
 ]

@@ -7,6 +7,11 @@ on:
       - 'acquisition.py'
       - 'scanner.py'
       - 'regional.py'
+      - 'schools.py'
+      - 'institutional_*.py'
+      - 'sources.json'
+      - 'requirements.txt'
+      - 'version.py'
       - 'tests/**'
       - 'validity.py'
       - 'dedup.py'
@@ -22,10 +27,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Scansione completa oppure sola pubblicazione'
+        description: 'Scansione regionale, fonti istituzionali o sola pubblicazione'
         type: choice
         options:
           - scan
+          - institutions
           - publish_only
         default: scan
   schedule:
@@ -44,6 +50,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -53,11 +61,36 @@ jobs:
       - name: Verifica sintassi di tutti i moduli
         run: python -m compileall -q .
       - run: python -m unittest discover -s tests -v
+      - name: Seleziona modalità di scansione
+        id: scan-mode
+        env:
+          EVENT: ${{ github.event_name }}
+          REQUESTED_MODE: ${{ inputs.mode }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          mode=publish_only
+          if [[ "$EVENT" == schedule ]]; then
+            mode=scan
+          elif [[ "$EVENT" == workflow_dispatch ]]; then
+            mode="$REQUESTED_MODE"
+          elif [[ "$EVENT" == push ]]; then
+            if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              git fetch --depth=1 origin "$BEFORE"
+            fi
+            if ! git diff --quiet "$BEFORE" HEAD -- sources.json; then
+              mode=institutions
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - name: Scansione regionale
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'scan')
+        if: steps.scan-mode.outputs.mode == 'scan'
         run: python regional.py --workers 16
+      - name: Scansione delle fonti istituzionali
+        if: steps.scan-mode.outputs.mode == 'institutions'
+        timeout-minutes: 18
+        run: python regional.py --institutions-only --workers 10
       - name: Salva archivio
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'scan')
+        if: steps.scan-mode.outputs.mode != 'publish_only'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -1,54 +1,136 @@
-"""One daily run, parallel independent hosts, preserve history and show coverage."""
-import json, argparse
-from collections import defaultdict, Counter
+"""Daily regional scan and bounded refresh of the manually selected institutions."""
+import argparse
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+import json
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
-from scanner import Crawler, ROOT, retain_notice, classify_detail, FILTER_VERSION
-from schools import refresh
+
 from dedup import deduplicate
+from scanner import Crawler, ROOT, retain_notice
+from schools import refresh, site_key
 from validity import set_status
+from version import VERSION
+
+
+def host(url):
+    return (urlsplit(url).hostname or '').removeprefix('www.')
+
+
+def build_sources(manual, directory):
+    groups = [{k: v for k, v in group.items() if k != 'schools'} for group in directory['groups']]
+    schools_by_host = defaultdict(list)
+    for group in groups:
+        if group['url']:
+            schools_by_host[host(group['url'])].append(group)
+    used = set()
+    sources = []
+    for source in manual:
+        source = dict(source)
+        if source['sector'] == 'Scuole':
+            candidates = [s for s in schools_by_host[host(source['url'])] if s['province'] == source['province']]
+            matching = next((s for s in candidates if site_key(s['url']) == site_key(source['url'])), None)
+            if not matching and len(candidates) == 1 and urlsplit(candidates[0]['url']).path in ('', '/'):
+                matching = candidates[0]
+            if matching:
+                used.add(matching['id'])
+                source['school_registry_id'] = matching['id']
+                if site_key(matching['url']) != site_key(source['url']):
+                    source['alternate_start_urls'] = [*source.get('alternate_start_urls', []), matching['url']]
+        sources.append(source)
+    return sources + [group for group in groups if group['id'] not in used]
+
+
 def run_group(sources):
-    rows=[]; diagnostics=[]; count=0
+    rows = []
+    diagnostics = []
+    count = 0
     for src in sources:
         if not src.get('url'):
-            diagnostics.append({'id':src['id'],'name':src['name'],'url':'','status':'unavailable','pages':0,'details':0,'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nell’anagrafe MIM'}],'province':src['province'],'sector':src['sector']})
-            continue
-        c=Crawler(60)
-        try:
-            found,d=c.scan(src); rows.extend(found)
-        except Exception as e:
-            d={'id':src['id'],'name':src['name'],'url':src['url'],'status':'error','pages':0,'details':0,'documents':0,'matches':0,'errors':[{'url':src['url'],'error':str(e)[:180]}]}
-        d.update(province=src['province'],sector=src['sector']); diagnostics.append(d); count+=c.count; c.session.close()
-    return rows,diagnostics,count
+            diag = {'id':src['id'],'name':src['name'],'url':'','status':'unavailable','pages':0,'details':0,
+                    'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nelle anagrafi MIM e Indice PA'}]}
+        else:
+            crawler = Crawler(70 if src['id']=='gazzetta' else 60)
+            try:
+                found, diag = crawler.scan(src)
+                rows.extend(found)
+            except Exception as exc:
+                diag = {'id':src['id'],'name':src['name'],'url':src['url'],'status':'error','pages':0,'details':0,
+                        'documents':0,'matches':0,'errors':[{'url':src['url'],'error':str(exc)[:180]}]}
+            finally:
+                count += crawler.count
+                crawler.session.close()
+        diag.update(province=src['province'], sector=src['sector'])
+        if src.get('school_registry_id'):
+            diag['school_registry_id'] = src['school_registry_id']
+        diagnostics.append(diag)
+    return rows, diagnostics, count
+
+
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument('--workers',type=int,default=16); args=parser.parse_args()
-    directory=refresh(ROOT/'site/schools.json')
-    manual=json.loads((ROOT/'sources.json').read_text())
-    # Keep manual starting URLs as extra coverage, and use the entire MIM inventory.
-    sources=manual+[{k:v for k,v in s.items() if k!='schools'} for s in directory['groups']]
-    groups=defaultdict(list)
-    for src in sources: groups[urlsplit(src.get('url','')).netloc.lower().removeprefix('www.') or src['id']].append(src)
-    path=ROOT/'site/data.json'; previous=json.loads(path.read_text()) if path.exists() else {}
-    old={x['id']:x for x in previous.get('notices',[]) if retain_notice(x)}
-    now=datetime.now(timezone.utc).isoformat(); today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
-    found={}; diagnostics=[]; count=0
-    with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as ex:
-        futures=[ex.submit(run_group,s) for s in groups.values()]
-        for fut in as_completed(futures):
-            rows,diags,n=fut.result(); count+=n; diagnostics.extend(diags)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--workers', type=int, default=16)
+    parser.add_argument('--institutions-only', action='store_true',
+                        help='Aggiorna le fonti istituzionali selezionate e l’anagrafe, senza scansione delle scuole.')
+    parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
+    args = parser.parse_args()
+    directory = refresh(ROOT/'site/schools.json')
+    registry_info = {'datasets':directory.get('datasets',[]),'error':directory.get('error'),
+                     'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),
+                     'plessi':sum(len(group['schools']) for group in directory['groups']),
+                     'ipa':directory.get('ipa',{})}
+    print('Anagrafe:', registry_info, flush=True)
+    if args.registry_only:
+        return
+
+    manual = json.loads((ROOT/'sources.json').read_text())
+    sources = [src for src in manual if src['sector']!='Scuole'] if args.institutions_only else build_sources(manual,directory)
+    groups = defaultdict(list)
+    for source in sources:
+        groups[host(source.get('url','')) or source['id']].append(source)
+    path = ROOT/'site/data.json'
+    previous = json.loads(path.read_text()) if path.exists() else {}
+    old = {row['id']:row for row in previous.get('notices',[]) if args.institutions_only or retain_notice(row)}
+    now = datetime.now(timezone.utc).isoformat()
+    today = datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
+    found = {}
+    diagnostics = []
+    count = 0
+    with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as executor:
+        futures = [executor.submit(run_group,sources) for sources in groups.values()]
+        for future in as_completed(futures):
+            rows, diags, requests = future.result()
+            count += requests
+            for diag in diags:
+                diag['last_scan'] = now
+            diagnostics.extend(diags)
             for row in rows:
-                row['first_seen']=old.get(row['id'],{}).get('first_seen',now); row['last_seen']=now; found[row['id']]=row
-            if len(diagnostics)%50< len(diags): print('Fonti elaborate',len(diagnostics),'/',len(sources),'richieste',count,flush=True)
-    for k,row in old.items():
-        if k not in found: found[k]=row
-    merged=deduplicate(found.values())
+                row['first_seen'] = old.get(row['id'],{}).get('first_seen',now)
+                row['last_seen'] = now
+                found[row['id']] = row
+            if len(diagnostics)%50 < len(diags):
+                print('Fonti elaborate',len(diagnostics),'/',len(sources),'richieste',count,flush=True)
+    completed = {diag['id'] for diag in diagnostics}
+    if args.institutions_only:
+        diagnostics.extend(diag for diag in previous.get('sources',[]) if diag['id'] not in completed)
+    for key, row in old.items():
+        found.setdefault(key,row)
+    merged = deduplicate(found.values())
+    last_scan = previous.get('last_scan') if args.institutions_only else now
+    request_count = previous.get('requests',0) if args.institutions_only else count
+    latest_by_source = {diag['id']:diag.get('last_scan',last_scan) for diag in diagnostics}
     for row in merged:
-        set_status(row,today,now)
-    diagnostics.sort(key=lambda d:(d.get('province',''),d['name']))
-    # Keep all recent notices, including historical records, within the original size cap.
-    data={'version':'0.3.0','last_scan':now,'requests':count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:3000],'school_registry':{'datasets':directory.get('datasets',[]),'error':directory.get('error'),'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),'plessi':sum(len(s['schools']) for s in directory['groups'])}}
+        set_status(row,today,latest_by_source.get(row.get('source_id'),last_scan))
+    diagnostics.sort(key=lambda diag:(diag.get('province',''),diag['name']))
+    data = {'version':VERSION,'last_scan':last_scan,'requests':request_count,'sources':diagnostics,
+            'notices':sorted(merged,key=lambda row:row['last_seen'],reverse=True)[:3000],'school_registry':registry_info}
+    if args.institutions_only:
+        data['last_institutional_scan'] = now
+        data['institutional_requests'] = count
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-    print('Anagrafe:',data['school_registry'],'Esito fonti:',dict(Counter(d['status'] for d in diagnostics)),flush=True)
-if __name__=='__main__': main()
+    print('Esito fonti:',dict(Counter(d['status'] for d in diagnostics if d['id'] in completed)),flush=True)
+
+
+if __name__ == '__main__':
+    main()

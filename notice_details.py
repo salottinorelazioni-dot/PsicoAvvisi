@@ -26,4 +26,7 @@ def extract_details(parts,deadline_evidence=None):
     times=set()
     if deadline_evidence:
         for m in re.finditer(TIME,deadline_evidence,re.I): times.add(f'{int(m[1]):02d}:{m[2]}')
+        inpa_time=re.fullmatch(r'data chiusura candidature: .+ ([01]?\d|2[0-3]):([0-5]\d)',deadline_evidence,re.I)
+        if inpa_time:
+            times.add(f'{int(inpa_time[1]):02d}:{inpa_time[2]}')
     return {'totals':list(amounts.values())[:10],'durations':list(hours.values())[:10],'deadline_time':next(iter(times)) if len(times)==1 else None}

@@ -4,6 +4,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 from scanner import Crawler, ROOT
+from version import VERSION
 from compensation import collect_hourly
 from notice_details import extract_details
 from dedup import deduplicate
@@ -47,8 +48,11 @@ def main():
     data['notices']=deduplicate(data.get('notices',[]))
     print('Duplicati documentali rimossi:',before-len(data['notices']),flush=True)
     today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
-    for row in data['notices']: set_status(row,today,data.get('last_scan'))
-    data['version']='0.3.0'
+    last_scan=data.get('last_scan')
+    latest_by_source={diag['id']:diag.get('last_scan',last_scan) for diag in data.get('sources',[])}
+    for row in data['notices']:
+        set_status(row,today,latest_by_source.get(row.get('source_id'),last_scan))
+    data['version']=VERSION
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Avvisi riletti:',sum(map(len,groups.values())),flush=True)
 if __name__=='__main__': main()

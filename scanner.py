@@ -3,7 +3,6 @@ import argparse, hashlib, io, json, re, time, unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
-from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
@@ -13,9 +12,14 @@ from notice_details import extract_details
 from dedup import deduplicate,notice_id,primary_document
 from validity import deadline, verify, set_status
 from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf
+from institutional_portals import (
+    GOV_HOST, BURC_HOST, MAX_BURC_BYTES, MAX_BURC_PAGES, INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT,
+    gazzetta_page, inpa_sitemap_links, inpa_metadata, burc_pdf, burc_links, burc_pages, burc_notices, PROVINCES,
+)
+from version import VERSION
 
 ROOT=Path(__file__).parent
-UA='PsicoAvvisi/0.1 (public recruitment notice monitor)'
+UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
 DIRECT=r'\bpsicolog\w*|\bpsicoterap\w*|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b'
 INDIRECT=r'mentoring|counsell?ing|counsell?or|consulenza psicopedagogica|supporto psicoeducativo|orientamento individuale|sportell[oi].{0,30}ascolto|dispersione scolastica|sostegno psicologico|educazione emotiva|parent training|supervisione aba|benessere psicologico'
 NOTICE=r'\bavvis\w*|\bband[oi]\b|\bselezion\w*|\bconcors\w*|\bincaric\w*|\breclut\w*|turni? vacant\w*|manifestazion[ei] di interesse|interpello'
@@ -79,6 +83,8 @@ class Crawler:
     def __init__(self,max_requests=180):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
+        self.listing_entries={}
+        self.inpa_metadata={}
     def allowed(self,url):
         u=urlsplit(url); host=f'{u.scheme}://{u.netloc}'
         if host not in self.robots:
@@ -103,10 +109,13 @@ class Crawler:
                     self.cache[url]=obj; return obj
                 except Exception: self.cache.pop(url,None); raise
             r.raise_for_status(); data=bytearray()
+            size_limit=MAX_BURC_BYTES if burc_pdf(url) else MAX_BYTES
             for chunk in r.iter_content(65536):
                 data.extend(chunk)
-                if len(data)>MAX_BYTES: raise RuntimeError('documento oltre 12 MB')
-            if data[:5]==b'%PDF-' or 'application/pdf' in r.headers.get('Content-Type',''):
+                if len(data)>size_limit: raise RuntimeError(f'documento oltre {size_limit // 1024**2} MB')
+            if data[:5]==b'%PDF-' and burc_pdf(url):
+                obj=('gazette_pdf',burc_pages(data),[],url)
+            elif data[:5]==b'%PDF-' or 'application/pdf' in r.headers.get('Content-Type',''):
                 self.pdf_hashes[url]=hashlib.sha256(data).hexdigest()
                 try:
                     reader=PdfReader(io.BytesIO(data)); text=' '.join((p.extract_text() or '') for p in reader.pages[:80])
@@ -115,6 +124,8 @@ class Crawler:
                     self.ocr_count+=1; text=ocr_pdf(bytes(data))
                 if len(text.strip())<80: raise RuntimeError('PDF non leggibile: OCR non riuscito o limite raggiunto')
                 obj=('pdf',clean(text),[],url)
+            elif urlsplit(url).hostname in INPA_HOSTS and urlsplit(url).path=='/sitemap-bandi.xml':
+                obj=('inpa_sitemap','',inpa_sitemap_links(data),url)
             else:
                 soup=BeautifulSoup(bytes(data),'html.parser')
                 for el in soup(['script','style','noscript']): el.decompose()
@@ -128,18 +139,30 @@ class Crawler:
                 if re.search(r'<(?:rss|feed)\b',bytes(data[:1000]).decode('utf-8',errors='ignore'),re.I):
                     feed=BeautifulSoup(bytes(data),'xml')
                     links.extend(rss_links(feed,url))
-                content=soup.select_one('article, main, [role=main], #content, .entry-content')
+                hostname=urlsplit(url).hostname
+                if hostname==GOV_HOST:
+                    official_links, entries=gazzetta_page(soup,url)
+                    links=official_links or links
+                    self.listing_entries[url]=entries
+                elif hostname==BURC_HOST:
+                    links.extend(burc_links(soup,url))
+                elif hostname in INPA_HOSTS:
+                    self.inpa_metadata[url]=inpa_metadata(soup)
+                content=soup.select_one('.dettaglio_atto_testo pre') if hostname==GOV_HOST else None
+                if content is None:
+                    content=soup.select_one('article, main, [role=main], #content, .entry-content')
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
             self.cache[url]=obj; return obj
     def scan(self,src):
-        errors=[]; notices=[]; queue=[(src['url'],0)]; visited=set(); detail=set(); docs=set(); pages=0
+        errors=[]; notices=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
         def get(url):
             try: return self.get(url)
             except Exception as e: errors.append({'url':url,'error':str(e)[:180]}); return None
-        def add(title,url,body,attachments,pay_parts):
+        def add(title,url,body,attachments,pay_parts,metadata=None,official_article=None):
+            metadata=metadata or {}
             decision=classify_detail(title,body)
             if not decision: return
             rating,category,evidence=decision
@@ -148,7 +171,7 @@ class Crawler:
             primary=primary_document({'url':url,'documents':attachments})
             cached=self.cache.get(primary) if primary else None
             fingerprint=self.pdf_hashes.get(cached[3] if cached else primary)
-            row={'id':ident,'title':title[:400],'entity':src['name'],'province':src['province'],'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']}
+            row={'id':ident,'title':title[:400],'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),'sector':src['sector'],'url':url,'documents':attachments,'relevance':rating,'category':category,'match_reason':evidence,'filter_version':FILTER_VERSION,'primary_hashes':[fingerprint] if fingerprint else [],'hourly_rates':collect_hourly(pay_parts),'compensation_checked':bool(pay_parts),'notice_details':extract_details(pay_parts,e),'deadline':d,'deadline_evidence':e,'source_id':src['id']}
             # Resolve the original URL after a redirect without losing the source link.
             parts=list(pay_parts)
             if self.cache.get(url):
@@ -157,23 +180,74 @@ class Crawler:
             if primary and self.cache.get(primary):
                 final=self.cache[primary][3]
                 parts.extend((primary,t) for u,t in pay_parts if u==final and u!=primary)
-            verify(row,parts)
+            verify(row,parts,official_article=official_article)
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
             notices.append(row)
-        while queue and pages<7 and self.count<self.max_requests:
+        is_gazzetta=src['id']=='gazzetta'
+        is_burc=src['id']=='burc'
+        if src['id']=='inpa':
+            queue=[(INPA_SITEMAP,0)]
+        page_limit=10 if is_gazzetta else 7
+        detail_limit=24 if is_gazzetta else 18
+        reads_official_listing=False
+        while queue and pages<page_limit and self.count<self.max_requests:
             url,depth=queue.pop(0)
             if url in visited: continue
             visited.add(url); obj=get(url)
             if not obj: continue
             pages+=1; kind,body,links,actual=obj
+            if kind=='inpa_sitemap':
+                reads_official_listing=True
+                if len(links)>INPA_DETAIL_LIMIT:
+                    errors.append({'url':actual,'error':f'Sitemap nazionale: letti fino a {INPA_DETAIL_LIMIT} avvisi recenti'})
+                for link in links[:INPA_DETAIL_LIMIT]:
+                    detail.add(link)
+                    item=get(link)
+                    if not item:
+                        continue
+                    _, passage, _, final=item
+                    metadata=self.inpa_metadata.get(final)
+                    if not metadata or metadata['closed']:
+                        continue
+                    # Cite the labelled official field, never the sitemap timestamp.
+                    closing=metadata['closing']
+                    evidence=f'Data chiusura candidature: {closing}' if closing else ''
+                    pay_parts=[(final,passage)] if passage else []
+                    if evidence:
+                        pay_parts.append((final,evidence))
+                    add(metadata['title'],link,passage,[],pay_parts,metadata)
+                continue
+            if kind=='gazette_pdf':
+                reads_official_listing=True
+                if len(body)>MAX_BURC_PAGES+1:
+                    errors.append({'url':actual,'error':'Fascicolo BURC letto fino a pagina 1000'})
+                docs.add(actual)
+                for number,title,passage,context in burc_notices(body):
+                    if rejected(title) or not classify_detail(title,passage):
+                        continue
+                    permalink=f'{actual}#page={number}'
+                    province=PROVINCES.search(context)
+                    metadata={'province':province[1].title()} if province else {}
+                    detail.add(permalink)
+                    add(title,permalink,passage,[],[(permalink,passage)],metadata)
+                continue
             if kind=='pdf': continue
+            entries=self.listing_entries.get(actual,{})
+            if is_gazzetta and urlsplit(actual).path=='/gazzetta/concorsi/caricaDettaglio':
+                reads_official_listing=True
+            if is_burc:
+                latest=next((link for title,link in links if title=='Fascicolo BURC'),None)
+                if latest: queue.append((latest,depth+1))
             for title,link in sorted(links,key=lambda pair: (not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
-                if depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
-                if src['id']=='inpa' and not hit(r'campania|napoli|caserta|benevento|avellino|salerno',title): continue
-                if link in detail or len(detail)>=18 or not hit(RECRUIT,title) or rejected(title): continue
+                if is_gazzetta and title=='Sommario Gazzetta':
+                    queue.append((link,depth+1))
+                    continue
+                if not (is_gazzetta or is_burc) and depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
+                if is_gazzetta and link not in entries: continue
+                if link in detail or len(detail)>=detail_limit or not hit(RECRUIT,title) or rejected(title): continue
                 if hit(r'\b(?:studenti|alunni) destinatari\b',title): continue
                 if not (hit(DIRECT,title) or hit(INDIRECT,title) or hit(r'espert\w*|professionist\w*|turni? vacant\w*|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione',title)): continue
-                detail.add(link); o=get(link); text=''; attachments=[]; pay_parts=[]
+                detail.add(link); o=get(link); text=''; attachments=[]; pay_parts=[]; official_article=None
                 if o:
                     typ,text,sub,final=o
                     if typ=='pdf': attachments=[link]; pay_parts.append((final,text))
@@ -182,14 +256,24 @@ class Crawler:
                         if final in visited or len(sub)>140: text=''
                         if text: pay_parts.append((final,text))
                         for at,al in sub:
+                            if is_gazzetta and at=='Testo ufficiale Gazzetta':
+                                official=get(al)
+                                if official and official[1]:
+                                    text+=' '+official[1]
+                                    official_article=official[3]
+                                    pay_parts.append((official_article,official[1]))
+                                continue
                             if al in docs or len(docs)>=16: continue
                             if is_pdf(al) or hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al):
                                 docs.add(al); doc=get(al)
                                 if doc and doc[0]=='pdf':
                                     attachments.append(al); text+=' '+doc[1]; pay_parts.append((doc[3],doc[1]))
-                add(title,link,text,attachments,pay_parts)
-        if pages and not detail: errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
-        if queue or len(detail)>=18 or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+                add(title,link,text,attachments,pay_parts,entries.get(link),official_article)
+        if src['id']=='anac' and pages and not detail:
+            errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
+        if pages and not detail and not reads_official_listing and not errors:
+            errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
+        if queue or (src['id'] not in ('inpa','burc') and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
         status='error' if pages==0 else 'partial' if errors else 'ok'
         return notices,{'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20]}
 
@@ -207,6 +291,6 @@ def main():
     merged=deduplicate(found.values())
     for r in merged:
         set_status(r,today,now)
-    data={'version':'0.3.0','last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}
+    data={'version':VERSION,'last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n'); print('Richieste',c.count,'risultati',len(found))
 if __name__=='__main__': main()

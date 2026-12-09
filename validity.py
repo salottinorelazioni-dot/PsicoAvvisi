@@ -10,10 +10,12 @@ APPLICATION=r'(?:domand[ae](?:\s+di\s+(?:partecipazione|ammissione))?|candidatur
 ANCHOR=r'(?:'+APPLICATION+r'[^;]{0,240}?\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre)|(?:termine(?:\s+ultimo|\s+perentorio)?|scadenza)\s+(?:per\s+la\s+presentazione\s+(?:delle|della)\s+'+APPLICATION+r'|(?:del|della|delle)\s+(?:bando|'+APPLICATION+r')))'
 QUAL=r'\s*[:\-]?\s*(?:(?:il|giorno|del|le|alle|entro)\s+)*(?:(?:le\s+)?ore\s+\d{1,2}[:.]\d{2}\s*(?:del|di|il|giorno)?\s*)?'
 PAT=re.compile(ANCHOR+QUAL+DATE,re.I)
+INPA_CLOSE=re.compile(r'^data chiusura candidature:\s*'+DATE+r'(?:\s+\d{1,2}:\d{2})?$',re.I)
 def deadline(body):
     text=re.sub(r'\s+',' ',body or '').strip().lower()
     dates={}
-    for m in PAT.finditer(text):
+    inpa_field=INPA_CLOSE.fullmatch(text)
+    for m in ([inpa_field] if inpa_field else PAT.finditer(text)):
         try:
             d=date(int(m['year']),int(m['month']) if m['month'] else MONTHS[m['word']],int(m['day']))
             dates[d.isoformat()]=m[0][:280]
@@ -48,9 +50,9 @@ def publication_hint(row):
         m=re.search(r'/(20\d{2})[-_](20\d{2})/',path)
         if m: years.append(int(m[2]))
     return min(years) if years else None
-def verify(row,parts):
+def verify(row,parts,official_article=None):
     # Only the original notice or its identified principal document; generic annexes are excluded.
-    allowed={url_key(row.get('url','')),url_key(primary_document(row))}
+    allowed={url_key(row.get('url','')),url_key(primary_document(row)),url_key(official_article)}
     allowed.discard('')
     matches={}
     for url,body in parts:

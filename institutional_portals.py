@@ -1,0 +1,165 @@
+"""Public entries from national and regional institutional portals."""
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urljoin, urlsplit
+from xml.etree import ElementTree
+
+GOV_HOST = 'www.gazzettaufficiale.it'
+BURC_HOST = 'burc.regione.campania.it'
+INPA_HOSTS = ('inpa.gov.it', 'www.inpa.gov.it')
+INPA_SITEMAP = 'https://www.inpa.gov.it/sitemap-bandi.xml'
+INPA_DETAIL_LIMIT = 48
+PROVINCES = re.compile(r'\b(avellino|benevento|caserta|napoli|salerno)\b', re.I)
+BURC_PDF_PATH = re.compile(r'/eBurcWeb/BurcPdfOutput/Burc_\d{4}(?:_\d{1,2}){4}\.pdf', re.I)
+BURC_HEADING = re.compile(
+    r'^(?:bando\s+(?:di\s+|pubblico)|avviso\s+(?:pubblico|di\s+selezione)|'
+    r'concorso\s+pubblico|selezione\s+pubblica)\b', re.I
+)
+BURC_HEADER = re.compile(r'^n\.\s*\d+\s+del\s+\d+\s+\w+\s+\d{4}$', re.I)
+BURC_END_TITLE = re.compile(
+    r'^(?:il direttore|il dirigente|premess[oa]|vist[oi]|considerat[oa]|articolo|art\.|'
+    r'rende noto|pubblica|indice|in esecuzione|con deliberazione|con determinazione)\b', re.I
+)
+MAX_BURC_BYTES = 56 * 1024 * 1024
+MAX_BURC_PAGES = 1000
+
+
+def text(node):
+    return ' '.join(node.get_text(' ', strip=True).split())
+
+
+def official_url(base, href, host):
+    url = urljoin(base, href)
+    parsed = urlsplit(url)
+    return url if parsed.scheme == 'https' and parsed.netloc == host else ''
+
+
+def gazzetta_page(soup, url):
+    """Return issue links or Campania notices with their issuing authority."""
+    path = urlsplit(url).path
+    links = []
+    entries = {}
+    if path == '/30giorni/concorsi':
+        for node in reversed(soup.select('a.elenco_ugazzette[href]')):
+            target = official_url(url, node['href'], GOV_HOST)
+            if target and urlsplit(target).path == '/gazzetta/concorsi/caricaDettaglio':
+                links.append(('Sommario Gazzetta', target))
+    elif path == '/gazzetta/concorsi/caricaDettaglio':
+        issuer = ''
+        for node in soup.select('#elenco_hp .rubrica, #elenco_hp .emettitore, #elenco_hp .risultato'):
+            if 'rubrica' in node['class']:
+                issuer = ''
+            elif 'emettitore' in node['class']:
+                issuer = text(node)
+            elif issuer:
+                province = PROVINCES.search(issuer)
+                if not province and not re.search(r'\b(campania|sannio|vanvitelli)\b', issuer, re.I):
+                    continue
+                anchors = node.find_all('a', href=True, recursive=False)
+                if len(anchors) < 2:
+                    continue
+                target = official_url(url, anchors[-1]['href'], GOV_HOST)
+                if not target or not urlsplit(target).path.startswith('/atto/concorsi/caricaDettaglioAtto/'):
+                    continue
+                heading = anchors[0].select_one('.data')
+                label = str(next(heading.stripped_strings, '')) if heading else ''
+                notice = ' '.join(' '.join(anchors[-1].find_all(string=True, recursive=False)).split())
+                if label and notice:
+                    links.append((f'{label} – {notice}', target))
+                    entries[target] = {'name': issuer, 'province': province[1].title() if province else 'Campania'}
+    elif path.startswith('/atto/concorsi/caricaDettaglioAtto/'):
+        frame = soup.select_one('iframe#mainFrame[src]')
+        target = official_url(url, frame['src'], GOV_HOST) if frame else ''
+        if target and urlsplit(target).path.startswith('/atto/concorsi/caricaArticoloDefault/'):
+            links.append(('Testo ufficiale Gazzetta', target))
+    return links, entries
+
+
+def inpa_sitemap_links(content):
+    """Use only the URLs explicitly advertised in inPA's public sitemap."""
+    namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    root = ElementTree.fromstring(content)
+    if root.tag != namespace+'urlset':
+        raise ValueError('Sitemap inPA non riconosciuta')
+    links = {}
+    for entry in root.findall(namespace+'url'):
+        target = (entry.findtext(namespace+'loc') or '').strip()
+        parsed = urlsplit(target)
+        if (parsed.scheme != 'https' or parsed.netloc not in INPA_HOSTS
+                or parsed.path != '/bandi-e-avvisi/dettaglio-bando-avviso/'):
+            continue
+        identifiers = parse_qs(parsed.query).get('concorso_id', [])
+        if len(identifiers) == 1 and re.fullmatch(r'[a-zA-Z0-9]{16,64}', identifiers[0]):
+            target = f'https://www.inpa.gov.it{parsed.path}?concorso_id={identifiers[0]}'
+            # Last modification is useful for ordering only.
+            links[target] = entry.findtext(namespace+'lastmod') or ''
+    return sorted(links, key=links.get, reverse=True)
+
+
+def inpa_metadata(soup):
+    article = soup.select_one('article')
+    heading = article.select_one('h1') if article else None
+    if not heading:
+        return None
+    labels = {}
+    for label in article.select('.concorso-label'):
+        value = label.find_next_sibling(class_='concorso-content')
+        if value:
+            labels[text(label).lower().rstrip(':')] = text(value)
+    status = article.select_one('.concorso-status')
+    area = labels.get('area geografica', '')
+    provinces = {p.title() for p in PROVINCES.findall(area)}
+    if not provinces and not re.search(r'\bcampania\b', area, re.I):
+        return None
+    province = next(iter(provinces)) if len(provinces) == 1 and ',' not in area else 'Campania'
+    return {
+        'title': text(heading), 'province': province, 'name': labels.get('ente di riferimento', '')[:300] or 'inPA',
+        'closing': labels.get('data chiusura candidature', ''),
+        'closed': bool(status and re.search(r'\b(?:chius[oa]|sospes[oa]|revocat[oa]|annullat[oa])\b',text(status),re.I)),
+    }
+
+
+def burc_pdf(url):
+    parsed = urlsplit(url)
+    return parsed.hostname == BURC_HOST and bool(BURC_PDF_PATH.fullmatch(parsed.path))
+
+
+def burc_links(soup, url):
+    for anchor in soup.select('a[href]'):
+        target = official_url(url, anchor['href'].split(';jsessionid=', 1)[0], BURC_HOST)
+        if target and burc_pdf(target):
+            yield 'Fascicolo BURC', target
+
+
+def burc_pages(data):
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'burc.pdf'
+        path.write_bytes(data)
+        result = subprocess.run(
+            ['pdftotext', '-f', '1', '-l', str(MAX_BURC_PAGES), '-layout', str(path), '-'],
+            capture_output=True, check=True, timeout=30,
+        )
+    return result.stdout.decode('utf-8', 'replace').split('\f')
+
+
+def burc_notices(pages):
+    """Use a notice's opening page only, so dates never leak between unrelated acts."""
+    for number, page in enumerate(pages, 1):
+        lines = [line.strip() for line in page.splitlines() if line.strip()]
+        if not lines or not BURC_HEADER.fullmatch(lines[0]):
+            continue
+        for index, line in enumerate(lines[1:12], 1):
+            if not BURC_HEADING.match(line):
+                continue
+            title = [line]
+            for continuation in lines[index+1:index+5]:
+                if BURC_END_TITLE.match(continuation) or BURC_HEADING.match(continuation):
+                    break
+                title.append(continuation)
+                if continuation.endswith(('.', ':')):
+                    break
+            context = ' '.join(lines[1:index])
+            yield number, ' '.join(title), ' '.join(lines[index:]), context
+            break

@@ -1,0 +1,154 @@
+from io import BytesIO
+from unittest import TestCase
+from unittest.mock import patch
+
+from bs4 import BeautifulSoup
+from openpyxl import Workbook
+
+from dedup import notice_id
+from institutional_portals import GOV_HOST, INPA_SITEMAP, burc_links, burc_notices, gazzetta_page, inpa_metadata, inpa_sitemap_links
+from institutional_registry import ipa_school_sites
+from regional import build_sources
+from scanner import Crawler
+from schools import group_schools, site_url
+
+
+def html(markup):
+    return BeautifulSoup(markup, 'html.parser')
+
+
+class InstitutionalRegistryTests(TestCase):
+    def test_exact_school_codes_discard_ambiguous_and_outside_region(self):
+        book = Workbook()
+        sheet = book.active
+        sheet.append(['Codice_Categoria', 'Codice_MIUR', 'Codice_comune_ISTAT', 'Sito_istituzionale'])
+        sheet.append(['L33', 'NAIC000001, NAIC000002', '063049', 'www.istituto.edu.it'])
+        sheet.append(['L33', 'NAIC000002', '063049', 'https://other.example.it'])
+        sheet.append(['L33', 'RMIC000001', '058091', 'https://roma.example.it'])
+        sheet.append(['L6', 'NAIC000003', '063049', 'https://comune.example.it'])
+        raw = BytesIO()
+        book.save(raw)
+        book.close()
+        self.assertEqual(ipa_school_sites(raw.getvalue(), site_url),
+                         {'NAIC000001': 'https://www.istituto.edu.it/'})
+
+    def test_mim_site_has_priority_and_only_statali_use_ipa(self):
+        base = dict(kind='statali', institution_code='NAIC000001', institution_name='Istituto',
+                    code='NAMM000001', province='Napoli', municipality='Napoli', grade='Media', name='Plesso')
+        sites = {'NAIC000001': 'https://ipa.example.it/'}
+        missing = dict(base, url='')
+        group = group_schools([missing], sites)[0]
+        self.assertEqual((group['url'], group['url_origin']), (sites['NAIC000001'], 'IPA'))
+        existing = dict(base, url='https://mim.example.it/')
+        self.assertEqual(group_schools([existing, missing], sites)[0]['url'], existing['url'])
+        self.assertFalse(group_schools([dict(missing, kind='paritarie')], sites)[0]['url'])
+
+    def test_curated_school_collects_its_mim_homepage_without_a_duplicate(self):
+        hosted = dict(id='school-a', name='Scuola A', sector='Scuole', province='Napoli',
+                      url='https://istituto.edu.it/', schools=[])
+        manual = dict(id='curated', name='Scuola A', sector='Scuole', province='Napoli',
+                      url='https://www.istituto.edu.it/albo')
+        sources = build_sources([manual], {'groups': [hosted]})
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]['school_registry_id'], 'school-a')
+        self.assertEqual(sources[0]['alternate_start_urls'], [hosted['url']])
+
+
+class InstitutionalPortalTests(TestCase):
+    def test_gazzetta_latest_issues_first_and_only_official_links(self):
+        url = f'https://{GOV_HOST}/30giorni/concorsi'
+        links, _ = gazzetta_page(html('''
+            <a class="elenco_ugazzette" href="/gazzetta/concorsi/caricaDettaglio?n=2">2</a>
+            <a class="elenco_ugazzette" href="/gazzetta/concorsi/caricaDettaglio?n=3">3</a>
+            <a class="elenco_ugazzette" href="https://elsewhere.it/">4</a>
+        '''), url)
+        self.assertEqual([link.rsplit('=', 1)[-1] for _, link in links], ['3','2'])
+
+    def test_gazzetta_filters_by_issuer_and_uses_original_notice_text(self):
+        host = f'https://{GOV_HOST}'
+        start = host+'/30giorni/concorsi'
+        issue = host+'/gazzetta/concorsi/caricaDettaglio?n=94'
+        notice = host+'/atto/concorsi/caricaDettaglioAtto/originario?code=1'
+        article = host+'/atto/concorsi/caricaArticoloDefault/originario?code=1'
+        listings, metadata = gazzetta_page(html('''
+            <div id="elenco_hp">
+              <span class="emettitore">ASL NAPOLI 2 NORD</span>
+              <span class="risultato">
+                <a href="/atto/concorsi/caricaDettaglioAtto/originario?code=1"><span class="data">CONCORSO<font>(scad. 01/01/2027)</font></span></a>
+                <a href="/atto/concorsi/caricaDettaglioAtto/originario?code=1">Dirigente psicologo<span>Pag. 2</span></a>
+              </span>
+              <span class="emettitore">AZIENDA SANITARIA DI ROMA</span>
+              <span class="risultato">
+                <a href="/atto/concorsi/caricaDettaglioAtto/originario?code=2"><span class="data">CONCORSO</span></a>
+                <a href="/atto/concorsi/caricaDettaglioAtto/originario?code=2">Dirigente psicologo</a>
+              </span>
+            </div>
+        '''), issue)
+        self.assertEqual(listings, [('CONCORSO – Dirigente psicologo', notice)])
+        crawler = Crawler()
+        self.addCleanup(crawler.session.close)
+        crawler.listing_entries[issue] = metadata
+        pages = {
+            start: ('html', '', [('Sommario Gazzetta', issue)], start),
+            issue: ('html', '', listings, issue),
+            notice: ('html', '', [('Testo ufficiale Gazzetta', article)], notice),
+            article: ('html', 'Presentare la domanda entro il 08/01/2027.', [], article),
+        }
+        source = dict(id='gazzetta', name='Gazzetta Ufficiale', province='Campania', sector='Enti pubblici', url=start)
+        with patch.object(crawler, 'get', side_effect=pages.__getitem__):
+            rows, diagnostic = crawler.scan(source)
+        self.assertEqual(diagnostic['matches'], 1)
+        self.assertEqual((rows[0]['province'], rows[0]['entity']), ('Napoli', 'ASL NAPOLI 2 NORD'))
+        self.assertEqual((rows[0]['deadline'], rows[0]['deadline_source']), ('2027-01-08', article))
+
+    def test_burc_normalizes_a_public_pdf_and_preserves_page_identity(self):
+        host = 'https://burc.regione.campania.it'
+        url = host+'/eBurcWeb/BurcPdfOutput/Burc_2026_12_7_16_19.pdf'
+        links = burc_links(html(f'<a href="{url};jsessionid=abc"><img alt="PDF"></a>'), host)
+        self.assertEqual(list(links), [('Fascicolo BURC', url)])
+        pages = [
+            'n. 68 del 7 Dicembre 2026\nASL Napoli\nAVVISO PUBBLICO DI SELEZIONE\nper psicologo.\nLa domanda va presentata entro il 10/01/2027.',
+            'n. 68 del 7 Dicembre 2026\nRegione Campania\nNorme sul servizio di psicologia.',
+        ]
+        notices = list(burc_notices(pages))
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0][:2], (1, 'AVVISO PUBBLICO DI SELEZIONE per psicologo.'))
+        self.assertNotEqual(notice_id('burc', url+'#page=1'), notice_id('burc', url+'#page=2'))
+
+    def test_inpa_sitemap_restricts_official_urls_and_orders_by_lastmod(self):
+        older='0000111122223333'
+        newer='4444555566667777'
+        url='https://inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/'
+        raw=f'''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>{url}?concorso_id={older}</loc><lastmod>2026-12-01T10:00:00Z</lastmod></url>
+          <url><loc>https://unrelated.it/?concorso_id={newer}</loc></url>
+          <url><loc>{url}?concorso_id={newer}</loc><lastmod>2026-12-02T10:00:00Z</lastmod></url>
+        </urlset>'''.encode()
+        self.assertEqual([link.split('=')[-1] for link in inpa_sitemap_links(raw)],[newer,older])
+
+    def test_inpa_uses_public_html_geography_and_official_closing_field(self):
+        url='https://www.inpa.gov.it/bandi-e-avvisi/'
+        item=url+'dettaglio-bando-avviso/?concorso_id=0000111122223333'
+        markup='''<article>
+          <h1>Concorso pubblico per dirigente psicologo</h1>
+          <p><span class="concorso-label">Area geografica:</span><span class="concorso-content">Campania</span></p>
+          <p><span class="concorso-label">Ente di riferimento:</span><span class="concorso-content">ASL Salerno</span></p>
+          <p><span class="concorso-label">Data chiusura candidature:</span><span class="concorso-content">9 Gennaio 2027 18:00</span></p>
+          <p><span class="concorso-status">Aperto</span></p>
+        </article>'''
+        self.assertIsNone(inpa_metadata(html(markup.replace('Campania','Lazio'))))
+        self.assertTrue(inpa_metadata(html(markup.replace('Aperto','Chiuso')))['closed'])
+        crawler=Crawler()
+        self.addCleanup(crawler.session.close)
+        crawler.inpa_metadata[item]=inpa_metadata(html(markup))
+        pages={
+            INPA_SITEMAP:('inpa_sitemap','',[item],INPA_SITEMAP),
+            item:('html','Selezione pubblica per dirigente psicologo.',[],item),
+        }
+        source=dict(id='inpa',name='inPA',province='Campania',sector='Enti pubblici',url=url)
+        with patch.object(crawler,'get',side_effect=pages.__getitem__):
+            rows, diagnostic=crawler.scan(source)
+        self.assertEqual(diagnostic['matches'],1)
+        self.assertEqual((rows[0]['entity'],rows[0]['deadline'],rows[0]['deadline_source']),
+                         ('ASL Salerno','2027-01-09',item))
+        self.assertEqual(rows[0]['notice_details']['deadline_time'],'18:00')
