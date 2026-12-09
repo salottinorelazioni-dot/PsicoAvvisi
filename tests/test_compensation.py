@@ -22,4 +22,8 @@ class CompensationTests(unittest.TestCase):
  def test_two_gross_bases(self):
   rows=extract_hourly('Il compenso orario è determinato in € 70,00 (settanta euro) lordo stato, corrispondenti ad € 52,75 (cinquantadue/75 euro) lordo dipendente.',URL)
   self.assertEqual({(r['amount'],r['basis']) for r in rows},{(70,'lordo stato'),(52.75,'lordo dipendente')})
+ def test_basis_parenthesized_amount(self):
+  self.assertEqual(extract_hourly('compenso orario pari ad € 50,00 (cinquanta) omnicomprensivo',URL)[0]['basis'],'omnicomprensivo')
+ def test_basis_before_rate(self):
+  self.assertEqual(extract_hourly('Compenso esperto lordo Stato: € 70/ora',URL)[0]['basis'],'lordo stato')
 if __name__=='__main__': unittest.main()
