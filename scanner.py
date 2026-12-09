@@ -1,5 +1,5 @@
 """Bounded institutional crawler. No API keys, no paywall bypass."""
-import argparse, hashlib, json, re, time, unicodedata
+import argparse, hashlib, ipaddress, json, re, time, unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -74,8 +74,27 @@ def retain_notice(row):
     if row.get('filter_version')==FILTER_VERSION: return True
     return classify_detail(row['title']) is not None
 
+def public_http_url(url):
+    try:
+        parsed=urlsplit(url)
+        host=(parsed.hostname or '').rstrip('.').lower()
+        if parsed.scheme not in ('http','https') or parsed.username or parsed.password or not host:
+            return False
+        try:
+            ip=ipaddress.ip_address(host)
+        except ValueError:
+            return ('.' in host and not host.endswith(('.localhost','.local','.internal'))
+                    and not re.fullmatch(r'[0-9.]+',host))
+        return ip.is_global and not ip.is_multicast
+    except ValueError:
+        return False
+
 def canonical(base,href):
-    u=urlsplit(urljoin(base,href)); return urlunsplit((u.scheme,u.netloc,u.path,u.query,'')) if u.scheme in ('http','https') and u.netloc else ''
+    url=urljoin(base,href)
+    if not public_http_url(url):
+        return ''
+    u=urlsplit(url)
+    return urlunsplit((u.scheme,u.netloc,u.path,u.query,''))
 def soup_links(soup,base):
     for a in soup.select('a[href]'):
         text=clean(a.get_text(' ',strip=True) or a.get('title','') or a.get('aria-label',''))
@@ -100,6 +119,8 @@ class Crawler:
         self.semantic=semantic
         self.inpa_metadata={}
     def allowed(self,url):
+        if not public_http_url(url):
+            return False
         u=urlsplit(url); host=f'{u.scheme}://{u.netloc}'
         if host not in self.robots:
             rp,n,err=load_robots(self.session,host+'/robots.txt')
@@ -134,6 +155,8 @@ class Crawler:
         return school_listing(BeautifulSoup(rendered,'html.parser'),url) if rendered else ([],{})
 
     def get(self,url,etag=None):
+        if not public_http_url(url):
+            raise RuntimeError('Collegamento non pubblico')
         if url in self.cache: return self.cache[url]
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
         if not self.allowed(url): raise RuntimeError(self.robots_errors.get(urlsplit(url).scheme+'://'+urlsplit(url).netloc) or 'robots.txt: accesso non consentito')

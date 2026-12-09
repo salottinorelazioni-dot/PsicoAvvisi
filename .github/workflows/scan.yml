@@ -27,6 +27,8 @@ on:
       - 'site/app.js'
       - 'site/feedback.js'
       - 'notify_preview.py'
+      - 'validate_sample.py'
+      - 'validation/**'
       - 'site/style.css'
       - 'site/sw.js'
       - 'site/icon.svg'
@@ -167,6 +169,8 @@ jobs:
             git commit -m 'Integra compensi orari rilevati nei bandi'
             git push
           fi
+      - name: Verifica il campione dei bandi
+        run: python validate_sample.py site/data.json validation/campania-2026-12-09.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

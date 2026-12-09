@@ -1,4 +1,4 @@
-# PsicoAvvisi 0.3.5 — beta indipendente
+# PsicoAvvisi 0.4.0 — beta indipendente
 
 Osservatorio gratuito per psicologi e psicoterapeuti. Interfaccia statica, crawler Python e archivio JSON. Nessuna chiave API o servizio a pagamento. Le fonti istituzionali selezionate vengono affiancate all'anagrafe MIM delle scuole statali e paritarie della Campania, raggruppate per sito e provincia. L'elenco effettivo è prodotto durante il primo avvio.
 
@@ -149,3 +149,9 @@ e funziona senza token o chat.
 ```sh
 python notify_preview.py site/data.json --already-sent previous-keys.json
 ```
+
+## Validazione 0.4.0
+
+Il [rapporto del 9 dicembre 2026](validation/README.md) confronta un campione
+pubblico di Rivelio con i bandi originali e l’archivio di PsicoAvvisi.
+GitHub Actions esegue il confronto sui dati effettivi prima di pubblicarli.

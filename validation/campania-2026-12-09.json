@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-09",
+  "comparison": "https://rivelio.it/psicologi/offerte",
+  "positives": [
+    {
+      "id": "ruggi-pdta",
+      "title": "Borsa di psicologia in oncoematologia, AOU Ruggi",
+      "official": [
+        "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+      ],
+      "deadline_dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "deadline_conflict": true,
+      "compensation": {
+        "unit": "annual",
+        "amount": 25000
+      },
+      "rivelio": {
+        "seen": true,
+        "date": "2026-12-24",
+        "compensation": 25000
+      }
+    },
+    {
+      "id": "ruggi-cure",
+      "title": "Borsa di psicologia nelle cure palliative, AOU Ruggi",
+      "official": [
+        "https://sangiovannieruggi.patisweb.it/download/2811382.html",
+        "https://sangiovannieruggi.patisweb.it/page/5/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+      ],
+      "deadline_dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "deadline_conflict": true,
+      "compensation": {
+        "unit": "annual",
+        "amount": 25000
+      },
+      "rivelio": {
+        "seen": true,
+        "date": "2026-12-24",
+        "compensation": 25000
+      }
+    },
+    {
+      "id": "unisa-ergonomia",
+      "title": "Contratto di insegnamento in ergonomia cognitiva, UniSA",
+      "official": [
+        "https://www.dipsum.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+        "https://www.dipsum.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf",
+        "https://web.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139"
+      ],
+      "deadline_dates": [
+        "2026-12-09"
+      ],
+      "deadline_time": "12:00",
+      "deadline_conflict": false,
+      "compensation": {
+        "unit": "totals",
+        "amount": 1400
+      },
+      "rivelio": {
+        "seen": true,
+        "date": "2026-12-09",
+        "compensation": 1400
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "inpa-n23",
+      "title": "Stabilizzazione del personale già in servizio presso l’Ambito N23",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=89f3f046509644ba9162adbebd5a4bcb"
+      ]
+    },
+    {
+      "id": "burc-linee-guida",
+      "title": "Approvazione delle linee guida sul servizio di psicologia scolastica",
+      "official": [
+        "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_7_16_19.pdf#page=50"
+      ]
+    }
+  ]
+}
