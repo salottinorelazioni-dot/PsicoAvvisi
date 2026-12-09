@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -55769,6 +55769,30 @@
       "last_scan": "2026-12-09T00:21:08.556171+00:00"
     },
     {
+      "id": "uni-salerno-docenza",
+      "name": "Università degli Studi di Salerno – Incarichi di insegnamento",
+      "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti",
+      "status": "partial",
+      "pages": 1,
+      "details": 2,
+      "documents": 0,
+      "matches": 2,
+      "errors": [
+        {
+          "url": "https://web.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf",
+          "error": "Allegato escluso da robots.txt"
+        },
+        {
+          "url": "https://web.unisa.it/uploads/rescue/139/15121/bando-contratti-disuff-2-semestre-.pdf",
+          "error": "Allegato escluso da robots.txt"
+        }
+      ],
+      "amendments": [],
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "last_scan": "2026-12-09T09:43:22.483196+00:00"
+    },
+    {
       "id": "school-9e017589e954dfd3",
       "name": "VILFREDO PARETO",
       "url": "https://www.istitutopareto.com/",
@@ -55788,6 +55812,86 @@
     }
   ],
   "notices": [
+    {
+      "id": "b224106340661827c105",
+      "title": "DISPC-TIT69-01 Ergonomia Cognitiva – Incarico di insegnamento",
+      "entity": "Università degli Studi di Salerno – Incarichi di insegnamento",
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti?anno=2026&bando=15035",
+      "documents": [
+        "https://web.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf"
+      ],
+      "relevance": "da verificare",
+      "category": "Insegnamento",
+      "match_reason": "Insegnamento affine alla psicologia indicato nel portale di ateneo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "12:00"
+      },
+      "deadline": "2026-12-09",
+      "deadline_evidence": "scadenza presentazione domande: 9 dicembre 2026 alle ore 12:00",
+      "source_id": "uni-salerno-docenza",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti",
+      "document_evidence": {
+        "academic_subject": {
+          "value": "DISPC-TIT69-01 Ergonomia Cognitiva",
+          "evidence": "DISPC-TIT69-01 Ergonomia Cognitiva",
+          "source": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti"
+        }
+      },
+      "first_seen": "2026-12-09T09:43:22.483196+00:00",
+      "last_seen": "2026-12-09T09:43:22.483196+00:00",
+      "related_key": "single:b224106340661827c105",
+      "status": "scadenza rilevata"
+    },
+    {
+      "id": "7284f6deeea843991091",
+      "title": "11 Test e misurazione in psicologia (Modulo di psicologia della motivazione e test e misurazione in psicologia) – Incarico di insegnamento",
+      "entity": "Università degli Studi di Salerno – Incarichi di insegnamento",
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti?anno=2026&bando=15121",
+      "documents": [
+        "https://web.unisa.it/uploads/rescue/139/15121/bando-contratti-disuff-2-semestre-.pdf"
+      ],
+      "relevance": "da verificare",
+      "category": "Insegnamento",
+      "match_reason": "Insegnamento affine alla psicologia indicato nel portale di ateneo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "12:00"
+      },
+      "deadline": "2026-12-18",
+      "deadline_evidence": "scadenza presentazione domande: 18 dicembre 2026 alle ore 12:00",
+      "source_id": "uni-salerno-docenza",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti",
+      "document_evidence": {
+        "academic_subject": {
+          "value": "11 Test e misurazione in psicologia (Modulo di psicologia della motivazione e test e misurazione in psicologia)",
+          "evidence": "11 Test e misurazione in psicologia (Modulo di psicologia della motivazione e test e misurazione in psicologia)",
+          "source": "https://web.unisa.it/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti"
+        }
+      },
+      "first_seen": "2026-12-09T09:43:22.483196+00:00",
+      "last_seen": "2026-12-09T09:43:22.483196+00:00",
+      "related_key": "single:7284f6deeea843991091",
+      "status": "scadenza rilevata"
+    },
     {
       "id": "e1ee85739e8db97caee6",
       "title": "Avviso di selezione pubblica, per titoli e colloquio, per l’assegnazione di n. 2 borse di studio della durata di 12 mesi, eventualmente rinnovabili, da destinare a n. 2 candidati in possesso della Laurea Magistrale in Psicologia, nell’ambito della Linea Progettuale L1 PDTA Pazienti Cronici – D.G.R.C. n. 424/2024, da svolgersi presso l’A.O.U. “San Giovanni di Dio e Ruggi d’Aragona” di Salerno",
@@ -57468,6 +57572,6 @@
       "recovered_groups": 64
     }
   },
-  "last_institutional_scan": "2026-12-09T00:43:37.644384+00:00",
-  "institutional_requests": 37
+  "last_institutional_scan": "2026-12-09T09:43:22.483196+00:00",
+  "institutional_requests": 2
 }
