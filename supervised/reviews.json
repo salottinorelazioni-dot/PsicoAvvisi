@@ -2495,6 +2495,65 @@
       ],
       "reason": "Bando pertinente esplicitamente per psicologi, scaduto. Celle unite e requisiti a cavallo di pagina richiedono associazione semantica. Le 30 ore sono soglia di valutazione esperienza pregressa, non monte ore o requisito minimo di accesso. Non inferire anzianità albo, partita IVA o specializzazione psicoterapia. Allegato C discordante.",
       "split": "training_candidate"
+    },
+    {
+      "id": "review-047",
+      "reviewed_on": "2026-12-09",
+      "source_id": "burc",
+      "entity": "Regione Campania",
+      "url": "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_7_16_19.pdf#page=51",
+      "document_filename": "2026-DGR0717-DG2050102.pdf",
+      "title": "L.R. n. 17/2023. Prosecuzione del servizio di Psicologia Scolastica a seguito della fase di sperimentazione",
+      "provenance": "Delibera ufficiale di cinque pagine fornita dall'utente; BURC n. 68 del 07/12/2026. Link BURC privo di sessione non confermato accessibile.",
+      "procedure_id": "DGR-717-2026-12-03",
+      "act_date": "2026-12-03",
+      "publication_date": "2026-12-07",
+      "professional_relevance": "thematically_relevant_not_professional_recruitment",
+      "external_access": "not_applicable",
+      "temporal_validity": "not_applicable",
+      "type": "atto preparatorio di programmazione e finanziamento",
+      "recruitment_label": "preparatory",
+      "deadline": null,
+      "positions": null,
+      "compensation": {
+        "hourly_eur": null,
+        "declared_total_eur": null,
+        "program_funding_eur": 600000,
+        "funding_additions_possible": "PR Campania FSE+ 2021/2027, subordinati a disponibilità e successivi atti"
+      },
+      "mandatory_requirements": null,
+      "scored_requirements": null,
+      "follow_up": {
+        "implementing_body": "Ordine degli Psicologi della Campania",
+        "next_act": "avviso pubblico rivolto alle scuole per selezione dei progetti",
+        "next_act_authority": "Direzione Generale Politiche sociali, Politiche giovanili e Sport",
+        "future_professional_calls": "possible, not yet established by this act",
+        "guidelines_annex": "Allegato A richiamato ma non presente nel PDF fornito"
+      },
+      "evidence": [
+        {
+          "page": 4,
+          "section": "Dispositivo punti 1–2",
+          "text": "di approvare ... le Linee guida per l’attuazione del Servizio di psicologia scolastica ... pari ad euro 600.000,00, per la prosecuzione del Servizio di psicologia scolastica"
+        },
+        {
+          "page": 4,
+          "section": "Dispositivo punto 4",
+          "text": "di individuare l’Ordine degli Psicologi della Campania ... quale Soggetto Attuatore della misura"
+        },
+        {
+          "page": 4,
+          "section": "Dispositivo punto 5",
+          "text": "inclusa l’approvazione di un Avviso pubblico da rivolgere alle Scuole per la selezione dei progetti di psicologia scolastica"
+        },
+        {
+          "page": 3,
+          "section": "Preso atto",
+          "text": "la quale ha visto la partecipazione attiva di circa 365 istituti scolastici ed interessamento sia del corpo docente che delle famiglie"
+        }
+      ],
+      "reason": "Negativo per reclutamento professionale candidabile, positivo per rilevanza tematica e possibile segnale preparatorio. Destinatari del futuro avviso sono scuole, non psicologi. Non trasformare finanziamento in compenso, date di iter o pareri in scadenze di candidatura, né inferire posti o apertura futura certa.",
+      "split": "training_candidate"
     }
   ]
 }
