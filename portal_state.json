@@ -1,0 +1,210 @@
+{
+  "burc": {
+    "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_11_26_16_30.pdf": {
+      "failures": 0,
+      "revision": ""
+    },
+    "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_11_30_17_7.pdf": {
+      "failures": 0,
+      "revision": ""
+    },
+    "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_7_16_19.pdf": {
+      "failures": 0,
+      "revision": ""
+    }
+  },
+  "inpa": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0168bbdd5cfa426ca418450a19dfe4d1": {
+      "failures": 0,
+      "revision": "2026-12-07T12:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=051ee8c7402e48b89d90a4367105cca5": {
+      "failures": 0,
+      "revision": "2026-12-07T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0f24bf2f70ec40d8bf12b9ea3f751028": {
+      "failures": 0,
+      "revision": "2026-12-07T17:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=19aaca1967eb4ed380bdcdea864dc2f6": {
+      "failures": 0,
+      "revision": "2026-12-06T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1c79abe9740e41308751635b7d8b8379": {
+      "failures": 0,
+      "revision": "2026-12-07T10:20:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1d36243a77aa49868b5b132bf4325cd8": {
+      "failures": 0,
+      "revision": "2026-12-08T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1f7fab279e4c43de9ac0b12a65be1cff": {
+      "failures": 0,
+      "revision": "2026-12-05T09:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1fc3f1a82c82437e99e47378b4e69bb5": {
+      "failures": 0,
+      "revision": "2026-12-06T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2831a23c0a65465ebf8114090a5ee224": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=28a4f76f8bfc49209b31302e7666aad8": {
+      "failures": 0,
+      "revision": "2026-12-07T15:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2b166ea6e56e43f39ac96c52ebfc3718": {
+      "failures": 0,
+      "revision": "2026-12-08T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31e2bd4d7b9e4dc2bd71e1a748019b12": {
+      "failures": 0,
+      "revision": "2026-12-07T16:40:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=325027a4c7e14f9692c90c71ee2b8ca2": {
+      "failures": 0,
+      "revision": "2026-12-07T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=358d265fa70d4aed99458eb2bbe55367": {
+      "failures": 0,
+      "revision": "2026-12-07T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3d0a05b86ecf4b39bbe392992f6370d4": {
+      "failures": 0,
+      "revision": "2026-12-07T10:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=485112cdc7254e338141ec0ebb048522": {
+      "failures": 0,
+      "revision": "2026-12-07T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4b43edf7107347b5a14b285f1d7000ad": {
+      "failures": 0,
+      "revision": "2026-12-07T12:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4fb0a41d14874ac193d86922ff458b42": {
+      "failures": 0,
+      "revision": "2026-12-05T08:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=51e39c6d04634e1dbf57c8ac7efc7458": {
+      "failures": 0,
+      "revision": "2026-12-07T07:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=62ec8a28f39c4ae4b1095b3655de3d70": {
+      "failures": 0,
+      "revision": "2026-12-08T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=650f62186a43474e9ad154fcc896b827": {
+      "failures": 0,
+      "revision": "2026-12-07T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=685c5228020040df9f9e319de664261d": {
+      "failures": 0,
+      "revision": "2026-12-07T22:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=69254a576ce64202ae71cebac6f1aa5f": {
+      "failures": 0,
+      "revision": "2026-12-08T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=78945c8db1f24389bc307f94f55224b2": {
+      "failures": 0,
+      "revision": "2026-12-07T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=80526c915bac4d0d831ff97c3e479957": {
+      "failures": 0,
+      "revision": "2026-12-07T09:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=85e66942d3ee4fc7a2836cb3a4fe1b7f": {
+      "failures": 0,
+      "revision": "2026-12-07T11:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8a6fe37df98149f08448d42279338d7c": {
+      "failures": 0,
+      "revision": "2026-12-07T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=90a077b2d0644b13a35d0aae185c3656": {
+      "failures": 0,
+      "revision": "2026-12-07T16:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=91b59f4a56184f038f70e45d1830c64b": {
+      "failures": 0,
+      "revision": "2026-12-07T11:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0": {
+      "failures": 0,
+      "revision": "2026-12-07T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=95bbed1965b642d0bf668979e09961c4": {
+      "failures": 0,
+      "revision": "2026-12-05T12:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=981139dfd7bb4f7f8f1b87ef874ca780": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9c270d92f9404abababd34dacc9be69a": {
+      "failures": 0,
+      "revision": "2026-12-07T12:45:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a28e9ca6f4bd4ed9a6f2faf0306031f7": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aea77f7759d34efbac57fa284e22a2f6": {
+      "failures": 0,
+      "revision": "2026-12-07T12:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b16bfea1510f462b85c55b19971ba9d3": {
+      "failures": 0,
+      "revision": "2026-12-07T19:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3fba1f2ae4540d4bea9ce024c042c1e": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b6b7e7e8404744e3b213bc713f0e13ec": {
+      "failures": 0,
+      "revision": "2026-12-07T14:07:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c044815711be418e85e7701ae5cb36de": {
+      "failures": 0,
+      "revision": "2026-12-08T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c5eec527ae9a459bab90d3d3d7ba6459": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c96c9c6ea4364e78b3b50d2cee50909c": {
+      "failures": 0,
+      "revision": "2026-12-05T08:46:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ca98ca00e3d74c6e9db5fa0bb5940023": {
+      "failures": 0,
+      "revision": "2026-12-07T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d9dfb219b2754a5ebdebf6882d2b8121": {
+      "failures": 0,
+      "revision": "2026-12-07T15:50:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ec89d2f7443d4ebba73613402fccaf42": {
+      "failures": 0,
+      "revision": "2026-12-05T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eeb81cd86b4f4cf781260cd1547dad2d": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121": {
+      "failures": 0,
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf": {
+      "failures": 0,
+      "revision": "2026-12-07T13:00:00Z"
+    }
+  }
+}

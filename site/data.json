@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "last_scan": "2026-12-08T22:51:20.015134+00:00",
   "requests": 5540,
   "sources": [
@@ -302,13 +302,22 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "listing",
           "url": "https://www.aslavellino.it/index.php/it/concorsi-e-avvisi",
           "error": "robots.txt: HTTPSConnectionPool(host='www.aslavellino.it', port=443): Max retries exceeded with url: /robots.txt"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
       "province": "Avellino",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 1,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-451919327c57e486",
@@ -357,67 +366,88 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/avviso-famiglie-servizi-infanzia-a-e-2026-2027_signed.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/all-2_-form-della-domanda.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/avviso-percorsi-personalizzati-di-inclusione_signed.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
+          "url": "https://cloud.municipiumapp.it/s3/20250/allegati/all_1-manifestazione-di-interesse.docx",
+          "error": "robots.txt HTTP 200"
+        },
+        {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/all_1-manifestazione-di-interesse.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
-          "url": "https://cloud.municipiumapp.it/s3/20250/allegati/avviso-famiglie-servizi-infanzia-2026-2027_signed.pdf",
-          "error": "robots.txt HTTP 200"
+          "stage": "detail",
+          "url": "https://pianosociale-a1.it/it/news/148681/avviso-pubblico-dinteresse-per-la-concessione-dei-titoli-di-servizio-spendibili-nei-servizi-di-asilo_-nido-e-micro-nido-dinfanzia-e-servizi-integrativi-al-nido-dei-comuni-dellambito-territoriale-sociale-a01-anno-educativo-2026-2027",
+          "error": "410 Client Error: Gone for url: https://pianosociale-a1.it/it/news/148681/avviso-pubblico-dinteresse-per-la-concessione-dei-titoli-di-servizio-spendibili-nei-servizi-di-asilo_-nido"
         },
         {
-          "url": "https://cloud.municipiumapp.it/s3/20250/allegati/all-1_-form-della-domanda-nido-e-micro-nido.pdf",
-          "error": "robots.txt HTTP 200"
-        },
-        {
-          "url": "https://cloud.municipiumapp.it/s3/20250/allegati/all-2_-form-della-domanda-servizio-integrativo-al-nido.pdf",
-          "error": "robots.txt HTTP 200"
-        },
-        {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/avviso-linea_b-elis-centro-polifunzionale_signed.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
+          "url": "https://cloud.municipiumapp.it/s3/20250/allegati/allegato_a_linea_b.docx",
+          "error": "robots.txt HTTP 200"
+        },
+        {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/allegato_a_linea_b.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/avviso-famiglie-elis-babysitter_definitivo_signed.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/allegato-a.docx",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/allegato-a.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/avviso-individuazione-dei-nuclei-familiari__signed.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/allegato-a-modulo-di-domanda.docx",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/allegato-a-modulo-di-domanda.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
+          "stage": "document",
           "url": "https://cloud.municipiumapp.it/s3/20250/allegati/avviso-babysitter_signed.pdf",
+          "error": "robots.txt HTTP 200"
+        },
+        {
+          "stage": "document",
+          "url": "https://cloud.municipiumapp.it/s3/20250/allegati/guida-per-l-accesso-e-la-compilazione-della-domanda-baby-sitter.pdf",
           "error": "robots.txt HTTP 200"
         },
         {
@@ -425,9 +455,70 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 70,
+        "documents_read": 0,
+        "details_read": 17,
+        "document_errors": 16,
+        "discarded": 18,
+        "detail_errors": 1
+      },
       "province": "Avellino",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 24,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+    },
+    {
+      "id": "ambito-a5",
+      "name": "Ambito territoriale A5 – Consorzio dei Servizi Sociali",
+      "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
+      "status": "partial",
+      "pages": 5,
+      "details": 7,
+      "documents": 16,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "document",
+          "url": "https://www.servizisocialia5.com/wp-content/uploads/2026/08/MANIFESTAZIONE-DINTERESSE.pdf",
+          "error": "PDF non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "document",
+          "url": "https://www.servizisocialia5.com/wp-content/uploads/2026/08/ALLEGATO-A.doc",
+          "error": "ZIP non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "listing",
+          "url": "https://halleyweb.com/cssaa6/zf/index.php/trasparenza/index/index",
+          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.halleyweb.com/cssaa6/mc/mc_p_ricerca.php",
+          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+        },
+        {
+          "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 121,
+        "documents_read": 14,
+        "details_read": 7,
+        "discarded": 7,
+        "document_errors": 2,
+        "listing_errors": 2
+      },
+      "province": "Avellino",
+      "sector": "Enti pubblici",
+      "requests": 31,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-0f9ee2b5e4250587",
@@ -2784,28 +2875,6 @@
       "sector": "Scuole"
     },
     {
-      "id": "school-38f32622276c31d9",
-      "name": "ISTITUTO SUPERIORE \"G. DE GRUTTOLA\"",
-      "url": "https://www.istitutosuperiorecolletta.edu.it/",
-      "status": "partial",
-      "pages": 4,
-      "details": 0,
-      "documents": 0,
-      "matches": 0,
-      "errors": [
-        {
-          "url": "https://www.portaleargo.it/albopretorio/online/",
-          "error": "robots.txt non accessibile o accesso non consentito"
-        },
-        {
-          "url": "https://www.istitutosuperiorecolletta.edu.it/",
-          "error": "Nessun avviso candidato: struttura o copertura da verificare"
-        }
-      ],
-      "province": "Avellino",
-      "sector": "Scuole"
-    },
-    {
       "id": "school-2b413a930bb82936",
       "name": "ISTITUTO SUPERIORE \"G. DE GRUTTOLA\"",
       "url": "https://www.agrariogeometra.edu.it/",
@@ -2946,6 +3015,40 @@
       ],
       "province": "Avellino",
       "sector": "Scuole"
+    },
+    {
+      "id": "colletta-avellino",
+      "name": "Istituto Superiore Pietro Colletta – Avellino",
+      "url": "https://www.istitutosuperiorecolletta.edu.it/albo-pretorio-online/",
+      "status": "partial",
+      "pages": 5,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SS28379",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SG29373",
+          "error": "robots.txt HTTP 403"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 230,
+        "documents_read": 0,
+        "listing_errors": 2
+      },
+      "province": "Avellino",
+      "sector": "Scuole",
+      "requests": 9,
+      "pilot": true,
+      "school_registry_id": "school-38f32622276c31d9",
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-42aa2ed35dfc0e7c",
@@ -3296,6 +3399,34 @@
       ],
       "province": "Avellino",
       "sector": "Scuole"
+    },
+    {
+      "id": "provincia-avellino",
+      "name": "Provincia di Avellino",
+      "url": "https://www.provincia.avellino.it/cprvnvll/zf/index.php/servizi-aggiuntivi/index/index/idtesto/28",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.provincia.avellino.it/cprvnvll/zf/index.php/servizi-aggiuntivi/index/index/idtesto/28",
+          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
+      "province": "Avellino",
+      "sector": "Enti pubblici",
+      "requests": 1,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-7e67b18acbce5822",
@@ -3786,6 +3917,69 @@
       "sector": "Scuole"
     },
     {
+      "id": "asl-benevento",
+      "name": "ASL Benevento",
+      "url": "https://www.enti33.it/ASLBENEVENTO/SchedeGeneriche/Lista/14/275",
+      "status": "partial",
+      "pages": 3,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.enti33.it/ASLBENEVENTO/SchedeGeneriche/Lista/14/275",
+          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 140,
+        "documents_read": 0
+      },
+      "province": "Benevento",
+      "sector": "Sanità",
+      "requests": 4,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+    },
+    {
+      "id": "ao-san-pio",
+      "name": "Azienda Ospedaliera San Pio",
+      "url": "https://www.aosanpio.it/amministrazione-trasparente/bandi-di-concorso/",
+      "status": "partial",
+      "pages": 7,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "http://albo.aosanpio.it/AlboPretorio/home.html",
+          "error": "robots.txt: HTTPConnectionPool(host='albo.aosanpio.it', port=80): Max retries exceeded with url: /robots.txt (Ca"
+        },
+        {
+          "stage": "listing",
+          "url": "https://albo.aosanpio.it/AlboPretorio/home.html",
+          "error": "robots.txt: HTTPSConnectionPool(host='albo.aosanpio.it', port=443): Max retries exceeded with url: /robots.txt ("
+        },
+        {
+          "url": "https://www.aosanpio.it/amministrazione-trasparente/bandi-di-concorso/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 185,
+        "documents_read": 0,
+        "listing_errors": 2
+      },
+      "province": "Benevento",
+      "sector": "Sanità",
+      "requests": 10,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+    },
+    {
       "id": "school-c256557c91d21232",
       "name": "BENEVENTO",
       "url": "",
@@ -3914,6 +4108,34 @@
       ],
       "province": "Benevento",
       "sector": "Scuole"
+    },
+    {
+      "id": "comune-benevento",
+      "name": "Comune di Benevento",
+      "url": "https://web.comune.benevento.it/c062008/zf/index.php/bandi-di-concorso",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://web.comune.benevento.it/c062008/zf/index.php/bandi-di-concorso",
+          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
+      "province": "Benevento",
+      "sector": "Enti pubblici",
+      "requests": 1,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-f67cea88c92643de",
@@ -5590,28 +5812,6 @@
       "sector": "Scuole"
     },
     {
-      "id": "school-c6cf2ddab752153c",
-      "name": "LICEO SCIENTIFICO \"G. RUMMO\"",
-      "url": "https://www.liceorummo.edu.it/",
-      "status": "partial",
-      "pages": 4,
-      "details": 8,
-      "documents": 6,
-      "matches": 2,
-      "errors": [
-        {
-          "url": "https://www.trasparenzascuole.it/Public/AmministrazioneTrasparenteV3.aspx?Customer_ID=cf678450-ee54-4def-b2bb-0776ca5b056a",
-          "error": "403 Client Error: Forbidden for url: https://www.trasparenzascuole.it/Public/AmministrazioneTrasparenteV3.aspx?Customer_ID=cf678450-ee54-4def-b2bb-0776ca5b056a"
-        },
-        {
-          "url": "https://www.liceorummo.edu.it/",
-          "error": "Raggiunto un limite di scansione; copertura non completa"
-        }
-      ],
-      "province": "Benevento",
-      "sector": "Scuole"
-    },
-    {
       "id": "school-955b421501216d6d",
       "name": "LICEO STATALE \"G. GUACCI\"",
       "url": "https://www.liceoguaccibn.edu.it/",
@@ -5628,6 +5828,42 @@
       ],
       "province": "Benevento",
       "sector": "Scuole"
+    },
+    {
+      "id": "liceo-rummo-benevento",
+      "name": "Liceo Scientifico G. Rummo – Benevento",
+      "url": "https://www.liceorummo.edu.it/tipologia-documento/albo-online/",
+      "status": "partial",
+      "pages": 7,
+      "details": 2,
+      "documents": 2,
+      "matches": 1,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.trasparenzascuole.it/Public/AmministrazioneTrasparenteV3.aspx?Customer_ID=cf678450-ee54-4def-b2bb-0776ca5b056a",
+          "error": "403 Client Error: Forbidden for url: https://www.trasparenzascuole.it/Public/AmministrazioneTrasparenteV3.aspx?Customer_ID=cf678450-ee54-4def-b2bb-0776ca5b056a"
+        },
+        {
+          "url": "https://www.liceorummo.edu.it/tipologia-documento/albo-online/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 120,
+        "documents_read": 2,
+        "details_read": 2,
+        "missing_deadline": 1,
+        "listing_errors": 1,
+        "discarded": 1
+      },
+      "province": "Benevento",
+      "sector": "Scuole",
+      "requests": 14,
+      "pilot": true,
+      "school_registry_id": "school-c6cf2ddab752153c",
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-18e511b79e917e03",
@@ -5986,9 +6222,18 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 445,
+        "documents_read": 10,
+        "details_read": 2,
+        "discarded": 2
+      },
       "province": "Benevento",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 20,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "anac",
@@ -6014,14 +6259,24 @@
       "name": "BURC – Bollettino Ufficiale della Regione Campania",
       "url": "https://burc.regione.campania.it/eBurcWeb/publicContent/home/index.iface",
       "status": "ok",
-      "pages": 2,
-      "details": 0,
-      "documents": 1,
+      "pages": 4,
+      "details": 14,
+      "documents": 3,
       "matches": 0,
       "errors": [],
+      "amendments": [],
+      "acquisition": {
+        "links": 8,
+        "documents_read": 3,
+        "reused": 0,
+        "pending": 0,
+        "details_read": 14,
+        "discarded": 14
+      },
       "province": "Campania",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 5,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "gazzetta",
@@ -6048,13 +6303,46 @@
       "matches": 4,
       "errors": [
         {
+          "stage": "document",
+          "url": "https://www.oprc.it/wp-content/uploads/2026/10/Avviso_Pubblico_Lo_Sport_e_vita.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://www.oprc.it/wp-content/uploads/2026/10/Deliberazione_2271_2026.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://www.oprc.it/wp-content/uploads/2026/10/Bando-funzionario-competenze-counseling-cod.rif_.-SSM6_2026.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
           "url": "https://oprc.it/amministrazione-trasparente",
           "error": "robots.txt: accesso non consentito"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 157,
+        "documents_read": 0,
+        "details_read": 5,
+        "document_errors": 4,
+        "discarded": 1,
+        "missing_deadline": 1,
+        "listing_errors": 1
+      },
       "province": "Campania",
       "sector": "Ordine professionale",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 10,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "inpa",
@@ -6065,15 +6353,20 @@
       "details": 48,
       "documents": 0,
       "matches": 0,
-      "errors": [
-        {
-          "url": "https://www.inpa.gov.it/sitemap-bandi.xml",
-          "error": "Sitemap nazionale: letti fino a 48 avvisi recenti"
-        }
-      ],
+      "errors": [],
+      "amendments": [],
+      "acquisition": {
+        "links": 1747,
+        "documents_read": 0,
+        "reused": 0,
+        "details_read": 48,
+        "discarded": 48,
+        "pending": 1699
+      },
       "province": "Campania",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 50,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-4ffa8ae030800079",
@@ -6740,13 +7033,22 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "listing",
           "url": "https://www.aslcaserta.it/index.php/bandi-di-concorso/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.aslcaserta.it', port=443): Max retries exceeded with url: /robots.txt "
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 2,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
       "province": "Caserta",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 4,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-e2208b4599cb9f43",
@@ -6831,10 +7133,17 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "document",
+          "url": "https://www.ambitoterritorialec8.it/it-it/download/allegato-2-quadro-economico-avviso-regionale-485758-4-20029-23c972831af0295110a9c56f7bae6656",
+          "error": "ZIP non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "listing",
           "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME002.sto?DB_NAME=n14476d",
           "error": "robots.txt: accesso non consentito"
         },
         {
+          "stage": "listing",
           "url": "https://cloud.urbi.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=n14476d",
           "error": "robots.txt: accesso non consentito"
         },
@@ -6843,9 +7152,20 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 102,
+        "documents_read": 15,
+        "details_read": 12,
+        "discarded": 12,
+        "document_errors": 1,
+        "listing_errors": 2
+      },
       "province": "Caserta",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 34,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "ao-caserta",
@@ -6858,13 +7178,22 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "listing",
           "url": "https://www.ospedale.caserta.it/concorsiattivi.htm",
           "error": "robots.txt: HTTPSConnectionPool(host='www.ospedale.caserta.it', port=443): Max retries exceeded with url: /robot"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
       "province": "Caserta",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 1,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-81adc86fc4e724fb",
@@ -7919,25 +8248,28 @@
       "matches": 0,
       "errors": [
         {
-          "url": "https://trasparenza.comune.caserta.it/download/894888.html",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
-        },
-        {
-          "url": "https://trasparenza.comune.caserta.it/download/894889.html",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
-        },
-        {
+          "stage": "document",
           "url": "https://trasparenza.comune.caserta.it/download/894890.html",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
           "url": "https://trasparenza.comune.caserta.it/page/5/bandi-di-concorso",
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 358,
+        "documents_read": 15,
+        "details_read": 18,
+        "discarded": 18,
+        "document_errors": 1
+      },
       "province": "Caserta",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 46,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-6436082926c4e639",
@@ -12630,24 +12962,6 @@
       "sector": "Scuole"
     },
     {
-      "id": "school-24c5092a139cc7f5",
-      "name": "LICEO \"A. MANZONI\".",
-      "url": "https://www.liceomanzonicaserta.edu.it/",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
-      "documents": 0,
-      "matches": 0,
-      "errors": [
-        {
-          "url": "https://www.liceomanzonicaserta.edu.it/",
-          "error": "robots.txt non accessibile o accesso non consentito"
-        }
-      ],
-      "province": "Caserta",
-      "sector": "Scuole"
-    },
-    {
       "id": "school-7f61ef8a166c6d25",
       "name": "LICEO \"LUIGI GAROFANO\"",
       "url": "https://www.liceogarofano.edu.it/",
@@ -12974,22 +13288,33 @@
       "name": "Liceo Manzoni – Caserta",
       "url": "https://www.liceomanzonicaserta.edu.it/amministrazione-trasparente",
       "status": "partial",
-      "pages": 3,
+      "pages": 7,
       "details": 0,
       "documents": 0,
       "matches": 0,
       "errors": [
         {
+          "stage": "listing",
           "url": "https://www.liceomanzonicaserta.edu.it/albo-online",
-          "error": "robots.txt non accessibile o accesso non consentito"
+          "error": "robots.txt: accesso non consentito"
         },
         {
           "url": "https://www.liceomanzonicaserta.edu.it/amministrazione-trasparente",
-          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 564,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
       "province": "Caserta",
-      "sector": "Scuole"
+      "sector": "Scuole",
+      "requests": 8,
+      "pilot": true,
+      "school_registry_id": "school-24c5092a139cc7f5",
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-96b0594756bf15fc",
@@ -15979,9 +16304,16 @@
           "error": "Nessun avviso candidato: struttura o copertura da verificare"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0
+      },
       "province": "Caserta",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 2,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-753ba4eba42941c5",
@@ -17516,17 +17848,27 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "listing",
           "url": "https://www.aslnapoli1centro.it/it/bandi-e-concorsi",
           "error": "robots.txt: HTTPSConnectionPool(host='www.aslnapoli1centro.it', port=443): Max retries exceeded with url: /robot"
         },
         {
+          "stage": "listing",
           "url": "https://www.aslna1.napoli.it/web/guest/turni-vacanti",
           "error": "robots.txt: HTTPSConnectionPool(host='www.aslna1.napoli.it', port=443): Max retries exceeded with url: /robots.t"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 2
+      },
       "province": "Napoli",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 2,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "na2",
@@ -17534,22 +17876,73 @@
       "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso=",
       "status": "partial",
       "pages": 7,
-      "details": 6,
-      "documents": 8,
+      "details": 7,
+      "documents": 9,
       "matches": 0,
       "errors": [
         {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/222791443590O__OAVVISO_SALUTE_MENTALE_POZZUOLI_BURC_04_04_22_CONCORSI.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/222791530330O__ODeliberazione_1349_2022.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/222791448480O__OBando+UOC+Formazione+e+Aggiornamento.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/222791454330O__OAVVISO_SALUTE_MENTALE_MUGNANO_BURC_04_04_22_CONCORSI.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/223111045450O__ODeliberazione_1893_2022.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
           "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/223111045460O__OAllegato+n.+01+%281%29.pdf",
-          "error": "documento oltre 12 MB"
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2632712564061123250O__Odeliberazione_2722_2026.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2632014481417923250O__Odeliberazione_2648_2026.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2631516044533413250O__Orettifica_orarioconvocazione_prova_colloquio.pdf",
+          "error": "robots.txt: accesso non consentito"
         },
         {
           "url": "https://aslnapoli2nord.portaleamministrazionetrasparente.it/index.php?gtp=1&id_cat=0&id_sezione=640&inizio=0&limite=20&ordina_oggetto=22&ordine=data_scadenza&senso=",
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 223,
+        "documents_read": 0,
+        "details_read": 7,
+        "document_errors": 9,
+        "discarded": 7
+      },
       "province": "Napoli",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 15,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "na3",
@@ -17562,29 +17955,43 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "document",
           "url": "https://amministrazionetrasparente.aslnapoli3sud.it/download/2763170.html",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
+          "stage": "document",
           "url": "https://amministrazionetrasparente.aslnapoli3sud.it/download/2763171.html",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
+          "stage": "document",
           "url": "https://amministrazionetrasparente.aslnapoli3sud.it/download/2720509.html",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
+          "stage": "document",
           "url": "https://amministrazionetrasparente.aslnapoli3sud.it/download/2700081.html",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
           "url": "https://www.aslnapoli3sud.it/it/concorsi",
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 357,
+        "documents_read": 6,
+        "details_read": 5,
+        "discarded": 5,
+        "document_errors": 4
+      },
       "province": "Napoli",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 24,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-79fa3c1746afd6f6",
@@ -18573,9 +18980,74 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 234,
+        "documents_read": 16,
+        "details_read": 18,
+        "discarded": 18
+      },
       "province": "Napoli",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 42,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+    },
+    {
+      "id": "aou-federico-ii",
+      "name": "Azienda Ospedaliera Universitaria Federico II",
+      "url": "https://www.policlinico.unina.it/bandi-di-concorso-in-itinere",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.policlinico.unina.it/bandi-di-concorso-in-itinere",
+          "error": "robots.txt HTTP 200"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
+      "province": "Napoli",
+      "sector": "Sanità",
+      "requests": 2,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+    },
+    {
+      "id": "aou-vanvitelli",
+      "name": "Azienda Ospedaliera Universitaria Luigi Vanvitelli",
+      "url": "https://policliniconapoli.isweb.it/page/75/concorsi-attivi.html",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://policliniconapoli.isweb.it/page/75/concorsi-attivi.html",
+          "error": "robots.txt HTTP 403"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
+      "province": "Napoli",
+      "sector": "Sanità",
+      "requests": 1,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "ao-dei-colli",
@@ -18588,61 +19060,60 @@
       "matches": 15,
       "errors": [
         {
+          "stage": "document",
           "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
-          "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
-        },
-        {
+          "stage": "document",
           "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
+          "stage": "document",
           "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
-          "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
-        },
-        {
+          "stage": "document",
           "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-mobilit---Psicologo.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
-          "url": "http://www.ospedalideicolli.it/wp-content/uploads/manifestazione-interesse-psicologo.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
-        },
-        {
-          "url": "https://www.ospedalideicolli.it/wp-content/uploads/manifestazione-interesse-psicologo.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
-        },
-        {
-          "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
-        },
-        {
+          "stage": "listing",
           "url": "https://www.ospedalideicolli.it/wp-content/uploads/Riapertura-termini-PNRR1.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
+          "stage": "listing",
           "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Avviso-PNRR.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
+          "stage": "listing",
           "url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-PNRR.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
           "url": "https://www.ospedalideicolli.it/amministrazione-trasparente-old/concorsi/",
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 1988,
+        "documents_read": 12,
+        "details_read": 16,
+        "document_errors": 4,
+        "missing_deadline": 15,
+        "discarded": 3,
+        "listing_errors": 3
+      },
       "province": "Napoli",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 45,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-c4f841364e66f064",
@@ -21241,9 +21712,18 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 119,
+        "documents_read": 0,
+        "details_read": 1,
+        "discarded": 1
+      },
       "province": "Napoli",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 14,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-a1a9718b8119b7d1",
@@ -31173,22 +31653,66 @@
       "name": "IPIA Michele Niglio – Frattamaggiore",
       "url": "https://www.isniglio.edu.it/albo-online/",
       "status": "partial",
-      "pages": 4,
-      "details": 1,
-      "documents": 1,
+      "pages": 7,
+      "details": 6,
+      "documents": 0,
       "matches": 1,
       "errors": [
         {
-          "url": "https://www.isniglio.edu.it/allegati/files/albo/174/selezione_dispersione_scolastica_1_4_convocazione_colloquio_.pdf",
-          "error": "robots.txt non accessibile o accesso non consentito"
+          "stage": "listing",
+          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SG19388",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Team%20con%20allegati.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Competenze%20di%20base_Italiano.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Competenze%20di%20base_Matematica.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Competenze%20di%20base_Inglese.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Competenze%20di%20base_Discipline%20STEM.pdf",
+          "error": "robots.txt: accesso non consentito"
         },
         {
           "url": "https://www.isniglio.edu.it/albo-online/",
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 279,
+        "documents_read": 0,
+        "listing_errors": 1,
+        "detail_errors": 6,
+        "missing_deadline": 1,
+        "discarded": 5
+      },
       "province": "Napoli",
-      "sector": "Scuole"
+      "sector": "Scuole",
+      "requests": 10,
+      "pilot": true,
+      "school_registry_id": "school-07f8015885d24420",
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-a588a862be5f47c3",
@@ -31395,29 +31919,70 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "document",
+          "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2632615471956702490O__Oesito_di_selezione_maiol_fa.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2632615451375582490O__Oesito_di_selezione_socio_perr_2026.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2624214491472812490O__Ocomunicazione_di_ammissione_esclusione_dei_candidati_e_convocazione_prova_colloquio.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
           "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2616712380031752490O__Odel_conf649_del_16062026.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "robots.txt: accesso non consentito"
         },
         {
+          "stage": "document",
           "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2616712382960692490O__Oesito_selezione_iann_biol_2026.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "robots.txt: accesso non consentito"
         },
         {
+          "stage": "document",
+          "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2616514560892532490O__Odeliberazione_639_2026.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
           "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/2616514562146552490O__Oesito_fio_med_rad.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "robots.txt: accesso non consentito"
         },
         {
+          "stage": "document",
+          "url": "https://istitutotumorina.portaleamministrazionetrasparente.it/moduli/downloadFile.php?file=oggetto_allegati/263279455396882490O__Oavviso.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
           "url": "https://newportal.istitutotumori.na.it/albopretorio/",
           "error": "robots.txt: HTTPSConnectionPool(host='newportal.istitutotumori.na.it', port=443): Max retries exceeded with url:"
         },
         {
+          "stage": "listing",
           "url": "https://developers.italia.it/it/software/agid-agid-pat",
           "error": "robots.txt HTTP 200"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 186,
+        "documents_read": 0,
+        "details_read": 6,
+        "document_errors": 8,
+        "discarded": 6,
+        "listing_errors": 2
+      },
       "province": "Napoli",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 17,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-3aab676273c1500e",
@@ -31666,12 +32231,22 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "listing",
           "url": "https://www.isismelissabassi.edu.it/albo-online",
-          "error": "robots.txt non accessibile o accesso non consentito"
+          "error": "robots.txt: accesso non consentito"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
       "province": "Napoli",
-      "sector": "Scuole"
+      "sector": "Scuole",
+      "requests": 1,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-24529efc1dc126bf",
@@ -36496,18 +37071,28 @@
       "name": "Liceo Durante – Frattamaggiore",
       "url": "https://www.liceofrancescodurante.edu.it/servizio/albo-pretorio-2/",
       "status": "partial",
-      "pages": 4,
+      "pages": 7,
       "details": 1,
       "documents": 7,
-      "matches": 1,
+      "matches": 0,
       "errors": [
         {
           "url": "https://www.liceofrancescodurante.edu.it/servizio/albo-pretorio-2/",
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 196,
+        "documents_read": 7,
+        "details_read": 1,
+        "discarded": 1
+      },
       "province": "Napoli",
-      "sector": "Scuole"
+      "sector": "Scuole",
+      "requests": 16,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-35fa11bb8dc3ccdc",
@@ -41697,28 +42282,6 @@
       "sector": "Scuole"
     },
     {
-      "id": "school-07f8015885d24420",
-      "name": "RI IPIA M.NIGLIO",
-      "url": "https://www.isniglio.edu.it/",
-      "status": "partial",
-      "pages": 4,
-      "details": 1,
-      "documents": 1,
-      "matches": 1,
-      "errors": [
-        {
-          "url": "https://www.isniglio.edu.it/allegati/files/albo/174/selezione_dispersione_scolastica_1_4_convocazione_colloquio_.pdf",
-          "error": "robots.txt non accessibile o accesso non consentito"
-        },
-        {
-          "url": "https://www.isniglio.edu.it/",
-          "error": "Raggiunto un limite di scansione; copertura non completa"
-        }
-      ],
-      "province": "Napoli",
-      "sector": "Scuole"
-    },
-    {
       "id": "school-3f804ad9c7b6e307",
       "name": "RITA LEVI MONTALCINI AFRAGOLA",
       "url": "https://www.scuolamontalciniafragola.edu.it/",
@@ -44141,28 +44704,6 @@
       "sector": "Scuole"
     },
     {
-      "id": "school-6e3a641862e473f8",
-      "name": "STANZIONE -FRATTAMAGGIORE-",
-      "url": "https://www.mediastanzionefratta.edu.it/",
-      "status": "partial",
-      "pages": 4,
-      "details": 0,
-      "documents": 0,
-      "matches": 0,
-      "errors": [
-        {
-          "url": "https://www.mediastanzionefratta.edu.it/",
-          "error": "Nessun avviso candidato: struttura o copertura da verificare"
-        },
-        {
-          "url": "https://www.mediastanzionefratta.edu.it/",
-          "error": "Raggiunto un limite di scansione; copertura non completa"
-        }
-      ],
-      "province": "Napoli",
-      "sector": "Scuole"
-    },
-    {
       "id": "school-04f0956e291e7b40",
       "name": "STELLA MATTUTINA",
       "url": "",
@@ -44481,22 +45022,33 @@
       "name": "Scuola Stanzione – Frattamaggiore",
       "url": "https://www.mediastanzionefratta.edu.it/",
       "status": "partial",
-      "pages": 4,
+      "pages": 7,
       "details": 0,
       "documents": 0,
       "matches": 0,
       "errors": [
         {
-          "url": "https://www.mediastanzionefratta.edu.it/",
-          "error": "Nessun avviso candidato: struttura o copertura da verificare"
+          "stage": "listing",
+          "url": "https://www.albipretorionline.com/SM13106",
+          "error": "robots.txt HTTP 200"
         },
         {
           "url": "https://www.mediastanzionefratta.edu.it/",
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 160,
+        "documents_read": 0,
+        "listing_errors": 1
+      },
       "province": "Napoli",
-      "sector": "Scuole"
+      "sector": "Scuole",
+      "requests": 10,
+      "pilot": true,
+      "school_registry_id": "school-6e3a641862e473f8",
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-f02cc5a341c117cd",
@@ -45093,6 +45645,57 @@
       ],
       "province": "Napoli",
       "sector": "Scuole"
+    },
+    {
+      "id": "uni-federico-ii-studi-umanistici",
+      "name": "Università Federico II – Dipartimento di Studi Umanistici",
+      "url": "https://www.studiumanistici.unina.it/category/amministrazione-trasparente/bandi-in-corso/",
+      "status": "partial",
+      "pages": 7,
+      "details": 1,
+      "documents": 4,
+      "matches": 1,
+      "errors": [
+        {
+          "url": "https://www.studiumanistici.unina.it/category/amministrazione-trasparente/bandi-in-corso/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 94,
+        "documents_read": 4,
+        "details_read": 1,
+        "missing_deadline": 1
+      },
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "requests": 13,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+    },
+    {
+      "id": "uni-parthenope",
+      "name": "Università degli Studi di Napoli Parthenope",
+      "url": "https://amministrazionetrasparente.uniparthenope.it/page/75/concorsi-attivi.html",
+      "status": "ok",
+      "pages": 5,
+      "details": 17,
+      "documents": 3,
+      "matches": 0,
+      "errors": [],
+      "amendments": [],
+      "acquisition": {
+        "links": 483,
+        "documents_read": 17,
+        "details_read": 17,
+        "discarded": 17
+      },
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "requests": 27,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-de1a11c12ced168b",
@@ -48199,18 +48802,25 @@
       "matches": 4,
       "errors": [
         {
-          "url": "http://10.10.0.50:8080/web/guest/disposizioni-generali",
-          "error": "robots.txt: HTTPConnectionPool(host='10.10.0.50', port=8080): Max retries exceeded with url: /robots.txt (Caused"
-        },
-        {
+          "stage": "listing",
           "url": "https://www.sangiovannieruggi.it/web/ruggi-salerno/albo",
           "error": "robots.txt: HTTPSConnectionPool(host='www.sangiovannieruggi.it', port=443): Max retries exceeded with url: /robo"
         }
       ],
       "amendments": [],
+      "acquisition": {
+        "links": 258,
+        "documents_read": 12,
+        "details_read": 16,
+        "missing_deadline": 4,
+        "discarded": 12,
+        "listing_errors": 1
+      },
       "province": "Salerno",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:43:37.644384+00:00"
+      "requests": 36,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-6258e6acfe066897",
@@ -48233,21 +48843,48 @@
     {
       "id": "asl-salerno",
       "name": "ASL Salerno",
-      "url": "https://aslsalerno.etrasparenza.it/pagina639_bandi-di-concorso.html",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
-      "documents": 0,
+      "url": "https://www.aslsalerno.it/pagina2518_avvisi-e-concorsi.html",
+      "status": "partial",
+      "pages": 5,
+      "details": 16,
+      "documents": 2,
       "matches": 0,
       "errors": [
         {
-          "url": "https://aslsalerno.etrasparenza.it/pagina639_bandi-di-concorso.html",
+          "stage": "listing",
+          "url": "https://aslsalerno.etrasparenza.it/",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12290",
+          "error": "PDF non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.aslsalerno.it/moduli/output_immagine.php?id=12167",
+          "error": "PDF non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "listing",
+          "url": "https://aslsalerno.etrasparenza.it/archivio19_regolamenti-e-documentazione_0_10737_0_1.html",
           "error": "robots.txt HTTP 403"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 1246,
+        "documents_read": 14,
+        "listing_errors": 2,
+        "details_read": 14,
+        "discarded": 16,
+        "detail_errors": 2
+      },
       "province": "Salerno",
       "sector": "Sanità",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 25,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-737e6a9e3671338f",
@@ -48274,21 +48911,33 @@
       "status": "partial",
       "pages": 3,
       "details": 6,
-      "documents": 6,
+      "documents": 10,
       "matches": 0,
       "errors": [
         {
+          "stage": "listing",
           "url": "https://servizi.agoras10.it/openweb/albo/albo_pretorio.php",
           "error": "robots.txt HTTP 403"
         },
         {
+          "stage": "listing",
           "url": "https://servizi.agoras10.it/openweb/trasparenza/",
           "error": "robots.txt HTTP 403"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 61,
+        "documents_read": 10,
+        "details_read": 6,
+        "discarded": 6,
+        "listing_errors": 2
+      },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 21,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "ambito-s6",
@@ -48301,22 +48950,32 @@
       "matches": 0,
       "errors": [
         {
+          "stage": "document",
           "url": "https://consorziovalleirnos6.it/wp-content/uploads/2020/03/Statuto-consorzio.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
+          "stage": "document",
           "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/10/Allegato-A.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "error": "PDF non leggibile o senza testo estraibile"
         },
         {
-          "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/10/Allegato-B-1.pdf",
-          "error": "PDF non leggibile: OCR non riuscito o limite raggiunto"
+          "stage": "document",
+          "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/10/Allegato-A.doc",
+          "error": "ZIP non leggibile o senza testo estraibile"
         },
         {
+          "stage": "document",
+          "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/10/Allegato-B.doc",
+          "error": "ZIP non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "listing",
           "url": "https://albo.apkappa.it/csvirnoambitos6/albo/",
           "error": "robots.txt: HTTPSConnectionPool(host='albo.apkappa.it', port=443): Max retries exceeded with url: /robots.txt (C"
         },
         {
+          "stage": "listing",
           "url": "https://trasparenza.apkappa.it/csvirnoambitos6/",
           "error": "robots.txt: HTTPSConnectionPool(host='trasparenza.apkappa.it', port=443): Max retries exceeded with url: /robots"
         },
@@ -48325,9 +48984,20 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 116,
+        "documents_read": 12,
+        "details_read": 18,
+        "document_errors": 4,
+        "discarded": 18,
+        "listing_errors": 2
+      },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 42,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-6f2448ed016aad82",
@@ -48564,9 +49234,18 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 386,
+        "documents_read": 0,
+        "details_read": 1,
+        "discarded": 1
+      },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 11,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-4ce530b73d2c0cd3",
@@ -50316,28 +50995,6 @@
         {
           "url": "https://www.icteodorogaza.it/",
           "error": "robots.txt non accessibile o accesso non consentito"
-        }
-      ],
-      "province": "Salerno",
-      "sector": "Scuole"
-    },
-    {
-      "id": "school-eb98e94c5dc42678",
-      "name": "I.C. \"TASSO\" SALERNO",
-      "url": "https://www.ictassosalerno.edu.it/",
-      "status": "partial",
-      "pages": 4,
-      "details": 0,
-      "documents": 0,
-      "matches": 0,
-      "errors": [
-        {
-          "url": "https://www.ictassosalerno.edu.it/",
-          "error": "Nessun avviso candidato: struttura o copertura da verificare"
-        },
-        {
-          "url": "https://www.ictassosalerno.edu.it/",
-          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "province": "Salerno",
@@ -53164,6 +53821,44 @@
       "sector": "Scuole"
     },
     {
+      "id": "tasso-salerno",
+      "name": "Istituto Comprensivo Torquato Tasso – Salerno",
+      "url": "https://www.ictassosalerno.edu.it/tipologia-documento/albo-online/",
+      "status": "partial",
+      "pages": 7,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.ictassosalerno.edu.it/tipologia-documento/albo-online/",
+          "error": "404 Client Error: Not Found for url: https://www.ictassosalerno.edu.it/tipologia-documento/albo-online/"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.albipretorionline.com/SC29098",
+          "error": "robots.txt HTTP 200"
+        },
+        {
+          "url": "https://www.ictassosalerno.edu.it/tipologia-documento/albo-online/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "amendments": [],
+      "acquisition": {
+        "links": 140,
+        "documents_read": 0,
+        "listing_errors": 2
+      },
+      "province": "Salerno",
+      "sector": "Scuole",
+      "requests": 11,
+      "pilot": true,
+      "school_registry_id": "school-eb98e94c5dc42678",
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
+    },
+    {
       "id": "school-7cc571f8b42b4158",
       "name": "Istituto Sandro Pertini",
       "url": "",
@@ -55696,66 +56391,82 @@
       "matches": 1,
       "errors": [
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/15050/rtt-ps-pnrr-05-d.r.-indizione-procedura.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/15050/rtt-ps-pnrr-05-d.r.-indizione-procedura.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/15049/rtt-ve-17-d.r.-indizione-procedura-.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/15049/rtt-ve-17-d.r.-indizione-procedura-.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/15048/rtt-ve-16-d.r.-indizione-procedura.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/15048/rtt-ve-16-d.r.-indizione-procedura.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/uploads/rescue/316/15045/bandofunzionarioassicurazionequalita.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/uploads/rescue/316/15045/bandofunzionarioassicurazionequalita.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14938/rtt-ve-15-d.r.-indizione-procedura-.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14938/rtt-ve-15-d.r.-indizione-procedura-.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14936/rtt-v-35-d.r.-indizione-procedura.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14936/rtt-v-35-d.r.-indizione-procedura.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14923/rtt-ps-15-rtt-ps-16-d.r.-indizione-procedure.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14923/rtt-ps-15-rtt-ps-16-d.r.-indizione-procedure.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-ve-14-d.r.-nomina-commissione-.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-ve-14-d.r.-nomina-commissione-.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-14-rtt-15-rtt-v-34-rtt-ve-14-dr-proroga-termini-presentazione-domande-1-.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-14-rtt-15-rtt-v-34-rtt-ve-14-dr-proroga-termini-present"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-ve-14-d.r.-indizione-procedura.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-ve-14-d.r.-indizione-procedura.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-ve-14-d.r.-rettifica-nomina-commissione.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14858/rtt-ve-14-d.r.-rettifica-nomina-commissione.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14855/rtt-v-34-d.r.-indizione-procedura.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14855/rtt-v-34-d.r.-indizione-procedura.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14855/rtt-14-rtt-15-rtt-v-34-rtt-ve-14-dr-proroga-termini-presentazione-domande-1-.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14855/rtt-14-rtt-15-rtt-v-34-rtt-ve-14-dr-proroga-termini-present"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14854/rtt-14-rtt-15-d.r.-indizione-procedure.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14854/rtt-14-rtt-15-d.r.-indizione-procedure.pdf"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14854/rtt-14-rtt-15-rtt-v-34-rtt-ve-14-dr-proroga-termini-presentazione-domande-1-.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14854/rtt-14-rtt-15-rtt-v-34-rtt-ve-14-dr-proroga-termini-present"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14734/d.r.-designazione-rpa-procedure-rtt-piano-straordinario.pdf",
           "error": "404 Client Error: Not Found for url: https://web.unisa.it/home/bandi/concorsi-selezioni/docenti/uploads/rescue/363/14734/d.r.-designazione-rpa-procedure-rtt-piano-straordinario.pdf"
         },
@@ -55764,9 +56475,20 @@
           "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
+      "amendments": [],
+      "acquisition": {
+        "links": 1231,
+        "documents_read": 0,
+        "details_read": 18,
+        "missing_deadline": 1,
+        "document_errors": 16,
+        "discarded": 17
+      },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T00:21:08.556171+00:00"
+      "requests": 60,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "uni-salerno-docenza",
@@ -55779,18 +56501,27 @@
       "matches": 2,
       "errors": [
         {
+          "stage": "document",
           "url": "https://web.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf",
           "error": "Allegato escluso da robots.txt"
         },
         {
+          "stage": "document",
           "url": "https://web.unisa.it/uploads/rescue/139/15121/bando-contratti-disuff-2-semestre-.pdf",
           "error": "Allegato escluso da robots.txt"
         }
       ],
       "amendments": [],
+      "acquisition": {
+        "links": 1053,
+        "documents_read": 0,
+        "document_errors": 2
+      },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "last_scan": "2026-12-09T09:43:22.483196+00:00"
+      "requests": 2,
+      "pilot": true,
+      "last_scan": "2026-12-09T10:04:34.380354+00:00"
     },
     {
       "id": "school-9e017589e954dfd3",
@@ -55812,6 +56543,74 @@
     }
   ],
   "notices": [
+    {
+      "id": "d78693ba779d0573b8c2",
+      "title": "Selezione pubblica ASL Napoli 2 Nord: Avviso per 10 incarichi di Dirigente Psicologo",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": "23:59",
+        "weekly": [
+          {
+            "hours": 24,
+            "source": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
+            "minimum": false,
+            "evidence": "24 ore settimanali"
+          }
+        ],
+        "months": [
+          {
+            "months": 12,
+            "source": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
+            "evidence": "durata di 12 mesi"
+          }
+        ]
+      },
+      "deadline": "2026-10-22",
+      "deadline_evidence": "domande devono essere inviate entro e non oltre le ore 23:59 del 22 ottobre 2026",
+      "source_id": "oprc",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea in Psicologia",
+          "evidence": "Laurea in Psicologia",
+          "source": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/"
+        },
+        "profession": {
+          "value": "Dirigente Psicologo",
+          "evidence": "Dirigente Psicologo",
+          "source": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/"
+        },
+        "specialization": {
+          "value": "Specializzazione in Psicoterapia",
+          "evidence": "Specializzazione in Psicoterapia",
+          "source": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/"
+        },
+        "positions": {
+          "value": 10,
+          "evidence": "10 incarichi",
+          "source": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/"
+        }
+      },
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:d78693ba779d0573b8c2",
+      "status": "scaduto"
+    },
     {
       "id": "b224106340661827c105",
       "title": "DISPC-TIT69-01 Ergonomia Cognitiva – Incarico di insegnamento",
@@ -55848,7 +56647,7 @@
         }
       },
       "first_seen": "2026-12-09T09:43:22.483196+00:00",
-      "last_seen": "2026-12-09T09:43:22.483196+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:b224106340661827c105",
       "status": "scadenza rilevata"
     },
@@ -55888,9 +56687,126 @@
         }
       },
       "first_seen": "2026-12-09T09:43:22.483196+00:00",
-      "last_seen": "2026-12-09T09:43:22.483196+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:7284f6deeea843991091",
       "status": "scadenza rilevata"
+    },
+    {
+      "id": "55e27b16c130a0acae5d",
+      "title": "ASL Caserta: Avviso pubblico per 22 incarichi di Psicologo di Base e aggiornamento dell’Elenco biennale",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null,
+        "weekly": [
+          {
+            "hours": 36,
+            "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
+            "minimum": false,
+            "evidence": "36 ore settimanali"
+          }
+        ]
+      },
+      "deadline": "2026-10-27",
+      "deadline_evidence": "domanda di partecipazione deve essere presentata esclusivamente per via telematica entro e non oltre le ore 24:00 del 27 ottobre 2026",
+      "source_id": "oprc",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
+        },
+        "profession": {
+          "value": "Psicologo",
+          "evidence": "Psicologo",
+          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero-professionali",
+          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
+        },
+        "positions": {
+          "value": 22,
+          "evidence": "22 incarichi",
+          "source": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/"
+        }
+      },
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:55e27b16c130a0acae5d",
+      "status": "scaduto"
+    },
+    {
+      "id": "36d4b779c0fd46aaafb7",
+      "title": "Avviso Pubblico Scuola Superiore Meridionale",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/avviso-pubblico-scuola-superiore-meridionale/",
+      "documents": [],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null,
+        "weekly": [
+          {
+            "hours": 36,
+            "source": "https://oprc.it/eventi/avviso-pubblico-scuola-superiore-meridionale/",
+            "minimum": false,
+            "evidence": "36 ore settimanali"
+          }
+        ]
+      },
+      "deadline": "2026-10-22",
+      "deadline_evidence": "domanda scadenza : la domanda deve essere presentata entro e non oltre il 22 ottobre 2026",
+      "source_id": "oprc",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://oprc.it/eventi/avviso-pubblico-scuola-superiore-meridionale/",
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea in Psicologia",
+          "evidence": "Laurea in Psicologia",
+          "source": "https://oprc.it/eventi/avviso-pubblico-scuola-superiore-meridionale/"
+        },
+        "activity": {
+          "value": "counseling",
+          "evidence": "counseling",
+          "source": "https://oprc.it/eventi/avviso-pubblico-scuola-superiore-meridionale/"
+        },
+        "positions": {
+          "value": 1,
+          "evidence": "n. 1 unità",
+          "source": "https://oprc.it/eventi/avviso-pubblico-scuola-superiore-meridionale/"
+        }
+      },
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:36d4b779c0fd46aaafb7",
+      "status": "scaduto"
     },
     {
       "id": "e1ee85739e8db97caee6",
@@ -55994,7 +56910,7 @@
         }
       },
       "first_seen": "2026-12-09T00:43:37.644384+00:00",
-      "last_seen": "2026-12-09T00:43:37.644384+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "alias_ids": [
         "9277fd356b16e70d0ef2"
       ],
@@ -56106,7 +57022,7 @@
         }
       },
       "first_seen": "2026-12-09T00:43:37.644384+00:00",
-      "last_seen": "2026-12-09T00:43:37.644384+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "alias_ids": [
         "9cab6ba125c4f646ae1d"
       ],
@@ -56115,79 +57031,6 @@
       ],
       "related_key": "single:d29ee50e5b01be087bb5",
       "status": "scadenze in conflitto"
-    },
-    {
-      "id": "36d4b779c0fd46aaafb7",
-      "title": "Avviso Pubblico Scuola Superiore Meridionale",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/avviso-pubblico-scuola-superiore-meridionale/",
-      "documents": [
-        "https://www.oprc.it/wp-content/uploads/2026/10/Bando-funzionario-competenze-counseling-cod.rif_.-SSM6_2026.pdf"
-      ],
-      "relevance": "da verificare",
-      "category": "Psicologia",
-      "match_reason": "Requisito di psicologia rilevato nel documento",
-      "filter_version": 2,
-      "primary_hashes": [
-        "a9d6e29c3d8dac17562206c8406c5cfb0d99f68ba5b1d24b8118e2083e869bb5"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": "2026-10-22",
-      "deadline_evidence": "domande/ entro e non oltre il 22 ottobre 2026",
-      "source_id": "oprc",
-      "validity_version": 2,
-      "publication_year_hint": 2026,
-      "deadline_source": "https://www.oprc.it/wp-content/uploads/2026/10/Bando-funzionario-competenze-counseling-cod.rif_.-SSM6_2026.pdf",
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:36d4b779c0fd46aaafb7",
-      "status": "scaduto"
-    },
-    {
-      "id": "d78693ba779d0573b8c2",
-      "title": "Selezione pubblica ASL Napoli 2 Nord: Avviso per 10 incarichi di Dirigente Psicologo",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/selezione-pubblica-asl-napoli-2-nord-avviso-per-10-incarichi-di-dirigente-psicologo/",
-      "documents": [
-        "https://www.oprc.it/wp-content/uploads/2026/10/Deliberazione_2271_2026.pdf"
-      ],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "oprc",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "first_seen": "2026-12-08T22:41:44.574605+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "alias_ids": [
-        "ea795d93ab510be6551b"
-      ],
-      "alternate_urls": [],
-      "related_key": "single:d78693ba779d0573b8c2",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
     },
     {
       "id": "d1cfe7b608b9aa7451ee",
@@ -56216,10 +57059,9 @@
       "publication_year_hint": null,
       "deadline_source": null,
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:d1cfe7b608b9aa7451ee",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
     },
     {
       "id": "c399c622aa124de3ca34",
@@ -56229,6 +57071,7 @@
       "sector": "Sanità",
       "url": "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/",
       "documents": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/fac-simile-modulistica3.docx",
         "https://www.ospedalideicolli.it/wp-content/uploads/delibera-n.-108-2020.pdf"
       ],
       "relevance": "alta",
@@ -56250,10 +57093,52 @@
       "publication_year_hint": null,
       "deadline_source": null,
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:c399c622aa124de3ca34",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "b6cf8bcbf76b28aef596",
+      "title": "Maxi Avviso ASMEL 2026 per Funzionario Psicologo – Opportunità di impiego negli Enti Locali",
+      "entity": "Ordine Psicologi Campania",
+      "province": "Campania",
+      "sector": "Ordine professionale",
+      "url": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "oprc",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea in Psicologia",
+          "evidence": "Laurea in Psicologia",
+          "source": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/"
+        },
+        "profession": {
+          "value": "Psicologo",
+          "evidence": "Psicologo",
+          "source": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/"
+        }
+      },
+      "first_seen": "2026-12-08T22:41:44.574605+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:b6cf8bcbf76b28aef596",
+      "status": "scadenza da verificare"
     },
     {
       "id": "b1352c948825935752ea",
@@ -56284,10 +57169,76 @@
       "publication_year_hint": null,
       "deadline_source": null,
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:b1352c948825935752ea",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "af568de26b0236501f62",
+      "title": "Rif. Cons. Prof. 03/2026 – Avviso pubblico Conferimento incarico…",
+      "entity": "Università Federico II – Dipartimento di Studi Umanistici",
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "url": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/",
+      "documents": [
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-Commissione-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-app.atti-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf",
+        "https://www.studiumanistici.unina.it/wp-content/uploads/2026/11/Decreto-conf.incarico-consulenza-professionale-rif.-cons.-prof.-3_2026-resp.-scient.-Prof.-D.-BACCHINI_signed.pdf"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "109cee09d0c3851af289a75f566aa564cd65a1438ace55640d3747cdccd63e31"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null,
+        "months": [
+          {
+            "months": 3,
+            "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf",
+            "evidence": "durata di 3 mesi"
+          }
+        ]
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "uni-federico-ii-studi-umanistici",
+      "validity_version": 2,
+      "publication_year_hint": 2026,
+      "deadline_source": null,
+      "document_evidence": {
+        "positions": {
+          "value": 1,
+          "evidence": "n.1 incarico",
+          "source": "https://www.studiumanistici.unina.it/rif-cons-prof-03-2026-avviso-pubblico-conferimento-incarico-consulenza-professionale/"
+        },
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        },
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        },
+        "register": {
+          "value": "Iscrizione all’Albo degli Psicologi",
+          "evidence": "Iscrizione all’Albo degli Psicologi",
+          "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2026/10/BANDO-CONSULENZA-PROFESSIONALE-RIF.-CONS.-PROF.-3_2026-RESP.-SCIENT.-PROF.-D.-BACCHINI_signed.pdf"
+        }
+      },
+      "first_seen": "2026-12-09T10:04:34.380354+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:af568de26b0236501f62",
+      "status": "scadenza da verificare"
     },
     {
       "id": "ae57e2520ddc9ca33faf",
@@ -56316,21 +57267,19 @@
       "publication_year_hint": null,
       "deadline_source": null,
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:ae57e2520ddc9ca33faf",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
     },
     {
-      "id": "9f5b2219f61f0d35e3ea",
-      "title": "Avviso Pubblico, per titoli ed esame colloquio, finalizzato al conferimento di una borsa di studio – della durata di dodici mesi – ad un laureato in psicologia, psicoterapeuta con documentata esperienza di didattica e di gestione di gruppi, per la realizzazione del progetto “Supporto psicologico al paziente con ipertensione Arteriosa Polmonare” presso la U.O.C. Cardiologia ed UTIC Università degli",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
+      "id": "ab5f8ed559e36bcb63f6",
+      "title": "“AscoltaMI” – Servizio di sostegno psicologico per studentesse e studenti disponibile su Piattaforma Unica. Comunicazione di riapertura del servizio",
+      "entity": "Liceo Scientifico G. Rummo – Benevento",
+      "province": "Benevento",
+      "sector": "Scuole",
+      "url": "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/",
       "documents": [
-        "http://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf",
-        "https://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf"
+        "https://www.liceorummo.edu.it/wp-content/uploads/2026/10/m_pi.AOODGSIP.REGISTRO_UFFICIALEU.0004705.13-10-2026.pdf"
       ],
       "relevance": "alta",
       "category": "Psicologia / counseling",
@@ -56346,57 +57295,32 @@
       },
       "deadline": null,
       "deadline_evidence": null,
-      "source_id": "ao-dei-colli",
+      "source_id": "liceo-rummo-benevento",
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:9f5b2219f61f0d35e3ea",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
-    },
-    {
-      "id": "7dc223023c54565851c4",
-      "title": "Bando stabilizzazione Psicologi art. 20, co. 2, D. Lgs. n. 75 2017",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
+      "document_evidence": {
+        "activity": {
+          "value": "sostegno psicologico",
+          "evidence": "sostegno psicologico",
+          "source": "https://www.liceorummo.edu.it/ascoltami-servizio-di-sostegno-psicologico-per-studentesse-e-studenti-disponibile-su-piattaforma-unica-comunicazione-di-riapertura-del-servizio/"
+        }
       },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "ao-dei-colli",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:7dc223023c54565851c4",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "first_seen": "2026-12-09T10:04:34.380354+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "Benevento|liceo scientifico g rummo benevento|ascoltami servizio sostegno psicologico studentesse e studenti disponibile su piattaforma unica comunicazione riapertura servizio",
+      "status": "scadenza da verificare"
     },
     {
-      "id": "6ad4c5bcd32c59b4f73e",
-      "title": "BANDO PSICOLOGO",
+      "id": "9f5b2219f61f0d35e3ea",
+      "title": "Avviso Pubblico, per titoli ed esame colloquio, finalizzato al conferimento di una borsa di studio – della durata di dodici mesi – ad un laureato in psicologia, psicoterapeuta con documentata esperienza di didattica e di gestione di gruppi, per la realizzazione del progetto “Supporto psicologico al paziente con ipertensione Arteriosa Polmonare” presso la U.O.C. Cardiologia ed UTIC Università degli",
       "entity": "Azienda Ospedaliera dei Colli",
       "province": "Napoli",
       "sector": "Sanità",
-      "url": "http://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
       "documents": [
-        "http://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf"
+        "http://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf",
+        "https://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf"
       ],
       "relevance": "alta",
       "category": "Psicologia / counseling",
@@ -56415,14 +57339,37 @@
       "deadline": null,
       "deadline_evidence": null,
       "source_id": "ao-dei-colli",
+      "primary_document_url": "https://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf",
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea in Psicologia",
+          "evidence": "Laurea in Psicologia",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf"
+        },
+        "profession": {
+          "value": "psicoterapeuta",
+          "evidence": "psicoterapeuta",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf"
+        },
+        "activity": {
+          "value": "Supporto psicologico",
+          "evidence": "Supporto psicologico",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf"
+        }
+      },
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:6ad4c5bcd32c59b4f73e",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "alias_ids": [
+        "6ad4c5bcd32c59b4f73e"
+      ],
+      "alternate_urls": [
+        "http://www.ospedalideicolli.it/wp-content/uploads/BANDO-PSICOLOGO.pdf"
+      ],
+      "related_key": "single:9f5b2219f61f0d35e3ea",
+      "status": "scadenza da verificare"
     },
     {
       "id": "5b40fd5e90fce6c156f9",
@@ -56454,58 +57401,27 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:5b40fd5e90fce6c156f9",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
-    },
-    {
-      "id": "55e27b16c130a0acae5d",
-      "title": "ASL Caserta: Avviso pubblico per 22 incarichi di Psicologo di Base e aggiornamento dell’Elenco biennale",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
-      "documents": [
-        "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf"
-      ],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [
-        {
-          "amount": 21.14,
-          "currency": "EUR",
-          "basis": "onnicomprensivo",
-          "kind": "indicato",
-          "source": "https://www.oprc.it/wp-content/uploads/2026/10/ASL_CE_AVV.22PSICO_CONCORSI.pdf",
-          "evidence": "compenso orario onnicomprensivo pari a € 21,14"
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicolologi.pdf"
+        },
+        "profession": {
+          "value": "Psicologo",
+          "evidence": "Psicologo",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicolologi.pdf"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero professionale",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicolologi.pdf"
         }
-      ],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
       },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "oprc",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "first_seen": "2026-12-08T22:41:44.574605+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "alias_ids": [
-        "cbb52a95c07daca95c62"
-      ],
-      "alternate_urls": [],
-      "related_key": "single:55e27b16c130a0acae5d",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:5b40fd5e90fce6c156f9",
+      "status": "scadenza da verificare"
     },
     {
       "id": "4fa57df919cc27c19dc2",
@@ -56515,7 +57431,8 @@
       "sector": "Sanità",
       "url": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
       "documents": [
-        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
+        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
+        "https://www.ospedalideicolli.it/wp-content/uploads/modulistica3.docx"
       ],
       "relevance": "alta",
       "category": "Psicologia / counseling",
@@ -56537,11 +57454,27 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOLOGO",
+          "evidence": "PSICOLOGO",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero professionali",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
+        },
+        "positions": {
+          "value": 2,
+          "evidence": "N. 2 POSTI",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
+        }
+      },
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:4fa57df919cc27c19dc2",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
     },
     {
       "id": "2aa32184a461840aa28d",
@@ -56550,7 +57483,9 @@
       "province": "Napoli",
       "sector": "Sanità",
       "url": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
-      "documents": [],
+      "documents": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/fac-simile-domanda-ed-allegati.docx"
+      ],
       "relevance": "alta",
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
@@ -56570,10 +57505,9 @@
       "publication_year_hint": null,
       "deadline_source": null,
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:2aa32184a461840aa28d",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
     },
     {
       "id": "1e8793e8259205ff209e",
@@ -56598,14 +57532,6 @@
           "currency": "EUR",
           "basis": null,
           "kind": "indicato",
-          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
-          "evidence": "€ 20,23/ ora"
-        },
-        {
-          "amount": 20.23,
-          "currency": "EUR",
-          "basis": null,
-          "kind": "indicato",
           "source": "https://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
           "evidence": "€ 20,23/ ora"
         }
@@ -56615,11 +57541,19 @@
         "totals": [
           {
             "amount": 3331.27,
-            "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
+            "source": "https://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
           }
         ],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": null,
+        "weekly": [
+          {
+            "hours": 38,
+            "source": "https://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf",
+            "minimum": false,
+            "evidence": "38 ore settimanali"
+          }
+        ]
       },
       "deadline": null,
       "deadline_evidence": null,
@@ -56627,11 +57561,32 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea Magistrale in Psicologia",
+          "evidence": "Laurea Magistrale in Psicologia",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
+        },
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
+        },
+        "specialization": {
+          "value": "specializzazione in Psicoterapia",
+          "evidence": "specializzazione in Psicoterapia",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero professionali",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-psicologo.pdf"
+        }
+      },
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:1e8793e8259205ff209e",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
     },
     {
       "id": "16455cb345aff2c88e0a",
@@ -56640,41 +57595,6 @@
       "province": "Napoli",
       "sector": "Sanità",
       "url": "https://www.ospedalideicolli.it/borsa/avviso-di-selezione-pubblica-per-titoli-ed-esame-colloquio-per-il-conferimento-di-incarichi-professionali-a-tempo-determinato-e-senza-vincolo-di-subordinazione-a-n-2-psicologi-per-la-durata-di-12/",
-      "documents": [
-        "http://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf",
-        "https://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf"
-      ],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "ao-dei-colli",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:16455cb345aff2c88e0a",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
-    },
-    {
-      "id": "0d08181bc05dff24c8c8",
-      "title": "bando pdf psicologi",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "http://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf",
       "documents": [
         "http://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf"
       ],
@@ -56690,7 +57610,22 @@
       "notice_details": {
         "totals": [],
         "durations": [],
-        "deadline_time": null
+        "deadline_time": null,
+        "weekly": [
+          {
+            "hours": 38,
+            "source": "https://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf",
+            "minimum": false,
+            "evidence": "38 ore settimanali"
+          }
+        ],
+        "months": [
+          {
+            "months": 12,
+            "source": "https://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf",
+            "evidence": "durata di 12 mesi"
+          }
+        ]
       },
       "deadline": null,
       "deadline_evidence": null,
@@ -56698,11 +57633,64 @@
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea in Psicologia",
+          "evidence": "Laurea in Psicologia",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf"
+        },
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf"
+        },
+        "activity": {
+          "value": "counseling",
+          "evidence": "counseling",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf"
+        }
+      },
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:0d08181bc05dff24c8c8",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "alias_ids": [
+        "0d08181bc05dff24c8c8"
+      ],
+      "alternate_urls": [
+        "http://www.ospedalideicolli.it/wp-content/uploads/bando-pdf-psicologi.pdf"
+      ],
+      "related_key": "single:16455cb345aff2c88e0a",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "14717c997ce733c9d62e",
+      "title": "Concorso pubblico, per titoli ed esami, per la copertura di n. 3 posti di categoria D, posizione economica D1, dell’Area Tecnica, Tecnico-scientifica ed Elaborazione Dati, a tempo indeterminato e pieno, per il potenziamento della funzione di counseling di Ateneo, sede di prima assegnazione la Direzione Generale. Due posti in concorso sono riservati prioritariamente ai volontari delle Forze Armate ",
+      "entity": "Università degli Studi di Salerno",
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "url": "http://web.unisa.it/home/bandi/concorsi-selezioni/pta?anno=&bando=3571",
+      "documents": [],
+      "relevance": "da verificare",
+      "category": "Counseling",
+      "match_reason": "Selezione professionale nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "uni-salerno",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:14717c997ce733c9d62e",
+      "status": "scadenza da verificare"
     },
     {
       "id": "082f4a4fc1d2b7287b84",
@@ -56719,9 +57707,65 @@
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
-      "primary_hashes": [],
+      "primary_hashes": [
+        "94641f5b1633115ea67d15e8f16dc6e9ae196e4322159cfcb0371dfa914a294c"
+      ],
       "hourly_rates": [],
       "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ao-dei-colli",
+      "primary_document_url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "document_evidence": {
+        "degree": {
+          "value": "laurea magistrale in psicologia",
+          "evidence": "laurea magistrale in psicologia",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        },
+        "profession": {
+          "value": "psicologi",
+          "evidence": "psicologi",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        },
+        "specialization": {
+          "value": "Specializzazione in psicoterapia",
+          "evidence": "Specializzazione in psicoterapia",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero professionale",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        }
+      },
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:082f4a4fc1d2b7287b84",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "7dc223023c54565851c4",
+      "title": "Bando stabilizzazione Psicologi art. 20, co. 2, D. Lgs. n. 75 2017",
+      "entity": "Azienda Ospedaliera dei Colli",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": false,
       "notice_details": {
         "totals": [],
         "durations": [],
@@ -56734,10 +57778,9 @@
       "publication_year_hint": null,
       "deadline_source": null,
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:082f4a4fc1d2b7287b84",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "single:7dc223023c54565851c4",
+      "status": "scadenza da verificare"
     },
     {
       "id": "07c98d7a06d94b22eedf",
@@ -56751,11 +57794,9 @@
       "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
-      "primary_hashes": [
-        "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e"
-      ],
+      "primary_hashes": [],
       "hourly_rates": [],
-      "compensation_checked": true,
+      "compensation_checked": false,
       "notice_details": {
         "totals": [],
         "durations": [],
@@ -56768,57 +57809,20 @@
       "publication_year_hint": null,
       "deadline_source": null,
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
       "related_key": "single:07c98d7a06d94b22eedf",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "status": "scadenza da verificare"
     },
     {
-      "id": "b6cf8bcbf76b28aef596",
-      "title": "Maxi Avviso ASMEL 2026 per Funzionario Psicologo – Opportunità di impiego negli Enti Locali",
-      "entity": "Ordine Psicologi Campania",
-      "province": "Campania",
-      "sector": "Ordine professionale",
-      "url": "https://oprc.it/eventi/maxi-avviso-asmel-2026-per-funzionario-psicologo-opportunita-di-impiego-negli-enti-locali/",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": false,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": null,
-      "deadline_evidence": null,
-      "source_id": "oprc",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": null,
-      "first_seen": "2026-12-08T22:41:44.574605+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "alias_ids": [
-        "e67da112e45219791dc8"
-      ],
-      "alternate_urls": [],
-      "related_key": "single:b6cf8bcbf76b28aef596",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
-    },
-    {
-      "id": "14717c997ce733c9d62e",
-      "title": "Concorso pubblico, per titoli ed esami, per la copertura di n. 3 posti di categoria D, posizione economica D1, dell’Area Tecnica, Tecnico-scientifica ed Elaborazione Dati, a tempo indeterminato e pieno, per il potenziamento della funzione di counseling di Ateneo, sede di prima assegnazione la Direzione Generale. Due posti in concorso sono riservati prioritariamente ai volontari delle Forze Armate ",
-      "entity": "Università degli Studi di Salerno",
-      "province": "Salerno",
-      "sector": "Enti pubblici",
-      "url": "http://web.unisa.it/home/bandi/concorsi-selezioni/pta?anno=&bando=3571",
+      "id": "0403e514813949215383",
+      "title": "FIRMATO_Avviso di Selezione Procedura Agenda Sud_DM 175_Percorsi di mentoring con allegati",
+      "entity": "IPIA Michele Niglio – Frattamaggiore",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "url": "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf",
       "documents": [],
       "relevance": "da verificare",
-      "category": "Counseling",
+      "category": "Mentoring",
       "match_reason": "Selezione professionale nel titolo",
       "filter_version": 2,
       "primary_hashes": [],
@@ -56831,15 +57835,14 @@
       },
       "deadline": null,
       "deadline_evidence": null,
-      "source_id": "uni-salerno",
+      "source_id": "niglio",
       "validity_version": 2,
       "publication_year_hint": null,
       "deadline_source": null,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-09T00:21:08.556171+00:00",
-      "related_key": "single:14717c997ce733c9d62e",
-      "status": "scadenza da verificare",
-      "compensation_backfill_attempted": true
+      "first_seen": "2026-12-09T10:04:34.380354+00:00",
+      "last_seen": "2026-12-09T10:04:34.380354+00:00",
+      "related_key": "Napoli|ipia michele niglio frattamaggiore|firmato procedura agenda sud dm 175 percorsi mentoring con allegati",
+      "status": "scadenza da verificare"
     },
     {
       "id": "1ffccebd9824a06814d7",
@@ -57572,6 +58575,6 @@
       "recovered_groups": 64
     }
   },
-  "last_institutional_scan": "2026-12-09T09:43:22.483196+00:00",
-  "institutional_requests": 2
+  "last_institutional_scan": "2026-12-09T10:04:34.380354+00:00",
+  "institutional_requests": 722
 }
