@@ -51,6 +51,7 @@ on:
     - cron: '17 9 * * *'
       timezone: 'Europe/Rome'
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -208,10 +209,13 @@ jobs:
           path: site
       - name: Attende l’indicizzazione dell’artefatto Pages
         if: steps.scan-mode.outputs.mode != 'skip'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          list="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"
+          list="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts"
           for attempt in 1 2 3 4 5 6; do
-            if curl --fail --silent --show-error --max-time 5 "$list" |
+            if curl --fail --silent --show-error --max-time 5 \
+              -H "Authorization: Bearer $GH_TOKEN" "$list" |
               jq -e 'any(.artifacts[]; .name == "github-pages" and .expired == false)' >/dev/null; then
               exit 0
             fi
