@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H031",
+      "expected_provisional": true,
+      "kind": "research_grant",
+      "family": "unina_dismet_research_bursary",
+      "procedure": "unina-dismet-br06-2025",
+      "title": "Federico II DISMET — ricerca sul neurosviluppo pediatrico",
+      "source": "https://www.unina.it/documents/20117/1382597/DISMET_BR_06_2025_bando.pdf/fdb64ea1-cfe1-6472-ae3c-7e3ca1777858?t=1749711600016&version=1.0",
+      "evidence": "Laurea Magistrale in Psicologia clinica LM-51",
+      "section": "Allegato A, p.5",
+      "reason": "Borsa di ricerca, 14 mesi; scheda requisiti verificata visivamente, verifica famiglia universitaria ancora necessaria.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H032",
+      "expected_provisional": true,
+      "kind": "professional_contract",
+      "family": "c08_pippi_external_psychologist",
+      "procedure": "c08-167-2025-d91h22000000006",
+      "title": "Ambito C08 — incarico psicologo sostegno alla genitorialità",
+      "source": "https://www.ambitoterritorialec8.it/it-it/download/avviso-pubblico-145295-2-20029-c59d40f89421858fa69bb4fb4ae1ad8d",
+      "evidence": "N. 1 psicologo per M5C2",
+      "section": "Art.1, p.1",
+      "reason": "Selezione esterna, protocollo 3046/2025, determinazione 167 del 16/04/2025. Oggetto verificato visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H033",
+      "expected_provisional": true,
+      "kind": "interdisciplinary_research_grant",
+      "family": "unina_cirmis_intense_bursary",
+      "procedure": "unina-cirmis-br08-2025",
+      "title": "Federico II CIRMIS — monitoraggio EEG e mindfulness",
+      "source": "https://www.unina.it/documents/20117/1098267/CIRMIS_BR-08_2025_Bando.pdf/45cc306a-c789-9839-bb77-d9b54a408d6e?t=1750328700051&version=1.0",
+      "evidence": "Laurea Magistrale in Psicologia LM-51",
+      "section": "Scheda concorsuale, p.1",
+      "reason": "Una borsa interdisciplinare, LM-51 ammessa; verifica visiva e controllo futura sovrapposizione con altre borse Federico II.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H034",
+      "expected_provisional": false,
+      "kind": "master_admission",
+      "family": "unina_master_mp2_admission",
+      "procedure": "unina-dr1766-2026-mp2",
+      "title": "Federico II — ammissione Master Pratica manageriale pubblica",
+      "source": "https://www.old.unina.it/documents/11958/74595562/MA_EMI_MP2_25-26_bando.pdf",
+      "evidence": "per l’ammissione al corso di Master di II livello",
+      "section": "Art.1, p.3",
+      "reason": "Concorso di ammissione formativa, non assunzione; articolo verificato visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H035",
+      "expected_provisional": false,
+      "kind": "service_activation",
+      "family": "cavalcanti_school_support_service",
+      "procedure": "cavalcanti-supporto-psicologico",
+      "title": "IPSEOA Cavalcanti Napoli — servizio di supporto psicologico",
+      "source": "https://www.ipseoacavalcanti.edu.it/supporto-psicologico/",
+      "evidence": "servizio di sportello psicologico attivo presso il nostro Istituto",
+      "section": "Corpo pagina",
+      "reason": "Comunicazione di servizio già attivo, nessuna selezione di professionisti; data di pubblicazione non confermata.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H036",
+      "expected_provisional": false,
+      "kind": "beneficiary_voucher",
+      "family": "campania_multiintervento_beneficiary_2025",
+      "procedure": "campania-burc-00150816-2025",
+      "title": "Regione Campania — avviso multintervento contributi a beneficiari",
+      "source": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=230657&DOCUMENT_ID=00150816",
+      "evidence": "erogazione di voucher spendibili",
+      "section": "Art.1–3, p.1",
+      "reason": "Contributi individuali ai destinatari della misura, non reclutamento. Finalità e destinatari verificati visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q013",
+      "title": "III Circolo Casalnuovo — attivazione sportello 2025",
+      "source": "https://www.terzocircolocasalnuovo.edu.it/wp-content/uploads/2025/03/AVVISO-ATTIVAZIONE-SPORTELLO-DI-PSICOLOGIA-SCOLASTICA-E-CALENDARIO-2025.pdf",
+      "reason": "Challenge durante verifica visiva; non aggirare né acquisire."
+    },
+    {
+      "id": "Q014",
+      "title": "ITI Lucarelli — graduatorie affettivamente inclusivi",
+      "source": "https://www.itilucarelli.edu.it/2026/11/09/graduatorie-definitive-esperti-e-tutor-progetto-affettivamente-inclusivi-pr-campania-fse-2021-2027/",
+      "reason": "ESCLUSO: CUP C81I26000020002 e istituto già nello sviluppo."
+    },
+    {
+      "id": "Q015",
+      "title": "Consorzio S10 — convocazione prova preselettiva psicologo",
+      "source": "https://www.pianosociales10.it/csvdtgabr/po/mostra_news.php?area=H&id=240",
+      "reason": "ESCLUSO: procedura InPA 42462c44e54947dab80047a48f3a01a5 già in validation/campania-riferimenti-2026-12-09.json."
+    }
+  ],
+  "notes": [
+    "Provisional only, no scoring, no training. Original bytes and full manual/family audit required.",
+    "Preliminary metadata matching against prior development; full shingle and family review pending."
+  ]
+}
