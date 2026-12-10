@@ -5,6 +5,8 @@ on:
     paths:
       - 'smart_validator.py'
       - 'tests/test_smart_validator.py'
+      - 'tests/test_validity.py'
+      - 'tests/test_alternative_deadline_safety.py'
       - 'pib/smartvalidator_review_benchmark.py'
       - 'site/opportunities.js'
       - 'validity.py'
