@@ -89,3 +89,21 @@ class ReviewedHospitalTests(unittest.TestCase):
   from dedup import deduplicate
   rows=[{'id':i,'source_id':'ao-dei-colli','url':URL+'?id='+i,'sector':'Sanità'} for i in ('b1352c948825935752ea','07c98d7a06d94b22eedf')]
   self.assertEqual(len(deduplicate(rows)),1)
+
+class DeadlineTimeSeparatorTests(unittest.TestCase):
+ def test_explicit_clock_after_date_dash(self):
+  from validity import application_time
+  for sep in (' - ', ' – ', ' — ', '–'):
+   with self.subTest(separator=sep):
+    d,e=deadline('Termine per la presentazione delle domande: 20/01/2027'+sep+'ore 12.00')
+    self.assertEqual(d,'2027-01-20')
+    self.assertEqual(application_time(e),'12:00')
+ def test_dash_does_not_infer_unlabelled_duration_or_range(self):
+  from validity import application_time
+  for tail in (' – durata 12 ore',' – 12:00',' – 21/01/2027'):
+   with self.subTest(tail=tail):
+    d,e=deadline('Termine per la presentazione delle domande: 20/01/2027'+tail)
+    self.assertEqual(d,'2027-01-20')
+    self.assertIsNone(application_time(e))
+ def test_dash_does_not_turn_publication_into_application_deadline(self):
+  self.assertEqual(deadline('Data di scadenza pubblicazione: 20/01/2027 – ore 12.00'),(None,None))
