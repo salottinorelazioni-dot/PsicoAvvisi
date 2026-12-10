@@ -202,3 +202,24 @@ class SmartValidatorTests(unittest.TestCase):
         parts=[(URL,"Prot. 0002463 del 23/11/2020\nBando psicologo."),(change,body)]
         self.assertFalse(co_published_amendment("Bando sportello",URL,links,parts)["identity_verified"])
 
+
+    def test_explicit_protocol_revocation_without_selection_words(self):
+        from smart_validator import cancellation_fact,match_verified_cancellations
+        from evidence import apply_amendments
+        from validity import set_status
+        act="Oggetto: Decreto di revoca avviso.\nDECRETA\nArt.1 di revocare in autotutela l’avviso prot. 9001 del 25/07/2025 e tutti gli atti consequenziali;\nArt.2 di avviare una nuova procedura di selezione."
+        url="https://example.test/act.pdf"
+        fact=cancellation_fact("Decreto di revoca",url,act)
+        self.assertEqual(fact["type"],"revoca")
+        self.assertEqual(fact["protocol_refs"],[["9001","2025-07-25"]])
+        old="Prot. 9001 del 25/07/2025\nAvviso di selezione psicologo"
+        new="Prot. 9052 del 31/07/2025\nAvviso di selezione psicologo"
+        updates=match_verified_cancellations([("Decreto di revoca",url,act)],[(URL,old),(OTHER,new)])
+        self.assertEqual([x["original"] for x in updates],[URL])
+        rows=[{"url":u,"source_id":"school","sector":"Scuole","deadline":"2027-01-20","deadline_source":u,"deadline_evidence":"domanda entro il 20/01/2027","last_seen":"now","validity_version":2} for u in (URL,OTHER)]
+        apply_amendments(rows,[{"id":"school","amendments":updates}])
+        for item in rows:set_status(item,"2026-12-10","now")
+        self.assertEqual([x["status"] for x in rows],["revocato","scadenza rilevata"])
+        self.assertIsNone(cancellation_fact("Revoca avviso",url,act.replace("e tutti gli atti consequenziali","limitatamente al profilo psicologo")))
+        self.assertIsNone(cancellation_fact("Revoca avviso",url,act.replace("Art.2 di avviare una nuova procedura di selezione.","Art.2 di revocare in autotutela l’avviso prot. 9052 del 31/07/2025;")))
+        self.assertFalse(match_verified_cancellations([("Decreto di revoca",url,act)],[(URL,old),(OTHER,old)]))

@@ -157,6 +157,12 @@ CANCEL_TITLE=re.compile(r"\b(?:revoca|annullamento)\b",re.I)
 CANCEL_ACT_TITLE=re.compile(r"^\s*(?:(?:\d{1,3}[.)_-]*|timbro|firmato|sigillo|decreto\s+di|provvedimento\s+di|determina\s+di|atto\s+di|avviso\s+di|comunicazione\s+di)[\s_-]+)*(?:revoca|annullamento)(?:\b|_)",re.I)
 CANCEL_CLAUSE=re.compile(r"\b(?:di\s+)?(?:annullare|revocare)\b[^;]{0,650}?\bavvis[oi]\b[^;]{0,110}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,380}|\b(?:di\s+)?disporre\b[^;]{0,220}?\b(?:annullamento|revoca)\b[^;]{0,450}?\bavvis[oi]\b[^;]{0,100}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,220}",re.I)
 
+# An explicitly numbered notice in a dispositive clause need not repeat
+# the words "di selezione". Never search across the next article.
+DIRECT_CANCEL_CLAUSE=re.compile(
+    r"\b(?:di\s+)?(?:annullare|revocare)\s+(?:in\s+autotutela\s+)?(?:l[’']|il\s+)?avviso\s+(?:pubblico\s+)?"
+    +PROTOCOL_REF.pattern+r"(?=\s*(?:[;.]|$|e\s+tutti\s+gli\s+atti\s+consequenziali\b))",re.I)
+
 def protocol_identity(body):
     first=(body or "").split("\f",1)[0][:2200]
     matches=set()
@@ -180,7 +186,15 @@ def cancellation_fact(title,url,body):
         op=list(OPERATIVE.finditer(text))
         if not op:return None
         operative=text[op[-1].end():]
-    clauses=list(CANCEL_CLAUSE.finditer(operative[:2000]))
+    region=operative[:2000]
+    clauses=list(CANCEL_CLAUSE.finditer(region))
+    direct=list(DIRECT_CANCEL_CLAUSE.finditer(region))
+    # If both forms describe one clause, keep the tightly scoped match.
+    # Multiple distinct dispositive targets remain ambiguous.
+    if direct:
+        if len(direct)!=1 or any(not (m.start()<=direct[0].start()<m.end() or direct[0].start()<=m.start()<direct[0].end()) for m in clauses):
+            return None
+        clauses=direct
     if len(clauses)!=1:return None
     clause=clauses[0][0]
     if re.search(r"\b(?:solo|soltanto|limitatamente|parzialmente)\b",clause,re.I):return None
