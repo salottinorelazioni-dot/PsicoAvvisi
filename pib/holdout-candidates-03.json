@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H022",
+      "expected_provisional": true,
+      "kind": "school_psychology",
+      "family": "school_covid_support_2022",
+      "procedure": "sarria-monti-6829-2022",
+      "title": "I.C. 47 Sarria–Monti, Napoli — Supporto psicologico 2022/23",
+      "source": "https://www.ic47sarria-monti.edu.it/archivio2023/public/files/amministrazione_trasparente/bandi_e_gare/Bandi/timbro_Avviso-pubblico-PSICOLOGO-signed.pdf",
+      "evidence": "Laurea Magistrale in Psicologia o Laurea in Psicologia (Vecchio Ordinamento)",
+      "section": "Art. 4–6",
+      "reason": "Selezione esterna subordinata a priorità interne; 40 EUR/ora, circa 35 ore; scadenza 20/12/2022 12:00. Requisiti alternativi, incompatibilità circoscritta a utenti scolastici.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H023",
+      "expected_provisional": true,
+      "kind": "school_psychology",
+      "family": "school_ptof_listening_2023",
+      "procedure": "imbriani-8643-2023",
+      "title": "Liceo Imbriani, Avellino — Sportello di ascolto 2023/24",
+      "source": "https://www.liceoimbrianiavellino.edu.it/wp-content/uploads/2024/04/timbro_Avviso_reclutamento_esperto_Sortello_ascolto_A.S._2023-2024-signed.pdf",
+      "evidence": "Laurea magistrale o vecchio ordinamento o specialistica in Psicologia",
+      "section": "Art. 1 e 5",
+      "reason": "100 ore, accesso esterni subordinato, scadenza 19/10/2023 23:59; URL caricato nel 2024 non prova nuova scadenza.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H024",
+      "expected_provisional": true,
+      "kind": "school_psychology",
+      "family": "school_covid_support_2022",
+      "procedure": "ragazzi-europa-7386-2022",
+      "title": "I.C. Ragazzi d’Europa, Casalnuovo — Parla con me, ti ascolto",
+      "source": "https://www.icdecurtisragazzideuropa.edu.it/wp-content/uploads/2022/12/timbro_BANDO_PSICOLOGO.pdf",
+      "evidence": "soggetti esterni alle pubbliche amministrazioni",
+      "section": "Art. 1–3",
+      "reason": "50 ore con formazione docenti/genitori ed educazione all’affettività; scadenza 09/12/2022 12:30. Stesso finanziamento di H022, famiglia da confrontare; screenshot bloccato ma testo indicizzato leggibile.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H025",
+      "expected_provisional": false,
+      "kind": "internal_only",
+      "family": "cpia_dm19_subject_mentoring",
+      "procedure": "cpia-napoli2-2344-2025",
+      "title": "CPIA Napoli Provincia 2 — 184 percorsi mentoring interni",
+      "source": "https://www.istruzioneadulti.edu.it/wp-content/uploads/2025/04/timbro_selezione_interna_percorsi_di_mentoring_e_orientamento_personalizzato.pdf",
+      "evidence": "Possono partecipare alla selezione i docenti interni della scuola",
+      "section": "Art. 2, p. 3",
+      "reason": "Mentoring disciplinare e coaching motivazionale, riserva ai docenti interni; nessuna candidatura esterna.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H026",
+      "expected_provisional": false,
+      "kind": "preannouncement",
+      "family": "school_dm19_absence_decree",
+      "procedure": "margherita-savoia-dispersione2-absence-2025",
+      "title": "Liceo Margherita di Savoia, Napoli — Decreto assenza personale interno",
+      "source": "https://www.margheritadisavoia.edu.it/public/files/PNRR/DM%2019-2024/DM19%20AGGIUNTI/N.83%20timbro_Decreto%20assenza%20personale%20interno%20ESPERTI%20MENTORING%20PNRR%20D.M.19-2024-signed.pdf",
+      "evidence": "di procedere al reperimento delle seguenti figure mediante procedura di selezione ad evidenza pubblica",
+      "section": "Dispositivo, p. 3",
+      "reason": "58 edizioni, counseling/coaching, 42 EUR/ora, ma decreto preparatorio distinto dall'avviso N.84. Termine 10/04/2025 riferito alla selezione interna precedente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q008",
+      "title": "Agerola — avviso integrato DM19",
+      "source": "https://www.icdigiacomo-denicola.edu.it/wp-content/uploads/2024/11/AVVISO-percorsi-potenziamento-orientamento-laboratori-D.M.-19-intervento-I-DIVARI.pdf.pades_.pdf",
+      "reason": "Mentoring disciplinare, ma altri laboratori con gestione emozioni e accesso generico laureati. Non attribuire etichetta binaria prima di verificare tutti i profili."
+    },
+    {
+      "id": "Q009",
+      "title": "Leone Nobile — riMOTIVIAMOCI e riCOSTRUIAMO",
+      "source": "https://leonenobile.edu.it/wp-content/uploads/2024/05/RECLUTAMENTO-ESPERTI.pdf",
+      "reason": "PDF scansione, verifica requisiti non completata. Non contare."
+    },
+    {
+      "id": "Q010",
+      "title": "Liceo Margherita di Savoia — avviso esterni N.84",
+      "source": "https://www.margheritadisavoia.edu.it/public/files/PNRR/DM%2019-2024/DM19%20AGGIUNTI/N.84%20timbro_Avviso%20selezione%20ESPERTI%20ESTERNI%20MENTORING%20E%20ORIENTAMENTO%20PNRR%20D.M.19-2024-signed.pdf",
+      "reason": "Stessa procedura H026; originale non accessibile nella consultazione. Non conteggiare due documenti correlati."
+    },
+    {
+      "id": "Q011",
+      "title": "IC Macerata Campania e altri bandi DD662/2024",
+      "source": "https://www.icmaceratacampania.edu.it/avviso-pubblico-per-lindividuazione-di-un-professionista-psicologo/",
+      "reason": "Schema regionale 2024/25 già presente nello sviluppo."
+    }
+  ],
+  "notes": [
+    "Fonti istituzionali consultate prima di qualsiasi inferenza; verifiche testuali e visuali dove accessibili.",
+    "H022 e H024 condividono la famiglia provvisoria: non assumere indipendenza reciproca.",
+    "No training or model scoring."
+  ]
+}

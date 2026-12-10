@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from io import BytesIO
 from scanner import Crawler, public_http_url
-from pib.independent import norm, canonical, known_index
+from pib.independent import norm, canonical, known_index, shingles
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BYTES=12*1024*1024
@@ -26,8 +26,11 @@ def fetch(crawler,url):
         if url in seen or not public_http_url(url):
             raise ValueError("Invalid/looping public URL")
         seen.add(url)
-        if crawler.count>=crawler.max_requests or not crawler.allowed(url):
-            raise ValueError("robots denied/unavailable or request limit")
+        if crawler.count>=crawler.max_requests:
+            raise ValueError("request limit")
+        if not crawler.allowed(url):
+            p=urlsplit(url)
+            raise ValueError(crawler.robots_errors.get(p.scheme+"://"+p.netloc) or "robots.txt: accesso non consentito")
         if crawler.count>=crawler.max_requests or not crawler.wait_for_host(url):
             raise ValueError("request/crawl-delay limit")
         with crawler.session.get(url,timeout=(5,12),stream=True,allow_redirects=False) as response:
@@ -84,12 +87,22 @@ def inspect(case,raw,final_url,content_type,known):
     evidence_found=norm(case["evidence"]) in body
     known_url=any(canonical(case["source"]) in k["urls"] or canonical(final_url) in k["urls"] for k in known)
     known_hash=any(document_sha==k.get("hash") for k in known)
+    signature=shingles(text)
+    similarities=[]
+    for item in known:
+        other=item.get("shingles",set())
+        n=min(len(signature),len(other))
+        if n>=20:
+            score=len(signature & other)/n
+            if score>=.8:
+                similarities.append({"known_id":item.get("id"),"overlap":round(score,4)})
     status=("known_overlap" if known_url or known_hash else "evidence_missing" if not evidence_found else
             "page_review_required" if meta["low_text_pages"] else "captured_pending_family_audit")
     report={"id":case["id"],"status":status,"final_url":final_url,
             "document_sha256":document_sha,"text_sha256":text_sha,"bytes":len(raw),
             "normalized_chars":len(body),"evidence_found":evidence_found,
-            "known_url_overlap":known_url,"known_hash_overlap":known_hash,**meta}
+            "known_url_overlap":known_url,"known_hash_overlap":known_hash,
+            "known_text_overlap_flags":similarities,**meta}
     return report,text
 
 def main():
@@ -106,12 +119,24 @@ def main():
     known=known_index()
     crawler=Crawler(max_requests=80)
     reports=[]
+    captured=[]
+    pairs=[]
     for case in cases:
         try:
             if not re.fullmatch(r"H\d{3}",case["id"]):
                 raise ValueError("invalid candidate ID")
             raw,url,ctype=fetch(crawler,case["source"])
             report,text=inspect(case,raw,url,ctype,known)
+            signature=shingles(text)
+            for previous,other,previous_hash in captured:
+                n=min(len(signature),len(other))
+                overlap=len(signature & other)/n if n else 0
+                same_family=case["family"]==previous["family"]
+                same_hash=report["document_sha256"]==previous_hash
+                if same_family or same_hash or (n>=20 and overlap>=.8):
+                    pairs.append({"a":previous["id"],"b":case["id"],"same_declared_family":same_family,
+                                  "same_hash":same_hash,"overlap":round(overlap,4)})
+            captured.append((case,signature,report["document_sha256"]))
             if args.local_corpus and report["status"] in ("captured_pending_family_audit","page_review_required"):
                 folder=args.local_corpus.resolve()
                 folder.mkdir(parents=True,exist_ok=True)
@@ -121,7 +146,7 @@ def main():
             report={"id":case["id"],"status":"capture_failed","error":str(exc)[:240]}
         reports.append(report)
     print(json.dumps({"role":"candidate_capture_only","cases":reports,"counts":dict(Counter(r["status"] for r in reports)),
-                      "requests":crawler.count,"classification_executed":False,"production_enabled":False,
+                      "requests":crawler.count,"within_batch_family_flags":pairs,"classification_executed":False,"production_enabled":False,
                       "limitations":["Evidence match is not a full-document review or family audit",
                                      "No OCR in this bounded initial capture; low-text pages require review"]},ensure_ascii=False,indent=2))
 
