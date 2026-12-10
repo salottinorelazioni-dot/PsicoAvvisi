@@ -1,0 +1,100 @@
+{
+  "role": "authentic_known_development_only",
+  "cases": [
+    {
+      "id": "A01",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 0,
+      "smart_found": 0,
+      "legacy_documents": 0,
+      "smart_documents": 0,
+      "legacy_attempts": 2,
+      "smart_attempts": 2,
+      "extra_attempts": 0,
+      "requests": 2,
+      "legacy_verified_hashes": [],
+      "smart_verified_hashes": [],
+      "errors": [
+        "robots",
+        "robots"
+      ]
+    },
+    {
+      "id": "A02",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 0,
+      "smart_found": 0,
+      "legacy_documents": 0,
+      "smart_documents": 0,
+      "legacy_attempts": 4,
+      "smart_attempts": 4,
+      "extra_attempts": 0,
+      "requests": 2,
+      "legacy_verified_hashes": [],
+      "smart_verified_hashes": [],
+      "errors": [
+        "robots",
+        "robots",
+        "robots",
+        "robots"
+      ]
+    },
+    {
+      "id": "A03",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 1,
+      "smart_found": 1,
+      "legacy_documents": 1,
+      "smart_documents": 1,
+      "legacy_attempts": 1,
+      "smart_attempts": 1,
+      "extra_attempts": 0,
+      "requests": 3,
+      "legacy_verified_hashes": [
+        "2fba1e82c466f6e9bbf24584163fdf2646109323d66312b7600c71909203826b"
+      ],
+      "smart_verified_hashes": [
+        "2fba1e82c466f6e9bbf24584163fdf2646109323d66312b7600c71909203826b"
+      ],
+      "errors": []
+    },
+    {
+      "id": "A04",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 0,
+      "smart_found": 0,
+      "legacy_documents": 0,
+      "smart_documents": 0,
+      "legacy_attempts": 1,
+      "smart_attempts": 1,
+      "extra_attempts": 0,
+      "requests": 3,
+      "legacy_verified_hashes": [],
+      "smart_verified_hashes": [],
+      "errors": [
+        "unavailable"
+      ]
+    }
+  ],
+  "legacy_found": 1,
+  "smart_found": 1,
+  "expected": 4,
+  "requests": 10,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "limitations": [
+    "Known development URLs only; not an independent sample. Shared live fetch/cache. Unmatched documents not counted as verified targets. No original or text retained."
+  ],
+  "gate_passed": false,
+  "verification": {
+    "tested_commit": "5048611f12c9d8a3cce37b100ad1556e0fe788ec",
+    "run_id": 48548358968,
+    "conclusion": "success",
+    "gate_passed": false
+  }
+}

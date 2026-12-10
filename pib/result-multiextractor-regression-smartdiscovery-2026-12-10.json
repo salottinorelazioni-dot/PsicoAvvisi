@@ -1,0 +1,171 @@
+{
+  "role": "synthetic_development_only",
+  "cases": [
+    {
+      "id": "D001",
+      "kind": "ordinary",
+      "expected_fields": 1,
+      "legacy_fields": 1,
+      "primary_fields": 1,
+      "available_in_any_view": 1,
+      "legacy_seconds": 0.008,
+      "hybrid_seconds": 0.012,
+      "quality": {
+        "declared_pages": 1,
+        "processed_pages": 1,
+        "flags": [],
+        "pages": [
+          {
+            "page": 1,
+            "selected": "layout",
+            "flags": [],
+            "view_chars": {
+              "layout": 94,
+              "raw": 93
+            }
+          }
+        ],
+        "complete_verified": false
+      }
+    },
+    {
+      "id": "D002",
+      "kind": "columns",
+      "expected_fields": 2,
+      "legacy_fields": 1,
+      "primary_fields": 1,
+      "available_in_any_view": 2,
+      "legacy_seconds": 0.006,
+      "hybrid_seconds": 0.012,
+      "quality": {
+        "declared_pages": 1,
+        "processed_pages": 1,
+        "flags": [],
+        "pages": [
+          {
+            "page": 1,
+            "selected": "layout",
+            "flags": [
+              "text_order_or_content_disagreement",
+              "possible_table_or_columns"
+            ],
+            "view_chars": {
+              "layout": 105,
+              "raw": 86,
+              "pypdf": 86
+            }
+          }
+        ],
+        "complete_verified": false
+      }
+    },
+    {
+      "id": "D003",
+      "kind": "mixed_late_scan",
+      "expected_fields": 2,
+      "legacy_fields": 0,
+      "primary_fields": 2,
+      "available_in_any_view": 2,
+      "legacy_seconds": 0.005,
+      "hybrid_seconds": 0.31,
+      "quality": {
+        "declared_pages": 5,
+        "processed_pages": 5,
+        "flags": [],
+        "pages": [
+          {
+            "page": 1,
+            "selected": "layout",
+            "flags": [],
+            "view_chars": {
+              "layout": 94,
+              "raw": 93
+            }
+          },
+          {
+            "page": 2,
+            "selected": "layout",
+            "flags": [],
+            "view_chars": {
+              "layout": 64,
+              "raw": 64
+            }
+          },
+          {
+            "page": 3,
+            "selected": "layout",
+            "flags": [],
+            "view_chars": {
+              "layout": 64,
+              "raw": 64
+            }
+          },
+          {
+            "page": 4,
+            "selected": "layout",
+            "flags": [],
+            "view_chars": {
+              "layout": 64,
+              "raw": 64
+            }
+          },
+          {
+            "page": 5,
+            "selected": "ocr",
+            "flags": [
+              "ocr_recovered"
+            ],
+            "view_chars": {
+              "layout": 0,
+              "raw": 0,
+              "pypdf": 0,
+              "ocr": 66
+            }
+          }
+        ],
+        "complete_verified": false
+      }
+    },
+    {
+      "id": "D004",
+      "kind": "printed_count",
+      "expected_fields": 1,
+      "legacy_fields": 1,
+      "primary_fields": 1,
+      "available_in_any_view": 1,
+      "legacy_seconds": 0.454,
+      "hybrid_seconds": 0.014,
+      "quality": {
+        "declared_pages": 1,
+        "processed_pages": 1,
+        "flags": [
+          "printed_page_count_mismatch"
+        ],
+        "pages": [
+          {
+            "page": 1,
+            "selected": "layout",
+            "flags": [],
+            "view_chars": {
+              "layout": 73,
+              "raw": 69
+            }
+          }
+        ],
+        "complete_verified": false
+      }
+    }
+  ],
+  "legacy_fields": 3,
+  "primary_fields": 5,
+  "available_in_any_view": 6,
+  "expected_fields": 6,
+  "holdout_read": false,
+  "classification_executed": false,
+  "production_enabled": false,
+  "verification": {
+    "tested_commit": "5048611f12c9d8a3cce37b100ad1556e0fe788ec",
+    "run_id": 48548358694,
+    "conclusion": "success"
+  }
+}
