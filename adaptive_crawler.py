@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import re
 import unicodedata
+from urllib.parse import urlsplit, parse_qsl
 from smart_discovery import same_origin
 from acquisition import public_attachment
 
@@ -14,7 +15,7 @@ class Profile:
 
 PROFILES={
     "school":Profile("school",
-        r"documenti(?: della scuola)?|avvisi e bandi|bandi e avvisi|progetti p[oó]n|scuola viva|pr campania fse(?:\s*\+)?(?:\s*20(?:21)?\s*[-–]\s*20(?:27)?)?",
+        r"documenti(?: della scuola)?|avvisi e bandi|bandi e avvisi|progetti p[oó]n|scuola viva|(?:tutti i )?pr campania fse(?:\s*\+)?(?:\s*20(?:21)?\s*[-–]\s*20(?:27)?)?",
         r"\b(?:educazione affettiva|dispersione scolastica|benessere scolastico|mentoring|scuola viva)\b"),
     "health":Profile("health",
         r"borse di (?:studio|ricerca|studio e ricerca)|incarichi libero[- ]professionali|incarichi di lavoro autonomo|specialistica ambulatoriale|turni vacanti|concorsi e avvisi pubblici|mobilit[aà](?: volontaria)?",
@@ -53,12 +54,42 @@ def profile_for(source):
 def clean_label(label):
     return " ".join(unicodedata.normalize("NFKC",label or "").casefold().split())
 
+PAGE_LABEL=re.compile(r"^(?:pagina successiva|successiv[oa]|next|avanti)(?:\s*[»›→])?$",re.I)
+PAGE_KEYS={"page","paged","p","pagina","offset","inizio"}
+
+def forward_archive(current,target):
+    """Only explicit forward links within the same archive path/query.
+    Do not follow article-to-article next links, and never manufacture URLs."""
+    a,b=urlsplit(current),urlsplit(target)
+    def path_index(path):
+        match=re.fullmatch(r"(.*?)/page/(\d+)/?",path,re.I)
+        return (match[1].rstrip("/") or "/",int(match[2])) if match else (path.rstrip("/") or "/",1)
+    ap,ai=path_index(a.path)
+    bp,bi=path_index(b.path)
+    if ap!=bp:
+        return False
+    aq=parse_qsl(a.query,keep_blank_values=True);bq=parse_qsl(b.query,keep_blank_values=True)
+    fixed=lambda q:sorted((k,v) for k,v in q if k.lower() not in PAGE_KEYS)
+    if fixed(aq)!=fixed(bq):
+        return False
+    if bi>ai and bq==aq:
+        return True
+    if bi!=ai:
+        return False
+    av={k.lower():v for k,v in aq if k.lower() in PAGE_KEYS}
+    bv={k.lower():v for k,v in bq if k.lower() in PAGE_KEYS}
+    if len(bv)!=1 or len(av)>1 or (av and set(av)!=set(bv)):
+        return False
+    key,value=next(iter(bv.items()))
+    old=av.get(key,"0" if key in {"offset","inizio"} else "1")
+    return old.isdecimal() and value.isdecimal() and int(value)>int(old)
+
 def navigation_reason(profile,label,current,target):
     # No new cross-origin route, document, login, search or guessed endpoint.
     if not profile.sections or not same_origin(current,target) or target==current or public_attachment(target):
         return None
     t=clean_label(label)
-    if profile.pagination and t=="pagina successiva":
+    if profile.pagination and PAGE_LABEL.fullmatch(t) and forward_archive(current,target):
         return "pagination"
     if re.fullmatch(profile.sections,t,re.I):
         return "section"

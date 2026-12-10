@@ -1,0 +1,117 @@
+{
+  "role": "adaptive_known_development_only",
+  "baseline_commit": "4d2acbdff7513fcd6b53654233046d44d06a0095",
+  "notes": [
+    "Targeted public archive subgraphs; equal scope and budgets, no unknown detail fetch, no regional scan. Gold never passed to navigation; only restricts network and scores after scan.",
+    "All targets historical or previously reviewed; new national 2024 police procedure designated development-only and excluded from holdout. No current validity claim."
+  ],
+  "cases": [
+    {
+      "id": "L01",
+      "profile": "school",
+      "source": {
+        "id": "adaptive-dev-school",
+        "name": "IC Buonocore-Fienga",
+        "sector": "Scuole",
+        "province": "Napoli",
+        "url": "https://www.icbuonocorefiengameta.edu.it/pr_campania_fse20_27/"
+      },
+      "pages": [],
+      "targets": [
+        {
+          "url": "https://www.icbuonocorefiengameta.edu.it/pr_campania_fse20_27/avviso-per-reclutamento-psicologo-e-o-psicoterapeuta-rivolto-a-figure-professionali-esperti-interni-ed-esterni-progetto-emozioni-in-movimento-pr-campania-fse-2021-2027-priori/",
+          "aliases": [],
+          "proof": "supervised review-031; historical expired"
+        }
+      ],
+      "documents": [
+        "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf"
+      ]
+    },
+    {
+      "id": "L02",
+      "profile": "health",
+      "source": {
+        "id": "ao-ruggi",
+        "name": "AOU San Giovanni di Dio e Ruggi d’Aragona",
+        "province": "Salerno",
+        "municipality": "Salerno",
+        "sector": "Sanità",
+        "url": "https://sangiovannieruggi.patisweb.it/page/5/bandi-di-concorso.html",
+        "pilot": true
+      },
+      "pages": [],
+      "targets": [
+        {
+          "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+          "aliases": [
+            "https://sangiovannieruggi.patisweb.it/page/5/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+          ],
+          "proof": "preexisting supervised development / validation"
+        },
+        {
+          "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+          "aliases": [
+            "https://sangiovannieruggi.patisweb.it/page/5/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html"
+          ],
+          "proof": "preexisting supervised development / validation"
+        }
+      ],
+      "documents": [
+        "https://sangiovannieruggi.patisweb.it/download/2811259.html",
+        "https://sangiovannieruggi.patisweb.it/download/2811382.html"
+      ]
+    },
+    {
+      "id": "L03",
+      "profile": "local",
+      "source": {
+        "id": "sele-inclusione",
+        "name": "Azienda Speciale Sele Inclusione",
+        "province": "Salerno",
+        "sector": "Enti pubblici",
+        "url": "https://www.seleinclusione.it/category/avvisi-e-bandi/",
+        "pilot": true,
+        "semantic_pilot": true
+      },
+      "pages": [],
+      "targets": [
+        {
+          "url": "https://www.seleinclusione.it/2026/12/03/approvazione-del-bando-di-concorso-pubblico-per-esami-per-lassunzione-di-n-4-unita-di-personale-con-contratto-di-lavoro-a-tempo-parziale-18-h-e-determinato-36-mesi-da-destinare-al-centro-famig/",
+          "aliases": [],
+          "proof": "validation/campania-recente-2026-12-09.json Sele Centro Famiglia"
+        }
+      ],
+      "documents": []
+    },
+    {
+      "id": "L04",
+      "profile": "portal",
+      "source": {
+        "id": "oprc",
+        "name": "Ordine Psicologi Campania",
+        "province": "Campania",
+        "sector": "Ordine professionale",
+        "url": "https://oprc.it/servizi-ai-professionisti/lavoro/concorsi/",
+        "pilot": true
+      },
+      "pages": [
+        "https://oprc.it/servizi-ai-professionisti/lavoro/concorsi/page/2/"
+      ],
+      "targets": [
+        {
+          "url": "https://oprc.it/eventi/asl-caserta-avviso-pubblico-per-22-incarichi-di-psicologo-di-base-e-aggiornamento-dellelenco-biennale/",
+          "aliases": [],
+          "proof": "validation/campania-riferimenti-2026-12-09.json, known development, first page"
+        },
+        {
+          "url": "https://oprc.it/eventi/bando-di-concorso-per-12-commissari-tecnici-psicologi-per-la-polizia-di-stato/",
+          "aliases": [],
+          "proof": "national historical procedure 30 January 2024 verified on issuing government portal",
+          "official": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=63160064524d4d13aacced365544d3da"
+        }
+      ],
+      "documents": []
+    }
+  ]
+}

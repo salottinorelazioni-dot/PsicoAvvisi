@@ -35,3 +35,14 @@ class AdaptiveCrawlerTests(unittest.TestCase):
                 self.assertEqual(r["adaptive"]["negative"],0)
                 self.assertEqual(r["adaptive"]["unexpected"],0)
                 self.assertLessEqual(r["adaptive"]["requests"],16)
+
+
+    def test_explicit_archive_next_not_article_navigation(self):
+        p=profile_for({"sector":"Ordine professionale"})
+        a="https://example.test/concorsi/"
+        b="https://example.test/concorsi/page/2/"
+        self.assertEqual(navigation_reason(p,"Successivo »",a,b),"pagination")
+        self.assertIsNone(navigation_reason(p,"Successivo »",b,a))
+        self.assertIsNone(navigation_reason(p,"Pagina successiva","https://example.test/eventi/uno","https://example.test/eventi/due"))
+        self.assertIsNone(navigation_reason(p,"Successivo »",a,"https://example.test/concorsi/page/2/?search=altro"))
+        self.assertEqual(navigation_reason(p,"Pagina successiva","https://example.test/archive?p=2","https://example.test/archive?p=3"),"pagination")
