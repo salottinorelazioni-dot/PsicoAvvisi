@@ -1,0 +1,33 @@
+{
+  "role": "authentic_c04_scoped_scanner_development_only",
+  "gate": false,
+  "holdout_read": false,
+  "regional_scan": false,
+  "training": false,
+  "listing_pages": 0,
+  "detail_pages": {
+    "original": false,
+    "act": false,
+    "replacement": false
+  },
+  "known_pdf_bytes": {
+    "original": false,
+    "act": false,
+    "replacement": false
+  },
+  "scanner_status": "error",
+  "matched": {
+    "original": [],
+    "replacement": []
+  },
+  "verified_cancellations": 0,
+  "total_catalogue_rows": 0,
+  "scope_blocked": 0,
+  "failure_categories": [
+    "robots_unavailable",
+    "robots_unavailable"
+  ],
+  "requests": 1,
+  "run_id": 48620358029,
+  "tested_commit": "8457bfbb42e3acae4f3967a7b07eac34bf3eb966"
+}
