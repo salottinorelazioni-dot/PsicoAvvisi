@@ -6,8 +6,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 2 SmartDiscovery | completata: gate autentico di sviluppo |
 | 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
 | 4 SourceMemory | completata: gate tecnico di sviluppo |
-| 5 SmartValidator | prossima |
-| 6 Corpus indipendente | da completare |
+| 5 SmartValidator | completata: gate autentico di sviluppo |
+| 6 Corpus indipendente | prossima: 0/100 originali ammessi |
 | 7 IA ibrida | da avviare |
 | 8 Benchmark indipendente | da avviare |
 | 9 Risorse | da avviare |
@@ -66,3 +66,7 @@ Run 48558584589 e 48558584876 verdi, commit e6eceda5ecf5cbdc6c6aa9fd2ca8f15017cf
 
 ## Verifica fase 4 (10 dicembre 2026)
 Run 48561308327, 48561308338 e 48561308350 verdi, commit 01823a4db0e7d0427e63163eb4bdb27760e65e22: 260 Python +18 JS, benchmark nativo sintetico 4 giorni 14 -> 13 richieste (-7,14%), stessi cataloghi/scadenze/stati, nuovi e modificati riconosciuti, riapertura dopo TTL rilevata, Retry-After e recupero verificati. Gate tecnico soddisfatto; nessuna misura regionale o indipendente. Memoria opt-in non attivata in produzione. Report pib/result-sourcememory-2026-12-10.json. Fase 5 prossima.
+
+## Verifica fase 5 (10 dicembre 2026)
+Gate di correttezza dei campi su sviluppo soddisfatto, non benchmark indipendente. C04 Falcone–Scauda: 3 PDF autentici integrali, associazione univoca dell'annullamento all'originale e preservazione del sostitutivo, run 48618267753. D06 Merano: 17 pagine autentiche, data assente dal primario, recuperata nativamente da RAW e PyPDF concordi (24/05/2024 ore 12), stessa pagina, hash invariato e nessun conflitto, run 48626088790 gate true. D07 controllo senza regressione. Suite 48626199869: 295/295 Python e 19/19 JS, 5/5 campi estratti di sviluppo contro 2/5 baseline. Tutti e quattro i benchmark nativi precedenti superati in 48626223487. Compensi multiprofilo e scadenze contestuali verificati anche sui PDF privati tramite layer campi effettivo (non checkout integrale), 12/12 date. Report consolidato pib/result-smartvalidator-phase5-final-2026-12-10.json.
+Limiti: C03 originale/sostitutivo non acquisiti; C04 dimostra trasformazione mirata, scansione integrale listing bloccata da robots indisponibile; nessuna prova indipendente o regionale, nessuna pubblicazione. Escludere tutte le famiglie di sviluppo, incluse D06/D07 e duplicati, dal futuro corpus. Fase 6 prossima, raccolta privata 50+50, non usare il corpus per sviluppo e non considerare candidati come ammessi prima della verifica integrale.
