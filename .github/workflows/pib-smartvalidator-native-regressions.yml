@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/pib-smartvalidator-native-regressions.yml'
       - 'smart_validator.py'
+      - 'validity.py'
       - 'multi_pdf.py'
       - 'scanner.py'
       - 'dedup.py'
