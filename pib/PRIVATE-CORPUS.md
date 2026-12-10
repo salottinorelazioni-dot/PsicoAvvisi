@@ -28,3 +28,18 @@ python -m pib.capture_candidates --register pib/holdout-candidates-03.json --onl
 ```
 
 Il controllo confronta entrambi gli hash prima di salvare; un cambiamento produce reference_hash_mismatch_not_saved. La copia evidence_missing resta da revisionare. Per un originale non recuperato in passato, omettere il riferimento solo dopo nuova acquisizione autorizzata, senza promuovere automaticamente. Nessun caricamento in GitHub o Pages. Verificare che il profilo Windows abbia ACL appropriate; il programma usa modalità 0700/0600 su sistemi POSIX ma non configura BitLocker o ACL Windows.
+
+## Ripristino privato dei cinque lotti — PIB 0.5
+
+Al 10 dicembre 2026: 36 candidati, 25 acquisizioni storiche con entrambi gli hash (22 in attesa di audit, 3 evidence_missing), 11 fallimenti. Nessun originale ammesso. Sulla macchina privata autorizzata, con clone aggiornato al branch pib-0.5, Python, dipendenze e Poppler, si possono recuperare solo i 25 candidati già acquisiti, senza riprovare quelli bloccati. Prima verificare cifratura del disco, ACL e percorso esterno al repository. Conservare output e originali solo in locale. Non usare CI per trasferire gli originali.
+
+```powershell
+$corpus = Join-Path $env:USERPROFILE "PsicoAvvisi-holdout-private"
+python -m pib.capture_candidates --register pib/holdout-candidates-01.json --only H004 H005 H006 H007 H009 H010 H011 H012 --local-corpus "$corpus" --expected-report pib/result-candidate-capture-01-2026-12-10.json
+python -m pib.capture_candidates --register pib/holdout-candidates-02.json --only H013 H014 H019 H020 H021 --local-corpus "$corpus" --expected-report pib/result-candidate-capture-02-2026-12-10.json
+python -m pib.capture_candidates --register pib/holdout-candidates-03.json --only H022 H023 H024 H025 --local-corpus "$corpus" --expected-report pib/result-candidate-capture-03-2026-12-10.json
+python -m pib.capture_candidates --register pib/holdout-candidates-04.json --only H028 H029 H030 --local-corpus "$corpus" --expected-report pib/result-candidate-capture-04-2026-12-10.json
+python -m pib.capture_candidates --register pib/holdout-candidates-05.json --only H031 H032 H033 H035 H036 --local-corpus "$corpus" --expected-report pib/result-candidate-capture-05-2026-12-10.json
+```
+
+I comandi sono istruzioni per la macchina privata, non un ripristino eseguito. Eventuali nuovi fallimenti o divergenze hash sospendono il caso. Il salvataggio non implica ammissione; verificare documento integrale, famiglia, evidenza e indipendenza, in particolare H022/H028/H033. Nessun classificatore o scoring.
