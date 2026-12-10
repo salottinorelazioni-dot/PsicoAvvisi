@@ -3,7 +3,7 @@ on:
   push:
     branches: [pib-0.4]
     paths:
-      - 'pib/holdout-candidates-01.json'
+      - 'pib/holdout-candidates-02.json'
       - 'pib/capture_candidates.py'
       - '.github/workflows/pib-capture.yml'
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
       - name: Acquisizione esplicita, senza scansione o classificazione
         run: |
           python -m py_compile pib/capture_candidates.py
-          python -m pib.capture_candidates > pib-candidate-capture.json
+          python -m pib.capture_candidates --register pib/holdout-candidates-02.json > pib-candidate-capture.json
           cat pib-candidate-capture.json
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H013",
+      "expected_provisional": true,
+      "kind": "professional_contract",
+      "family": "parthenope_ddg_counseling",
+      "procedure": "parthenope-ddg377-2025",
+      "title": "Parthenope — Counseling individuale di ateneo",
+      "source": "https://amministrazionetrasparente.uniparthenope.it/download/1184160.html",
+      "evidence": "Iscrizione all’Albo degli Psicologi (sez. A)",
+      "section": "Art. 4, p. 3",
+      "reason": "Reclutamento autonomo, formazione in psicoterapia anche in corso; 18 mesi e 30000 EUR complessivi.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H014",
+      "expected_provisional": true,
+      "kind": "professional_contract",
+      "family": "unina_dii_proben_contract",
+      "procedure": "unina-dii-proben03-2025",
+      "title": "Federico II — Laboratori esperienziali e analisi dati di salute mentale",
+      "source": "https://www.unina.it/documents/20117/3512472/Bando%2BDII_CP_PROBEN_03.pdf/46ff2dd6-0130-7308-9f38-e25575218209?t=1767090600025&version=1.0",
+      "evidence": "Laurea magistrale in Psicologia (LM-51) o titolo universitario equipollente",
+      "section": "Art. 5, p. 2",
+      "reason": "Titolo generico, requisito LM-51 esplicito, 16000 EUR per 8 mesi. Non aggiungere gli altri avvisi gemelli PROBEN DII.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H015",
+      "expected_provisional": true,
+      "kind": "public_competition",
+      "family": "giugliano_fixed_term_public_competition",
+      "procedure": "giugliano-2549-2023",
+      "title": "Comune di Giugliano — Funzionario amministrativo/psicologo",
+      "source": "https://portale.inpa.gov.it/api/media/b5bd0168-bd43-447e-b5b9-e9be8e8038e4",
+      "evidence": "Laurea Magistrale in Psicologia (LM/51)",
+      "section": "Art. 2, p. 2",
+      "reason": "Concorso di 24 mesi; requisito di laurea e albo, non scartare perché titolo amministrativo.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H016",
+      "expected_provisional": true,
+      "kind": "professional_contract",
+      "family": "salerno_adoption_multidisciplinary",
+      "procedure": "salerno-s05-5724-2022",
+      "title": "Comune di Salerno — Affidamenti e adozioni difficili",
+      "source": "https://www.comune.salerno.it/sites/default/files/2022-11/Avviso%20pubblico%20affidamenti%20difficili%20formazione%20equipe.pdf",
+      "evidence": "1 Psicologo",
+      "section": "Art. 1, p. 2",
+      "reason": "Selezione multidisciplinare autonoma, 360 ore per psicologo; distinta dalla short list 2025.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H017",
+      "expected_provisional": false,
+      "kind": "future_recruitment_plan",
+      "family": "napoli_council_staffing_plan",
+      "procedure": "napoli-cc165-2025",
+      "title": "Comune di Napoli — Programmazione reclutamento 36 psicologi",
+      "source": "https://static-www.comune.napoli.it/wp-content/uploads/2025/11/DELIBERAZIONE-DI-C.C.-N.-165-DELL1-DICEMBRE-2025-.pdf",
+      "evidence": "si procederà all’indizione di apposito Avviso Pubblico",
+      "section": "Dispositivo punto 2, pagina PDF 16",
+      "reason": "Delibera programmatica, non apertura di candidature; scansione PDF da verificare.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H018",
+      "expected_provisional": false,
+      "kind": "exam_convocation",
+      "family": "napoli_mobility_exam_calendar",
+      "procedure": "napoli-mobility-133-2024",
+      "title": "Comune di Napoli — Diario colloqui mobilità psicologi",
+      "source": "https://www.comune.napoli.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F9%252Fa%252FD.bfce75f702fb2d27d75a/P/BLOB%3AID%3D52761/E/pdf?mode=download",
+      "evidence": "pubblicazione del diario di convocazione dei colloqui",
+      "section": "Dispositivo, p. 3",
+      "reason": "Convocazione successiva a candidatura; date originarie non sono nuove scadenze.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H019",
+      "expected_provisional": false,
+      "kind": "conditional_admission_documents",
+      "family": "asl_na2_admission_reserve",
+      "procedure": "asl-na2-1209-2023",
+      "title": "ASL Napoli 2 Nord — Integrazione documentale ammessi con riserva",
+      "source": "https://trasparenza.aslnapoli2nord.it/archivio22_bandi-di-concorso_0_15987_874_1.html",
+      "evidence": "si assegna ai partecipanti ammessi con riserva",
+      "section": "Nota di pubblicazione",
+      "reason": "Termine 04/10/2023 per documenti integrativi, non nuove candidature.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H020",
+      "expected_provisional": false,
+      "kind": "preannouncement",
+      "family": "unina_dsu_preannouncement",
+      "procedure": "unina-dsu-20261009-8.2.2",
+      "title": "Federico II — Preavviso consulenza psicologia scolastica",
+      "source": "https://www.studiumanistici.unina.it/preavviso-bando-consulenza-professionale-resp-scientifico-prof-bacchini/",
+      "evidence": "ha autorizzato il Direttore all’emanazione di un bando",
+      "section": "Corpo articolo",
+      "reason": "Autorizzazione futura; rilevanza tematica ma candidatura non aperta.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H021",
+      "expected_provisional": false,
+      "kind": "regulation",
+      "family": "campania_base_psychologist_regulation",
+      "procedure": "campania-reg8-2022",
+      "title": "Regione Campania — Regolamento psicologo di base",
+      "source": "https://www.regione.campania.it/normativa/item.php?7b7fec2087f982d694b26f0cc9f850d6=1a6c927c5491b20f04e924b6b55290e3&b79f7d70f28fffc18af20b3afb0a87ac=cb94dbe85cd3a0838340189e46594ae0&id_doc_type=3&id_tema=26&pgCode=G19I238R1997&refresh=on",
+      "evidence": "Previa indizione di avviso pubblico da parte della ASL territorialmente competente",
+      "section": "Art. 5",
+      "reason": "Norma di riferimento, non il singolo avviso di selezione.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q005",
+      "title": "Altri incarichi PROBEN DII Federico II 02, 04 e 07",
+      "reason": "Stesso progetto e struttura del candidato H014: evitare duplicazione di famiglia."
+    },
+    {
+      "id": "Q006",
+      "title": "Altri atti Parthenope DDG377",
+      "reason": "Stessa procedura H013; non contarli come osservazioni indipendenti."
+    },
+    {
+      "id": "Q007",
+      "title": "Sessa Aurunca componenti commissione",
+      "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=797d60056e134e44aa0b7f2161c0a20f",
+      "reason": "Collegato alla procedura storica di concorso psicologo; inoltre è una vera selezione di commissari, non classificare senza definire pertinenza professionale."
+    }
+  ],
+  "notes": [
+    "Official sources reviewed; provisional labels only. Some PDF renderings unavailable; original capture and family audit still required.",
+    "No model scoring or training."
+  ]
+}
