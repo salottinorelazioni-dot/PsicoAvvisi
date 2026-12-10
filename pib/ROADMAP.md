@@ -2,8 +2,8 @@
 Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimentale, test, verifica, correzioni, checkpoint, passaggio solo dopo criterio soddisfatto. La raccolta privata del corpus può procedere separatamente, senza usarlo per sviluppo.
 | Fase | Stato |
 |---|---|
-| 1 MultiExtractor (PIB 0.5) | in corso |
-| 2 SmartDiscovery | da avviare |
+| 1 MultiExtractor (PIB 0.5) | completata: gate tecnico |
+| 2 SmartDiscovery | prossima |
 | 3 AdaptiveCrawler | da avviare |
 | 4 SourceMemory | da avviare |
 | 5 SmartValidator | da avviare |
@@ -54,3 +54,6 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 
 ## Vincoli
 Zero euro, GitHub Actions/Pages, una scansione regionale effettiva al mattino, test e acquisizioni mirate separati, niente API AI a pagamento, rispetto robots.txt e restrizioni. Non modificare main o altri repository durante sperimentazione. Dataset supervisionato fermo alla verifica 64; negativi 59–64 separati. Non usare holdout per sviluppo; non pubblicare originali/testi con dati personali. Checkpoint aggiornato e prompt di ripresa prima del limite chat.
+
+## Verifica fase 1 (10 dicembre 2026)
+Run 48544892981 verde, commit 3c7e4d2621812eb5c906a4f1bb816392f30d5260: 232 test Python e 18 JS. Benchmark sintetico legacy 3/6, primary 5/6, tutte le viste 6/6. Gate tecnico soddisfatto, non validazione indipendente né su bandi reali. Uso delle viste a valle in fase 5; verifica autentica fase 8. Report pib/result-multiextractor-2026-12-10.json. Nessuna pubblicazione.
