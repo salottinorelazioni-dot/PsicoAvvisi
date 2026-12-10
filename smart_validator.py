@@ -235,7 +235,7 @@ def cancellation_fact(title,url,body):
         if not op:return None
         operative=text[op[-1].end():]
         preamble=text[:op[-1].start()]
-    region=operative[:2000]
+    region=operative[:2000].lstrip()
     clauses=list(CANCEL_CLAUSE.finditer(region))
     direct=list(DIRECT_CANCEL_CLAUSE.finditer(region))
     # If both forms describe one clause, keep the tightly scoped match.
