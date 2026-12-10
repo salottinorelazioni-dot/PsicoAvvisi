@@ -17,6 +17,7 @@ from validity import apply_reviewed_deadlines, deadline, verify, set_status, sem
 from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
+from smart_discovery import scoped_links, recover
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -212,6 +213,7 @@ class Crawler:
         self.school_attachments={}
         self.institutional_attachments={}
         self.principal_links={}
+        self.discovery_links={}
         self.content_link_count={}
         self.notice_page_primary={}
         self.document_text={}
@@ -396,6 +398,7 @@ class Crawler:
                             hosted[target]=None
                     if len(hosted)==1:
                         self.notice_page_primary[url]=next(iter(hosted))
+                self.discovery_links[url]=scoped_links(content,url,canonical)
                 self.content_link_count[url]=len(content.select('a[href]')) if content else len(links)
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
@@ -600,22 +603,43 @@ class Crawler:
                 if row_primary:
                     labelled.add(row_primary)
                 attachments_to_read=sorted(attachments_to_read,key=lambda target: target not in labelled)[:2]
-            for al in attachments_to_read:
+            def reserve_document(al):
                 if al==link or (al not in docs and len(docs)>=16):
-                    continue
+                    return False
                 docs.add(al)
-                doc=get(al,stage='document')
-                if doc and doc[0] in ('pdf','docx','zip'):
+                return True
+            if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140 and not exploratory:
+                recovered,extra=recover(final,attachments_to_read,
+                    lambda target:self.discovery_links.get(target,[]),
+                    lambda target:get(target,stage='document'),available=reserve_document)
+                metrics['smart_discovery_attempts']+=extra
+            else:
+                recovered=[]
+                for al in attachments_to_read:
+                    if reserve_document(al):
+                        doc=get(al,stage='document')
+                        if doc and doc[0] in ('pdf','docx','zip'):
+                            recovered.append((al,doc))
+            for al,doc in recovered:
+                if al not in attachments:
                     attachments.append(al)
                     text+=' '+doc[1]
                     if doc[0] in ('pdf','docx'):
                         pay_parts.append((doc[3],doc[1]))
+            metrics['smart_discovery_recovered']+=sum(al not in attachments_to_read for al,_ in recovered)
             amended=linked_amendment(title,link,sub,text) if update and o and typ=='html' else None
             if amended:
                 amendments.append(amended)
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
             if row_primary in attachments:
                 named.add(row_primary)
+            if o and typ=='html' and not exploratory and not named:
+                # A nested original becomes primary only when exactly one PDF/DOCX
+                # was retrieved and its filename explicitly identifies a notice.
+                recovered_named={al for al,doc in recovered if doc[0] in ('pdf','docx') and
+                                 attachment_names_principal(urlsplit(doc[3]).path.rsplit('/',1)[-1])}
+                if len(recovered_named)==1:
+                    named.update(recovered_named)
             if exploratory:
                 named.update(target for label,target in linked
                              if target in attachments and attachment_names_principal(label))

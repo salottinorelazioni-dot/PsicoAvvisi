@@ -1,0 +1,41 @@
+name: PIB 0.5 - SmartDiscovery development
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'smart_discovery.py'
+      - 'scanner.py'
+      - 'tests/test_smart_discovery.py'
+      - 'pib/smartdiscovery_benchmark.py'
+      - '.github/workflows/pib-smartdiscovery.yml'
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Synthetic acquisition comparison
+        run: |
+          set +e
+          python -m pib.smartdiscovery_benchmark > pib-smartdiscovery-results.json
+          status=$?
+          cat pib-smartdiscovery-results.json
+          exit "$status"
+      - name: Full Python regression suite
+        if: always()
+        run: python -m unittest discover -s tests -v
+      - name: Full JavaScript regression suite
+        if: always()
+        run: node --test tests/*.test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pib-smartdiscovery-development
+          path: pib-smartdiscovery-results.json
+          retention-days: 14
