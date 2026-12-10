@@ -1,0 +1,100 @@
+{
+  "version": "PIB 0.4",
+  "tested_commit": "48646a1a30f9cccf165eaa4ce4d63476d9a53963",
+  "workflow_run": 48539236494,
+  "workflow_url": "https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48539236494",
+  "conclusion": "success",
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H022",
+      "status": "evidence_missing",
+      "final_url": "https://www.ic47sarria-monti.edu.it/archivio2023/public/files/amministrazione_trasparente/bandi_e_gare/Bandi/timbro_Avviso-pubblico-PSICOLOGO-signed.pdf",
+      "document_sha256": "c5ac5bff3b608124d336ce8c97537b0ac0082f26193b582afec6139be31f665c",
+      "text_sha256": "10534d3ec2543360b8fefb67787fbdde92b5e183efad4384c60c7fb12a02250b",
+      "bytes": 326766,
+      "normalized_chars": 15670,
+      "evidence_found": false,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 6,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H023",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.liceoimbrianiavellino.edu.it/wp-content/uploads/2024/04/timbro_Avviso_reclutamento_esperto_Sortello_ascolto_A.S._2023-2024-signed.pdf",
+      "document_sha256": "acae2fbb981ba7d94081e69fb91a67789875a9bf00dd5bbb106d85d177706899",
+      "text_sha256": "3d1db8646b0420b5f56be4c44f75e923fa1876ba5c1aca90e3b43f31dab47768",
+      "bytes": 867822,
+      "normalized_chars": 16513,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 7,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H024",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.icdecurtisragazzideuropa.edu.it/wp-content/uploads/2022/12/timbro_BANDO_PSICOLOGO.pdf",
+      "document_sha256": "e681fd61d3e104edb69a4efada3107a47acee763835e3e41364abeb72db11718",
+      "text_sha256": "dadf0164184aa0a5f6a8728ef73a7a1137b739683aaa1d97c50b7e5d4d908cfc",
+      "bytes": 388822,
+      "normalized_chars": 18643,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 7,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H025",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.istruzioneadulti.edu.it/wp-content/uploads/2025/04/timbro_selezione_interna_percorsi_di_mentoring_e_orientamento_personalizzato.pdf",
+      "document_sha256": "691bc9d2e72131d06b1b7681793e4cf6c361b47a9f418b4b95150f41f125465f",
+      "text_sha256": "b27f248fff852b73cbabe29802469d0c734e68103db599395ca4fffd0fadf9ee",
+      "bytes": 947031,
+      "normalized_chars": 36204,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 16,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H026",
+      "status": "capture_failed",
+      "error": "robots.txt: accesso non consentito"
+    }
+  ],
+  "counts": {
+    "evidence_missing": 1,
+    "captured_pending_family_audit": 3,
+    "capture_failed": 1
+  },
+  "requests": 9,
+  "within_batch_family_flags": [
+    {
+      "a": "H022",
+      "b": "H024",
+      "same_declared_family": true,
+      "same_hash": false,
+      "overlap": 0.0724
+    }
+  ],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ]
+}
