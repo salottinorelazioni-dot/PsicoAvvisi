@@ -1,0 +1,30 @@
+{
+  "id": "C03",
+  "role": "known_development_only",
+  "recognition": true,
+  "expected_protocol_refs": [
+    [
+      "9001",
+      "2025-07-25"
+    ]
+  ],
+  "catalog_gate": false,
+  "originals_available": 0,
+  "originals_required": 2,
+  "holdout_read": false,
+  "regional_scan": false,
+  "training": false,
+  "status": "readable",
+  "sha256": "759204b851d94c0a6477fe58a13182e85c72d643228844fd99ca07493d98cc20",
+  "processed_pages": 4,
+  "actual_protocol_refs": [
+    [
+      "9001",
+      "2025-07-25"
+    ]
+  ],
+  "actual_type": "revoca",
+  "requests": 2,
+  "run_id": 48613785986,
+  "tested_commit": "5ff2f140666b12a3d9e7b9aa2f28ee573a2ff6d1"
+}
