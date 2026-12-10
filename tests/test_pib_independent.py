@@ -53,6 +53,17 @@ class IndependentTests(unittest.TestCase):
         report,_=audit(self.manifest([self.case,{**self.case,"id":"another"}]),self.base,[])
         self.assertEqual(report["overlaps"][0]["reason"],"same_procedure")
 
+    def test_same_family_distinct_procedure(self):
+        raw=b"another synthetic document"
+        body="Independent second text for a different procedure. "+" ".join("different"+str(i) for i in range(80))
+        (self.base/"doc2").write_bytes(raw)
+        (self.base/"text2").write_text(body,encoding="utf-8")
+        other={**self.case,"id":"second","procedure":"different","title":"Second title",
+               "source":"https://example.test/b.pdf","document":"doc2","document_sha256":digest(raw),
+               "text":"text2","text_sha256":digest(body.encode()),"evidence":"Independent second text"}
+        report,_=audit(self.manifest([self.case,other]),self.base,[])
+        self.assertEqual(report["overlaps"],[{"case":"second","reason":"family","known":"synthetic"}])
+
     def test_abstention_not_true_negative(self):
         result=metrics([{"expected":True,"p":True},{"expected":True,"p":None},
                         {"expected":False,"p":False},{"expected":False,"p":None}],"p")

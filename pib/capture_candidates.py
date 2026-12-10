@@ -105,11 +105,28 @@ def inspect(case,raw,final_url,content_type,known):
             "known_text_overlap_flags":similarities,**meta}
     return report,text
 
+def save_private(folder,case,raw,text):
+    folder=folder.resolve()
+    if folder.is_relative_to(ROOT.resolve()):
+        raise ValueError("Private corpus must be outside the repository")
+    folder.mkdir(mode=0o700,parents=True,exist_ok=True)
+    entries=[(folder/(case["id"]+"."+case["format"]),raw),
+             (folder/(case["id"]+".txt"),text.encode("utf-8"))]
+    for path,data in entries:
+        if path.is_symlink() or (path.exists() and path.read_bytes()!=data):
+            raise ValueError("Existing private corpus copy differs; preserve and review")
+    for path,data in entries:
+        if not path.exists():
+            with path.open("xb") as handle:
+                handle.write(data)
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--register",type=Path,default=ROOT/"pib/holdout-candidates-01.json")
     parser.add_argument("--local-corpus",type=Path,help="Optional local private folder; never upload automatically")
     args=parser.parse_args()
+    if args.local_corpus and args.local_corpus.resolve().is_relative_to(ROOT.resolve()):
+        parser.error("Private corpus must be outside the repository")
     register=json.loads(args.register.read_text(encoding="utf-8"))
     cases=register["cases"]
     if register["role"]!="holdout_candidate_register" or len(cases)>MAX_CASES:
@@ -138,10 +155,7 @@ def main():
                                   "same_hash":same_hash,"overlap":round(overlap,4)})
             captured.append((case,signature,report["document_sha256"]))
             if args.local_corpus and report["status"] in ("captured_pending_family_audit","page_review_required"):
-                folder=args.local_corpus.resolve()
-                folder.mkdir(parents=True,exist_ok=True)
-                (folder/(case["id"]+"."+case["format"])).write_bytes(raw)
-                (folder/(case["id"]+".txt")).write_text(text,encoding="utf-8")
+                save_private(args.local_corpus,case,raw,text)
         except Exception as exc:
             report={"id":case["id"],"status":"capture_failed","error":str(exc)[:240]}
         reports.append(report)

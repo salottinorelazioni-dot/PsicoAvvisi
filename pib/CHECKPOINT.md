@@ -25,3 +25,8 @@
 5. Poi benchmark acquisizione/OCR e catalogo, confronto main/candidato con regole, Naive Bayes, E5, architettura ibrida prudenziale; criteri di promozione definiti prima dei risultati. Nessuna esclusione automatica basata sul solo modello. In seguito restyling grafico professionale e semplificazione ricerca, funzionalità candidature e rilascio verificato.
 
 Vincoli: esclusivamente PsicoAvvisi; zero euro, GitHub Pages/Actions, una sola scansione regionale effettiva al mattino; test e acquisizioni mirate separati; non modificare main, dataset supervisionato o altri repository durante il benchmark; nessuna API AI a pagamento; preservare funzionalità. Non promettere lavori futuri, eseguire concretamente e riportare esiti verificati. Aggiornare questo checkpoint e fornire prompt di ripresa prima di perdere il contesto della chat.
+
+## Ripresa successiva — lotto 04 e protezioni holdout
+- Corretto confronto tra famiglie interne al manifest; aggiunto test su procedure differenti nella stessa famiglia. Aggiunto parametro --corpus-dir per corpus privato separato. Salvataggio locale fuori repository, rifiuto di sovrascrivere copie differenti. Nessun originale pubblicato.
+- Workflow di cattura: selezione di un solo registro modificato su push oppure input esplicito; non ripete lotti precedenti su modifiche al codice. Lotto 04 H027–H030, Q012; totale preliminare 30 candidati (15+15), 12 quarantene. Risultati CI da verificare; nessun candidato ammesso, nessun modello valutato sul holdout.
+- H022/H023 ancora aperti. Prossimi H031 e Q013. Conservazione privata: cartella locale fuori repository, da materializzare su macchina autorizzata; non conservare PDF o testo in artifact pubblico. Manifest finale invariato.

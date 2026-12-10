@@ -3,10 +3,13 @@ on:
   push:
     branches: [pib-0.4]
     paths:
-      - 'pib/holdout-candidates-03.json'
-      - 'pib/capture_candidates.py'
-      - '.github/workflows/pib-capture.yml'
+      - 'pib/holdout-candidates-*.json'
   workflow_dispatch:
+    inputs:
+      register:
+        description: 'Registro esplicito, es. pib/holdout-candidates-04.json'
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -16,6 +19,25 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Selezione esplicita di un solo lotto
+        id: register
+        env:
+          REQUESTED: ${{ inputs.register }}
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == workflow_dispatch ]]; then
+            register="$REQUESTED"
+          else
+            mapfile -t registers < <(git diff --name-only --diff-filter=AM "$BEFORE" HEAD | grep -E '^pib/holdout-candidates-[0-9]{2}\.json$' || true)
+            [[ "${#registers[@]}" == 1 ]] || { echo "Exactly one explicit register required"; exit 1; }
+            register="${registers[0]}"
+          fi
+          [[ "$register" =~ ^pib/holdout-candidates-[0-9]{2}\.json$ && -f "$register" ]] || exit 1
+          echo "path=$register" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -28,9 +50,11 @@ jobs:
           fi
           pdftotext -v
       - name: Acquisizione esplicita, senza scansione o classificazione
+        env:
+          REGISTER: ${{ steps.register.outputs.path }}
         run: |
           python -m py_compile pib/capture_candidates.py
-          python -m pib.capture_candidates --register pib/holdout-candidates-03.json > pib-candidate-capture.json
+          python -m pib.capture_candidates --register "$REGISTER" > pib-candidate-capture.json
           cat pib-candidate-capture.json
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H027",
+      "expected_provisional": true,
+      "kind": "healthcare_freelance",
+      "family": "asl_base_psychologist_dual_phase",
+      "procedure": "asl-na1-1977-2026",
+      "title": "ASL Napoli 1 Centro — Elenco e 23 incarichi psicologi di base",
+      "source": "https://www.aslnapoli1centro.it/documents/20121/4524197/BANDO%2BPSICOLOGI%2BDI%2BBASE%2B2026.pdf/e6436447-4c5e-87d0-c6b5-a8cf5be6c24e?t=1790069486840",
+      "evidence": "Non è ammessa la partecipazione alla sola Fase I",
+      "section": "Art. 1",
+      "reason": "Procedura in due fasi, 23 incarichi a partita IVA per dodici mesi; verificare sovrapposizione con storico psicologia di base. Screenshot non disponibile.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H028",
+      "expected_provisional": true,
+      "kind": "research_grant",
+      "family": "unina_dsu_postlaurea_tipb",
+      "procedure": "unina-dsu-23-2024-tipb",
+      "title": "Federico II — Il metodo dei loci per un invecchiamento di successo",
+      "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2024/07/bando-assegno-RIF.23_2024_TIPB_DSU.pdf",
+      "evidence": "Laurea Magistrale LM-51 psicologia e lauree corrispondenti nei precedenti ordinamenti",
+      "section": "Allegato A, p. 14",
+      "reason": "Assegno post laurea di 12 mesi, 19.367 euro; requisito LM-51 verificato anche visivamente. Opportunità storica.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H029",
+      "expected_provisional": false,
+      "kind": "ranking_publication",
+      "family": "asl_pnes_ptrp_ranking_notice",
+      "procedure": "asl-sa-pnes-ptrp-24158-2026",
+      "title": "ASL Salerno — Graduatoria definitiva 2 incarichi psicologo PTRP",
+      "source": "https://www.aslsalerno.it/archivio10_notizie-e-comunicati_0_1567.html",
+      "evidence": "GRADUATORIA DEFINITIVA",
+      "section": "Notizia del 17/03/2026",
+      "reason": "Pubblicazione di esito, non nuova selezione. Acquisire soltanto pagina HTML, non allegato con nominativi.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H030",
+      "expected_provisional": false,
+      "kind": "approval_of_results",
+      "family": "unina_dsu_tipb_approval_decree",
+      "procedure": "unina-dsu-32-2024-tipb",
+      "title": "Federico II — Approvazione atti assegno psicologia dello sviluppo",
+      "source": "https://www.studiumanistici.unina.it/wp-content/uploads/2025/01/DECRETO-APPROVAZIONE-ATTI-RIF_32_2024_TIPB_DSU.pdf",
+      "evidence": "Sono approvati gli atti del concorso",
+      "section": "Art. 1",
+      "reason": "Atto conclusivo di altra procedura TIPB, nessuna nuova candidatura. Possibile famiglia correlata a H028 da verificare; non pubblicare nominativi o punteggi.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q012",
+      "title": "Federico II — CR2_2026_02 contratto di ricerca",
+      "source": "https://www.unina.it/it/w/cr2_2026_02",
+      "reason": "Pagina con atti successivi; verificare bando integrale e requisiti specifici prima di etichettare."
+    }
+  ],
+  "notes": [
+    "No training or model scoring.",
+    "Provisional only; inspect full originals and family overlap before admission."
+  ]
+}

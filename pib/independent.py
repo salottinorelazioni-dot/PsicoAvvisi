@@ -124,7 +124,7 @@ def audit(manifest, base, known):
                 errors.append({"case":c["id"],"reason":reason,"known":k["id"]})
         for prior in seen:
             k = {"id":prior["id"],"urls":{prior["url_key"]},"hash":prior["document_sha256"],
-                 "title":prior["title_key"],"shingles":prior["shingles"]}
+                 "title":prior["title_key"],"group":prior["family"],"shingles":prior["shingles"]}
             reason = overlap(c,k)
             if c["procedure"] == prior["procedure"]:
                 reason = "same_procedure"
@@ -182,12 +182,13 @@ def evaluate(cases,root=ROOT,model_dir=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--manifest",type=Path,default=ROOT/"pib/holdout-manifest.json")
+    p.add_argument("--corpus-dir",type=Path,help="Private directory containing the frozen originals and texts")
     p.add_argument("--score",action="store_true")
     p.add_argument("--expected-manifest-sha256")
     p.add_argument("--model-dir",type=Path)
     args=p.parse_args()
     raw=args.manifest.read_bytes()
-    report,cases=audit(json.loads(raw),args.manifest.parent,known_index())
+    report,cases=audit(json.loads(raw),args.corpus_dir or args.manifest.parent,known_index())
     report["manifest_sha256"]=digest(raw)
     report["role"]="independent_holdout"
     if args.score:
