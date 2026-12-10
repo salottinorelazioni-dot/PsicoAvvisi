@@ -137,3 +137,18 @@ class SmartValidatorTests(unittest.TestCase):
         parts[0]=(URL,"Prot. 0009999 del 23/11/2020. Bando psicologo.")
         self.assertFalse(co_published_amendment("Bando sportello",page,links,parts)["identity_verified"])
         self.assertIsNone(co_published_amendment("Bando sportello",page,links+[( "Avviso psicologo",OTHER)],parts))
+
+
+    def test_attachment_rectification_does_not_invent_new_deadline(self):
+        from smart_validator import amendment_document
+        body="Oggetto: Rettifica allegati avviso pubblico. DECRETA la dissociazione del modello B – Dichiarazione dei titoli erroneamente pubblicato e la ripubblicazione del modello esatto."
+        r=amendment_document("Rettifica allegati",URL,body)
+        self.assertEqual(r["scope"],"attachment_only")
+        self.assertNotIn("deadline",r)
+
+    def test_common_rate_computed_not_declared_role_total(self):
+        from smart_validator import role_allocations
+        body="Figure coinvolte: Esperti esterni per 25 ore (10 ore Esperto Ginecologo - 15 ore Esperto Psicologo). Art. 4 – Importi. L'attività ai tre esperti sarà retribuita per le ore di effettivo impegno, per le quali sarà corrisposto un compenso orario pari a: 70,00 euro/ora."
+        r=role_allocations([(URL,body)],URL)
+        self.assertEqual({i["role"]:i["calculated_eur"] for i in r["role_allocations"]},{"ginecologo":700,"psicologo":1050})
+        self.assertNotIn("declared_total",r)

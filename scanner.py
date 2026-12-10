@@ -697,6 +697,7 @@ class Crawler:
                 # Keep the older evidence without marking the notice as newly read.
                 metrics['source_memory_temporary_document']+=1
                 return
+            change=None
             amended=(validate_amendment if self.smart_validator else linked_amendment)(title,link,sub,text) if update and o and typ=='html' else None
             if amended:
                 amendments.append(amended)
@@ -705,8 +706,7 @@ class Crawler:
                 if change and change['identity_verified'] and change['type']=='revoca':
                     # Apply only to the uniquely linked original, not unrelated rows.
                     amendments.append({**change,'url':change['source']})
-                    # A detail containing both acts may be the catalog URL.
-                    amendments.append({**change,'original':link,'url':change['source']})
+                    # Do not mark the listing/detail URL until the principal is identified.
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
             if row_primary in attachments:
                 named.add(row_primary)
@@ -730,6 +730,8 @@ class Crawler:
                     primary_url=linked_notice
                     if linked_notice not in attachments:
                         attachments.append(linked_notice)
+            if change and change['identity_verified'] and change['type']=='revoca' and primary_url==change['original']:
+                amendments.append({**change,'original':link,'url':change['source']})
             if exploratory and thematic_attachment_candidate(title):
                 # Do not combine a tutor-only call, a communication and the
                 # actual professional notice into a single eligibility decision.

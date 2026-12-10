@@ -1,0 +1,109 @@
+{
+  "role": "known_development_only",
+  "baseline": "d344a0bf7fcd9d7f32f26b70dc31a1318e3eea1b",
+  "notes": [
+    "Public issuing pages and exact published PDFs, pre-registered before execution. New extra-regional procedures and their families excluded from future holdout. No search in regional scan. No Saponara acquisition after web access challenge. No archive-wide automatic linking.",
+    "The three new acts are historical and not live opportunities. Revocation and rectification test operative recognition separately from verified automatic association; a protocol unavailable as text must remain review-only.",
+    "For Carinola, explicit allocations in original page 3 and shared rate in article 4 page 5: only two unambiguous groups scored; 10h alternative psychology/psychotherapy not automatically assigned. Calculated amounts are not declared compensation totals.",
+    "Expected deadlines use pre-existing supervised review IDs, no holdout or 59–64."
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "kind": "proroga",
+      "title": "Proroga avviso selezione psicologo",
+      "page": "https://www.icgalatonepolo2.edu.it/versione_precedente/index.php?Itemid=132&catid=11&id=123:avviso-selezione-psicologo&option=com_content&view=article",
+      "document": "https://www.icgalatonepolo2.edu.it/versione_precedente/images/timbro_AVVISO_SELEZIONE_PSICOLOGO_-_PROROGA.pdf",
+      "original": "https://trasparenza-pa.net/?codcli=SC26975&node=23&opc=1274565",
+      "expected": {
+        "type": "proroga",
+        "deadline": "2022-05-19",
+        "time": "12:30"
+      }
+    },
+    {
+      "id": "A02",
+      "kind": "revoca",
+      "title": "Revoca in autotutela bando Psicologo",
+      "page": "https://www.cpia4torino.edu.it/index.php?idpag=1945",
+      "document": "https://suite.sogiscuola.com/siti/_uploads/TOMM326007/file/Revoca%20in%20autotutela%20bando%20Psicologo_prot.pdf",
+      "original": "https://suite.sogiscuola.com/siti/_uploads/TOMM326007/file/Bando%20psicologo_prot.pdf",
+      "expected": {
+        "type": "revoca",
+        "deadline": null
+      }
+    },
+    {
+      "id": "A03",
+      "kind": "rettifica",
+      "title": "Rettifica avviso di selezione precedente",
+      "page": "https://vecchiosito.icmontalcini.edu.it/wp/progetti-pon-fse-fesr/index.html",
+      "document": "https://vecchiosito.icmontalcini.edu.it/wp/wp-content/uploads/2018/02/ANME0017_67094448.pdf",
+      "original": "https://vecchiosito.icmontalcini.edu.it/wp/wp-content/uploads/2018/02/ANME0017_66942944.pdf",
+      "expected": {
+        "type": "rettifica",
+        "scope": "attachment_only",
+        "deadline": null
+      }
+    },
+    {
+      "id": "R01",
+      "kind": "role",
+      "review": "review-057",
+      "title": "Selezione esperti Psicologo, Psicoterapeuta e Ginecologo",
+      "document": "https://www.iccarinolafalciano.edu.it/wp-content/uploads/2026/06/Avviso_selezione_Esperti_Psicologo_Psicoterapeuta_e_Ginecologo_progetto_Emozioni_in_cerchio_affettivit__e_uguaglianza_per_crescere.pdf.pades_.pdf",
+      "expected": {
+        "deadline": "2026-07-14",
+        "hourly": [
+          70
+        ],
+        "allocation": [
+          [
+            "ginecologo",
+            10
+          ],
+          [
+            "psicologo",
+            15
+          ]
+        ],
+        "computed": [
+          [
+            "ginecologo",
+            700
+          ],
+          [
+            "psicologo",
+            1050
+          ]
+        ]
+      }
+    },
+    {
+      "id": "D01",
+      "kind": "deadline",
+      "review": "review-054",
+      "title": "Integrazione Servizio di Psicologia Scolastica",
+      "document": "https://www.liceogiannonecaserta.edu.it/wp-content/uploads/2025/05/Avviso_selezione_professionista_esterno_potenziamento_psicologico_prot.pdf",
+      "expected": {
+        "deadline": "2025-05-17",
+        "hourly": [
+          50
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "kind": "deadline",
+      "review": "review-052",
+      "title": "Equilibrio, Consapevolezza e Successo",
+      "document": "https://lnx.liceovirgiliometa.it/wp-content/uploads/2025/01/timbro_avviso-psicologo-signed.pdf",
+      "expected": {
+        "deadline": "2025-01-26",
+        "hourly": [
+          50
+        ]
+      }
+    }
+  ]
+}

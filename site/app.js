@@ -477,7 +477,7 @@ function renderNotice(r,matches=[]){
   more.append(el('p',`${audience} · ${fmt(item.date)} ${item.time}${validation.audience_scope_verified?'':' · da verificare'}`,'meta'),link('Fonte della data',item.source));
  }
  for(const item of validation?.role_allocations||[]){
-  more.append(el('p',`${item.role} · ${item.hours} ore dichiarate nella ripartizione (non compenso individuale confermato)`, 'meta'),link('Fonte della ripartizione',item.source));
+  more.append(el('p',`${item.role} · ${item.hours} ore dichiarate nella ripartizione${item.calculated_eur!=null?' · € '+item.calculated_eur.toLocaleString('it-IT')+' calcolati, non dichiarati':''}`, 'meta'),link('Fonte della ripartizione',item.source));
  }
  for(const item of validation?.access_list_logic||[])more.append(el('p',`Elenco requisiti · almeno ${item.value.minimum} (verificare i requisiti professionali specifici)`, 'meta'),link('Fonte dei requisiti',item.source));
  const evidenceLabels={profession:'Profilo riportato',degree:'Titolo di studio',register:'Iscrizione all’albo',specialization:'Specializzazione',eligibility:'Ammissibilità indicativa',external_access:'Accesso per esterni',academic_subject:'Insegnamento',activity:'Attività',positions:'Posti o incarichi',publication:'Data di pubblicazione',portal_publication:'Pubblicazione sul portale',municipality:'Comune',registration_seniority:'Anzianità Albo',vat_requirement:'Partita IVA',preferred_experience:'Esperienza preferenziale'};

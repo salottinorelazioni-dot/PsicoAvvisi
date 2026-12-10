@@ -129,7 +129,23 @@ def role_allocations(parts,original):
                 items[key]={"role":key[0],"hours":key[1],"relevant":key[0] in ("psicologo","psicoterapeuta"),"source":url,"evidence":group[0]}
     if not items:return {}
     if len({k[0] for k in items})!=len(items):return {"role_allocation_review_required":True}
-    return {"role_allocations":list(items.values()),"role_allocation_review_required":True}
+    # Compute estimates only with explicit common remuneration and one
+    # unique hourly rate in its own article. Never count them as declared totals.
+    result={"role_allocations":list(items.values()),"role_allocation_review_required":True}
+    for url,body in parts:
+        if url_key(url)!=url_key(original):continue
+        text=clean(body)
+        common=re.search(r"\b(?:ai\s+(?:tre|due|quattro|tutti\s+gli)\s+esperti|a\s+tutti\s+gli\s+esperti)\b[^;]{0,380}\bcompenso\s+orario\b",text,re.I)
+        if not common:continue
+        article=re.split(r"\bArt\.?\s*\d+\s*[-–—:.]?",text[common.start():common.end()+350],maxsplit=1,flags=re.I)[0]
+        rates=extract_hourly(article,url)
+        amounts={r["amount"] for r in rates}
+        if len(amounts)==1:
+            rate=next(iter(amounts))
+            for item in result["role_allocations"]:
+                item.update(hourly_estimate=rate,calculated_eur=round(item["hours"]*rate,2),rate_source=url,rate_evidence=rates[0]["evidence"])
+            break
+    return result
 
 def amendment_document(title,url,body):
     """Detect an operative act, not a title or a contractual revocation clause.
@@ -142,6 +158,10 @@ def amendment_document(title,url,body):
     if re.search(r"\brevoca\b",title+" "+head[:1800],re.I):
         m=re.search(r"\b(?:di\s+)?revocare\b[^;]{0,400}\bavvis[oi]\s+di\s+selezione\b",operative,re.I)
         if m:return {"type":"revoca","source":url,"evidence":m[0][:240]}
+    if re.search(r"\b(?:rettifica)\b",title+" "+head[:1800],re.I):
+        attachment=re.search(r"\b(?:dissociazione|sostituzione|ripubblicazione)\s+(?:del|dell[’\x27])\s*(?:modello|allegato)\b[^;]{0,180}",operative,re.I)
+        if attachment and not deadline_candidates(operative) and not FIXED_CLOSE.search(operative) and not EXTENSION.search(operative):
+            return {"type":"rettifica","scope":"attachment_only","source":url,"evidence":attachment[0][:240]}
     if re.search(r"\b(?:proroga|rettifica|riapertura)\b",title+" "+head[:1800],re.I):
         dates=deadline_candidates(operative)
         for m in FIXED_CLOSE.finditer(operative):
@@ -177,8 +197,6 @@ def co_published_amendment(title,page,links,parts):
     if not b or not a:return None
     fact=amendment_document(label,url,b)
     if not fact:return None
-    from validity import protocol_evidence
-    _,quote=protocol_evidence(a)
     refs=re.findall(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?0*(\d{2,12})\s*(?:[/\w.-]*\s*)?del\s+(\d{1,2}[./-]\d{1,2}[./-]20\d{2})",clean(a)[:1800],re.I)
     cited=re.findall(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?0*(\d{2,12})\s*(?:[/\w.-]*\s*)?del\s+(\d{1,2}[./-]\d{1,2}[./-]20\d{2})",clean(b),re.I)
     exact=bool(len(set(refs))==1 and set(refs)&set(cited))
