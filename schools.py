@@ -82,9 +82,14 @@ def group_schools(rows, ipa_sites=None):
     groups={}
     for row in rows:
         s=dict(row); s['url']=s['url'] or parents.get((s['kind'],s['institution_code']),'')
-        if not s['url'] and s['kind']=='statali':
-            s['url']=ipa_sites.get(s['institution_code']) or ipa_sites.get(s['code'],'')
-            if s['url']: s['url_origin']='IPA'
+        if s['kind']=='statali':
+            official=ipa_sites.get(s['institution_code']) or ipa_sites.get(s['code'],'')
+            current_host=urlsplit(s['url']).hostname or ''
+            official_host=urlsplit(official).hostname or ''
+            migration=current_host.endswith('.gov.it') and official_host.endswith('.edu.it')
+            if official and (not s['url'] or migration):
+                s['url']=official
+                s['url_origin']='IPA'
         k=s['province']+'|'+(site_key(s['url']) if s['url'] else s['kind']+'|'+s['institution_code'])
         g=groups.setdefault(k,{'id':'school-'+hashlib.sha256(k.encode()).hexdigest()[:16],'name':s['institution_name'],'province':s['province'],'sector':'Scuole','url':s['url'],'schools':[]})
         if s.get('url_origin'): g.setdefault('url_origin','IPA')

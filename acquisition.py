@@ -1,7 +1,7 @@
 """Public portal discovery and bounded local OCR. No paid services."""
 import re, subprocess, tempfile, shutil
 from pathlib import Path
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import parse_qs, urlsplit, urljoin
 from protego import Protego
 from dedup import attachment_names_principal
 from documents import looks_like_attachment
@@ -17,6 +17,33 @@ def portal_kind(url):
     if host=='archivium.biz' or host.endswith('.archivium.biz'): return 'gecodoc'
     return ''
 
+def public_attachment(url):
+    """Recognize documented public downloads whose URL may lack a suffix."""
+    if looks_like_attachment(url):
+        return True
+    parsed = urlsplit(url)
+    host = (parsed.hostname or '').removeprefix('www.')
+    if re.fullmatch(r'/dsi-download/\d+/\d+/?', parsed.path):
+        return True
+    if host == 'trasparenza-pa.net' and parsed.path == '/action/download.php':
+        return any(value.isdecimal() for value in parse_qs(parsed.query).get('file_id', []))
+    return bool(host.startswith('gecodoc-argoweb.') and host.endswith('.portaleargo.it')
+                and re.fullmatch(r'/AWP/[a-z0-9]+/[a-f0-9]+', parsed.path, re.I))
+
+
+SCHOOL_SECTIONS = re.compile(
+    r'(?:le )?(?:circolari(?: (?:e comunicazioni|per (?:alunni e famiglie|il personale)))?'
+    r'|comunicati|(?:archivio|elenco) (?:delle )?circolari|notizie|avvisi(?: e news)?|novit[aà]|bandi|concorsi)',
+    re.I,
+)
+
+
+def school_section(title, current, target):
+    """Follow school-published section links without guessing paths or hosts."""
+    return (urlsplit(current).hostname == urlsplit(target).hostname
+            and bool(SCHOOL_SECTIONS.fullmatch(title)))
+
+
 def public_links(soup,base):
     for tag in soup.select('a[href], iframe[src]'):
         href=tag.get('href') or tag.get('src')
@@ -24,13 +51,21 @@ def public_links(soup,base):
         url=urljoin(base,href)
         kind=portal_kind(url)
         title=' '.join(tag.stripped_strings) or tag.get('title','') or tag.get('aria-label','')
-        if kind and not looks_like_attachment(url): yield 'Albo pretorio '+kind,url
-        elif title and tag.name=='a': yield title,url
+        if kind and not public_attachment(url):
+            yield 'Albo pretorio '+kind,url
+        elif tag.name=='a':
+            if not title and looks_like_attachment(tag.get('download','')):
+                title=tag['download']
+            if 'next' in tag.get('rel',[]) and urlsplit(url).hostname==urlsplit(base).hostname:
+                yield 'Pagina successiva',url
+            elif title:
+                yield title,url
     # Public WordPress RSS, only when advertised by the site.
     for tag in soup.select('link[rel=alternate][href]'):
         if tag.get('type') in ('application/rss+xml','application/atom+xml'):
             url=urljoin(base,tag['href'])
-            if urlsplit(url).hostname==urlsplit(base).hostname:
+            path=urlsplit(url).path.rstrip('/')
+            if urlsplit(url).hostname==urlsplit(base).hostname and not path.endswith('/comments/feed'):
                 yield 'Notizie recenti RSS',url
 
 SCHOOL_ROW_TABLES = {
@@ -56,7 +91,7 @@ def school_listing(soup, base):
         cells=row.find_all(['td','th'],recursive=False)
         table=row.find_parent('table')
         if table and cells:
-            headers=table.select('thead tr:last-child th')
+            headers=table.select('thead tr:last-child th') or table.select('tr:first-child th')
             for index,head in enumerate(headers[:len(cells)]):
                 if SUBJECT.search(' '.join(head.stripped_strings)):
                     title=' '.join(cells[index].stripped_strings)
@@ -75,7 +110,8 @@ def school_listing(soup, base):
             if p.scheme not in ('http','https') or not p.hostname or p.username or p.password:
                 continue
             label=' '.join(anchor.stripped_strings)
-            if looks_like_attachment(url) or re.search(r'\b(?:allegato|scarica|download)\b',label,re.I):
+            if (public_attachment(url) or looks_like_attachment(label) or anchor.has_attr('download')
+                    or re.search(r'\b(?:allegato|scarica|download)\b',label,re.I)):
                 files.append(url)
             elif p.hostname==host and url!=base:
                 detail_urls.append(url)
@@ -117,7 +153,7 @@ def institutional_listing(soup, base, valid_url):
                 if not target or target == base:
                     continue
                 label = anchor.get('aria-label') or anchor.get('title') or anchor.get_text(' ', strip=True)
-                if (looks_like_attachment(target) or looks_like_attachment(label)
+                if (public_attachment(target) or looks_like_attachment(label)
                         or anchor.has_attr('download')):
                     files.setdefault(target, label)
                 elif detail is None and cells[subject] in anchor.parents and urlsplit(target).hostname == urlsplit(base).hostname:

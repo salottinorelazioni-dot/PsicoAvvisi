@@ -20,7 +20,8 @@ function render(){const root=$('results'), monitor=$('monitor-content');root.rep
  const reports=el('div',null,'reports');
  reports.append(link('Validazione storica',new URL('benchmark.json',window.location.href).href),
   link('Confronto recente con Rivelio',new URL('confronto-campania.json',window.location.href).href),
-  link('Confronto dei modelli IA',new URL('confronto-modelli.json',window.location.href).href));
+  link('Confronto dei modelli IA',new URL('confronto-modelli.json',window.location.href).href),
+  link('Classificatore supervisionato (sperimentale)',new URL('classificatore-supervisionato.json',window.location.href).href));
  monitor.append(reports);
  const pilots=data.sources.filter(s=>s.pilot);
  if(pilots.length){
@@ -221,7 +222,7 @@ $('load-profile').onclick=()=>{
 $('reset-profile').onclick=()=>{restoreProfile(defaultProfile);profileMessage.textContent='Filtri ripristinati.';};
 $('load-profile').disabled=!noticeFilters.readProfile(browserStorage());
 restoreProfile(noticeFilters.readProfile(browserStorage()));
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;$('updated').textContent=d.last_scan?'Ultima scansione: '+new Date(d.last_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'})+' · '+d.requests+' richieste':'Prima scansione non ancora eseguita';if(d.last_institutional_scan)$('updated').textContent+=' · Fonti istituzionali: '+new Date(d.last_institutional_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'});$('total').textContent=d.notices.length;$('valid').textContent=d.notices.filter(verified).length;$('sources').textContent=d.sources.filter(s=>s.status==='ok').length+' / '+d.sources.length;render()}).catch(()=>{$('updated').textContent='Errore di caricamento dei dati. Nessuna scansione confermata.';render()});
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;$('release').textContent=d.version?'Campania · '+d.version:'Campania';$('updated').textContent=d.last_scan?'Ultima scansione: '+new Date(d.last_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'})+' · '+d.requests+' richieste':'Prima scansione non ancora eseguita';if(d.last_institutional_scan)$('updated').textContent+=' · Fonti istituzionali: '+new Date(d.last_institutional_scan).toLocaleString('it-IT',{timeZone:'Europe/Rome'});$('total').textContent=d.notices.length;$('valid').textContent=d.notices.filter(verified).length;$('sources').textContent=d.sources.filter(s=>s.status==='ok').length+' / '+d.sources.length;render()}).catch(()=>{$('updated').textContent='Errore di caricamento dei dati. Nessuna scansione confermata.';render()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 function renderSchools(root){

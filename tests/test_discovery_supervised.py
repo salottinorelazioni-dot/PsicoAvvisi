@@ -25,3 +25,46 @@ class DiscoverySupervisedTests(unittest.TestCase):
         result=build_sources([src],{'groups':[]})[0]
         self.assertIn('https://oprc.it/segnalazioni-bandi-psicologia-scolastica/',result['alternate_start_urls'])
         self.assertIn('https://oprc.it/servizio-di-psicologia-scolastica/',result['alternate_start_urls'])
+
+    def test_follow_published_circular_archive_and_opaque_pdf(self):
+        from unittest.mock import patch
+        from scanner import Crawler
+
+        home = 'https://scuola.example/'
+        archive = home + 'circolare/'
+        detail = archive + 'selezione/'
+        pdf = home + 'dsi-download/100/101/'
+        title = 'Avviso pubblico di selezione per esperto psicologo'
+        source = {'id': 'school-test', 'name': 'Istituto', 'province': 'Salerno',
+                  'sector': 'Scuole', 'url': home}
+        responses = {
+            home: ('html', '', [('Le circolari', archive)], home),
+            archive: ('html', '', [(title, detail)], archive),
+            detail: ('html', '', [('Scarica', pdf)], detail),
+            pdf: ('pdf', 'Avviso pubblico di selezione per esperto psicologo. '
+                    'Le domande devono pervenire entro il 22 dicembre 2026.', [], pdf),
+        }
+
+        crawler = Crawler(15)
+        self.addCleanup(crawler.session.close)
+        crawler.principal_links[detail] = {pdf}
+        with patch.object(crawler, 'get', side_effect=responses.__getitem__) as read:
+            rows, summary = crawler.scan(source)
+        self.assertEqual([call.args[0] for call in read.call_args_list], [home, archive, detail, pdf])
+        self.assertEqual(summary['acquisition']['documents_read'], 1)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['primary_document_url'], pdf)
+        self.assertEqual(rows[0]['deadline'], '2026-12-22')
+
+    def test_prefers_ipa_education_domain_for_same_school_code(self):
+        from schools import group_schools
+
+        school = {'code': 'SAIC000001', 'institution_code': 'SAIC000001', 'name': 'Istituto',
+                  'institution_name': 'Istituto', 'province': 'Salerno', 'municipality': 'Salerno',
+                  'grade': 'comprensivo', 'kind': 'statali', 'url': 'https://vecchio.gov.it/'}
+        official = 'https://nuovo.edu.it/'
+        group, = group_schools([school], {'SAIC000001': official})
+        self.assertEqual(group['url'], official)
+        self.assertEqual(group['url_origin'], 'IPA')
+        unmatched, = group_schools([school], {'SAIC000002': official})
+        self.assertEqual(unmatched['url'], school['url'])

@@ -22,6 +22,7 @@ def canonical(url):
 
 def training_rows(archive):
     result=[]
+    seen_text=set()
     for r in archive['reviews']:
         label=r.get('professional_relevance')
         if r.get('split')!='training_candidate' or label not in POSITIVE|NEGATIVE:
@@ -31,8 +32,17 @@ def training_rows(archive):
         title=r.get('title','')
         if not excerpt or not title:
             continue
-        result.append({'id':r['id'],'text':title+' '+excerpt,'expected':label in POSITIVE,
-                       'group':r.get('procedure_id') or r['id'],
+        expected=label in POSITIVE
+        contents=title+' '+excerpt
+        identity=(' '.join(contents.casefold().split()),expected)
+        if identity in seen_text:
+            continue
+        seen_text.add(identity)
+        # Shared project references (CUP or SURF) alone do not identify a procedure.
+        procedure=(r.get('entity'),r.get('procedure_id'))
+        group=r.get('leakage_group') or (procedure if all(procedure) else r['id'])
+        result.append({'id':r['id'],'text':contents,'expected':expected,'group':group,
+                       'leakage_group':r.get('leakage_group'), 'document_sha256':r.get('document_sha256'),
                        'urls':[r.get('url'),r.get('document_url')]})
     return result
 
@@ -61,19 +71,31 @@ def metrics(rows,key):
     fp=sum(not r['expected'] and r[key] for r in rows)
     fn=sum(r['expected'] and not r[key] for r in rows)
     tn=sum(not r['expected'] and not r[key] for r in rows)
+    total=2*tp+fp+fn
     return dict(tp=tp,fp=fp,fn=fn,tn=tn,precision=tp/(tp+fp) if tp+fp else None,
-                recall=tp/(tp+fn) if tp+fn else None)
+                recall=tp/(tp+fn) if tp+fn else None,f1=2*tp/total if total else None)
 
 def evaluate(archive,sample,baseline=None):
     rows=training_rows(archive)
     seen={canonical(u) for r in rows for u in r['urls'] if u}
+    metadata={key:{r[key] for r in rows if r[key]} for key in ('leakage_group','document_sha256')}
+    training_text={' '.join(r['text'].casefold().split()) for r in rows}
     model=fit(rows)
-    cases=[]; skipped=[]
+    cases=[]; skipped=[]; group_overlap=[]; text_overlap=[]
     for c in sample['cases']:
-        if canonical(c['source']) in seen:
-            skipped.append(c['id']); continue
+        contents=c['title']+' '+c['body']
+        sources=[c['source'],c.get('document_url')]
+        if any(canonical(source) in seen for source in sources if source):
+            skipped.append(c['id'])
+            continue
+        if any(c.get(key) in values for key,values in metadata.items()):
+            group_overlap.append(c['id'])
+            continue
+        if ' '.join(contents.casefold().split()) in training_text:
+            text_overlap.append(c['id'])
+            continue
         record={'id':c['id'],'expected':c['expected'],
-                'supervised':predict(model,c['title']+' '+c['body'])}
+                'supervised':predict(model,contents)}
         if baseline is not None:
             record['baseline']=bool(baseline(c))
         cases.append(record)
@@ -81,9 +103,10 @@ def evaluate(archive,sample,baseline=None):
     result={'mode':'shadow','training_examples':len(rows),
             'training_positive':class_counts[True],'training_negative':class_counts[False],
             'validation_examples':len(cases),'excluded_source_overlap':skipped,
+            'excluded_group_or_hash_overlap':group_overlap,'excluded_text_overlap':text_overlap,
             'supervised':metrics(cases,'supervised'),
             'limitations':['small and imbalanced training sample','historical validation used in prior rule/E5 experiments',
-                           'no production decisions','URL exclusion cannot guarantee absence of near-duplicates'],
+                           'no production decisions','unlabelled template families and near-duplicates require audit'],
             'cases':cases}
     if baseline is not None:
         result['rules']=metrics(cases,'baseline')

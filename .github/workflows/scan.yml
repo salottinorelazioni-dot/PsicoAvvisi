@@ -30,6 +30,7 @@ on:
       - 'enrich_compensation.py'
       - 'supervised_archive.py'
       - 'supervised_model.py'
+      - 'supervised/reviews.json'
       - 'site/index.html'
       - 'site/app.js'
       - 'site/feedback.js'
@@ -229,8 +230,8 @@ jobs:
           jq .metrics site/benchmark.json
           python compare_coverage.py site/data.json validation/campania-recente-2026-12-09.json --historical site/benchmark.json > site/confronto-campania.json
           jq .metrics site/confronto-campania.json
-          python supervised_model.py supervised/reviews.json validation/semantica-campania-2026-12-09.json > "$RUNNER_TEMP/supervised-pilot.json"
-          cat "$RUNNER_TEMP/supervised-pilot.json"
+          python supervised_model.py supervised/reviews.json validation/semantica-campania-2026-12-09.json > site/classificatore-supervisionato.json
+          jq '{training_examples, training_positive, training_negative, validation_examples, supervised, rules}' site/classificatore-supervisionato.json
           if [[ -n "${SEMANTIC_PATH:-}" ]]; then
             python compare_semantic.py "$SEMANTIC_PATH" validation/semantica-campania-2026-12-09.json > site/confronto-ai.json
           else

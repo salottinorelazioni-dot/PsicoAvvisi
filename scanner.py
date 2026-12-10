@@ -14,7 +14,8 @@ from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
-from acquisition import portal_kind, public_links, rss_links, load_robots, ocr_pdf, school_listing, institutional_listing
+from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf,
+                         school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from render_public import render_public
 from institutional_portals import (
@@ -175,7 +176,8 @@ def canonical(base,href):
     if not public_http_url(url):
         return ''
     u=urlsplit(url)
-    return urlunsplit((u.scheme,u.netloc,u.path,u.query,''))
+    fragment=u.fragment if portal_kind(url) and u.fragment.startswith(('/', '!/')) else ''
+    return urlunsplit((u.scheme,u.netloc,u.path,u.query,fragment))
 def soup_links(soup,base):
     for a in soup.select('a[href]'):
         text=clean(a.get_text(' ',strip=True) or a.get('title','') or a.get('aria-label',''))
@@ -306,15 +308,13 @@ class Crawler:
                 for el in soup(['script','style','noscript']): el.decompose()
                 links=[]
                 self.principal_links[url]={
-                    canonical(url,tag['href']) for tag in soup.select('a[href][title]')
-                    if attachment_names_principal(tag['title'])
-                    and (looks_like_attachment(tag['title']) or looks_like_attachment(tag['href']))
+                    canonical(url,tag['href']) for tag in soup.select('a[href]')
+                    if (public_attachment(urljoin(url,tag['href'])) or looks_like_attachment(tag.get('title','')))
+                    and any(attachment_names_principal(label) for label in (
+                        tag.get('title',''), tag.get('download',''), tag.get_text(' ',strip=True)))
                 }
                 for title,href in public_links(soup,url):
-                    if portal_kind(href):
-                        # Preserve Argo hash router identifiers; never invent tenant codes.
-                        target=href
-                    else: target=canonical(url,href)
+                    target=canonical(url,href)
                     if target and target!=url: links.append((clean(title),target))
                 if is_feed:
                     links=rss_links(soup,url)
@@ -349,7 +349,7 @@ class Crawler:
                     for anchor in content.select('a[href]'):
                         target=canonical(url,anchor['href'])
                         if (target and urlsplit(target).hostname==urlsplit(url).hostname
-                                and looks_like_attachment(target)
+                                and public_attachment(target)
                                 and (attachment_names_principal(anchor.get_text(' ',strip=True))
                                      or attachment_names_principal(urlsplit(target).path.rsplit('/',1)[-1]))):
                             hosted[target]=None
@@ -540,7 +540,7 @@ class Crawler:
                                 pay_parts.append((official_article,official[1]))
             row_primary,row_files=self.institutional_attachments.get(actual,{}).get(link,(None,[]))
             embedded=[*self.school_attachments.get(actual,{}).get(link,[]),*row_files]
-            linked=[(at,al) for at,al in sub if looks_like_attachment(al) or looks_like_attachment(at) or
+            linked=[(at,al) for at,al in sub if public_attachment(al) or looks_like_attachment(at) or
                     (hit(r'\b(?:bando|avviso|allegato|documento)\b',at) and hit(r'pdf|download|allegat',al))] if o and typ=='html' else []
             if src['id']=='sele-inclusione' and o and typ=='html':
                 # Follow the public notice page linked by the issuing authority.
@@ -591,16 +591,19 @@ class Crawler:
             if exploratory and thematic_attachment_candidate(title):
                 # Do not combine a tutor-only call, a communication and the
                 # actual professional notice into a single eligibility decision.
+                labels={target:label for label,target in linked}
+                resolved_attachments={self.cache[target][3] if self.cache.get(target) else target:target
+                                      for target in attachments}
                 for target, passage in pay_parts:
-                    if target==link or not looks_like_attachment(target):
-                        continue
-                    if not attachment_recruitment(title,passage):
+                    attachment=resolved_attachments.get(target)
+                    if target==link or not attachment or not attachment_recruitment(title,passage):
                         continue
                     from urllib.parse import unquote
-                    label=unquote(urlsplit(target).path.rsplit('/',1)[-1]).replace('_',' ').replace('-',' ')
-                    if not classify_detail(label,passage):
-                        continue
-                    add(label,target,passage,[target],[(target,passage)],metadata,primary_url=target)
+                    filename=unquote(urlsplit(attachment).path.rstrip('/').rsplit('/',1)[-1]).replace('_',' ').replace('-',' ')
+                    label=next((label for label in (labels.get(attachment,''),filename)
+                                if classify_detail(label,passage)),None)
+                    if label:
+                        add(label,attachment,passage,[attachment],[(target,passage)],metadata,primary_url=attachment)
                 return
             add(title,link,text,attachments,pay_parts,metadata,official_article,primary_url,amended,exploratory=exploratory)
         specialty=r'avviso (?:di )?pubblicazione incarichi specialistica ambulatoriale'
@@ -722,14 +725,18 @@ class Crawler:
                 continue
             if kind in ('pdf','docx','zip'): continue
             entries=self.listing_entries.get(actual,{})
-            if portal_kind(actual) and not any(hit(RECRUIT,title) for title,_ in links):
+            public_board=portal_kind(actual)
+            if public_board and not self.school_attachments.get(actual) and not any(
+                    title_route(title)=='regular' for title,_ in links):
                 try:
                     rendered, attachments=self.browser_listing(actual)
                     links=list(dict.fromkeys([*rendered,*links]))
                     if attachments:
                         self.school_attachments.setdefault(actual,{}).update(attachments)
+                    if not attachments and not any(title_route(title)=='regular' for title,_ in rendered):
+                        problem('listing',actual,'Nessuna riga di pubblicazione leggibile nell’albo')
                 except Exception as exc:
-                    errors.append({'url':actual,'error':f'Rendering pubblico: {str(exc)[:155]}'})
+                    problem('listing',actual,f'Rendering pubblico: {str(exc)[:155]}')
             if is_gazzetta and urlsplit(actual).path=='/gazzetta/concorsi/caricaDettaglio':
                 reads_official_listing=True
             if is_burc:
@@ -747,10 +754,18 @@ class Crawler:
                     queue.append((link,depth+1))
                     continue
                 pagination=title=='Pagina successiva'
-                if depth<3 and pagination and portal_kind(actual):
-                    queue.append((link,depth+1))
+                school=src['sector']=='Scuole'
+                same_site=urlsplit(actual).hostname==urlsplit(link).hostname
+                school_archive=school and school_section(title,actual,link)
+                if depth<3 and pagination and (public_board or (school and depth>0 and same_site)):
+                    if link not in visited and len(queue)<24 and not any(queued==link for queued,_ in queue):
+                        queue.append((link,depth+1))
                     continue
-                if not (is_gazzetta or is_burc or portal_kind(actual)) and depth<3 and (portal_kind(link) or hit(PORTAL,title) or title=='Notizie recenti RSS' or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title)) and len(title)<100 and len(queue)<24: queue.append((link,depth+1))
+                if (not (is_gazzetta or is_burc or public_board) and depth<3 and len(title)<100
+                        and len(queue)<24 and link not in visited and not any(queued==link for queued,_ in queue)
+                        and (portal_kind(link) or school_archive or hit(PORTAL,title) or title=='Notizie recenti RSS'
+                             or hit(r'^\s*(?:avvisi|notizie|circolari|novit[aà]|bandi|concorsi|versione navigabile|pagina successiva|successiva)\s*$',title))):
+                    queue.append((link,depth+1))
                 if is_gazzetta and link not in entries: continue
                 if title.startswith('Albo pretorio ') and portal_kind(link): continue
                 update=bool(ANNOUNCEMENT.search(title[:100]) and hit(NOTICE,title))
