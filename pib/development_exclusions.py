@@ -41,7 +41,7 @@ def public_literal(value):
         p = urlsplit(value)
         return bool(p.hostname and "." in p.hostname and p.hostname not in FAKE_HOSTS
                     and not p.hostname.endswith((".test", ".invalid", ".example"))
-                    and p.path not in ("", "/") and not p.path.endswith("/")
+                    and (p.path not in ("", "/") or bool(p.query))
                     and not p.username and not p.password)
     except ValueError:
         return False
