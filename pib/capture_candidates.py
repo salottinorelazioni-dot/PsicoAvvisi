@@ -1,0 +1,129 @@
+"""Bounded capture of explicit reviewed holdout URLs. No discovery, no scoring, no publishing."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+from urllib.parse import urljoin,urlsplit
+from collections import Counter
+
+from bs4 import BeautifulSoup
+from pypdf import PdfReader
+from io import BytesIO
+from scanner import Crawler, public_http_url
+from pib.independent import norm, canonical, known_index
+
+ROOT=Path(__file__).resolve().parents[1]
+MAX_BYTES=12*1024*1024
+MAX_PAGES=80
+MAX_CASES=20
+
+def fetch(crawler,url):
+    seen=set()
+    for _ in range(5):
+        if url in seen or not public_http_url(url):
+            raise ValueError("Invalid/looping public URL")
+        seen.add(url)
+        if crawler.count>=crawler.max_requests or not crawler.allowed(url):
+            raise ValueError("robots denied/unavailable or request limit")
+        if crawler.count>=crawler.max_requests or not crawler.wait_for_host(url):
+            raise ValueError("request/crawl-delay limit")
+        with crawler.session.get(url,timeout=(5,12),stream=True,allow_redirects=False) as response:
+            if response.is_redirect:
+                new=urljoin(url,response.headers.get("Location",""))
+                if urlsplit(url).scheme=="https" and urlsplit(new).scheme!="https":
+                    raise ValueError("HTTPS downgrade")
+                url=new
+                continue
+            response.raise_for_status()
+            raw=bytearray()
+            for chunk in response.iter_content(65536):
+                raw.extend(chunk)
+                if len(raw)>MAX_BYTES:
+                    raise ValueError("document exceeds size limit")
+            return bytes(raw),url,response.headers.get("Content-Type","")
+    raise ValueError("redirect limit")
+
+def extract(raw,fmt,content_type):
+    if fmt=="pdf":
+        if not raw.startswith(b"%PDF-"):
+            raise ValueError("not original PDF")
+        reader=PdfReader(BytesIO(raw))
+        pages=len(reader.pages)
+        if not 1<=pages<=MAX_PAGES:
+            raise ValueError("page limit")
+        with TemporaryDirectory() as work:
+            path=Path(work)/"notice.pdf"
+            path.write_bytes(raw)
+            result=subprocess.run(["pdftotext","-layout",str(path),"-"],capture_output=True,check=True,timeout=20)
+        text=result.stdout.decode("utf-8","replace")
+        page_text=text.split("\f")
+        if page_text and not page_text[-1].strip():
+            page_text.pop()
+        if len(page_text)!=pages:
+            raise ValueError("page count mismatch")
+        blank=sum(len(norm(x))<30 for x in page_text)
+        return text,{"pages":pages,"low_text_pages":blank,"extraction":"pdftotext-layout"}
+    if fmt!="html" or "html" not in content_type.lower():
+        raise ValueError("wrong content type")
+    soup=BeautifulSoup(raw,"html.parser")
+    for tag in soup(["script","style","nav","footer","header","noscript"]):
+        tag.decompose()
+    content=soup.select_one("article, main, [role=main]") or soup.body or soup
+    return content.get_text("\n",strip=True),{"extraction":"html-main","pages":None,"low_text_pages":None}
+
+def inspect(case,raw,final_url,content_type,known):
+    text,meta=extract(raw,case["format"],content_type)
+    document_sha=hashlib.sha256(raw).hexdigest()
+    text_sha=hashlib.sha256(text.encode("utf-8")).hexdigest()
+    body=norm(text)
+    if len(body)<250:
+        raise ValueError("insufficient text")
+    evidence_found=norm(case["evidence"]) in body
+    known_url=any(canonical(case["source"]) in k["urls"] or canonical(final_url) in k["urls"] for k in known)
+    known_hash=any(document_sha==k.get("hash") for k in known)
+    status=("known_overlap" if known_url or known_hash else "evidence_missing" if not evidence_found else
+            "page_review_required" if meta["low_text_pages"] else "captured_pending_family_audit")
+    report={"id":case["id"],"status":status,"final_url":final_url,
+            "document_sha256":document_sha,"text_sha256":text_sha,"bytes":len(raw),
+            "normalized_chars":len(body),"evidence_found":evidence_found,
+            "known_url_overlap":known_url,"known_hash_overlap":known_hash,**meta}
+    return report,text
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--register",type=Path,default=ROOT/"pib/holdout-candidates-01.json")
+    parser.add_argument("--local-corpus",type=Path,help="Optional local private folder; never upload automatically")
+    args=parser.parse_args()
+    register=json.loads(args.register.read_text(encoding="utf-8"))
+    cases=register["cases"]
+    if register["role"]!="holdout_candidate_register" or len(cases)>MAX_CASES:
+        raise ValueError("Invalid/oversize register")
+    if len({c["id"] for c in cases})!=len(cases):
+        raise ValueError("duplicate candidate ID")
+    known=known_index()
+    crawler=Crawler(max_requests=80)
+    reports=[]
+    for case in cases:
+        try:
+            if not re.fullmatch(r"H\d{3}",case["id"]):
+                raise ValueError("invalid candidate ID")
+            raw,url,ctype=fetch(crawler,case["source"])
+            report,text=inspect(case,raw,url,ctype,known)
+            if args.local_corpus and report["status"] in ("captured_pending_family_audit","page_review_required"):
+                folder=args.local_corpus.resolve()
+                folder.mkdir(parents=True,exist_ok=True)
+                (folder/(case["id"]+"."+case["format"])).write_bytes(raw)
+                (folder/(case["id"]+".txt")).write_text(text,encoding="utf-8")
+        except Exception as exc:
+            report={"id":case["id"],"status":"capture_failed","error":str(exc)[:240]}
+        reports.append(report)
+    print(json.dumps({"role":"candidate_capture_only","cases":reports,"counts":dict(Counter(r["status"] for r in reports)),
+                      "requests":crawler.count,"classification_executed":False,"production_enabled":False,
+                      "limitations":["Evidence match is not a full-document review or family audit",
+                                     "No OCR in this bounded initial capture; low-text pages require review"]},ensure_ascii=False,indent=2))
+
+if __name__=="__main__":
+    main()

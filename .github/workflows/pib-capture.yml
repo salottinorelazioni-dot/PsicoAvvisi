@@ -1,0 +1,33 @@
+name: PIB - acquisizione mirata candidati
+on:
+  push:
+    branches: [pib-0.4]
+    paths:
+      - 'pib/holdout-candidates-01.json'
+      - 'pib/capture_candidates.py'
+      - '.github/workflows/pib-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/pib-0.4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Acquisizione esplicita, senza scansione o classificazione
+        run: |
+          python -m py_compile pib/capture_candidates.py
+          python -m pib.capture_candidates > pib-candidate-capture.json
+          cat pib-candidate-capture.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pib-candidate-capture-metadata
+          path: pib-candidate-capture.json
+          retention-days: 14
