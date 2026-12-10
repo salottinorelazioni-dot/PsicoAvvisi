@@ -1,0 +1,104 @@
+{
+  "role": "phase_5_development_gate_only",
+  "gate": true,
+  "commit_bilingual": "b8b0f3fea6917846f2fcf3c9a1847cbf1a5d8693",
+  "bilingual_run": 48626088790,
+  "bilingual_job": 149437063889,
+  "authentic_deadline": {
+    "cases": 2,
+    "pages": 33,
+    "exclusive": 1,
+    "explicit_time": 1,
+    "hashes_unchanged": true,
+    "primary_missing": true,
+    "engines": [
+      "raw",
+      "pypdf"
+    ],
+    "case": "D06",
+    "date": "2024-05-24",
+    "time": "12:00",
+    "page": 1,
+    "also_verified_page": 5,
+    "report": "pib/result-smartvalidator-bilingual-final-2026-12-10.json"
+  },
+  "catalog": {
+    "case": "C04",
+    "run": 48618267753,
+    "recognition": true,
+    "matched_updates": 1,
+    "original_cancelled": true,
+    "replacement_preserved": true,
+    "report": "pib/result-smartvalidator-c04-final-2026-12-10.json",
+    "full_listing_scan": false
+  },
+  "private_field_layer": {
+    "documents": 12,
+    "baseline_dates": 11,
+    "correct_dates": 12,
+    "role_pay_calculated_eur": {
+      "psychologist": 1050,
+      "gynecologist": 700
+    },
+    "full_pipeline": false,
+    "report": "pib/result-smartvalidator-private-2026-12-10.json"
+  },
+  "regressions": {
+    "commit": "f5a1e220444ae8cd6d0c3384cdebf168baae3c42",
+    "run": 48626199869,
+    "job": 149437469093,
+    "python": {
+      "passed": 295,
+      "total": 295
+    },
+    "javascript": {
+      "passed": 19,
+      "total": 19
+    },
+    "syntax": "success",
+    "reviewed_excerpt": {
+      "baseline": 2,
+      "smart": 5,
+      "total": 5,
+      "gate": true
+    }
+  },
+  "native": {
+    "commit": "af099908a9da55a973b7c6e3513aef730ed0532f",
+    "run": 48626223487,
+    "job": 149437549575,
+    "synthetic": true,
+    "multi_extractor": {
+      "legacy": 3,
+      "primary": 5,
+      "any_view": 6,
+      "total": 6
+    },
+    "smart_discovery": {
+      "legacy": 1,
+      "smart": 6,
+      "total": 6
+    },
+    "adaptive": {
+      "baseline": 5,
+      "smart": 10,
+      "total": 10
+    },
+    "source_memory": {
+      "baseline_requests": 14,
+      "memory_requests": 13,
+      "gate": true
+    }
+  },
+  "limitations": [
+    "C03 original/replacement not acquired; C04 proves cancellation association and replacement preservation on a distinct authentic family, not the C03 case.",
+    "C04 full listing scan blocked by robots unavailable; no bypass.",
+    "No independent accuracy estimate, no full checkout on private field-layer PDFs, no regional scan."
+  ],
+  "requests_bilingual_two_runs": 8,
+  "holdout_read": false,
+  "training": false,
+  "regional_scan": false,
+  "production_changed": false,
+  "independent_corpus_accepted": 0
+}
