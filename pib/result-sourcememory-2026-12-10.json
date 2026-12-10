@@ -1,0 +1,405 @@
+{
+  "role": "synthetic_development_only",
+  "baseline": {
+    "requests": 14,
+    "days": [
+      {
+        "day": 1,
+        "requests": 3,
+        "reused": 0,
+        "memory_records": 0,
+        "archive_quality_flags": [],
+        "confirmed": 2,
+        "catalog": 2,
+        "archived_requested": true,
+        "active_requested": true,
+        "listing_requested": true
+      },
+      {
+        "day": 2,
+        "requests": 4,
+        "reused": 0,
+        "memory_records": 0,
+        "archive_quality_flags": [],
+        "confirmed": 3,
+        "catalog": 3,
+        "archived_requested": true,
+        "active_requested": true,
+        "listing_requested": true
+      },
+      {
+        "day": 3,
+        "requests": 4,
+        "reused": 0,
+        "memory_records": 0,
+        "archive_quality_flags": [],
+        "confirmed": 3,
+        "catalog": 3,
+        "archived_requested": true,
+        "active_requested": true,
+        "listing_requested": true
+      },
+      {
+        "day": 4,
+        "requests": 3,
+        "reused": 0,
+        "memory_records": 0,
+        "archive_quality_flags": [],
+        "confirmed": 2,
+        "catalog": 3,
+        "archived_requested": true,
+        "active_requested": true,
+        "listing_requested": true
+      }
+    ],
+    "confirmed": [
+      [
+        [
+          "active.pdf",
+          "2026-12-20"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20"
+        ]
+      ]
+    ],
+    "catalog": [
+      [
+        [
+          "active.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28",
+          "scadenza rilevata"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28",
+          "scadenza rilevata"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28",
+          "da ricontrollare"
+        ]
+      ]
+    ]
+  },
+  "memory": {
+    "requests": 13,
+    "days": [
+      {
+        "day": 1,
+        "requests": 3,
+        "reused": 0,
+        "memory_records": 1,
+        "archive_quality_flags": [],
+        "confirmed": 2,
+        "catalog": 2,
+        "archived_requested": true,
+        "active_requested": true,
+        "listing_requested": true
+      },
+      {
+        "day": 2,
+        "requests": 3,
+        "reused": 1,
+        "memory_records": 1,
+        "archive_quality_flags": [],
+        "confirmed": 3,
+        "catalog": 3,
+        "archived_requested": false,
+        "active_requested": true,
+        "listing_requested": true
+      },
+      {
+        "day": 3,
+        "requests": 4,
+        "reused": 0,
+        "memory_records": 1,
+        "archive_quality_flags": [],
+        "confirmed": 3,
+        "catalog": 3,
+        "archived_requested": true,
+        "active_requested": true,
+        "listing_requested": true
+      },
+      {
+        "day": 4,
+        "requests": 3,
+        "reused": 0,
+        "memory_records": 0,
+        "archive_quality_flags": [],
+        "confirmed": 2,
+        "catalog": 3,
+        "archived_requested": true,
+        "active_requested": true,
+        "listing_requested": true
+      }
+    ],
+    "confirmed": [
+      [
+        [
+          "active.pdf",
+          "2026-12-20"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20"
+        ]
+      ]
+    ],
+    "catalog": [
+      [
+        [
+          "active.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28",
+          "scadenza rilevata"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28",
+          "scadenza rilevata"
+        ]
+      ],
+      [
+        [
+          "active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "archive.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "new.pdf",
+          "2026-12-28",
+          "da ricontrollare"
+        ]
+      ]
+    ]
+  },
+  "retry_recovery": {
+    "days": [
+      {
+        "day": 1,
+        "retry_requested": true,
+        "other_requested": false,
+        "deadline": "2026-12-20",
+        "status": "scadenza rilevata",
+        "deadline_document_read": true,
+        "other_deadline": null,
+        "source_status": "ok",
+        "deferred": 0
+      },
+      {
+        "day": 2,
+        "retry_requested": true,
+        "other_requested": false,
+        "deadline": "2026-12-20",
+        "status": "da ricontrollare",
+        "deadline_document_read": true,
+        "other_deadline": null,
+        "source_status": "partial",
+        "deferred": 0
+      },
+      {
+        "day": 3,
+        "retry_requested": false,
+        "other_requested": true,
+        "deadline": "2026-12-20",
+        "status": "da ricontrollare",
+        "deadline_document_read": true,
+        "other_deadline": "2026-12-29",
+        "source_status": "partial",
+        "deferred": 1
+      },
+      {
+        "day": 4,
+        "retry_requested": true,
+        "other_requested": true,
+        "deadline": "2026-12-27",
+        "status": "scadenza rilevata",
+        "deadline_document_read": true,
+        "other_deadline": "2026-12-29",
+        "source_status": "ok",
+        "deferred": 0
+      }
+    ],
+    "passed": true
+  },
+  "gate_passed": true,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "limitations": [
+    "Synthetic compliant HTTP cache contract, no real-world savings estimate. Archive changes only after freshness window. Removed listing retained by existing archive policy."
+  ],
+  "verification": {
+    "tested_commit": "01823a4db0e7d0427e63163eb4bdb27760e65e22",
+    "run_id": 48561308327,
+    "job_id": 149204093251,
+    "conclusion": "success",
+    "python_tests": 260,
+    "javascript_tests": 18,
+    "regression_smartdiscovery": 48561308338,
+    "regression_multiextractor": 48561308350
+  }
+}

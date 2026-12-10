@@ -5,8 +5,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 1 MultiExtractor (PIB 0.5) | completata: gate tecnico |
 | 2 SmartDiscovery | completata: gate autentico di sviluppo |
 | 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
-| 4 SourceMemory | prossima |
-| 5 SmartValidator | da avviare |
+| 4 SourceMemory | completata: gate tecnico di sviluppo |
+| 5 SmartValidator | prossima |
 | 6 Corpus indipendente | da completare |
 | 7 IA ibrida | da avviare |
 | 8 Benchmark indipendente | da avviare |
@@ -63,3 +63,6 @@ Run 48556325891 e 48556325907 verdi, commit cf4759ba7337c9f374bc2235da9ab26db458
 
 ## Verifica fase 3 (10 dicembre 2026)
 Run 48558584589 e 48558584876 verdi, commit e6eceda5ecf5cbdc6c6aa9fd2ca8f15017cf7ef5: 254 Python + 18 JavaScript, sintetico end-to-end 5/10 -> 10/10, zero negativi. Lotto autentico mirato 01, 4/6 -> 5/6 procedure classificate con dettaglio letto, pagine elenco 4 -> 5, nessuna perdita; OPRC paginazione con concorso storico Polizia 2024, non nuova opportunità attiva. Report pib/result-adaptive-live-2026-12-10.json. Gate sviluppo soddisfatto, non prova regionale o indipendente; università verificata sinteticamente, non nel lotto autentico. Nessuna pubblicazione; fase 4 prossima.
+
+## Verifica fase 4 (10 dicembre 2026)
+Run 48561308327, 48561308338 e 48561308350 verdi, commit 01823a4db0e7d0427e63163eb4bdb27760e65e22: 260 Python +18 JS, benchmark nativo sintetico 4 giorni 14 -> 13 richieste (-7,14%), stessi cataloghi/scadenze/stati, nuovi e modificati riconosciuti, riapertura dopo TTL rilevata, Retry-After e recupero verificati. Gate tecnico soddisfatto; nessuna misura regionale o indipendente. Memoria opt-in non attivata in produzione. Report pib/result-sourcememory-2026-12-10.json. Fase 5 prossima.
