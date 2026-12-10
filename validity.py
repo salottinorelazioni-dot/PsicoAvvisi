@@ -81,7 +81,7 @@ def deadline_candidates(body,official_burc=False):
         try:
             d=parsed_date(m)
             tail=m.string[m.end():]
-            hour=re.match(rf'(?:\s*,)?\s+(?:(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK}|(?:{CLOCK_HOUR}):{CLOCK_MINUTE})\b',tail,re.I)
+            hour=re.match(rf'(?:(?:\s*,)?\s+(?:(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK}|(?:{CLOCK_HOUR}):{CLOCK_MINUTE})|\s*[-–—]\s*(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK})\b',tail,re.I)
             evidence=m[0]+(hour[0] if hour else '')
             if len(evidence)>280:
                 evidence=evidence[:85].rsplit(' ',1)[0]+' … '+evidence[-170:].split(' ',1)[-1]
