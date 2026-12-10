@@ -9,7 +9,9 @@ HOURLY=r"(?:/\s*(?:h\b|or[ae]\b)|\b(?:all['’]\s*ora|l['’]\s*ora|(?:per|ad|a)
 PAY=r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|emolument\w*|import[oi]\s+orar\w*|cost[oi]\s+orari\w*|psicolog\w*|psicoterap\w*|mentor\w*|counsell?\w*|espert\w*|professionist\w*)\b'
 # Some notices spell out the amount between digits and the explicit EUR unit.
 PAREN_AMOUNT=r'(?:\s*\([^()]{1,45}\))?'
+HOURLY_ROLE=r'(?:(?:per\s+(?:il\s+|la\s+)?|del(?:la)?\s+)?(?:psicolog[oaie]|psicoterapeut[aei]|tutor|mentor|espert[oaie])\s*)?'
 PATTERNS=[
+ re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*)\s+orar\w*\s+'+HOURLY_ROLE+r'(?:'+QUAL+r'\s*)?[,;:]?\s*(?:[èe]\s+)?(?:(?:pari\s+ad?|stabilit[oa]\s+in|determinat[oa]\s+in|di)\s+)?'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')',re.I),
  re.compile(r'(?P<amount>'+NUMBER+r')'+PAREN_AMOUNT+r'\s*'+CURRENCY+r'\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*)\s+orar\w*\s*(?:'+QUAL+r'\s*)?[,;:]?\s*(?:[èe]\s+)?(?:stabilit[oa]\s+in|pari\s+ad?|determinat[oa]\s+in)\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')',re.I),
  re.compile(r'(?P<amount>'+NUMBER+r')\s*'+CURRENCY+r'\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
