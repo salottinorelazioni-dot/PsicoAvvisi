@@ -1,0 +1,28 @@
+name: PIB 0.5 - Holdout metadata audit
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'pib/development_exclusions.py'
+      - 'pib/independent.py'
+      - 'pib/holdout_metadata_audit.py'
+      - 'tests/test_pib_development_exclusions.py'
+      - '.github/workflows/pib-holdout-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic audit regressions only
+        run: |
+          python -m unittest discover -s tests -p 'test_pib_independent.py' -v
+          python -m unittest discover -s tests -p 'test_pib_development_exclusions.py' -v
+          python -m unittest discover -s tests -p 'test_pib_private_corpus.py' -v
+      - name: Offline metadata audit, no model invocation
+        run: python -m pib.holdout_metadata_audit
