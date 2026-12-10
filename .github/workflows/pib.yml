@@ -1,8 +1,12 @@
 name: PIB - diagnostica offline
 on:
   push:
-    branches: [main, pib-0.3]
+    branches: [main, pib-0.3, pib-0.4]
     paths:
+      - 'pib/independent.py'
+      - 'pib/holdout-manifest.json'
+      - 'pib/environment.py'
+      - 'tests/test_pib_independent.py'
       - 'pib/extraction.py'
       - 'pib/extraction-cases.json'
       - 'pib/semantic_eval.py'
@@ -31,6 +35,11 @@ jobs:
           python -m py_compile pib/extraction.py pib/semantic_eval.py
           node --check pib/benchmark.js
           node pib/benchmark.js > pib-classification.json
+      - name: Audit holdout indipendente (nessuna scansione)
+        run: |
+          python -m unittest discover -s tests -p test_pib_independent.py -v
+          python -m pib.independent > pib-holdout-audit.json
+          cat pib-holdout-audit.json
       - name: Dipendenze estrattori
         run: pip install -r requirements.txt lxml
       - name: Estrazione documentale
@@ -48,6 +57,8 @@ jobs:
         run: |
           python -m pib.semantic_eval "$RUNNER_TEMP/psico-e5" --prepare > pib-semantic.json
           cat pib-semantic.json
+          python -m pib.environment "$RUNNER_TEMP/psico-e5" > pib-environment.json
+          cat pib-environment.json
       - name: Suite completa Python e JavaScript
         run: |
           python -m unittest discover -s tests -v

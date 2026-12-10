@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "role": "independent_holdout",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": []
+}
