@@ -1,0 +1,20 @@
+# Corpus privato — PIB 0.4
+
+Non utilizzare repository pubblico, cache CI o artifact non cifrati per archiviare originali e testo. Gli atti possono contenere dati personali. Il manifest pubblico resta vuoto fino alla verifica. La soluzione a costo zero scelta è un archivio su una macchina privata autorizzata, fuori dal clone Git, protetto da accessi locali e cifratura del disco, con backup privato. Non è stato materializzato da questa chat.
+
+Esempio (Windows PowerShell, eseguire nella copia del repository sul branch pib-0.4 con Python, dipendenze requirements.txt e Poppler/pdftotext installati):
+
+```powershell
+$corpus = Join-Path $env:USERPROFILE "PsicoAvvisi-holdout-private"
+python -m pib.capture_candidates --register pib/holdout-candidates-04.json --local-corpus "$corpus"
+```
+
+Acquisizione solo del lotto esplicito, non scansione regionale. Il salvataggio non ammette cartelle nel repository e non sovrascrive copie diverse. Conservare anche il report di acquisizione localmente e confrontare SHA-256 documento e testo con i report precedenti; se diversi, sospendere ammissione. Le copie con evidence_missing richiedono revisione separata; non promuoverle tramite correzione opportunistica dell'etichetta. H022/H028: verificare estrazione alternativa senza pubblicare il testo. Conservare originali con accesso ristretto; non aggiungerli con git add.
+
+Per audit finale (manifest privato, hash congelato, percorso file relativo al corpus):
+
+```powershell
+python -m pib.independent --manifest "$corpus/manifest.json" --corpus-dir "$corpus"
+```
+
+Nessuna valutazione fino a 50+50 verificati e assenza di contaminazioni. Non abilitare --score prima del congelamento. L'audit metadata-only è separato e non certifica indipendenza testuale.

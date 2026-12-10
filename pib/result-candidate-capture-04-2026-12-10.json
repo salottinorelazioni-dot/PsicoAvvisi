@@ -1,0 +1,71 @@
+{
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H027",
+      "status": "capture_failed",
+      "error": "robots.txt: HTTPSConnectionPool(host='www.aslnapoli1centro.it', port=443): Max retries exceeded with url: /robot"
+    },
+    {
+      "id": "H028",
+      "status": "evidence_missing",
+      "final_url": "https://www.studiumanistici.unina.it/wp-content/uploads/2024/07/bando-assegno-RIF.23_2024_TIPB_DSU.pdf",
+      "document_sha256": "ed6cba8a48a8eca2618dc058103a7bf2007c4a0e81599d2d9b3b7f9db90f0a2f",
+      "text_sha256": "30d53abcd1f2d567955d7a8bfe88b66e746c0e6f3303379bc256449c5e22478d",
+      "bytes": 388645,
+      "normalized_chars": 34765,
+      "evidence_found": false,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 15,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H029",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.aslsalerno.it/archivio10_notizie-e-comunicati_0_1567.html",
+      "document_sha256": "ceea43bece30ff5b7f4da8ceda402f9a43e8579d397d6219a0d99738b647adcf",
+      "text_sha256": "d0abd861df736a97f6c4f14ba8c67bc140b332d1cd6f18e535cf906b908d476d",
+      "bytes": 50736,
+      "normalized_chars": 3022,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H030",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.studiumanistici.unina.it/wp-content/uploads/2025/01/DECRETO-APPROVAZIONE-ATTI-RIF_32_2024_TIPB_DSU.pdf",
+      "document_sha256": "7dbf2debcc7b6909314f22e0ed9adb310071de5f0402745eab97ab820ae4353b",
+      "text_sha256": "84d1729ec9ff698ff2f356218a851984cca1bcd2e435b7fe38a1b1cdb44f5219",
+      "bytes": 101100,
+      "normalized_chars": 2721,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 2,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    }
+  ],
+  "counts": {
+    "capture_failed": 1,
+    "evidence_missing": 1,
+    "captured_pending_family_audit": 2
+  },
+  "requests": 6,
+  "within_batch_family_flags": [],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ]
+}
