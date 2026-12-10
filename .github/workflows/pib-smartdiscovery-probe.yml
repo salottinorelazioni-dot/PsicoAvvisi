@@ -1,0 +1,22 @@
+name: PIB 0.5 - SmartDiscovery root-only probe
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'pib/smartdiscovery-probe-05.json'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Explicit pages, no file downloads
+        run: |
+          python -m pib.smartdiscovery_probe > pib-smartdiscovery-probe.json
+          cat pib-smartdiscovery-probe.json

@@ -1,0 +1,25 @@
+{
+  "role": "development_only",
+  "cases": [
+    {
+      "id": "E01",
+      "page": "https://www.liceodestetivoli.edu.it/download/bando-di-selezione-per-il-reclutamento-di-uno-psicologo-scolastico-per-il-progetto-sportello-di-ascolto-di-attivita-di-monitoraggio-prevenzione-del-disagio-scolastico-di-percorsi-di-sostegn/",
+      "mechanism": "published Scarica button and file metadata; WordPress download detail"
+    },
+    {
+      "id": "E02",
+      "page": "https://icmichettifrancavilla.edu.it/avviso-per-sportello-dascolto-2024-2025/",
+      "mechanism": "published Visualizza / Scarica link and PDF size"
+    },
+    {
+      "id": "E03",
+      "page": "https://lnx.comprensivotoritto.edu.it/index.php/albo-on-line/1504-avviso-per-la-selezione-psicologo-psicoterapeuta-per-lo-sportello-psicologico-servizio-d-ascolto-a-s-2022-2023-2023-2024-2024-2025-n-1-servizio-psicologo-psicoterapeuta-per-la-scuola-primaria-e-infanzia",
+      "mechanism": "Joomla attachment table, direct control"
+    },
+    {
+      "id": "E04",
+      "page": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+      "mechanism": "known development procedure Sele Centro Famiglia, cross-host official media links"
+    }
+  ]
+}
