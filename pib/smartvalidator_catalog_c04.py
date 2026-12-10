@@ -69,7 +69,7 @@ def run():
             if heads:
                 pre=sv.clean(b[:heads[-1].start()]); region=sv.clean(b[heads[-1].end():])[:2000]
             elif ops:
-                pre=t[:ops[-1].start()]; region=t[ops[-1].end():][:2000]
+                pre=t[:ops[-1].start()]; region=t[ops[-1].end():][:2000].lstrip()
             else:
                 pre="";region=""
             report["diagnostics"]={
