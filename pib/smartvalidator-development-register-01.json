@@ -1,0 +1,76 @@
+{
+  "role": "known_development_only",
+  "baseline": "d344a0bf7fcd9d7f32f26b70dc31a1318e3eea1b",
+  "criteria": "At least one additional correct registered field on authentic readable PDFs, no previously correct registered field lost, full regression suite; separately report excerpt tests, synthetic amendment/alternative tests. Unavailable PDFs remain denominator and never count as success.",
+  "cases": [
+    {
+      "id": "review-031",
+      "expected": {
+        "deadline": "2026-06-08",
+        "hourly": [
+          70
+        ],
+        "hours": 25,
+        "access": "conditional"
+      }
+    },
+    {
+      "id": "review-032",
+      "expected": {
+        "deadline": "2025-07-28",
+        "hourly": [
+          42
+        ],
+        "logic_minimum": 1
+      }
+    },
+    {
+      "id": "review-034",
+      "expected": {
+        "deadline": "2025-01-31",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      }
+    },
+    {
+      "id": "review-035",
+      "expected": {
+        "deadline": "2025-01-28",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      }
+    },
+    {
+      "id": "review-039",
+      "expected": {
+        "deadline": "2025-01-15",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      }
+    },
+    {
+      "id": "review-040",
+      "expected": {
+        "deadline": "2025-01-17",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      }
+    }
+  ]
+}

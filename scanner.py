@@ -20,6 +20,7 @@ from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
 from source_memory import MemoryDeferred
+from smart_validator import validate as smart_validate, validate_amendment
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -207,10 +208,11 @@ def strong_etag(value):
     return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None):
+    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None,smart_validator=True):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.adaptive=adaptive
         self.source_memory=source_memory
+        self.smart_validator=smart_validator
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.unisa_entries={}
@@ -549,6 +551,13 @@ class Crawler:
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
             if scope is not None:
                 apply_position_scope(row,scope)
+            elif self.smart_validator and not academic:
+                groups=self.pdf_alternatives.get(fingerprint,[]) if fingerprint else []
+                reports=self.pdf_quality.get(fingerprint,[]) if fingerprint else []
+                # Only a single unambiguous principal PDF; do not merge archive members.
+                views=groups[0] if len(groups)==1 and len(reports)==1 else []
+                quality=reports[0] if len(groups)==1 and len(reports)==1 else None
+                smart_validate(row,evidence_parts,original=resolved,views=views,report=quality)
             old=previous.get(ident) or archived_aliases.get(ident,{})
             if (row.get('deadline_document_read') is False and not row.get('deadline') and not row.get('deadline_conflicts')
                     and not amendment and not old.get('replaced_by') and not old.get('deadline_conflicts')
@@ -682,7 +691,7 @@ class Crawler:
                 # Keep the older evidence without marking the notice as newly read.
                 metrics['source_memory_temporary_document']+=1
                 return
-            amended=linked_amendment(title,link,sub,text) if update and o and typ=='html' else None
+            amended=(validate_amendment if self.smart_validator else linked_amendment)(title,link,sub,text) if update and o and typ=='html' else None
             if amended:
                 amendments.append(amended)
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
