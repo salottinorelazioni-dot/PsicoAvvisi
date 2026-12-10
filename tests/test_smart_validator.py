@@ -201,3 +201,4 @@ class SmartValidatorTests(unittest.TestCase):
         body="Richiamato avviso Prot. N. 2463 del 23/11/2020. DISPONE di revocare il seguente Avviso di selezione."
         parts=[(URL,"Prot. 0002463 del 23/11/2020\nBando psicologo."),(change,body)]
         self.assertFalse(co_published_amendment("Bando sportello",URL,links,parts)["identity_verified"])
+
