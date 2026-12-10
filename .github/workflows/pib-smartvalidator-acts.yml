@@ -3,7 +3,7 @@ on:
   push:
     branches: [pib-0.5]
     paths:
-      - 'pib/smartvalidator-development-register-02.json'
+      - 'pib/smartvalidator-development-register-03.json'
 permissions:
   contents: read
 jobs:

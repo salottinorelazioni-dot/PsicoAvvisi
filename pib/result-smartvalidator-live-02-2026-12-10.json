@@ -1,0 +1,221 @@
+{
+  "role": "authentic_smartvalidator_development_second",
+  "cases": [
+    {
+      "id": "A01",
+      "kind": "proroga",
+      "expected": {
+        "type": "proroga",
+        "deadline": "2022-05-19",
+        "time": "12:30"
+      },
+      "baseline_correct": [],
+      "smart_correct": [
+        "type",
+        "deadline",
+        "time"
+      ],
+      "published_document": true,
+      "published_original": true,
+      "status": "readable",
+      "sha256": "cf2c7cdeb1aa724d18362574f2d92619485c7bb66fef54396990d1020ea60240",
+      "alternative_views": 2,
+      "baseline_values": {
+        "type": null,
+        "deadline": null,
+        "time": null
+      },
+      "smart_values": {
+        "type": "proroga",
+        "deadline": "2022-05-19",
+        "time": "12:30"
+      },
+      "requests": 3
+    },
+    {
+      "id": "A02",
+      "kind": "revoca",
+      "expected": {
+        "type": "revoca",
+        "deadline": null
+      },
+      "baseline_correct": [],
+      "smart_correct": [],
+      "published_document": false,
+      "published_original": false,
+      "status": "unavailable",
+      "requests": 2
+    },
+    {
+      "id": "A03",
+      "kind": "rettifica",
+      "expected": {
+        "type": "rettifica",
+        "scope": "attachment_only",
+        "deadline": null
+      },
+      "baseline_correct": [],
+      "smart_correct": [
+        "type",
+        "scope",
+        "deadline"
+      ],
+      "published_document": true,
+      "published_original": true,
+      "status": "readable",
+      "sha256": "0b40e333f9bcc59815b05ccf6189e9cf727b3734ab525e1bb15df9676e7d3142",
+      "alternative_views": 0,
+      "baseline_values": {
+        "type": null,
+        "scope": null,
+        "deadline": null
+      },
+      "smart_values": {
+        "type": "rettifica",
+        "scope": "attachment_only",
+        "deadline": null
+      },
+      "requests": 3
+    },
+    {
+      "id": "R01",
+      "kind": "role",
+      "expected": {
+        "deadline": "2026-07-14",
+        "hourly": [
+          70
+        ],
+        "allocation": [
+          [
+            "ginecologo",
+            10
+          ],
+          [
+            "psicologo",
+            15
+          ]
+        ],
+        "computed": [
+          [
+            "ginecologo",
+            700
+          ],
+          [
+            "psicologo",
+            1050
+          ]
+        ]
+      },
+      "baseline_correct": [
+        "deadline",
+        "hourly"
+      ],
+      "smart_correct": [
+        "deadline",
+        "hourly",
+        "allocation"
+      ],
+      "status": "readable",
+      "sha256": "ad1de8041baede3600b157e4e9f98b17d8f693d03f73a7d3fd39f5ef534fd76f",
+      "alternative_views": 12,
+      "alternative_deadline_recovered": false,
+      "alternative_deadline_review": false,
+      "baseline_values": {
+        "deadline": "2026-07-14",
+        "hourly": [
+          70
+        ],
+        "allocation": null,
+        "computed": null
+      },
+      "smart_values": {
+        "deadline": "2026-07-14",
+        "hourly": [
+          70
+        ],
+        "allocation": [
+          [
+            "ginecologo",
+            10
+          ],
+          [
+            "psicologo",
+            15
+          ]
+        ],
+        "computed": []
+      },
+      "requests": 2
+    },
+    {
+      "id": "D01",
+      "kind": "deadline",
+      "expected": {
+        "deadline": "2025-05-17",
+        "hourly": [
+          50
+        ]
+      },
+      "baseline_correct": [
+        "deadline",
+        "hourly"
+      ],
+      "smart_correct": [
+        "deadline",
+        "hourly"
+      ],
+      "status": "readable",
+      "sha256": "7558e2470ade420ebb92035c0da6b9e15d9311588e1a5d4f068771754be58800",
+      "alternative_views": 10,
+      "alternative_deadline_recovered": false,
+      "alternative_deadline_review": false,
+      "baseline_values": {
+        "deadline": "2025-05-17",
+        "hourly": [
+          50
+        ]
+      },
+      "smart_values": {
+        "deadline": "2025-05-17",
+        "hourly": [
+          50
+        ]
+      },
+      "requests": 2
+    },
+    {
+      "id": "D02",
+      "kind": "deadline",
+      "expected": {
+        "deadline": "2025-01-26",
+        "hourly": [
+          50
+        ]
+      },
+      "baseline_correct": [],
+      "smart_correct": [],
+      "status": "robots_unavailable",
+      "requests": 1
+    }
+  ],
+  "expected_fields": 16,
+  "baseline_correct": 4,
+  "smart_correct": 11,
+  "requests": 13,
+  "readable_documents": 4,
+  "alternative_recoveries": 0,
+  "holdout_read": false,
+  "regional_scan": false,
+  "training": false,
+  "limitations": [
+    "Known targeted development, not independent. Act recognition and actual automatic identity verification separate. Calculated pay is not declared total. Missing originals remain in denominator. No text persisted."
+  ],
+  "field_gate": true,
+  "verification": {
+    "tested_commit": "adc682af67cd6f88723d3d4cbbeffe3d23ec4a3c",
+    "run_id": 48566326140,
+    "conclusion": "success",
+    "python_tests": 276,
+    "javascript_tests": 19
+  }
+}

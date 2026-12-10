@@ -152,3 +152,10 @@ class SmartValidatorTests(unittest.TestCase):
         r=role_allocations([(URL,body)],URL)
         self.assertEqual({i["role"]:i["calculated_eur"] for i in r["role_allocations"]},{"ginecologo":700,"psicologo":1050})
         self.assertNotIn("declared_total",r)
+
+
+    def test_fragmented_common_rate_from_layout(self):
+        from smart_validator import role_allocations
+        body="Figure coinvolte: Esperti esterni per 25 ore (10 ore Esperto Ginecologo - 15 ore Esperto Psicologo). Art. 4 – Importi. L'attività a i t r e e s pe r t i sarà retribuita per le ore di effettivo impegno, per le quali sarà corrisposto un compenso orario pari a: 70,00 euro/ora."
+        r=role_allocations([(URL,body)],URL)
+        self.assertEqual({i["role"]:i["calculated_eur"] for i in r["role_allocations"]},{"ginecologo":700,"psicologo":1050})

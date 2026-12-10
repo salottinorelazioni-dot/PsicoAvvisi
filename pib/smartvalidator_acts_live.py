@@ -12,7 +12,12 @@ from smart_validator import validate,amendment_document,co_published_amendment
 from pib.smartvalidator_live import baseline,values
 from smart_discovery import failure_category
 
-REGISTER=Path(__file__).with_name("smartvalidator-development-register-02.json")
+REGISTER=Path(__file__).with_name("smartvalidator-development-register-03.json")
+
+def published_key(url):
+    # Compare only literal space vs %20 representation. Preserve original href
+    # for fetching; do not decode reserved URL characters or invent endpoints.
+    return url_key(url).replace("%20"," ")
 
 def run(case):
     crawler=Crawler(max_requests=16)
@@ -26,11 +31,12 @@ def run(case):
             page=crawler.get(case["page"])
             if page[0]!="html":raise RuntimeError("listing not HTML")
             links=page[2]
-            actual={url_key(u) for _,u in links}
-            row["published_document"]=url_key(case["document"]) in actual
-            row["published_original"]=url_key(case["original"]) in actual
+            actual={published_key(u):u for _,u in links}
+            row["published_document"]=published_key(case["document"]) in actual
+            row["published_original"]=published_key(case["original"]) in actual
             if not row["published_document"]:raise RuntimeError("registered document not linked")
-        obj=crawler.get(case["document"])
+        document=actual[published_key(case["document"])] if page else case["document"]
+        obj=crawler.get(document)
         if obj[0]!="pdf" or not crawler.pdf_hashes.get(obj[3]):raise RuntimeError("unreadable document")
         u=obj[3];body=obj[1];sha=crawler.pdf_hashes[u]
         groups=crawler.pdf_alternatives.get(sha,[])
@@ -46,9 +52,9 @@ def run(case):
             if not fact:new={}
             if case["kind"]=="revoca" and row.get("published_original"):
                 try:
-                    original=crawler.get(case["original"])
+                    original=crawler.get(actual[published_key(case["original"])])
                     if original[0]=="pdf":
-                        co=co_published_amendment(case["title"],page[3],links,[(u,body),(original[3],original[1])])
+                        co=co_published_amendment(case["title"],page[3],links,[(u,body),(document,body),(original[3],original[1]),(actual[published_key(case["original"])],original[1])])
                         row["automatic_identity_verified"]=bool(co and co.get("identity_verified"))
                         row["original_readable"]=True
                 except Exception as exc:

@@ -1,0 +1,58 @@
+{
+  "role": "known_development_only",
+  "baseline": "d344a0bf7fcd9d7f32f26b70dc31a1318e3eea1b",
+  "notes": [
+    "Public issuing pages and exact published PDFs, pre-registered before execution. New extra-regional procedures and their families excluded from future holdout. No search in regional scan. No Saponara acquisition after web access challenge. No archive-wide automatic linking.",
+    "The three new acts are historical and not live opportunities. Revocation and rectification test operative recognition separately from verified automatic association; a protocol unavailable as text must remain review-only.",
+    "For Carinola, explicit allocations in original page 3 and shared rate in article 4 page 5: only two unambiguous groups scored; 10h alternative psychology/psychotherapy not automatically assigned. Calculated amounts are not declared compensation totals.",
+    "Expected deadlines use pre-existing supervised review IDs, no holdout or 59–64.",
+    "Follow-up only A02 and R01. A02 previous root available but link representation %20 vs spaces could differ; actual href required. R01 original privately re-inspected (same SHA), exact spaced-word common compensation clause addressed. New code, no repeat for other cases."
+  ],
+  "cases": [
+    {
+      "id": "A02",
+      "kind": "revoca",
+      "title": "Revoca in autotutela bando Psicologo",
+      "page": "https://www.cpia4torino.edu.it/index.php?idpag=1945",
+      "document": "https://suite.sogiscuola.com/siti/_uploads/TOMM326007/file/Revoca%20in%20autotutela%20bando%20Psicologo_prot.pdf",
+      "original": "https://suite.sogiscuola.com/siti/_uploads/TOMM326007/file/Bando%20psicologo_prot.pdf",
+      "expected": {
+        "type": "revoca",
+        "deadline": null
+      }
+    },
+    {
+      "id": "R01",
+      "kind": "role",
+      "review": "review-057",
+      "title": "Selezione esperti Psicologo, Psicoterapeuta e Ginecologo",
+      "document": "https://www.iccarinolafalciano.edu.it/wp-content/uploads/2026/06/Avviso_selezione_Esperti_Psicologo_Psicoterapeuta_e_Ginecologo_progetto_Emozioni_in_cerchio_affettivit__e_uguaglianza_per_crescere.pdf.pades_.pdf",
+      "expected": {
+        "deadline": "2026-07-14",
+        "hourly": [
+          70
+        ],
+        "allocation": [
+          [
+            "ginecologo",
+            10
+          ],
+          [
+            "psicologo",
+            15
+          ]
+        ],
+        "computed": [
+          [
+            "ginecologo",
+            700
+          ],
+          [
+            "psicologo",
+            1050
+          ]
+        ]
+      }
+    }
+  ]
+}

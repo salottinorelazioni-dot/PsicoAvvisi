@@ -135,7 +135,7 @@ def role_allocations(parts,original):
     for url,body in parts:
         if url_key(url)!=url_key(original):continue
         text=clean(body)
-        common=re.search(r"\b(?:ai\s+(?:tre|due|quattro|tutti\s+gli)\s+esperti|a\s+tutti\s+gli\s+esperti)\b[^;]{0,380}\bcompenso\s+orario\b",text,re.I)
+        common=re.search(r"\b(?:ai\s+(?:tre|due|quattro|tutti\s+gli)\s+esperti|a\s+tutti\s+gli\s+esperti|a\s*i\s+t\s*r\s*e\s+e\s*s\s*p\s*e\s*r\s*t\s*i)\b[^;]{0,380}\bcompenso\s+orario\b",text,re.I)
         if not common:continue
         article=re.split(r"\bArt\.?\s*\d+\s*[-–—:.]?",text[common.start():common.end()+350],maxsplit=1,flags=re.I)[0]
         rates=extract_hourly(article,url)
