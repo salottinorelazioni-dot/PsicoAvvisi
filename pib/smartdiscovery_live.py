@@ -4,15 +4,19 @@ No regional scan, no publication, no holdout, no document text in report.
 import json
 from pathlib import Path
 from scanner import Crawler
-from smart_discovery import legacy_links,recover
+from smart_discovery import legacy_links,failure_category
 from dedup import url_key
 
 ROOT=Path(__file__).resolve().parent
 LIMIT=64
 
 def main():
-    register=json.loads((ROOT/"smartdiscovery-development-register.json").read_text(encoding="utf-8"))
-    if register["role"]!="known_development_only" or len(register["cases"])>4:
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--register",type=Path,default=ROOT/"smartdiscovery-development-register.json")
+    args=parser.parse_args()
+    register=json.loads(args.register.read_text(encoding="utf-8"))
+    if register["role"]!="known_development_only" or len(register["cases"])>6:
         raise ValueError("Invalid bounded register")
     crawler=Crawler(max_requests=LIMIT)
     rows=[]
@@ -25,8 +29,7 @@ def main():
                 try:
                     memo[url]=crawler.get(url)
                 except Exception as exc:
-                    message=str(exc).lower()
-                    failed[url]="robots" if "robots" in message else "budget" if "limite" in message or "crawl-delay" in message else "unavailable"
+                    failed[url]=failure_category(exc)
                     memo[url]=None
             return memo[url]
         root=fetch(case["page"])
@@ -52,7 +55,7 @@ def main():
                 return False
             new_seen.add(url)
             return True
-        new,extra=recover(final,initial,lambda u:crawler.discovery_links.get(u,[]) if u==final or crawler.content_link_count.get(u,141)<=20 else [],fetch,available=available)
+        new,extra=crawler.discover_attachments(final,initial,fetch,available=available)
         expected={url_key(x) for x in case["expected"]}
         def matched(items):
             result={}
@@ -74,7 +77,9 @@ def main():
                    legacy_attempts=len(old_seen),smart_attempts=len(new_seen),
                    extra_attempts=extra,requests=crawler.count-start,
                    legacy_verified_hashes=sorted(old_found.values()),smart_verified_hashes=sorted(new_found.values()),
-                   errors=sorted(failed.values()))
+                   errors=sorted(failed.values()),
+                   scoped_candidates=len(crawler.discovery_links.get(final,[])),
+                   expected_failure_codes=sorted({code for url,code in failed.items() if url_key(url) in expected}))
         rows.append(row)
     crawler.session.close()
     report={"role":"authentic_known_development_only","cases":rows,

@@ -3,7 +3,7 @@ on:
   push:
     branches: [pib-0.5]
     paths:
-      - 'pib/smartdiscovery-development-register.json'
+      - 'pib/smartdiscovery-development-register-02.json'
 permissions:
   contents: read
 jobs:
@@ -24,7 +24,7 @@ jobs:
           fi
       - name: Explicit development pages (not regional scan)
         run: |
-          python -m pib.smartdiscovery_live > pib-smartdiscovery-live.json
+          python -m pib.smartdiscovery_live --register pib/smartdiscovery-development-register-02.json > pib-smartdiscovery-live.json
           cat pib-smartdiscovery-live.json
       - uses: actions/upload-artifact@v4
         with:

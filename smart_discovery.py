@@ -3,6 +3,7 @@ import re
 from urllib.parse import urlsplit,unquote
 from acquisition import public_attachment
 from documents import looks_like_attachment
+import requests
 from dedup import attachment_names_principal
 
 MAX_EXTRA=6
@@ -26,6 +27,52 @@ def legacy_links(links):
             or (re.search(r"\b(?:bando|avviso|allegato|documento)\b",label,re.I)
                 and re.search(r"pdf|download|allegat",url,re.I))]
 
+def failure_category(exc):
+    """Stable diagnostic codes only; never expose response bodies, headers or query values."""
+    msg=str(exc).lower()
+    if "robots.txt" in msg:
+        return "robots_unavailable" if any(x in msg for x in ("http","timeout","connection","redirect")) else "robots_denied"
+    if isinstance(exc,requests.exceptions.HTTPError):
+        response=exc.response
+        status=response.status_code if response is not None else None
+        return "http_"+str(status) if status is not None else "http_error"
+    if isinstance(exc,requests.exceptions.Timeout):
+        return "timeout"
+    if isinstance(exc,requests.exceptions.ConnectionError):
+        return "connection_error"
+    if "crawl-delay" in msg or "limite richieste" in msg:
+        return "budget"
+    if "non leggibile" in msg or "senza testo" in msg:
+        return "unreadable_document"
+    if "oltre" in msg and ("mb" in msg or "limite" in msg):
+        return "size_limit"
+    if "access challenge" in msg:
+        return "access_challenge"
+    if "redirect" in msg:
+        return "redirect_error"
+    return "unavailable"
+
+def access_challenge(soup):
+    """Explicit challenge page only; no retry or challenge solving."""
+    title=soup.title.get_text(" ",strip=True).lower() if soup.title else ""
+    return (title.startswith("just a moment") or title.startswith("one moment, please")
+            or bool(soup.select_one("#challenge-form, #cf-challenge-running, #challenge-running")))
+
+FILE_META=re.compile(r"\b(?:pdf|docx?|zip|p7m)\s*(?:[-·–]|[,;])?\s*\d+(?:[.,]\d+)?\s*(?:kb|mb|kib|mib|bytes?)\b",re.I)
+
+def contextual_file(tag):
+    # File type/size beside a single download card link, as in institutional
+    # CMS document cards. Never infer a URL from a label or use a whole list.
+    for parent in list(tag.parents)[:3]:
+        if parent.name not in ("div","li","p","td","span"):
+            break
+        if len(parent.select("a[href],iframe[src],object[data],embed[src]"))!=1:
+            break
+        text=parent.get_text(" ",strip=True)
+        if len(text)<=350 and FILE_META.search(text):
+            return True
+    return False
+
 def scoped_links(content,base,canonical):
     """Use only the notice content, not menu, other notices, scripts or forms."""
     if content is None:
@@ -45,14 +92,16 @@ def scoped_links(content,base,canonical):
         label=" ".join(filter(None,[tag.get_text(" ",strip=True),tag.get("title",""),tag.get("aria-label",""),tag.get("download","")]))
         name=unquote(urlsplit(target).path.rsplit("/",1)[-1]).replace("_"," ").replace("-"," ")
         explicit=bool(public_attachment(target) or looks_like_attachment(label) or tag.has_attr("download")
-                      or tag.get("type","").lower()=="application/pdf")
+                      or tag.get("type","").lower()=="application/pdf" or contextual_file(tag))
         wrapper=bool(DOWNLOAD.search(label) and (WRAPPER.search(urlsplit(target).path) or attachment_names_principal(label)))
         if LISTING.search(label) or not (explicit or wrapper or (re.search(r"\b(?:scarica(?:re)?|download|testo (?:integrale|originale|ufficiale))\b",label,re.I) and tag.name=="a")):
             continue
         principal=bool(attachment_names_principal(label) or attachment_names_principal(name)) and not AUX.search(label+" "+name)
         auxiliary=bool(AUX.search(label+" "+name))
         rank=0 if principal else 2 if auxiliary else 1
-        found.setdefault(target,(rank,label or name,target))
+        value=(rank,label or name,target)
+        if target not in found or rank<found[target][0]:
+            found[target]=value
     return sorted(found.values(),key=lambda x:x[0])[:MAX_LINKS]
 
 def recover(root,initial,lookup,fetch,*,available,max_extra=MAX_EXTRA):
@@ -64,6 +113,7 @@ def recover(root,initial,lookup,fetch,*,available,max_extra=MAX_EXTRA):
     queue=[(url,0,False) for url in dict.fromkeys(initial)]
     # Only add newly discovered links after legacy candidates.
     queue.extend((url,0,True) for _,_,url in lookup(root))
+    resolved=set()
     results=[]
     extra=0
     while queue:
@@ -82,7 +132,9 @@ def recover(root,initial,lookup,fetch,*,available,max_extra=MAX_EXTRA):
             continue
         kind,body,_,final=response
         if kind in ("pdf","docx","zip"):
-            results.append((url,response))
+            if final not in resolved:
+                results.append((url,response))
+                resolved.add(final)
         elif kind=="html" and depth<MAX_DEPTH and same_origin(root,final):
             # Intermediate HTML is never merged into document evidence.
             for _,_,target in lookup(final):

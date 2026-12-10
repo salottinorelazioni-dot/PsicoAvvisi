@@ -65,3 +65,63 @@ class SmartDiscoveryTests(unittest.TestCase):
 
     def test_generic_document_listing_not_new_link(self):
         self.assertEqual(parse('<main><a href="/news">Documenti</a><a href="/archivio">Tutti i bandi</a></main>'),[])
+
+
+    def test_contextual_file_type_single_card_only(self):
+        links=parse('<main><div><a href="/id/1">Apri</a><span>PDF - 750 kb</span></div><div><a href="/news/1">Apri</a><a href="/news/2">Apri</a><span>PDF - 750 kb</span></div></main>')
+        self.assertEqual([x[2] for x in links],[u("/id/1")])
+
+    def test_alias_deduplication_by_final(self):
+        a,b,c=u("/first.pdf"),u("/second.pdf"),u("/original.pdf")
+        rows,_=recover(ROOT,[a,b],lambda x:[],lambda x:pdf(c),available=lambda x:True)
+        self.assertEqual([x[0] for x in rows],[a])
+
+    def test_failure_diagnostics(self):
+        import requests
+        from smart_discovery import failure_category,access_challenge
+        response=requests.Response()
+        response.status_code=403
+        self.assertEqual(failure_category(requests.HTTPError("secret",response=response)),"http_403")
+        self.assertEqual(failure_category(requests.Timeout("secret")),"timeout")
+        self.assertEqual(failure_category(RuntimeError("robots.txt: accesso non consentito")),"robots_denied")
+        self.assertEqual(failure_category(RuntimeError("robots.txt HTTP 503")),"robots_unavailable")
+        self.assertTrue(access_challenge(BeautifulSoup("<title>Just a moment...</title>","html.parser")))
+        self.assertFalse(access_challenge(BeautifulSoup("<title>Avviso pubblico</title>","html.parser")))
+
+    def test_end_to_end_scan_preserves_original(self):
+        from scanner import Crawler
+        from unittest.mock import patch,Mock
+        from pib.smartdiscovery_benchmark import pdf_bytes
+        crawler=Crawler(max_requests=16)
+        self.addCleanup(crawler.session.close)
+        listing=u("/listing")
+        detail=u("/detail")
+        wrapper=u("/download/1")
+        original=u("/bando.pdf")
+        title="Avviso pubblico selezione psicologo"
+        bodies={listing:('<main><a href="/detail">'+title+'</a></main>').encode(),
+                detail:('<main><h1>'+title+'</h1><a href="/download/1">Scarica</a></main>').encode(),
+                wrapper:b'<main><div><a href="/bando.pdf">Bando</a><span>PDF - 15 kb</span></div></main>',
+                original:pdf_bytes()}
+        calls=[]
+        def network(url,**kwargs):
+            calls.append(url)
+            body=bodies[url]
+            r=Mock()
+            r.status_code=200;r.is_redirect=False
+            r.headers={"Content-Type":"application/pdf" if body.startswith(b"%PDF-") else "text/html"}
+            r.iter_content.return_value=[body]
+            r.__enter__=lambda self:self
+            r.__exit__=lambda self,*args:None
+            return r
+        def reserve(url):
+            crawler.count+=1
+            return True
+        src={"id":"test","name":"Ente test","province":"Napoli","sector":"Scuole","url":listing}
+        with patch.object(crawler,"allowed",return_value=True),patch.object(crawler,"wait_for_host",side_effect=reserve),patch.object(crawler.session,"get",side_effect=network):
+            rows,_=crawler.scan(src)
+        self.assertIn(original,calls)
+        self.assertTrue(any(original in row.get("documents",[]) for row in rows))
+        row=next(row for row in rows if original in row.get("documents",[]))
+        self.assertEqual(row.get("primary_document_url"),original)
+        self.assertNotIn(wrapper,row["documents"])

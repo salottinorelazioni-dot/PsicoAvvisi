@@ -1,0 +1,58 @@
+{
+  "role": "known_development_only",
+  "cases": [
+    {
+      "id": "B01",
+      "source": "validation/campania-2026-12-09.json",
+      "page": "https://www.dipsum.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+      "expected": [
+        "https://www.dipsum.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf"
+      ],
+      "reason": "One explicit diagnostic retry; official page still publishes PDF."
+    },
+    {
+      "id": "B02",
+      "source": "supervised/reviews.json review-031",
+      "page": "https://www.icbuonocorefiengameta.edu.it/pr_campania_fse20_27/avviso-per-reclutamento-psicologo-e-o-psicoterapeuta-rivolto-a-figure-professionali-esperti-interni-ed-esterni-progetto-emozioni-in-movimento-pr-campania-fse-2021-2027-priori/",
+      "expected": [
+        "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf"
+      ]
+    },
+    {
+      "id": "B03",
+      "source": "supervised/reviews.json review-032",
+      "page": "https://www.giordanicaserta.edu.it/pnrr-futura/avviso-integrato-rivolto-a-figure-professionali-esterne-mentoring-dm-19-24/",
+      "expected": [
+        "https://www.giordanicaserta.edu.it/wp-content/uploads/2025/07/timbro_AVVISO-INTEGRATO-RIVOLTO-A-FIGURE-PROFESSIONALI-ESTERNE-Mentoring-DM19-.pdf"
+      ]
+    },
+    {
+      "id": "B04",
+      "source": "supervised/reviews.json review-034",
+      "page": "https://www.scuoladantecaserta.edu.it/avviso-pubblico-per-lindividuazione-di-un-professionista-psicologo-per-il-servizio-di-psicologia-scolastica-per-lanno-scolastico-2024-2025/",
+      "expected": [
+        "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf"
+      ]
+    },
+    {
+      "id": "B05",
+      "source": "supervised/legacy_reviews; official published link inspected",
+      "page": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+      "expected": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-mobilit---Psicologo.pdf"
+      ]
+    },
+    {
+      "id": "B06",
+      "source": "supervised/legacy_reviews; official published link inspected",
+      "page": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-a-tempo-determinato-per-n-01-dirigente-psicologo-under-40-per-le-finalita-del-progetto-pnrr/",
+      "expected": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf"
+      ]
+    }
+  ],
+  "notes": [
+    "Expected target URLs frozen before acquisition; no holdout, no regional scan.",
+    "Hospital scans may be valid but unreadable without OCR; count only readable PDF with hash."
+  ]
+}

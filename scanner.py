@@ -17,7 +17,7 @@ from validity import apply_reviewed_deadlines, deadline, verify, set_status, sem
 from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
-from smart_discovery import scoped_links, recover
+from smart_discovery import scoped_links, recover, failure_category, access_challenge
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -214,6 +214,7 @@ class Crawler:
         self.institutional_attachments={}
         self.principal_links={}
         self.discovery_links={}
+        self.discovery_failures={}
         self.content_link_count={}
         self.notice_page_primary={}
         self.document_text={}
@@ -240,6 +241,11 @@ class Crawler:
             self.pdf_alternative_chars+=size
         self.pdf_quality.setdefault(fingerprint,[]).append(report)
         self.pdf_alternatives.setdefault(fingerprint,[]).append(alternatives)
+
+    def discover_attachments(self,root,initial,fetch,*,available):
+        return recover(root,initial,
+            lambda target:self.discovery_links.get(target,[]) if target==root or self.content_link_count.get(target,141)<=20 else [],
+            fetch,available=available)
 
     def allowed(self,url):
         if not public_http_url(url):
@@ -348,6 +354,8 @@ class Crawler:
                     return obj
                 is_feed=bool(re.search(rb'<(?:rss|feed)\b',data[:1000],re.I))
                 soup=BeautifulSoup(bytes(data),'xml' if is_feed else 'html.parser')
+                if not is_feed and access_challenge(soup):
+                    raise RuntimeError('access challenge')
                 for el in soup(['script','style','noscript']): el.decompose()
                 links=[]
                 self.principal_links[url]={
@@ -429,6 +437,9 @@ class Crawler:
                 result=self.get(url,**request)
             except Exception as e:
                 failed.add(url)
+                category=failure_category(e)
+                self.discovery_failures[url]=category
+                metrics['acquisition_'+category]+=1
                 problem(stage,url,str(e)[:180])
                 return None
             if result[0] in ('pdf','docx','zip','gazette_pdf'):
@@ -609,8 +620,7 @@ class Crawler:
                 docs.add(al)
                 return True
             if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140 and not exploratory:
-                recovered,extra=recover(final,attachments_to_read,
-                    lambda target:self.discovery_links.get(target,[]) if target==final or self.content_link_count.get(target,141)<=20 else [],
+                recovered,extra=self.discover_attachments(final,attachments_to_read,
                     lambda target:get(target,stage='document'),available=reserve_document)
                 metrics['smart_discovery_attempts']+=extra
             else:
