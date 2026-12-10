@@ -14,6 +14,7 @@ from pypdf import PdfReader
 from io import BytesIO
 from scanner import Crawler, public_http_url
 from pib.independent import norm, canonical, known_index, shingles
+from pib.private_corpus import select_cases, reference_matches, save_private
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BYTES=12*1024*1024
@@ -105,26 +106,15 @@ def inspect(case,raw,final_url,content_type,known):
             "known_text_overlap_flags":similarities,**meta}
     return report,text
 
-def save_private(folder,case,raw,text):
-    folder=folder.resolve()
-    if folder.is_relative_to(ROOT.resolve()):
-        raise ValueError("Private corpus must be outside the repository")
-    folder.mkdir(mode=0o700,parents=True,exist_ok=True)
-    entries=[(folder/(case["id"]+"."+case["format"]),raw),
-             (folder/(case["id"]+".txt"),text.encode("utf-8"))]
-    for path,data in entries:
-        if path.is_symlink() or (path.exists() and path.read_bytes()!=data):
-            raise ValueError("Existing private corpus copy differs; preserve and review")
-    for path,data in entries:
-        if not path.exists():
-            with path.open("xb") as handle:
-                handle.write(data)
-
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--register",type=Path,default=ROOT/"pib/holdout-candidates-01.json")
     parser.add_argument("--local-corpus",type=Path,help="Optional local private folder; never upload automatically")
+    parser.add_argument("--only",nargs="+",help="Explicit candidate IDs within the selected register")
+    parser.add_argument("--expected-report",type=Path,help="Verify prior document and text hashes before local archival")
     args=parser.parse_args()
+    if args.expected_report and not args.local_corpus:
+        parser.error("--expected-report requires --local-corpus")
     if args.local_corpus and args.local_corpus.resolve().is_relative_to(ROOT.resolve()):
         parser.error("Private corpus must be outside the repository")
     register=json.loads(args.register.read_text(encoding="utf-8"))
@@ -133,6 +123,15 @@ def main():
         raise ValueError("Invalid/oversize register")
     if len({c["id"] for c in cases})!=len(cases):
         raise ValueError("duplicate candidate ID")
+    cases=select_cases(cases,args.only)
+    expected={}
+    if args.expected_report:
+        prior=json.loads(args.expected_report.read_text(encoding="utf-8"))
+        if prior.get("role")!="candidate_capture_only" or prior.get("classification_executed") is not False:
+            parser.error("Expected report must be a capture-only report")
+        expected={r["id"]:r for r in prior["cases"]}
+        if len(expected)!=len(prior["cases"]) or any(c["id"] not in expected for c in cases):
+            parser.error("Missing or duplicate reference record")
     known=known_index()
     crawler=Crawler(max_requests=80)
     reports=[]
@@ -154,8 +153,14 @@ def main():
                     pairs.append({"a":previous["id"],"b":case["id"],"same_declared_family":same_family,
                                   "same_hash":same_hash,"overlap":round(overlap,4)})
             captured.append((case,signature,report["document_sha256"]))
-            if args.local_corpus and report["status"] in ("captured_pending_family_audit","page_review_required"):
-                save_private(args.local_corpus,case,raw,text)
+            if args.local_corpus:
+                if args.expected_report and not reference_matches(report,expected[case["id"]]):
+                    report["private_copy"]="reference_hash_mismatch_not_saved"
+                elif report["status"] in ("captured_pending_family_audit","page_review_required","evidence_missing"):
+                    save_private(args.local_corpus,case,raw,text,ROOT)
+                    report["private_copy"]="saved_or_identical_existing"
+                else:
+                    report["private_copy"]="status_not_eligible_for_archive"
         except Exception as exc:
             report={"id":case["id"],"status":"capture_failed","error":str(exc)[:240]}
         reports.append(report)

@@ -4,6 +4,9 @@ on:
     branches: [pib-0.4]
     paths:
       - 'pib/metadata_audit.py'
+      - 'pib/private_corpus.py'
+      - 'pib/capture_candidates.py'
+      - 'tests/test_pib_private_corpus.py'
       - 'tests/test_pib_metadata_audit.py'
       - 'pib/result-candidate-capture-*.json'
       - '.github/workflows/pib-metadata-audit.yml'
@@ -20,6 +23,8 @@ jobs:
           python-version: '3.12'
       - run: |
           python -m unittest discover -s tests -p test_pib_metadata_audit.py -v
+          python -m unittest discover -s tests -p test_pib_private_corpus.py -v
+          python -m py_compile pib/capture_candidates.py
           python -m pib.metadata_audit > pib-metadata-audit.json
           cat pib-metadata-audit.json
       - uses: actions/upload-artifact@v4

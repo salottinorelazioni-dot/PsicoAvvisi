@@ -1,0 +1,107 @@
+{
+  "role": "capture_diagnostics_only",
+  "cases": [
+    {
+      "id": "H022",
+      "status": "same_original_diagnosed",
+      "document_sha256": "c5ac5bff3b608124d336ce8c97537b0ac0082f26193b582afec6139be31f665c",
+      "pages": 6,
+      "layout_matches_previous_text_hash": true,
+      "engines": {
+        "pdftotext-layout": {
+          "text_sha256": "10534d3ec2543360b8fefb67787fbdde92b5e183efad4384c60c7fb12a02250b",
+          "matching_pages": []
+        },
+        "pdftotext-raw": {
+          "text_sha256": "f6d2229460b61054f638aabde1b1ccf22b99165086f71e955a5ab3f7aac0ec2d",
+          "matching_pages": [
+            3
+          ]
+        },
+        "pypdf": {
+          "text_sha256": "63ea8597ef832cb59d7bbdc7302b165c33a6a32f652eef20c99ccadce90fffc9",
+          "matching_pages": []
+        }
+      },
+      "signature": {
+        "tool_exit": 0,
+        "valid_signature": true,
+        "entire_document_signed": true,
+        "no_signatures": false,
+        "certificate_trust_checked": false
+      }
+    },
+    {
+      "id": "H023",
+      "status": "same_original_diagnosed",
+      "document_sha256": "acae2fbb981ba7d94081e69fb91a67789875a9bf00dd5bbb106d85d177706899",
+      "pages": 7,
+      "layout_matches_previous_text_hash": true,
+      "engines": {
+        "pdftotext-layout": {
+          "text_sha256": "3d1db8646b0420b5f56be4c44f75e923fa1876ba5c1aca90e3b43f31dab47768",
+          "matching_pages": [
+            1
+          ]
+        },
+        "pdftotext-raw": {
+          "text_sha256": "32289f7247ddff6a8acf0d7d4f3405c964319bd21f6aac86bb1e036c8fe41e3a",
+          "matching_pages": [
+            1
+          ]
+        },
+        "pypdf": {
+          "text_sha256": "de064cf768a1dbcb792f907bf6b0add6da00d1aec684418a3714b50fd3a91c44",
+          "matching_pages": [
+            1
+          ]
+        }
+      },
+      "signature": {
+        "tool_exit": 0,
+        "valid_signature": true,
+        "entire_document_signed": false,
+        "no_signatures": false,
+        "certificate_trust_checked": false
+      }
+    },
+    {
+      "id": "H028",
+      "status": "same_original_diagnosed",
+      "document_sha256": "ed6cba8a48a8eca2618dc058103a7bf2007c4a0e81599d2d9b3b7f9db90f0a2f",
+      "pages": 15,
+      "layout_matches_previous_text_hash": true,
+      "engines": {
+        "pdftotext-layout": {
+          "text_sha256": "30d53abcd1f2d567955d7a8bfe88b66e746c0e6f3303379bc256449c5e22478d",
+          "matching_pages": []
+        },
+        "pdftotext-raw": {
+          "text_sha256": "40969a7d0e98aa0f68f1f10b46eb012e7156bc965274513fc75dab77b63a3f35",
+          "matching_pages": [
+            14
+          ]
+        },
+        "pypdf": {
+          "text_sha256": "2b459d4f4f169fb404f05d583fab6b47565430b964f2f89b0f43bd9b96667460",
+          "matching_pages": [
+            14
+          ]
+        }
+      },
+      "signature": {
+        "tool_exit": 2,
+        "valid_signature": false,
+        "entire_document_signed": false,
+        "no_signatures": true,
+        "certificate_trust_checked": false
+      }
+    }
+  ],
+  "requests": 6,
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Matching evidence is not admission; signature integrity does not prove completeness or certificate trust."
+  ]
+}
