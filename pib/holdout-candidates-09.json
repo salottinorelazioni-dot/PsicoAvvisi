@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H055",
+      "expected_provisional": true,
+      "kind": "neuropsychology_professional_contract",
+      "family": "brianza_neuropsychology_2026",
+      "procedure": "brianza-708-2026",
+      "title": "ASST Brianza — tutela della salute cognitiva",
+      "source": "https://www.asst-brianza.it/web/uploads/bandi_concorsi_avvisi/files/a9176a3b-dc15-487d-9722-095888ec34b9.pdf",
+      "evidence": "n. 1 PSICOLOGO",
+      "section": "p.1",
+      "reason": "Determina 708 del 24/06/2026; incarico libero-professionale, master o specializzazione neuropsicologica. Pagina chiave verificata.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H056",
+      "expected_provisional": true,
+      "kind": "migration_psychotherapy_contract",
+      "family": "novara_salus_fami_2026",
+      "procedure": "novara-16-2026-J69I23002560007",
+      "title": "ASL Novara — progetto SALUS",
+      "source": "https://concorsi.asl.novara.it/sites/default/files/2026-04/bando%20psicologo%20bur%2017%20del%2030%204%2026.pdf",
+      "evidence": "per psicologo psicoterapeuta",
+      "section": "p.1",
+      "reason": "Due incarichi progetto FAMI, codice 16/2026; scadenza 15/05/2026. Pagina chiave verificata; possibile testo OCR.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H057",
+      "expected_provisional": true,
+      "kind": "school_priority_external_contract",
+      "family": "vallauri_velletri_school_support_2025",
+      "procedure": "rmtf200009-4752-2025",
+      "title": "ITIS Vallauri Velletri — sportello d'ascolto",
+      "source": "https://www.itisvallauri.edu.it/wp-content/uploads/2025/07/Avviso_bando_di_selezione_esperto_psicologo_25__26.pdf.pades_.pdf",
+      "evidence": "conferimento dell'incarico di psicologo",
+      "section": "p.1",
+      "reason": "Prot. 4752/U del 16/07/2025; priorità agli interni, esterni in subordine. Pagina chiave verificata.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H058",
+      "expected_provisional": false,
+      "kind": "beneficiary_ranking_communication",
+      "family": "inps_bonus_psicologo_2025_ranking",
+      "procedure": "inps-3708-2025",
+      "title": "INPS — graduatorie beneficiari bonus psicologo 2025",
+      "source": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2025/12/Circolare_15100/Allegati/16465_Messaggio-numero-3708-del-05-12-2025.pdf",
+      "evidence": "graduatorie definitive dei beneficiari",
+      "section": "p.1",
+      "reason": "Messaggio 3708 del 05/12/2025; beneficiari del contributo, nessun reclutamento. Pagina chiave verificata.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H059",
+      "expected_provisional": false,
+      "kind": "commission_appointment_admission",
+      "family": "ovest_milanese_commission_2025",
+      "procedure": "asst-ovestmi-2332-2025",
+      "title": "ASST Ovest Milanese — commissione e ammissione candidati",
+      "source": "https://www.asst-ovestmi.it/system/files/bando_di_concorso/files/6291/14560/DET%202332%20del%2028.11.2025_Nomina%20commissione%20e%20ammissione%20candidati%20Avviso%20PSICOLOGO.pdf",
+      "evidence": "NOMINA DELLA COMMISSIONE ESAMINATRICE E AMMISSIONE DEI CANDIDATI",
+      "section": "p.1",
+      "reason": "Determina 2332 del 28/11/2025; fase successiva alla chiusura del bando 26/11/2025. Pagina chiave verificata. Non pubblicare dati dei candidati.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H060",
+      "expected_provisional": false,
+      "kind": "procurement_nonaward_closure",
+      "family": "milano_municipio2_quartiere_2025",
+      "procedure": "milano-dd1792-2025-B5B02339E3",
+      "title": "Comune di Milano — non aggiudicazione psicologo di quartiere",
+      "source": "https://servizi.comune.milano.it/documents/20121/231270997/DD-1792-2025.pdf/e26d16d5-0707-009a-8da0-2f4baf9185f6?t=1774090472770",
+      "evidence": "non aggiudicazione del servizio",
+      "section": "p.1 e dispositivo",
+      "reason": "DD 1792 del 13/03/2025, conclusione della procedura di affidamento. Pagina chiave verificata.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q018",
+      "title": "IC Libero Andreotti Pescia — selezione sportello",
+      "source": "https://icandreottipescia.edu.it/wp-content/uploads/2026/01/Circ.149-BANDO-SELEZIONE-ESPERTO-PSICOLOGO.pdf.pades_.pdf",
+      "reason": "Challenge durante screenshot, non aggirare né acquisire."
+    },
+    {
+      "id": "Q019",
+      "title": "IC Falcone Scauda — annullamento",
+      "source": "https://www.icfalconescaudatorredelgreco.edu.it/wp-content/uploads/2025/01/AVVISO-ANNULLAMENTO.pdf",
+      "reason": "ESCLUSO: famiglia C04 usata nello sviluppo, non ripetere."
+    }
+  ],
+  "notes": [
+    "Fonti istituzionali e pagina chiave di ciascun PDF verificate prima di registrare il candidato.",
+    "Campione extra Campania per diversità di template; non misura copertura regionale.",
+    "Etichette provvisorie, audit integrale e familiare richiesto; non utilizzare documenti o risultati per addestramento."
+  ]
+}
