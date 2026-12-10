@@ -1,0 +1,77 @@
+{
+  "role": "known_development_only",
+  "scope": "Private local PDF diagnostics using deadline_candidates/application_time from validity.py, checksum matched; not native MultiExtractor or full validator",
+  "source_checksum": {
+    "length": 9524,
+    "fnv1a_32": 919882563,
+    "blob": "d612aa7ea009ba82e7a4bbe4cf77faf25fcd80c4"
+  },
+  "documents": [
+    {
+      "id": "review-049",
+      "sha256": "2e46def9094d4e6b4019c453ea0611faf3d6b7ce91ce8317753a92d41ac03e50",
+      "pages": 6,
+      "layout": "2025-06-04",
+      "raw": "2025-06-04",
+      "pypdf": "2025-06-04",
+      "time": "12:00",
+      "page": 3
+    },
+    {
+      "id": "review-051",
+      "sha256": "a0daae7b67cd9373e464b6a1ddf955876b669e893b030b53c3cfae6ea640b5da",
+      "pages": 4,
+      "layout": "2025-01-24",
+      "raw": "2025-01-24",
+      "pypdf": "2025-01-24",
+      "time": "12:00",
+      "page": 3
+    },
+    {
+      "id": "legacy-cps",
+      "sha256": "df2fb390f3e536ba5fe2857ba0c9a4a49ca047cdd472ad8f0554cf8cd02c4dc8",
+      "pages": 7,
+      "text_pages": 7,
+      "layout": null,
+      "raw": null,
+      "pypdf": null
+    },
+    {
+      "id": "legacy-pnrr",
+      "sha256": "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e",
+      "pages": 7,
+      "text_pages": 0,
+      "layout": null,
+      "raw": null,
+      "pypdf": null,
+      "duplicate_copies": 2
+    },
+    {
+      "id": "legacy-stabilizzazione",
+      "sha256": "2bdfdd5122b61027691a228d3a48834e53ee54af6e016929b03349dfbcbf57e2",
+      "pages": 7,
+      "text_pages": 0,
+      "layout": null,
+      "raw": null,
+      "pypdf": null
+    },
+    {
+      "id": "legacy-bando-psicologo",
+      "sha256": "700db78fc6298b2f08b8d996426df5fbd393ddaccbe65ad8530bab98620618ff",
+      "pages": 18,
+      "text_pages": 18,
+      "layout": null,
+      "raw": null,
+      "pypdf": null
+    }
+  ],
+  "unique_documents": 6,
+  "copies_read": 7,
+  "exclusive_recoveries": 0,
+  "holdout_read": false,
+  "training": false,
+  "gate": false,
+  "limitations": [
+    "No OCR in this comparison; no absolute ground truth assigned to legacy documents. Two legacy originals have no native text. No original PDFs or text published."
+  ]
+}
