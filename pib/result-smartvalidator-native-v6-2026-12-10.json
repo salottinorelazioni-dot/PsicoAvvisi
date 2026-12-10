@@ -1,0 +1,861 @@
+{
+  "role": "native_synthetic_regressions",
+  "run_id": 48621457070,
+  "tested_commit": "4b0bfc2faf127f15fd78afe8a23154791acf813c",
+  "unit_suite": {
+    "run_id": 48621186902,
+    "tested_commit": "ea1da3508f6739b3f707ca28b72ba3ac2eb6d581",
+    "python": 292,
+    "javascript": 19,
+    "conclusion": "success"
+  },
+  "reports": {
+    "multiextractor": {
+      "role": "synthetic_development_only",
+      "cases": [
+        {
+          "id": "D001",
+          "kind": "ordinary",
+          "expected_fields": 1,
+          "legacy_fields": 1,
+          "primary_fields": 1,
+          "available_in_any_view": 1,
+          "legacy_seconds": 0.027,
+          "hybrid_seconds": 0.02,
+          "quality": {
+            "declared_pages": 1,
+            "processed_pages": 1,
+            "flags": [],
+            "pages": [
+              {
+                "page": 1,
+                "selected": "layout",
+                "flags": [],
+                "view_chars": {
+                  "layout": 94,
+                  "raw": 93
+                }
+              }
+            ],
+            "complete_verified": false
+          }
+        },
+        {
+          "id": "D002",
+          "kind": "columns",
+          "expected_fields": 2,
+          "legacy_fields": 1,
+          "primary_fields": 1,
+          "available_in_any_view": 2,
+          "legacy_seconds": 0.009,
+          "hybrid_seconds": 0.02,
+          "quality": {
+            "declared_pages": 1,
+            "processed_pages": 1,
+            "flags": [],
+            "pages": [
+              {
+                "page": 1,
+                "selected": "layout",
+                "flags": [
+                  "text_order_or_content_disagreement",
+                  "possible_table_or_columns"
+                ],
+                "view_chars": {
+                  "layout": 105,
+                  "raw": 86,
+                  "pypdf": 86
+                }
+              }
+            ],
+            "complete_verified": false
+          }
+        },
+        {
+          "id": "D003",
+          "kind": "mixed_late_scan",
+          "expected_fields": 2,
+          "legacy_fields": 0,
+          "primary_fields": 2,
+          "available_in_any_view": 2,
+          "legacy_seconds": 0.009,
+          "hybrid_seconds": 0.488,
+          "quality": {
+            "declared_pages": 5,
+            "processed_pages": 5,
+            "flags": [],
+            "pages": [
+              {
+                "page": 1,
+                "selected": "layout",
+                "flags": [],
+                "view_chars": {
+                  "layout": 94,
+                  "raw": 93
+                }
+              },
+              {
+                "page": 2,
+                "selected": "layout",
+                "flags": [],
+                "view_chars": {
+                  "layout": 64,
+                  "raw": 64
+                }
+              },
+              {
+                "page": 3,
+                "selected": "layout",
+                "flags": [],
+                "view_chars": {
+                  "layout": 64,
+                  "raw": 64
+                }
+              },
+              {
+                "page": 4,
+                "selected": "layout",
+                "flags": [],
+                "view_chars": {
+                  "layout": 64,
+                  "raw": 64
+                }
+              },
+              {
+                "page": 5,
+                "selected": "ocr",
+                "flags": [
+                  "ocr_recovered"
+                ],
+                "view_chars": {
+                  "layout": 0,
+                  "raw": 0,
+                  "pypdf": 0,
+                  "ocr": 66
+                }
+              }
+            ],
+            "complete_verified": false
+          }
+        },
+        {
+          "id": "D004",
+          "kind": "printed_count",
+          "expected_fields": 1,
+          "legacy_fields": 1,
+          "primary_fields": 1,
+          "available_in_any_view": 1,
+          "legacy_seconds": 0.51,
+          "hybrid_seconds": 0.019,
+          "quality": {
+            "declared_pages": 1,
+            "processed_pages": 1,
+            "flags": [
+              "printed_page_count_mismatch"
+            ],
+            "pages": [
+              {
+                "page": 1,
+                "selected": "layout",
+                "flags": [],
+                "view_chars": {
+                  "layout": 73,
+                  "raw": 69
+                }
+              }
+            ],
+            "complete_verified": false
+          }
+        }
+      ],
+      "legacy_fields": 3,
+      "primary_fields": 5,
+      "available_in_any_view": 6,
+      "expected_fields": 6,
+      "holdout_read": false,
+      "classification_executed": false,
+      "production_enabled": false
+    },
+    "smartdiscovery": {
+      "role": "synthetic_development_only",
+      "cases": [
+        {
+          "id": "S01",
+          "expected": 1,
+          "legacy": {
+            "found": 1,
+            "unexpected": 0,
+            "requests": 2,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 1,
+            "unexpected": 0,
+            "requests": 2,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          }
+        },
+        {
+          "id": "S02",
+          "expected": 1,
+          "legacy": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 1,
+            "unexpected": 0,
+            "requests": 2,
+            "extra_attempts": 1,
+            "blocked_not_fetched": true
+          }
+        },
+        {
+          "id": "S03",
+          "expected": 1,
+          "legacy": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 1,
+            "unexpected": 0,
+            "requests": 3,
+            "extra_attempts": 2,
+            "blocked_not_fetched": true
+          }
+        },
+        {
+          "id": "S04",
+          "expected": 1,
+          "legacy": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 1,
+            "unexpected": 0,
+            "requests": 4,
+            "extra_attempts": 3,
+            "blocked_not_fetched": true
+          }
+        },
+        {
+          "id": "S05",
+          "expected": 1,
+          "legacy": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 1,
+            "unexpected": 0,
+            "requests": 3,
+            "extra_attempts": 2,
+            "blocked_not_fetched": true
+          }
+        },
+        {
+          "id": "S06",
+          "expected": 0,
+          "legacy": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 1,
+            "blocked_not_fetched": true
+          }
+        },
+        {
+          "id": "S07",
+          "expected": 0,
+          "legacy": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 2,
+            "extra_attempts": 1,
+            "blocked_not_fetched": true
+          }
+        },
+        {
+          "id": "S08",
+          "expected": 1,
+          "legacy": {
+            "found": 0,
+            "unexpected": 0,
+            "requests": 1,
+            "extra_attempts": 0,
+            "blocked_not_fetched": true
+          },
+          "smart": {
+            "found": 1,
+            "unexpected": 0,
+            "requests": 2,
+            "extra_attempts": 1,
+            "blocked_not_fetched": true
+          }
+        }
+      ],
+      "expected": 6,
+      "legacy_found": 1,
+      "smart_found": 6,
+      "legacy_requests": 9,
+      "smart_requests": 19,
+      "holdout_read": false,
+      "regional_scan": false,
+      "production_enabled": false
+    },
+    "adaptive": {
+      "role": "synthetic_development_only",
+      "cases": [
+        {
+          "id": "SCHOOL",
+          "profile": "school",
+          "expected": 2,
+          "baseline": {
+            "matched": 1,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 2,
+            "pages": 1,
+            "details": 1,
+            "status": "ok"
+          },
+          "adaptive": {
+            "matched": 2,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 4,
+            "pages": 2,
+            "details": 2,
+            "status": "ok"
+          }
+        },
+        {
+          "id": "HEALTH",
+          "profile": "health",
+          "expected": 2,
+          "baseline": {
+            "matched": 1,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 2,
+            "pages": 1,
+            "details": 1,
+            "status": "ok"
+          },
+          "adaptive": {
+            "matched": 2,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 4,
+            "pages": 2,
+            "details": 2,
+            "status": "ok"
+          }
+        },
+        {
+          "id": "UNIVERSITY",
+          "profile": "university",
+          "expected": 2,
+          "baseline": {
+            "matched": 1,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 2,
+            "pages": 1,
+            "details": 1,
+            "status": "ok"
+          },
+          "adaptive": {
+            "matched": 2,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 4,
+            "pages": 2,
+            "details": 2,
+            "status": "ok"
+          }
+        },
+        {
+          "id": "LOCAL",
+          "profile": "local",
+          "expected": 2,
+          "baseline": {
+            "matched": 1,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 2,
+            "pages": 1,
+            "details": 1,
+            "status": "ok"
+          },
+          "adaptive": {
+            "matched": 2,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 4,
+            "pages": 2,
+            "details": 2,
+            "status": "ok"
+          }
+        },
+        {
+          "id": "PORTAL",
+          "profile": "portal",
+          "expected": 2,
+          "baseline": {
+            "matched": 1,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 2,
+            "pages": 1,
+            "details": 1,
+            "status": "ok"
+          },
+          "adaptive": {
+            "matched": 2,
+            "negative": 0,
+            "unexpected": 0,
+            "requests": 4,
+            "pages": 2,
+            "details": 2,
+            "status": "ok"
+          }
+        }
+      ],
+      "expected": 10,
+      "baseline_found": 5,
+      "adaptive_found": 10,
+      "baseline_requests": 10,
+      "adaptive_requests": 20,
+      "holdout_read": false,
+      "regional_scan": false
+    },
+    "sourcememory": {
+      "role": "synthetic_development_only",
+      "baseline": {
+        "requests": 14,
+        "days": [
+          {
+            "day": 1,
+            "requests": 3,
+            "reused": 0,
+            "memory_records": 0,
+            "archive_quality_flags": [],
+            "confirmed": 2,
+            "catalog": 2,
+            "archived_requested": true,
+            "active_requested": true,
+            "listing_requested": true
+          },
+          {
+            "day": 2,
+            "requests": 4,
+            "reused": 0,
+            "memory_records": 0,
+            "archive_quality_flags": [],
+            "confirmed": 3,
+            "catalog": 3,
+            "archived_requested": true,
+            "active_requested": true,
+            "listing_requested": true
+          },
+          {
+            "day": 3,
+            "requests": 4,
+            "reused": 0,
+            "memory_records": 0,
+            "archive_quality_flags": [],
+            "confirmed": 3,
+            "catalog": 3,
+            "archived_requested": true,
+            "active_requested": true,
+            "listing_requested": true
+          },
+          {
+            "day": 4,
+            "requests": 3,
+            "reused": 0,
+            "memory_records": 0,
+            "archive_quality_flags": [],
+            "confirmed": 2,
+            "catalog": 3,
+            "archived_requested": true,
+            "active_requested": true,
+            "listing_requested": true
+          }
+        ],
+        "confirmed": [
+          [
+            [
+              "active.pdf",
+              "2026-12-20"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20"
+            ]
+          ]
+        ],
+        "catalog": [
+          [
+            [
+              "active.pdf",
+              "2026-12-20",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01",
+              "scaduto"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01",
+              "scaduto"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28",
+              "scadenza rilevata"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20",
+              "scadenza rilevata"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28",
+              "scadenza rilevata"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20",
+              "scadenza rilevata"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28",
+              "da ricontrollare"
+            ]
+          ]
+        ]
+      },
+      "memory": {
+        "requests": 13,
+        "days": [
+          {
+            "day": 1,
+            "requests": 3,
+            "reused": 0,
+            "memory_records": 1,
+            "archive_quality_flags": [],
+            "confirmed": 2,
+            "catalog": 2,
+            "archived_requested": true,
+            "active_requested": true,
+            "listing_requested": true
+          },
+          {
+            "day": 2,
+            "requests": 3,
+            "reused": 1,
+            "memory_records": 1,
+            "archive_quality_flags": [],
+            "confirmed": 3,
+            "catalog": 3,
+            "archived_requested": false,
+            "active_requested": true,
+            "listing_requested": true
+          },
+          {
+            "day": 3,
+            "requests": 4,
+            "reused": 0,
+            "memory_records": 1,
+            "archive_quality_flags": [],
+            "confirmed": 3,
+            "catalog": 3,
+            "archived_requested": true,
+            "active_requested": true,
+            "listing_requested": true
+          },
+          {
+            "day": 4,
+            "requests": 3,
+            "reused": 0,
+            "memory_records": 0,
+            "archive_quality_flags": [],
+            "confirmed": 2,
+            "catalog": 3,
+            "archived_requested": true,
+            "active_requested": true,
+            "listing_requested": true
+          }
+        ],
+        "confirmed": [
+          [
+            [
+              "active.pdf",
+              "2026-12-20"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20"
+            ]
+          ]
+        ],
+        "catalog": [
+          [
+            [
+              "active.pdf",
+              "2026-12-20",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01",
+              "scaduto"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-01",
+              "scaduto"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28",
+              "scadenza rilevata"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20",
+              "scadenza rilevata"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28",
+              "scadenza rilevata"
+            ]
+          ],
+          [
+            [
+              "active.pdf",
+              "2026-12-27",
+              "scadenza rilevata"
+            ],
+            [
+              "archive.pdf",
+              "2026-12-20",
+              "scadenza rilevata"
+            ],
+            [
+              "new.pdf",
+              "2026-12-28",
+              "da ricontrollare"
+            ]
+          ]
+        ]
+      },
+      "retry_recovery": {
+        "days": [
+          {
+            "day": 1,
+            "retry_requested": true,
+            "other_requested": false,
+            "deadline": "2026-12-20",
+            "status": "scadenza rilevata",
+            "deadline_document_read": true,
+            "other_deadline": null,
+            "source_status": "ok",
+            "deferred": 0
+          },
+          {
+            "day": 2,
+            "retry_requested": true,
+            "other_requested": false,
+            "deadline": "2026-12-20",
+            "status": "da ricontrollare",
+            "deadline_document_read": true,
+            "other_deadline": null,
+            "source_status": "partial",
+            "deferred": 0
+          },
+          {
+            "day": 3,
+            "retry_requested": false,
+            "other_requested": true,
+            "deadline": "2026-12-20",
+            "status": "da ricontrollare",
+            "deadline_document_read": true,
+            "other_deadline": "2026-12-29",
+            "source_status": "partial",
+            "deferred": 1
+          },
+          {
+            "day": 4,
+            "retry_requested": true,
+            "other_requested": true,
+            "deadline": "2026-12-27",
+            "status": "scadenza rilevata",
+            "deadline_document_read": true,
+            "other_deadline": "2026-12-29",
+            "source_status": "ok",
+            "deferred": 0
+          }
+        ],
+        "passed": true
+      },
+      "gate_passed": true,
+      "holdout_read": false,
+      "regional_scan": false,
+      "production_enabled": false,
+      "limitations": [
+        "Synthetic compliant HTTP cache contract, no real-world savings estimate. Archive changes only after freshness window. Removed listing retained by existing archive policy."
+      ]
+    }
+  },
+  "holdout_read": false,
+  "regional_scan": false
+}
