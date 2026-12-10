@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime,timezone
 from email.utils import formatdate
 from source_memory import SourceMemory,freshness,digest,MemoryDeferred,MAX_FRESH_SECONDS
-from pib.sourcememory_benchmark import compare,fixture_poppler
+from pib.sourcememory_benchmark import compare,fixture_poppler,retry_recovery
 from unittest.mock import patch
 
 NOW=1796886000
@@ -68,3 +68,9 @@ class SourceMemoryTests(unittest.TestCase):
         self.assertEqual(report["baseline"]["confirmed"],report["memory"]["confirmed"])
         self.assertEqual(report["baseline"]["catalog"],report["memory"]["catalog"])
         self.assertLess(report["memory"]["requests"],report["baseline"]["requests"])
+
+
+    def test_temporary_refusal_preserves_proof_and_retries(self):
+        with patch("multi_pdf.poppler",side_effect=fixture_poppler):
+            result=retry_recovery()
+        self.assertTrue(result["passed"],result)

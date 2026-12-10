@@ -5,6 +5,7 @@ from email.utils import formatdate
 from io import BytesIO
 from unittest.mock import patch,Mock
 from pypdf import PdfWriter, PdfReader
+import requests
 from pypdf.generic import DecodedStreamObject,DictionaryObject,NameObject
 from scanner import Crawler
 from source_memory import SourceMemory
@@ -115,6 +116,79 @@ def fixture_poppler(path,mode):
     """Deterministic view for unit tests only; CLI benchmark uses real Poppler."""
     return [p.extract_text() or "" for p in PdfReader(path).pages]
 
+
+def retry_recovery():
+    """End-to-end explicit 429 Retry-After across separate scanner instances."""
+    previous={}
+    state=None
+    days=[]
+    url=BASE+"/retry.pdf"
+    other=BASE+"/other.pdf"
+    for day in range(4):
+        now=START+timedelta(days=day)
+        date=now.date().isoformat()
+        clock=Mock(wraps=datetime)
+        clock.now.return_value=now
+        memory=SourceMemory(SRC,state,now=now.timestamp())
+        crawler=Crawler(max_requests=16,source_memory=memory)
+        calls=[]
+        def network(target,**kwargs):
+            calls.append(target)
+            response=Mock()
+            response.is_redirect=False
+            response.status_code=200
+            if target==SRC["url"]:
+                links='<a href="/retry.pdf">Avviso pubblico selezione psicologo</a>'
+                if day>=2:
+                    links+='<a href="/other.pdf">Avviso pubblico selezione psicoterapeuta</a>'
+                body=("<main>"+links+"</main>").encode()
+                headers={"Content-Type":"text/html"}
+            elif target==url and day in (1,2):
+                response.status_code=429
+                response.raise_for_status.side_effect=requests.HTTPError("429",response=response)
+                body=b""
+                headers={"Retry-After":"90000"}
+            else:
+                body=pdf("29/12/2026" if target==other else "20/12/2026" if day==0 else "27/12/2026")
+                headers={"Content-Type":"application/pdf","Cache-Control":"no-cache","ETag":'"other"' if target==other else f'"retry{day}"'}
+            response.headers={**headers,"Date":formatdate(now.timestamp(),usegmt=True)}
+            response.iter_content.return_value=[body]
+            response.__enter__=lambda self:self
+            response.__exit__=lambda self,*args:None
+            return response
+        def reserve(target):
+            crawler.count+=1
+            return True
+        try:
+            with patch("scanner.datetime",clock),patch.object(crawler,"allowed",return_value=True),patch.object(crawler,"wait_for_host",side_effect=reserve),patch.object(crawler.session,"get",side_effect=network):
+                rows,diag=crawler.scan(SRC,previous)
+        finally:crawler.session.close()
+        state=json.loads(json.dumps(diag.pop("source_memory_checkpoint")))
+        found={}
+        for row in rows:
+            row["last_seen"]=date
+            found[row["id"]]=row
+        for key,row in previous.items():
+            found.setdefault(key,dict(row))
+        for row in found.values():
+            set_status(row,date,date)
+        previous=found
+        row=next((r for r in found.values() if r["url"]==url),{})
+        second=next((r for r in found.values() if r["url"]==other),{})
+        days.append({"day":day+1,"retry_requested":url in calls,"other_requested":other in calls,
+                     "deadline":row.get("deadline"),"status":row.get("status"),
+                     "deadline_document_read":row.get("deadline_document_read"),
+                     "other_deadline":second.get("deadline"),"source_status":diag["status"],
+                     "deferred":diag["acquisition"].get("acquisition_source_memory_retry_after",0)})
+    passed=(
+        [x["retry_requested"] for x in days]==[True,True,False,True]
+        and [x["deadline"] for x in days]==["2026-12-20","2026-12-20","2026-12-20","2026-12-27"]
+        and [x["status"] for x in days]==["scadenza rilevata","da ricontrollare","da ricontrollare","scadenza rilevata"]
+        and all(x["deadline_document_read"] for x in days)
+        and days[1]["source_status"]=="partial" and days[2]["source_status"]=="partial"
+        and days[2]["deferred"]==1 and days[2]["other_requested"] and days[2]["other_deadline"]=="2026-12-29")
+    return {"days":days,"passed":passed}
+
 def compare():
     old,new=run(False),run(True)
     expected=[
@@ -127,7 +201,8 @@ def compare():
             and new["requests"]<old["requests"] and new["days"][1]["reused"]==1
             and new["days"][2]["archived_requested"] and new["days"][3]["archived_requested"]
             and all(x["active_requested"] and x["listing_requested"] for x in new["days"]))
-    return {"role":"synthetic_development_only","baseline":old,"memory":new,"gate_passed":passed,
+    retry=retry_recovery()
+    return {"role":"synthetic_development_only","baseline":old,"memory":new,"retry_recovery":retry,"gate_passed":passed and retry["passed"],
             "holdout_read":False,"regional_scan":False,"production_enabled":False,
             "limitations":["Synthetic compliant HTTP cache contract, no real-world savings estimate. Archive changes only after freshness window. Removed listing retained by existing archive policy."]}
 if __name__=="__main__":

@@ -599,8 +599,11 @@ class Crawler:
             fingerprint=previous_pdf(title,link) if not update else None
             detail.add(link); o=get(link,None if fingerprint else validator,stage='detail',expected_hash=fingerprint)
             text=''; attachments=[]; pay_parts=[]; official_article=None
-            if not o and self.discovery_failures.get(link)=='source_memory_retry_after':
-                # Do not replace previous document evidence with a title-only row.
+            transient_memory_errors={'source_memory_retry_after','http_429','http_503'}
+            if not o and self.source_memory and self.discovery_failures.get(link) in transient_memory_errors:
+                # Do not replace previous evidence on the first temporary refusal
+                # or while an explicit server-requested waiting period is active.
+                metrics['source_memory_temporary_detail']+=1
                 return
             if o and o[0]=='unchanged':
                 if self.extended_ocr_url==link:
@@ -672,6 +675,13 @@ class Crawler:
                     if doc[0] in ('pdf','docx'):
                         pay_parts.append((doc[3],doc[1]))
             metrics['smart_discovery_recovered']+=sum(al not in attachments_to_read for al,_ in recovered)
+            previous_primary=primary_document(prior) if prior else None
+            if (self.source_memory and not update and prior.get('deadline_document_read') is True
+                    and previous_primary and self.discovery_failures.get(previous_primary) in transient_memory_errors
+                    and previous_primary not in attachments):
+                # Keep the older evidence without marking the notice as newly read.
+                metrics['source_memory_temporary_document']+=1
+                return
             amended=linked_amendment(title,link,sub,text) if update and o and typ=='html' else None
             if amended:
                 amendments.append(amended)
