@@ -1,0 +1,90 @@
+{
+  "role": "authentic_known_development_only",
+  "cases": [
+    {
+      "id": "D01",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 1,
+      "smart_found": 1,
+      "legacy_originals_received": 1,
+      "smart_originals_received": 1,
+      "legacy_receipt_hashes": [
+        "09ed684c6cac6e56c8ef1b21838355d23c3c15009dd3bc31033f9cecebfed1ec"
+      ],
+      "smart_receipt_hashes": [
+        "09ed684c6cac6e56c8ef1b21838355d23c3c15009dd3bc31033f9cecebfed1ec"
+      ],
+      "legacy_documents": 2,
+      "smart_documents": 2,
+      "legacy_attempts": 2,
+      "smart_attempts": 2,
+      "extra_attempts": 0,
+      "requests": 4,
+      "legacy_verified_hashes": [
+        "09ed684c6cac6e56c8ef1b21838355d23c3c15009dd3bc31033f9cecebfed1ec"
+      ],
+      "smart_verified_hashes": [
+        "09ed684c6cac6e56c8ef1b21838355d23c3c15009dd3bc31033f9cecebfed1ec"
+      ],
+      "errors": [],
+      "scoped_candidates": 0,
+      "expected_failure_codes": [],
+      "published_base_used": false,
+      "failed_path_matches_expected_filename": 0,
+      "legacy_candidate_path_matches_expected_filename": 1
+    },
+    {
+      "id": "D02",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 1,
+      "smart_found": 1,
+      "legacy_originals_received": 1,
+      "smart_originals_received": 1,
+      "legacy_receipt_hashes": [
+        "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e"
+      ],
+      "smart_receipt_hashes": [
+        "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e"
+      ],
+      "legacy_documents": 2,
+      "smart_documents": 2,
+      "legacy_attempts": 2,
+      "smart_attempts": 2,
+      "extra_attempts": 0,
+      "requests": 3,
+      "legacy_verified_hashes": [
+        "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e"
+      ],
+      "smart_verified_hashes": [
+        "a6d8799335edafd8206d753bf11df049838f909e006de611565adc762ccb4b0e"
+      ],
+      "errors": [],
+      "scoped_candidates": 0,
+      "expected_failure_codes": [],
+      "published_base_used": false,
+      "failed_path_matches_expected_filename": 0,
+      "legacy_candidate_path_matches_expected_filename": 1
+    }
+  ],
+  "legacy_found": 2,
+  "smart_found": 2,
+  "expected": 2,
+  "requests": 7,
+  "legacy_originals_received": 2,
+  "smart_originals_received": 2,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "limitations": [
+    "Known development URLs only; not an independent sample. Shared live fetch/cache. Unmatched documents not counted as verified targets. No original or text retained."
+  ],
+  "gate_passed": false,
+  "verification": {
+    "tested_commit": "208befcad8d23654f9cbe99d9e66c575fbfbd76f",
+    "run_id": 48554074075,
+    "conclusion": "success",
+    "gate_passed": false
+  }
+}
