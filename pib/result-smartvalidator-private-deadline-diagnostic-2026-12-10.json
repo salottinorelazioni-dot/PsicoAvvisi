@@ -1,0 +1,60 @@
+{
+  "role": "known_development_only",
+  "scope": "local diagnostic of deadline_candidates and application_time code copied from validity.py; FNV-1a checksum matched source, not a full checkout or actual multi_pdf selection/validator run",
+  "source_checksum": {
+    "length": 9524,
+    "fnv1a_32": 919882563
+  },
+  "exclusive_recoveries": 0,
+  "documents": [
+    {
+      "id": "review-031",
+      "sha256": "cd477145cc7ae7091b2b1756c1dc00ccf2a846951b3b5d0499bfdd2979bec115",
+      "pages": 6,
+      "layout": "2026-06-08",
+      "raw": "2026-06-08",
+      "pypdf": "2026-06-08",
+      "page": 4
+    },
+    {
+      "id": "review-035",
+      "sha256": "68e69cd8c98375a94553de647830862165485051161b1b0feb7e32c61acfeeda",
+      "pages": 8,
+      "layout": "2025-01-28",
+      "raw": "2025-01-28",
+      "pypdf": "2025-01-28",
+      "page": 3
+    },
+    {
+      "id": "review-039",
+      "sha256": "a7fba35f5ad7df9e02460cb2eda6e52f8c5dce588257581737d4c9cf917baeda",
+      "pages": 8,
+      "layout": null,
+      "raw": null,
+      "pypdf": null,
+      "page": null
+    },
+    {
+      "id": "review-040",
+      "sha256": "20e5efb04b5b0804c99c186e80e23b38020ad48d0a027d751aa17ddfccb2a1b2",
+      "pages": 8,
+      "layout": "2025-01-17",
+      "raw": "2025-01-17",
+      "pypdf": "2025-01-17",
+      "page": 6
+    },
+    {
+      "id": "review-046",
+      "sha256": "a2a3f08e8f9a27da537d2fe1df98a50dde943198a022754ea3ca6a9ea5ae6dc7",
+      "pages": 6,
+      "layout": "2026-06-04",
+      "raw": "2026-06-04",
+      "pypdf": "2026-06-04",
+      "page": 4
+    }
+  ],
+  "holdout_read": false,
+  "training": false,
+  "source": "user library PDFs; no originals or texts uploaded",
+  "gate": false
+}
