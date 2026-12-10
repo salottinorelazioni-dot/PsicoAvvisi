@@ -1,0 +1,246 @@
+{
+  "role": "known_development_only",
+  "code_commit": "19bc5ef318dd001222f3b6ada6cd6ed6cfc8e55e",
+  "method": "Local extracted field functions; exact multi_pdf Git blob, FNV-1a checksum on transferred function bundles. Not a complete repository checkout, verify/classify/crawler or independent validation.",
+  "multi_pdf_blob": "6ed399a2f09263883d59d51d130109d06a5c087f",
+  "fnv1a": {
+    "pay": 1258539495,
+    "deadline": 3732753465,
+    "scope": 1735365153
+  },
+  "poppler": "25.06.0",
+  "pypdf": "5.9.0",
+  "baseline_correct": 11,
+  "candidate_correct": 12,
+  "alternative_corroboration": 8,
+  "exclusive_recovery": 0,
+  "holdout_read": false,
+  "network_requests": 0,
+  "regional_scan": false,
+  "documents_uploaded": false,
+  "cases": [
+    {
+      "id": "057",
+      "sha256": "ad1de8041baede3600b157e4e9f98b17d8f693d03f73a7d3fd39f5ef534fd76f",
+      "pages": 6,
+      "alternatives": 12,
+      "expected": "2026-07-14",
+      "baseline": "2026-07-14",
+      "candidate": "2026-07-14",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 6,
+          "value": "2026-07-14",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ],
+      "pay": [
+        {
+          "role": "ginecologo",
+          "hours": 10,
+          "hourly_estimate": 70,
+          "calculated_eur": 700
+        },
+        {
+          "role": "psicologo",
+          "hours": 15,
+          "hourly_estimate": 70,
+          "calculated_eur": 1050
+        }
+      ]
+    },
+    {
+      "id": "054",
+      "sha256": "7558e2470ade420ebb92035c0da6b9e15d9311588e1a5d4f068771754be58800",
+      "pages": 5,
+      "alternatives": 10,
+      "expected": "2025-05-17",
+      "baseline": "2025-05-17",
+      "candidate": "2025-05-17",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 4,
+          "value": "2025-05-17",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "034",
+      "sha256": "ecf49ae6d5eb5e94301d51ed27911839455ebb03e16010c09bd7a716deb08104",
+      "pages": 5,
+      "alternatives": 4,
+      "expected": "2025-01-31",
+      "baseline": "2025-01-31",
+      "candidate": "2025-01-31",
+      "flags": [],
+      "alternative_dates": []
+    },
+    {
+      "id": "037",
+      "sha256": "a1142fd8ed7a76c2f276967fb11f8052e48a89ba05fc3bbe2ccef1914f9f7201",
+      "pages": 16,
+      "alternatives": 18,
+      "expected": "2024-01-12",
+      "baseline": "2024-01-12",
+      "candidate": "2024-01-12",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 3,
+          "value": "2024-01-12",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "042",
+      "sha256": "e85eef921a3721994a616ac6f2557183f5879f0dfd0edebb8fd1380df2b0c1b1",
+      "pages": 6,
+      "alternatives": 12,
+      "expected": "2026-11-12",
+      "baseline": null,
+      "candidate": "2026-11-12",
+      "flags": [],
+      "alternative_dates": [],
+      "scope_verified": true,
+      "scoped_dates": [
+        "2026-11-09",
+        "2026-11-12"
+      ]
+    },
+    {
+      "id": "033",
+      "sha256": "6760994450f24fb230e630e3afe32c90d4a634f45f6a731e09d4bcb66cef85d5",
+      "pages": 10,
+      "alternatives": 10,
+      "expected": "2024-08-09",
+      "baseline": "2024-08-09",
+      "candidate": "2024-08-09",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 6,
+          "value": "2024-08-09",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "052",
+      "sha256": "3dd25b58bde9261f5e851cace873125effa639a79eabacb10b095f86e706fe19",
+      "pages": 6,
+      "alternatives": 12,
+      "expected": "2025-01-26",
+      "baseline": "2025-01-26",
+      "candidate": "2025-01-26",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 4,
+          "value": "2025-01-26",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "038",
+      "sha256": "553082c61125344a886c81e582743f2880afdc98c3e1ad4ed0fd3026d6b3135a",
+      "pages": 10,
+      "alternatives": 20,
+      "expected": "2026-06-12",
+      "baseline": "2026-06-12",
+      "candidate": "2026-06-12",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 7,
+          "value": "2026-06-12",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "032",
+      "sha256": "f1162bf750b0001991b8fa58aff90b322d31bbe12e21f0235bb535b2573bfa62",
+      "pages": 6,
+      "alternatives": 12,
+      "expected": "2025-07-28",
+      "baseline": "2025-07-28",
+      "candidate": "2025-07-28",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 3,
+          "value": "2025-07-28",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "036",
+      "sha256": "fb8e28e89e81738f893453467b0a30745f07f99c05efd69194bfdd36465df898",
+      "pages": 12,
+      "alternatives": 24,
+      "expected": "2025-03-26",
+      "baseline": "2025-03-26",
+      "candidate": "2025-03-26",
+      "flags": [],
+      "alternative_dates": []
+    },
+    {
+      "id": "044",
+      "sha256": "66a266c998d6f7990fb052a77ad13c368014804466132a833643806fe8870653",
+      "pages": 5,
+      "alternatives": 10,
+      "expected": "2025-01-14",
+      "baseline": "2025-01-14",
+      "candidate": "2025-01-14",
+      "flags": [],
+      "alternative_dates": [
+        {
+          "page": 3,
+          "value": "2025-01-14",
+          "engines": [
+            "pypdf",
+            "raw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "055",
+      "sha256": "f5c3bb498f9c47b8a864598f76278d24b3038bde32613859eb4dcc3e87cec0d9",
+      "pages": 5,
+      "alternatives": 4,
+      "expected": "2026-06-23",
+      "baseline": "2026-06-23",
+      "candidate": "2026-06-23",
+      "flags": [],
+      "alternative_dates": []
+    }
+  ]
+}

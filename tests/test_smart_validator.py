@@ -192,6 +192,10 @@ class SmartValidatorTests(unittest.TestCase):
         self.assertIsNotNone(CANCEL_ACT_TITLE.search("Provvedimento di annullamento avviso psicologo"))
         self.assertIsNone(CANCEL_ACT_TITLE.search("Nuovo avviso psicologo a seguito di revoca"))
         self.assertIsNone(CANCEL_ACT_TITLE.search("Avviso selezione psicologo dopo annullamento"))
+        from scanner import classify, rejected
+        self.assertFalse(rejected('Nuovo avviso selezione psicologo a seguito di revoca'))
+        self.assertEqual(classify('Nuovo avviso selezione psicologo a seguito di revoca'),'alta')
+        self.assertTrue(rejected('Revoca avviso selezione psicologo'))
         change="https://example.test/revoca.pdf"
         links=[("Bando psicologo_prot",URL),("Revoca avviso psicologo",change)]
         body="Richiamato avviso Prot. N. 2463 del 23/11/2020. DISPONE di revocare il seguente Avviso di selezione."

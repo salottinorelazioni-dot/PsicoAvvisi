@@ -154,7 +154,7 @@ PROTOCOL_NUMBER=r"(?P<number>\d{2,12})(?:\s*/\s*[UuEe])?(?![\d/])"
 PROTOCOL_REF=re.compile(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?"+PROTOCOL_NUMBER+r"\s+del\s+"+DATE,re.I)
 PROTOCOL_LINE=re.compile(r"^\s*prot(?:ocollo)?\.?\s*(?:n\.?\s*)?"+PROTOCOL_NUMBER+r"(?:\s+del\s+|[ \t]+[A-Za-zÀ-ÖØ-öø-ÿ’'\- .]{3,80}\s+)"+DATE,re.I)
 CANCEL_TITLE=re.compile(r"\b(?:revoca|annullamento)\b",re.I)
-CANCEL_ACT_TITLE=re.compile(r"^\s*(?:(?:\d{1,3}[.)_-]*|timbro|firmato|sigillo|decreto\s+di|provvedimento\s+di|determina\s+di|atto\s+di)[\s_-]+)*(?:revoca|annullamento)(?:\b|_)",re.I)
+CANCEL_ACT_TITLE=re.compile(r"^\s*(?:(?:\d{1,3}[.)_-]*|timbro|firmato|sigillo|decreto\s+di|provvedimento\s+di|determina\s+di|atto\s+di|avviso\s+di|comunicazione\s+di)[\s_-]+)*(?:revoca|annullamento)(?:\b|_)",re.I)
 CANCEL_CLAUSE=re.compile(r"\b(?:di\s+)?(?:annullare|revocare)\b[^;]{0,650}?\bavvis[oi]\b[^;]{0,110}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,380}|\b(?:di\s+)?disporre\b[^;]{0,220}?\b(?:annullamento|revoca)\b[^;]{0,450}?\bavvis[oi]\b[^;]{0,100}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,220}",re.I)
 
 def protocol_identity(body):
