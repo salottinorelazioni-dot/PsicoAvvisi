@@ -12,14 +12,21 @@ permissions:
   contents: read
 jobs:
   offline:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt lxml
-      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ita
+      - run: pip install -r requirements.txt lxml pillow reportlab
+      - name: Native PDF and Italian OCR
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null || ! command -v tesseract >/dev/null || ! tesseract --list-langs 2>/dev/null | grep -qx ita; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita fonts-dejavu-core
+          fi
+      - run: python -m pib.multiextractor_benchmark
+      - run: python -m pib.smartdiscovery_benchmark
       - run: python -m pib.adaptive_benchmark
       - run: python -m pib.sourcememory_benchmark
