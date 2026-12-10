@@ -242,5 +242,23 @@
       "flags": [],
       "alternative_dates": []
     }
-  ]
+  ],
+  "recheck": {
+    "code_commit": "6526904ce4f3b019ddb1481fde6761f9647b93e9",
+    "multi_pdf_blob": "3304a6c8022cb34c6cba6f29a0b32a7ba6543683",
+    "method": "All 12 exact registered SHA256 originals rerun with exact updated multi_pdf source; transferred unchanged field functions. For review-038 separately ran actual acquisition.ocr_pdf_pages function with default 3-page budget, native Tesseract Italian.",
+    "baseline_correct": 11,
+    "candidate_correct": 12,
+    "alternative_corroboration": 8,
+    "exclusive_recovery": 0,
+    "ocr_case": {
+      "id": "038",
+      "page": 10,
+      "flags": [],
+      "deadline": "2026-06-12",
+      "alternative_confirmed": true
+    },
+    "pay_057_unchanged": true,
+    "full_pipeline": false
+  }
 }
