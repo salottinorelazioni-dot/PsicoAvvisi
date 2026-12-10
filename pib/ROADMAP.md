@@ -3,8 +3,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | Fase | Stato |
 |---|---|
 | 1 MultiExtractor (PIB 0.5) | completata: gate tecnico |
-| 2 SmartDiscovery | prossima |
-| 3 AdaptiveCrawler | da avviare |
+| 2 SmartDiscovery | completata: gate autentico di sviluppo |
+| 3 AdaptiveCrawler | prossima |
 | 4 SourceMemory | da avviare |
 | 5 SmartValidator | da avviare |
 | 6 Corpus indipendente | da completare |
@@ -57,3 +57,6 @@ Zero euro, GitHub Actions/Pages, una scansione regionale effettiva al mattino, t
 
 ## Verifica fase 1 (10 dicembre 2026)
 Run 48544892981 verde, commit 3c7e4d2621812eb5c906a4f1bb816392f30d5260: 232 test Python e 18 JS. Benchmark sintetico legacy 3/6, primary 5/6, tutte le viste 6/6. Gate tecnico soddisfatto, non validazione indipendente né su bandi reali. Uso delle viste a valle in fase 5; verifica autentica fase 8. Report pib/result-multiextractor-2026-12-10.json. Nessuna pubblicazione.
+
+## Verifica fase 2 (10 dicembre 2026)
+Run 48556325891 e 48556325907 verdi, commit cf4759ba7337c9f374bc2235da9ab26db458edbc: 248 Python + 18 JavaScript, sintetico 1/6 → 6/6; lotto autentico 05, 2/4 → 3/4 con originale Tivoli via pulsante WPDM verificato per contenuto, dimensione e hash, nessuna perdita e diniego robots InPA rispettato. Gate di sviluppo soddisfatto; non è validazione indipendente o regionale. PDF.js verificato solo sinteticamente, stabilità URL WPDM non dimostrata. Report pib/result-smartdiscovery-live-05-2026-12-10.json. Nessuna pubblicazione; fase 3 prossima.
