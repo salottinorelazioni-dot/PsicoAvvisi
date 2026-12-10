@@ -21,10 +21,10 @@ def looks_like_attachment(value):
     return bool(re.search(r'\.(?:' + FILE_EXTENSIONS + r')(?=$|[?&#;/\s])', unquote(value), re.I))
 
 
-def pdf_text(data, ocr, extended=False, *, ocr_pages=None, pdf_diagnostics=None):
+def pdf_text(data, ocr, extended=False, *, ocr_pages=None, pdf_result=None):
     result=extract_pdf(data,ocr,ocr_pages=ocr_pages,extended=extended)
-    if pdf_diagnostics is not None:
-        pdf_diagnostics(result.metadata())
+    if pdf_result is not None:
+        pdf_result(result)
     return result.text
 
 
@@ -51,10 +51,10 @@ def extract_signed(data):
         return result.read_bytes()
 
 
-def extract_document(data, url, content_type, ocr, nested=False, extended=False, *, ocr_pages=None, pdf_diagnostics=None):
+def extract_document(data, url, content_type, ocr, nested=False, extended=False, *, ocr_pages=None, pdf_result=None):
     """Return kind and text, or None for HTML. Signed envelopes preserve their inner format."""
     if data.startswith(b'%PDF-') or 'application/pdf' in content_type:
-        return 'pdf',pdf_text(data,ocr,extended,ocr_pages=ocr_pages,pdf_diagnostics=pdf_diagnostics)
+        return 'pdf',pdf_text(data,ocr,extended,ocr_pages=ocr_pages,pdf_result=pdf_result)
     if is_zipfile(BytesIO(data)):
         with ZipFile(BytesIO(data)) as archive:
             if 'word/document.xml' in archive.namelist():
@@ -68,7 +68,7 @@ def extract_document(data, url, content_type, ocr, nested=False, extended=False,
                 if member.file_size>MAX_CONTENT_BYTES or member.flag_bits & 1:
                     continue
                 try:
-                    document=extract_document(archive.read(member),member.filename,'',ocr,nested=True,ocr_pages=ocr_pages,pdf_diagnostics=pdf_diagnostics)
+                    document=extract_document(archive.read(member),member.filename,'',ocr,nested=True,ocr_pages=ocr_pages,pdf_result=pdf_result)
                 except (ValueError,ElementTree.ParseError,subprocess.SubprocessError,RuntimeError, OSError):
                     continue
                 if document and document[1].strip():
@@ -78,5 +78,5 @@ def extract_document(data, url, content_type, ocr, nested=False, extended=False,
         if data.lstrip().startswith((b'<!DOCTYPE',b'<html',b'<!doctype')):
             return None
         payload=extract_signed(data)
-        return extract_document(payload,re.sub(r'\.p7m.*$','',url,flags=re.I),'',ocr,nested=True,extended=extended,ocr_pages=ocr_pages,pdf_diagnostics=pdf_diagnostics)
+        return extract_document(payload,re.sub(r'\.p7m.*$','',url,flags=re.I),'',ocr,nested=True,extended=extended,ocr_pages=ocr_pages,pdf_result=pdf_result)
     return None

@@ -216,6 +216,8 @@ class Crawler:
         self.notice_page_primary={}
         self.document_text={}
         self.pdf_quality={}
+        self.pdf_alternatives={}
+        self.pdf_alternative_chars=0
         self.document_layout={}
         self.extended_ocr_url=None
         self.document_etags={}
@@ -223,6 +225,20 @@ class Crawler:
         self.render_attempted=False
         self.semantic=semantic
         self.inpa_metadata={}
+    def remember_pdf_extraction(self,fingerprint,result):
+        # Ephemeral per-scan storage, never serialized into the public catalog.
+        report=result.metadata()
+        alternatives=[]
+        for view in result.alternatives():
+            size=len(view["text"])
+            if self.pdf_alternative_chars+size>2_000_000:
+                report["alternative_cache_truncated"]=True
+                continue
+            alternatives.append(view)
+            self.pdf_alternative_chars+=size
+        self.pdf_quality.setdefault(fingerprint,[]).append(report)
+        self.pdf_alternatives.setdefault(fingerprint,[]).append(alternatives)
+
     def allowed(self,url):
         if not public_http_url(url):
             return False
@@ -312,7 +328,7 @@ class Crawler:
                 if document is None:
                     document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended,
                                               ocr_pages=targeted_ocr_with_budget,
-                                              pdf_diagnostics=lambda report:self.pdf_quality.setdefault(fingerprint,[]).append(report))
+                                              pdf_result=lambda result:self.remember_pdf_extraction(fingerprint,result))
                 if document:
                     kind, body=document
                     if not body.strip():

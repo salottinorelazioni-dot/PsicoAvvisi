@@ -32,12 +32,17 @@ jobs:
           tesseract --version
       - name: Synthetic development benchmark (no holdout or network)
         run: |
+          set +e
           python -m pib.multiextractor_benchmark > pib-multiextractor-results.json
+          status=$?
           cat pib-multiextractor-results.json
-      - name: Full regression suite
-        run: |
-          python -m unittest discover -s tests -v
-          node --test tests/*.test.js
+          exit "$status"
+      - name: Full Python regression suite
+        if: always()
+        run: python -m unittest discover -s tests -v
+      - name: Full JavaScript regression suite
+        if: always()
+        run: node --test tests/*.test.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

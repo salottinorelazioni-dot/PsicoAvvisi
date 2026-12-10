@@ -16,11 +16,11 @@ LONG="Avviso pubblico per selezione di professionista esterno con requisiti obbl
 
 class MultiPDFTests(unittest.TestCase):
     def test_views_are_not_concatenated(self):
-        with patch("multi_pdf.poppler",side_effect=[[LONG+"  2400"],["2400 "+LONG]]):
+        with patch("multi_pdf.poppler",side_effect=[[LONG+"   2400"],["2400 "+LONG]]):
             result=extract_pdf(pdf(1))
         self.assertIn("possible_table_or_columns",result.pages[0].flags)
         self.assertIn("text_order_or_content_disagreement",result.pages[0].flags)
-        self.assertEqual(result.text,LONG+"  2400")
+        self.assertEqual(result.text,LONG+"   2400")
         self.assertEqual(result.pages[0].views["raw"],"2400 "+LONG)
 
     def test_targeted_ocr_for_late_page(self):
@@ -68,3 +68,19 @@ class MultiPDFTests(unittest.TestCase):
             result=extract_pdf(pdf(5),callback)
         callback.assert_not_called()
         self.assertIn("unresolved_pages",result.flags)
+
+    def test_scanner_keeps_alternative_views_separate_and_bounded(self):
+        from scanner import Crawler
+        from multi_pdf import Extraction
+        crawler=Crawler()
+        self.addCleanup(crawler.session.close)
+        page=Page(1,{"layout":LONG,"raw":"different order "+LONG},"layout",[])
+        result=Extraction([page],[],1)
+        crawler.remember_pdf_extraction("fingerprint",result)
+        views=crawler.pdf_alternatives["fingerprint"][0]
+        self.assertEqual(views,[{"page":1,"engine":"raw","text":"different order "+LONG}])
+        self.assertNotIn(LONG,str(crawler.pdf_quality))
+        crawler.pdf_alternative_chars=2_000_000
+        crawler.remember_pdf_extraction("other",result)
+        self.assertEqual(crawler.pdf_alternatives["other"],[[]])
+        self.assertTrue(crawler.pdf_quality["other"][0]["alternative_cache_truncated"])

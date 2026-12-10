@@ -62,6 +62,14 @@ class Extraction:
     def text(self):
         return "\f".join(p.text for p in self.pages)
 
+    def alternatives(self):
+        """Yield page-provenanced distinct alternative text, never concatenate views."""
+        for page in self.pages:
+            selected=normalized(page.text)
+            for engine,text in page.views.items():
+                if engine!=page.selected and text.strip() and normalized(text)!=selected:
+                    yield {"page":page.number,"engine":engine,"text":text}
+
     def metadata(self):
         # No original text or extracted content in diagnostics.
         return {"declared_pages":self.declared_pages,"processed_pages":len(self.pages),

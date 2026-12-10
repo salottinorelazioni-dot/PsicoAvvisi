@@ -108,6 +108,7 @@ def main():
     assert rows[2]["primary_fields"]==2, "late scan OCR did not recover both fields"
     assert "printed_page_count_mismatch" in rows[3]["quality"]["flags"]
     assert rows[1]["available_in_any_view"]==2, "column alternative lost evidence"
+    assert "possible_table_or_columns" in rows[1]["quality"]["pages"][0]["flags"]
     assert all(r["primary_fields"]>=r["legacy_fields"] for r in rows)
     assert report["primary_fields"]>report["legacy_fields"]
 
