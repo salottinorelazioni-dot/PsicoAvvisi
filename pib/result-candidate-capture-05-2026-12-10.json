@@ -1,0 +1,106 @@
+{
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H031",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.unina.it/documents/20117/1382597/DISMET_BR_06_2025_bando.pdf/fdb64ea1-cfe1-6472-ae3c-7e3ca1777858?t=1749711600016&version=1.0",
+      "document_sha256": "c9e7bb65c84ede8a13108928d9f74763361cb3300e051ab2c56e54cabb475e25",
+      "text_sha256": "9ff8ce6989478750597ae614c8dab334a4def28dd547b339726e86dc220979f3",
+      "bytes": 649069,
+      "normalized_chars": 20481,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 9,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H032",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.ambitoterritorialec8.it/it-it/download/avviso-pubblico-145295-2-20029-c59d40f89421858fa69bb4fb4ae1ad8d",
+      "document_sha256": "bd2ef47d50ae863b54005b262ce4f1a3dd0e1e5311b1a725741ce663fd7fa599",
+      "text_sha256": "c8f296314ef120bffcf7b74c15e9eed814405381b70878b62accbbf513eafd71",
+      "bytes": 359714,
+      "normalized_chars": 34390,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 9,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H033",
+      "status": "evidence_missing",
+      "final_url": "https://www.unina.it/documents/20117/1098267/CIRMIS_BR-08_2025_Bando.pdf/45cc306a-c789-9839-bb77-d9b54a408d6e?t=1750328700051&version=1.0",
+      "document_sha256": "f60c42397ddd73abba527ac34a6411fd1d2b897904d6a84536f976f4682186db",
+      "text_sha256": "c99b810cbf329997d9195570df5a2cefc5e146c2029d162de31e7a61abc04228",
+      "bytes": 1279390,
+      "normalized_chars": 24249,
+      "evidence_found": false,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 11,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H034",
+      "status": "capture_failed",
+      "error": "robots.txt HTTP 500"
+    },
+    {
+      "id": "H035",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.ipseoacavalcanti.edu.it/supporto-psicologico/",
+      "document_sha256": "37952d98142a03ae442306d9c064085c7f507fc2d5193094f4870ae9529674bb",
+      "text_sha256": "5f6f956b774cc128ffb92748376a4720c9aef8a78a9023910eb3f4a400be6682",
+      "bytes": 64845,
+      "normalized_chars": 1075,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H036",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=230657&DOCUMENT_ID=00150816",
+      "document_sha256": "2a890a5e6a3257968a2c6ae6888ca3d783d1e2729b773153e356f33ae95fad24",
+      "text_sha256": "1677f363df5d88116984bfb982a581533beecba60948874c37d2ea3c3b540b73",
+      "bytes": 275963,
+      "normalized_chars": 32404,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 10,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    }
+  ],
+  "counts": {
+    "captured_pending_family_audit": 4,
+    "evidence_missing": 1,
+    "capture_failed": 1
+  },
+  "requests": 11,
+  "within_batch_family_flags": [],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ],
+  "run_id": 48640550714,
+  "job_id": 149488625958,
+  "commit": "5ebdaca6e8553745c7965992280c5d6f767653f2"
+}
