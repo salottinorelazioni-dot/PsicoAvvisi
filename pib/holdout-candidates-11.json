@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H069",
+      "expected_provisional": true,
+      "kind": "public_competition_dual_discipline",
+      "family": "mantova_dir_psicologia_psicoterapia_2025",
+      "procedure": "mantova-600-2025-id84523",
+      "title": "ASST Mantova — dirigente psicologo, due discipline alternative",
+      "source": "https://www.asst-mantova.it/system/files/bando_di_concorso/files/19222/38082/Bando%20concorso%20n.%201%20Dir.%20Psicologo.pdf",
+      "evidence": "disciplina di PSICOLOGIA o PSICOTERAPIA",
+      "section": "p.1",
+      "reason": "Decreto 600 del 29/05/2025, concorso a tempo indeterminato pieno, scadenza 24/07/2025. Pagina chiave verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H070",
+      "expected_provisional": true,
+      "kind": "rolling_manifestation_tabular_requirements",
+      "family": "crema_n106_2026_tr21",
+      "procedure": "crema-877-2026-n106",
+      "title": "ASST Crema — manifestazione di interesse con requisiti tabellari",
+      "source": "https://www.asst-crema.it/system/files/bando_di_concorso/files/3978/12411/Bando%20N.%20106%20NPI.pdf",
+      "evidence": "Psicologo Psicoterapeuta",
+      "section": "p.1",
+      "reason": "Delibera 877 del 29/10/2026, avviso 106/2026 aperto fino al 31/12/2027 secondo il PDF. Tabelle di requisiti obbligatori e preferenziali, impegno e compenso. Pagina chiave verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H071",
+      "expected_provisional": true,
+      "kind": "alternative_professions_professional_contract",
+      "family": "cremona_prevention_1044_2026",
+      "procedure": "cremona-1044-2026",
+      "title": "ASST Cremona — psicologo oppure assistente sanitario",
+      "source": "https://www.asst-cremona.it/system/files/bando_di_concorso/files/12043/30858/AVVISO%20Promozione%20Salute.pdf",
+      "evidence": "PSICOLOGO O ASSISTENTE SANITARIO",
+      "section": "p.1",
+      "reason": "Decreto 1044 del 12/11/2026, incarico libero professionale, professioni alternative e requisiti specifici; scadenza storica 23/11/2026 ore 12. Pagina chiave verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H072",
+      "expected_provisional": false,
+      "kind": "commission_appointment_admission",
+      "family": "valpadana_pil_gap_2025",
+      "procedure": "valpadana-307-2025-225-2025",
+      "title": "ATS Val Padana — nomina commissione e ammissione candidati",
+      "source": "https://ats-valpadana.it/system/files/bando_di_concorso/files/4305/16481/Determinazione%20n.%20225%20del%2004.08.2025%20-%20Nomina%20commissione%20e%20ammissione%20candidati.pdf",
+      "evidence": "NOMINA COMMISSIONE E AMMISSIONE CANDIDATI",
+      "section": "p.1",
+      "reason": "Determina 225 del 04/08/2025, successiva all'avviso con scadenza 09/07/2025. Pagina chiave verificata; non pubblicare dati dei candidati.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H073",
+      "expected_provisional": false,
+      "kind": "unrelated_professional_procurement",
+      "family": "cnop_consulenza_lavoro_2024",
+      "procedure": "cnop-154-2024",
+      "title": "CNOP — selezione consulente del lavoro, non psicologo",
+      "source": "https://www.psy.it/wp-content/uploads/2025/05/154_Determina-e-avviso-Consulenza-lavoro.pdf",
+      "evidence": "Iscrizione all’albo dei dottori commercialisti ed esperti contabili",
+      "section": "p.3",
+      "reason": "Determina 154 del 20/12/2024, avviso con requisiti riservati ad altra professione; non confondere ente con profilo ricercato. Pagina requisiti verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H074",
+      "expected_provisional": false,
+      "kind": "individual_appointment_after_selection",
+      "family": "asfo_pma_sacile_2025",
+      "procedure": "asfo-773-2025-42379",
+      "title": "AS Friuli Occidentale — conferimento incarico ambulatoriale",
+      "source": "https://asfo.sanita.fvg.it/export/sites/aas5/it/concorsi/_allegati/2025/2025_06_03-04/Decr-773_18092025-conf-inc-drssa-Spadari-PMA.pdf",
+      "evidence": "un incarico di psicologo ambulatoriale interno",
+      "section": "p.3",
+      "reason": "Decreto 773 del 18/09/2025, dispositivo di assegnazione individuale dopo selezione conclusa. Pagina dispositivo verificata visivamente; non ripubblicare nominativi.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    }
+  ],
+  "quarantine": [],
+  "notes": [
+    "Sei candidati, pagine chiave verificate visivamente su PDF istituzionali. Revisione integrale e familiare ancora obbligatoria.",
+    "Etichette provvisorie; rilevanza professionale non equivale ad apertura attuale né compatibilità.",
+    "Nessun training, scoring o ammissione. Extra Campania per diversità di template."
+  ]
+}
