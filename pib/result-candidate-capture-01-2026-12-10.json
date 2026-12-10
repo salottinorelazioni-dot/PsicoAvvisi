@@ -1,0 +1,161 @@
+{
+  "version": "PIB 0.4",
+  "tested_commit": "6ed69af274940515988eee937cab56b7a629e4f4",
+  "workflow_run": 48537390218,
+  "workflow_url": "https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48537390218",
+  "conclusion": "success",
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H001",
+      "status": "capture_failed",
+      "error": "robots denied/unavailable or request limit"
+    },
+    {
+      "id": "H002",
+      "status": "capture_failed",
+      "error": "robots denied/unavailable or request limit"
+    },
+    {
+      "id": "H003",
+      "status": "capture_failed",
+      "error": "robots denied/unavailable or request limit"
+    },
+    {
+      "id": "H004",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.pubblicazioni.unicampania.it/data/2026/_dipartimento_psicologia/DP_18420_decreto_bandoorphan_signeddd.23.pdf",
+      "document_sha256": "8984966111b564d0508cf172401bbef77744be1dbfcf271e8b2e1e119695ac0d",
+      "text_sha256": "a02100b45776c5194969af2070ed28a608d09cef5a05be84bef54a7524b90911",
+      "bytes": 297986,
+      "normalized_chars": 14101,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 6,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H005",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.pubblicazioni.unicampania.it/data/2026/_dipartimento_scienze_politiche_jean_monnet/DSPJ_18429_format_bando_rev__1__signed.pdf",
+      "document_sha256": "f41c8212cce685767a3abd23e55f503796908f4c1ea9a0f4f212b6a59f0bd407",
+      "text_sha256": "84664d47c0a108aaff3c4fd666ef9e2941787595f9e2ee6263d7b22faf958455",
+      "bytes": 556810,
+      "normalized_chars": 15013,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 6,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H006",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=234250&DOCUMENT_ID=00153003",
+      "document_sha256": "93a6c2413c079a7ac85fa47e1e127ead6e1e8d8720ab3ff2bc1af205015900bc",
+      "text_sha256": "673496afed623a8e05d409811c1b61a9997dddf16b6389ae53dbaab1d19a7789",
+      "bytes": 650330,
+      "normalized_chars": 64022,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 28,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H007",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.unisob.na.it/universita/bandi/lm51.htm?vr=1",
+      "document_sha256": "245407b36c819f0907f23b3d8a36cf0c3da2271ad28194e29992751255c57de5",
+      "text_sha256": "a06ad1c75ee6e253da4f62c6af5f0ec05edf4345047a4173721863dd4e3090a7",
+      "bytes": 53305,
+      "normalized_chars": 23184,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H008",
+      "status": "capture_failed",
+      "error": "robots denied/unavailable or request limit"
+    },
+    {
+      "id": "H009",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://aslnapoli1centro.portaleamministrazionetrasparente.it/archivio28_provvedimenti-amministrativi_0_297185_725_1.html",
+      "document_sha256": "b2c28b381068d8089f442593a05b5786027537b431e867582bafa1a6f4a9c823",
+      "text_sha256": "447629df2d185196ea23e665b7d349251f0e175bae5c57f89b142f82d059c912",
+      "bytes": 90112,
+      "normalized_chars": 2144,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H010",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.istitutosuperiorecuomomilone.edu.it/wp-content/uploads/2025/03/timbro_Attivazione-servizio-di-Psicologia-Scolastica-signed2.pdf",
+      "document_sha256": "cacb9ecdceed6dc65210a0ce2cb44dd017e0a17bc42bc84b1d37071af85ca65c",
+      "text_sha256": "f0a70895dc731c47b4fc2dd3491428809e53c749255408b2a4f7f4dd73cf4644",
+      "bytes": 283840,
+      "normalized_chars": 4821,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 3,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H011",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.icmaddaloni2valle.edu.it/wp-content/uploads/2025/02/FIRMATO_Decreto_graduatoria_definitiva.pdf",
+      "document_sha256": "d3b926180de77f3677026e5b6555e04e1a7dcfcf5b278bb2229a442983e544b9",
+      "text_sha256": "68515da5fc1a59e4ba960fbf0f017d139d69d32e728c75daf3a950345a1d60bc",
+      "bytes": 245385,
+      "normalized_chars": 8467,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 3,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H012",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.liceoartistico-sanleucio-caserta.edu.it/wp-content/uploads/2025/01/Graduatoria_provvisoria_psicologo.pdf.pades_.pdf",
+      "document_sha256": "5c881ed714c65e5b4c9e8cafb4e2f3fbd70b75f7f819cfa57e8bb807dc529a7e",
+      "text_sha256": "62d88e6a9b45c03d52c18d1b0bd1786ee394654244528f574782bd0be3f88624",
+      "bytes": 1100411,
+      "normalized_chars": 8449,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 4,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    }
+  ],
+  "counts": {
+    "capture_failed": 4,
+    "captured_pending_family_audit": 8
+  },
+  "requests": 19,
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ]
+}
