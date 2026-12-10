@@ -59,6 +59,13 @@ def known_index(root=ROOT):
                 records.append({"id": r.get("id"), "urls": urls, "hash": r.get("document_sha256"),
                                 "group": r.get("leakage_group"), "title": norm(r.get("title") or ""),
                                 "shingles": shingles(body) if isinstance(body,str) else set()})
+    from pib.development_exclusions import development_metadata
+    metadata,_ = development_metadata(root)
+    for item in metadata:
+        records.append({"id":item["id"],
+                        "urls":{canonical(item["value"])} if item["kind"]=="url" else set(),
+                        "hash":item["value"] if item["kind"]=="hash" else None,
+                        "group":None,"title":"","shingles":set()})
     return records
 
 def local_file(base, relative):
