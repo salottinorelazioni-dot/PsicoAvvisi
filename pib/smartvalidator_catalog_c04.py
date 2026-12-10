@@ -22,6 +22,10 @@ TITLE = "Avviso pubblico individuazione professionista psicologo"
 ACT_TITLE = "Annullamento avviso pubblico individuazione psicologo"
 SOURCE = "dev-falcone-scauda"
 TODAY = "2026-12-10"
+# Freeze byte identity to the initial authenticated download before scoring.
+INITIAL_SHA = {"original":"8915967dd22c4d01d7a47c2b28d24c0b1519eccb27afbb77022d8330aa014b9a",
+               "act":"5b8728436e6b75a7189a8d9f8a43f85e5e309c4d1a1f2f745fbda4abe84c7aea",
+               "replacement":"98522b0c13bd0199ff15c645565374620a97f187456a827176b3922a5dea62a4"}
 
 def run():
     report = {"id":"C04","role":"known_development_only","recognition":False,
@@ -48,7 +52,8 @@ def run():
                 item.update(sha256=sha,processed_pages=q.get("processed_pages"),
                             flags=q.get("flags",[]),actual_identity=list(protocol_identity(body) or []))
                 item["identity_matches"] = item["actual_identity"]==identity
-                item["status"] = "readable" if not item["flags"] and item["processed_pages"]==pages else "unresolved"
+                item["same_bytes"] = sha == INITIAL_SHA[label]
+                item["status"] = "readable" if item["same_bytes"] and not item["flags"] and item["processed_pages"]==pages else "unresolved"
                 if item["status"]=="readable":
                     loaded[label]=(final,body,sha,q)
             except Exception as exc:
@@ -70,6 +75,8 @@ def run():
                            primary_hashes=[sha],documents=[final])
                 validate(row,[(final,body)],original=final,
                          views=crawler.pdf_alternatives.get(sha,[[]])[0],report=q)
+                identity=protocol_identity(body)
+                if identity:row["smart_protocol_identity"]=list(identity)
                 originals.append((final,body))
                 rows.append(row)
             updates=match_verified_cancellations([(ACT_TITLE,u,b)],originals)
@@ -93,7 +100,9 @@ def run():
                 result["original"]["status"]=="annullato" and
                 result["replacement"]["status"]==previous["replacement"]["status"] and
                 not result["replacement"]["has_amendment"] and
-                result["replacement"]["deadline"]==previous["replacement"].get("deadline"))
+                result["replacement"]["deadline"]==previous["replacement"].get("deadline") and
+                result["replacement"]["deadline"]=="2025-01-28" and
+                result["original"]["deadline"]=="2025-01-14")
     except Exception as exc:
         report["pipeline_error"]=type(exc).__name__
     finally:
