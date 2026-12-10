@@ -68,3 +68,19 @@ class DiscoverySupervisedTests(unittest.TestCase):
         self.assertEqual(group['url_origin'], 'IPA')
         unmatched, = group_schools([school], {'SAIC000002': official})
         self.assertEqual(unmatched['url'], school['url'])
+
+    def test_application_for_service_users_is_not_professional_recruitment(self):
+        from scanner import recruitment_signal
+
+        # Review 59: an activation circular and an enrolment form for service users.
+        title = 'Avviso pubblico per lo sportello di ascolto psicologico'
+        forms = ('Si comunica che lo sportello è attivo presso il plesso e offre colloqui. '
+                 'Domanda di partecipazione per utenza adulta. Per accedere ai colloqui è necessaria la prenotazione. '
+                 'Domanda di partecipazione per utenza minorenne.')
+        self.assertIsNone(recruitment_signal(title, forms))
+        self.assertIsNone(classify(title, forms))
+        self.assertFalse(attachment_recruitment(title, forms + ' Scadenza: 20 dicembre 2026.'))
+        call = ('Il presente avviso indice una selezione per il conferimento di un incarico a esperto psicologo. '
+                'Gli aspiranti dovranno far pervenire la propria candidatura entro il 20 dicembre 2026. ')
+        self.assertTrue(classify(title, call + forms))
+        self.assertTrue(attachment_recruitment(title, call + forms))

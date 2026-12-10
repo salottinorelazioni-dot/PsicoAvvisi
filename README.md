@@ -216,19 +216,33 @@ precedenza ai termini nel profilo e nei requisiti. Il modello E5 resta uno
 strumento di confronto locale fino a misure indipendenti su un campione reale.
 
 
-## Notifiche Telegram 0.4.5
+## Notifiche Telegram
 
-Il riepilogo è gratuito e facoltativo. Aggiungere i due segreti Actions
-`PSICO_TELEGRAM_BOT_TOKEN` e `PSICO_TELEGRAM_CHAT_ID` nelle impostazioni del
-repository. Il destinatario deve avviare il proprio bot su Telegram. Il token
-va nelle impostazioni di GitHub, mai nei file del progetto. Ogni esecuzione
-programmata invia fino a otto nuovi avvisi con scadenza verificata e gli
-aggiornamenti documentati relativi ad avvisi già notificati. I rilasci eseguono
-la sola anteprima. Con il bot configurato, l’avvio manuale in modalità
-`publish_only` consente di provare il riepilogo senza ripetere la scansione.
+Il bot invia un riepilogo alla chat configurata dopo la pubblicazione.
+Il riepilogo include fino a otto nuovi avvisi con scadenza verificata,
+aggiornamenti documentati e un promemoria nei tre giorni precedenti la scadenza
+per i bandi già annunciati. I rilasci eseguono la sola anteprima del riepilogo.
 
-Il registro non contiene token, chat o messaggi. Se Telegram non conferma
-la consegna, il tentativo resta registrato per evitare un doppio invio.
+1. Crea un bot dedicato con [@BotFather](https://t.me/BotFather) e premi **Avvia**
+   nella chat privata del bot.
+2. Recupera l'identificativo numerico della chat. Su un computer personale, invia
+   al bot `/start CODICE`, usando un codice casuale di almeno 12 caratteri.
+   Dalla cartella del progetto, esegui
+   `python telegram_digest.py --find-chat CODICE` e inserisci il token al prompt.
+   Il comando restituisce l'identificativo della sola chat associata al codice.
+3. Salva il token in `PSICO_TELEGRAM_BOT_TOKEN` e l'identificativo in
+   `PSICO_TELEGRAM_CHAT_ID`, nei
+   [segreti GitHub Actions](https://github.com/salottinorelazioni-dot/PsicoAvvisi/settings/secrets/actions).
+   Conserva le credenziali fuori dai file del progetto.
+4. Avvia il [workflow](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/workflows/scan.yml)
+   su `main` con modalità `telegram_check`. Verifica bot e chat e aggiorna la
+   sezione **Notifiche**. Questa modalità evita scansioni e invii.
+   La modalità `publish_only` consente di inviare il riepilogo corrente
+   quando contiene eventi da notificare.
+
+Il sito riceve soltanto il nome pubblico del bot e l'esito della verifica.
+Il registro antiduplicati conserva le sole impronte degli eventi e lo stato
+dei tentativi. I tentativi con esito incerto evitano un secondo invio.
 
 ## Validazione 0.4.5
 

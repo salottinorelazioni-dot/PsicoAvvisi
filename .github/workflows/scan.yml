@@ -49,12 +49,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Scansione regionale, fonti istituzionali o sola pubblicazione'
+        description: 'Scansione, pubblicazione o verifica Telegram'
         type: choice
         options:
           - scan
           - institutions
           - publish_only
+          - telegram_check
         default: scan
   schedule:
     - cron: '13 8 * * *'
@@ -88,7 +89,7 @@ jobs:
           mode=publish_only
           reverify=false
           reverify_schools=false
-          if [[ "$EVENT" == schedule ]]; then
+          if [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == scan ) ]]; then
             mode=scan
             if python3 schedule_guard.py site/data.json; then
               mode=publish_only
@@ -239,6 +240,12 @@ jobs:
           fi
           jq .scores site/confronto-ai.json
           cp validation/risultato-modelli-048.json site/confronto-modelli.json
+      - name: Verifica il bot Telegram senza inviare messaggi
+        if: steps.scan-mode.outputs.mode != 'skip'
+        env:
+          PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
+          PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
+        run: python telegram_digest.py --public-config site/telegram.json
       - uses: actions/configure-pages@v5
         if: steps.scan-mode.outputs.mode != 'skip'
       - uses: actions/upload-pages-artifact@v3
@@ -286,7 +293,7 @@ jobs:
             }
             throw new Error('GitHub Pages non ha confermato la pubblicazione nei tempi previsti');
       - name: Riepilogo Telegram dopo la pubblicazione
-        if: steps.scan-mode.outputs.mode != 'skip'
+        if: steps.scan-mode.outputs.mode != 'skip' && steps.scan-mode.outputs.mode != 'telegram_check'
         env:
           PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
           PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}

@@ -74,3 +74,10 @@ test('AI review requires consulted documents and excludes candidates with elapse
  assert.equal(semanticReviewCurrent({deadline_document_read:true,
                     deadline_conflicts:[{date:'2026-03-03'},{date:'2026-03-04'}]},today,clock),false);
 });
+
+test('keeps 24:00 on the application day and exports local midnight in calendars',()=>{
+ const midnight={...base, deadline:today, notice_details:{deadline_time:'24:00'}};
+ assert.equal(verifiedDeadline(midnight,midnight,today,'23:59').hour,'24:00');
+ assert.equal(verifiedDeadline(midnight,midnight,'2026-12-10','00:00'),null);
+ assert.match(calendar(midnight,midnight,0,today,clock,new Date(now)),/DTSTART;TZID=Europe\/Rome:20261210T000000/);
+});

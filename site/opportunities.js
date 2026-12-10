@@ -2,7 +2,7 @@
 
 const noticeOpportunities = (() => {
  const datePattern=/^\d{4}-\d{2}-\d{2}$/;
- const hourPattern=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
+ const hourPattern=/^(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/;
  const updates=new Set(['proroga','revoca','riapertura','rettifica']);
  const remote=value=>{
   try{
@@ -55,8 +55,15 @@ const noticeOpportunities = (() => {
  function calendar(row,position,index,today,clock,now=new Date()){
   const term=verifiedDeadline(row,position,today,clock);
   if(!term)return '';
-  const day=compactDate(term.date);
-  const start=term.hour?`DTSTART;TZID=Europe/Rome:${day}T${term.hour.replace(':','')}00`:`DTSTART;VALUE=DATE:${day}`;
+  let day=compactDate(term.date);
+  let hour=term.hour;
+  if(hour==='24:00'){
+   const followingDay=new Date(term.date+'T00:00:00Z');
+   followingDay.setUTCDate(followingDay.getUTCDate()+1);
+   day=compactDate(followingDay.toISOString().slice(0,10));
+   hour='00:00';
+  }
+  const start=hour?`DTSTART;TZID=Europe/Rome:${day}T${hour.replace(':','')}00`:`DTSTART;VALUE=DATE:${day}`;
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PsicoAvvisi//Scadenze//IT','CALSCALE:GREGORIAN',
           ...(term.hour?timezone:[]),'BEGIN:VEVENT',
           'UID:'+escapeText(row.id+'-'+index+'@psicoavvisi'),

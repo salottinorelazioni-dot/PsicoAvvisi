@@ -1,19 +1,61 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123c51"><title>PsicoAvvisi • Opportunità professionali</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=056"></head><body><a class="skip-link" href="#main">Vai ai contenuti</a>
-<header><div class="brand"><img src="icon.svg" width="38" height="38" alt=""><h1>Psico<span>Avvisi</span></h1></div><div id="release" class="tag">Campania</div></header>
-<main id="main">
-<section class="intro"><h2>Bandi per psicologi</h2><p id="updated" role="status">Caricamento…</p></section>
-<nav aria-label="Sezioni">
- <button type="button" data-tab="list" aria-pressed="true">Bandi</button>
- <button type="button" data-tab="saved" aria-pressed="false">Preferiti</button>
- <button type="button" data-tab="profile" aria-pressed="false">Profilo</button>
- <details class="settings-menu"><summary aria-label="Altre sezioni">☰</summary><div class="settings-items"><button data-tab="schools" aria-pressed="false">Scuole per provincia</button><button data-tab="monitor" aria-pressed="false">Diagnostica delle fonti</button></div></details>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#104545">
+<title>PsicoAvvisi · Opportunità professionali</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=059">
+</head>
+<body data-tab="home">
+<a class="skip-link" href="#main">Vai ai contenuti</a>
+<svg class="icon-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 5h9a4 4 0 0 1 4 4v3M5 5v14h9M8 9h6m-6 4h3m5 5 2 2 4-5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M4.5 17h15l-1.6-2.5V10a5.9 5.9 0 0 0-11.8 0v4.5zM10 20h4"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M18 10c0 4-6 10-6 10S6 14 6 10a6 6 0 1 1 12 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="./"><img src="icon.svg" width="38" height="38" alt="">PsicoAvvisi</a>
+<nav aria-label="Navigazione principale">
+<button type="button" data-tab="home" aria-pressed="true"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+<button type="button" data-tab="list" aria-pressed="false"><svg aria-hidden="true"><use href="#i-search"/></svg>Cerca</button>
+<button type="button" data-tab="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#i-save"/></svg>Salvati</button>
+<button type="button" data-tab="notifications" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bell"/></svg>Notifiche</button>
+<button type="button" data-tab="profile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-settings"/></svg>Impostazioni</button>
 </nav>
-<section id="filters" class="filters" aria-label="Ricerca bandi"><div class="search-controls"><label>Cerca<input id="q" type="search" placeholder="Psicologo, mentoring, ente…"></label>
-<label>Scadenza<select id="status"><option value="open">Scadenza verificata</option><option value="unknown">Da verificare</option><option value="expired">Scaduti</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label>
-</div>
-<details id="filter-panel" class="advanced-filters">
- <summary>Filtra <span id="filter-count" hidden></span></summary>
- <div class="advanced-filter-fields">
+<div id="release" class="tag">Campania</div>
+</div></header>
+<main id="main">
+<section id="filters" aria-label="Ricerca bandi">
+ <div class="search-controls">
+  <p class="territory"><svg aria-hidden="true"><use href="#i-pin"/></svg>Campania</p>
+  <h1>Opportunità per psicologi</h1>
+  <label class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="Cerca bandi" placeholder="Cerca incarico, ente o comune"></label>
+ </div>
+ <div class="filter-toolbar">
+  <div class="quick-filters" aria-label="Filtri rapidi">
+   <button type="button" data-quick="open" aria-pressed="true">Aperti</button>
+   <button type="button" data-quick="recent" aria-pressed="false">Nuovi</button>
+   <button type="button" data-quick="imminent" aria-pressed="false">In scadenza</button>
+   <button type="button" data-quick="schools" aria-pressed="false">Scuole</button>
+   <button type="button" data-quick="dirigente" aria-pressed="false">Dirigenti</button>
+  </div>
+  <button id="clear-filters" type="button" class="quiet-button" hidden>Azzera filtri</button>
+ </div>
+ <details id="filter-panel" class="advanced-filters">
+  <summary><svg aria-hidden="true"><use href="#i-settings"/></svg> Filtri e archivio <span id="filter-count" hidden></span></summary>
+  <div class="advanced-filter-fields">
+   <label>Stato<select id="status"><option value="open">Aperti</option><option value="recent">Nuovi, ultimi 7 giorni</option><option value="imminent">Entro 7 giorni</option><option value="unknown">Da verificare</option><option value="expired">Scaduti e procedure chiuse</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label>
+
 <label>Provincia<select id="province"><option value="">Tutte</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option>Campania</option></select></label>
  <label>Profilo professionale<select id="role-filter"><option value="">Tutti</option><option value="dirigente">Dirigente psicologo</option><option value="other">Altri profili</option></select></label>
  <label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option></select></label>
@@ -23,18 +65,66 @@
  <label>Titoli di studio<select id="education"><option value="">Qualsiasi</option><option value="psychology">Psicologia indicata</option><option value="related">Ammesse anche lauree affini</option><option value="exclusive">Riservato a Psicologia</option></select></label>
  <label>Albo<select id="register-filter"><option value="">Qualsiasi</option><option value="required">Iscrizione richiesta</option></select></label>
  <label>Specializzazione<select id="specialty"><option value="">Qualsiasi</option><option value="psychotherapy">Psicoterapia richiesta</option><option value="not-required">Specializzazione non richiesta</option></select></label>
- <label>Esperienza<select id="experience"><option value="">Qualsiasi</option><option value="required">Esperienza richiesta</option><option value="junior">Esperienza non richiesta</option></select></label></div>
-</details>
-<div id="active-filters" aria-label="Filtri attivi" hidden></div>
-<p id="result-count" class="meta" role="status"></p>
+ <label>Esperienza<select id="experience"><option value="">Qualsiasi</option><option value="required">Esperienza richiesta</option><option value="junior">Esperienza non richiesta</option></select></label>
+  </div>
+ </details>
+ <div id="active-filters" aria-label="Filtri attivi" hidden></div>
 </section>
-<section id="profile" class="profile-panel" hidden>
- <h2>Profilo di ricerca</h2>
- <p>Salva o recupera i tuoi filtri su questo dispositivo.</p>
-<div class="profile-actions"><button id="save-profile" type="button">Salva profilo</button><button id="load-profile" type="button">Applica profilo</button><button id="reset-profile" type="button">Azzera filtri</button></div><p id="profile-message" role="status" class="meta"></p>
-<label class="inline-option"><input id="profile-alerts" type="checkbox">Mostra i nuovi bandi verificati compatibili con il profilo</label>
+<section id="directory" class="directory">
+ <div class="results-column">
+  <div class="results-heading"><h2 id="results-title" tabindex="-1">Bandi aperti</h2><p id="result-count" class="meta" role="status"></p></div>
+  <section id="saved-updates" class="updates" aria-label="Aggiornamenti dei salvati" aria-live="polite" hidden></section>
+  <div id="results"></div>
+ </div>
+ <aside id="home-aside" aria-label="Prossime scadenze e aggiornamento">
+  <section class="summary-panel"><h2>Prossime scadenze</h2><div id="next-deadlines"></div></section>
+  <section class="summary-panel home-update"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><h2>Ultimo aggiornamento</h2><p id="updated" class="meta" role="status">Caricamento…</p></div></section>
+  <button type="button" id="open-saved" class="summary-panel saved-shortcut"><svg aria-hidden="true"><use href="#i-save"/></svg> <span>Opportunità salvate</span><strong id="saved-count">0</strong><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+ </aside>
+</section>
+<section id="notifications" class="view-panel" hidden>
+ <h1>Notifiche</h1>
+ <section class="profile-panel telegram-panel" aria-labelledby="telegram-title">
+  <div><h2 id="telegram-title">Telegram</h2><p>Ricevi un riepilogo dei nuovi bandi, delle modifiche documentate e delle scadenze imminenti.</p></div>
+  <p id="telegram-status" class="meta" role="status">Verifica della configurazione…</p>
+  <a id="telegram-bot" class="view-notice" target="_blank" rel="noopener noreferrer" hidden>Apri il bot</a>
+  <details id="telegram-how">
+   <summary>Collega un bot</summary>
+   <ol><li>Crea il bot con <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a> e premi <strong>Avvia</strong> nella chat del bot.</li>
+   <li>Salva token e identificativo della chat nei <a href="https://github.com/salottinorelazioni-dot/PsicoAvvisi/settings/secrets/actions" target="_blank" rel="noopener noreferrer">segreti GitHub Actions</a>.</li>
+   <li>Esegui <strong>telegram_check</strong> dalla <a href="https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/workflows/scan.yml" target="_blank" rel="noopener noreferrer">pagina del workflow</a>.</li></ol>
+   <a href="https://github.com/salottinorelazioni-dot/PsicoAvvisi#notifiche-telegram" target="_blank" rel="noopener noreferrer">Guida al collegamento</a>
+  </details>
+ </section>
+ <div id="notification-saved" class="updates" aria-live="polite"></div>
  <div id="profile-updates" class="updates" aria-live="polite"></div>
 </section>
-<section id="saved-updates" class="updates" aria-label="Aggiornamenti dei preferiti" aria-live="polite" hidden></section>
-<div id="results" aria-live="polite"></div><section id="monitor" hidden><section class="metrics" aria-label="Statistiche"><article><strong id="total">—</strong><span>Segnalazioni pertinenti</span></article><article><strong id="valid">—</strong><span>Scadenze verificate</span></article><article><strong id="sources">—</strong><span>Fonti senza errori</span></article></section><div id="monitor-content"></div></section><section id="schools" hidden></section></main>
-<footer>PsicoAvvisi · Campania</footer><script src="feedback.js?v=056" defer></script><script src="filters.js?v=056" defer></script><script src="opportunities.js?v=056" defer></script><script src="app.js?v=057" defer></script></body></html>
+<section id="profile" class="view-panel" hidden>
+ <h1>Impostazioni</h1>
+ <section class="profile-panel">
+ <h3>Profilo di ricerca</h3>
+ <p>Salva o recupera i tuoi filtri su questo dispositivo.</p>
+<div class="profile-actions"><button id="save-profile" type="button">Salva profilo</button><button id="load-profile" type="button">Applica profilo</button><button id="reset-profile" type="button">Azzera filtri</button></div><p id="profile-message" role="status" class="meta"></p>
+<label class="inline-option"><input id="profile-alerts" type="checkbox">Mostra nelle notifiche i nuovi bandi compatibili con il profilo</label>
+
+</section>
+ <section class="profile-panel settings-panel"><h3>Fonti e diagnostica</h3>
+  <a href="#notifications" data-tab="notifications">Notifiche e bot Telegram</a>
+  <button type="button" data-tab="schools">Scuole per provincia</button>
+  <button type="button" data-tab="monitor">Diagnostica delle fonti</button>
+ </section>
+</section>
+<section id="monitor" class="view-panel" hidden>
+ <h1>Diagnostica delle fonti</h1><p id="scan-stats" class="meta"></p>
+ <section class="metrics" aria-label="Statistiche"><article><strong id="total">—</strong><span>Segnalazioni pertinenti</span></article><article><strong id="valid">—</strong><span>Scadenze verificate</span></article><article><strong id="sources">—</strong><span>Fonti senza errori</span></article></section>
+ <div id="monitor-content"></div>
+</section>
+<section id="schools" class="view-panel" hidden></section>
+</main>
+<footer>PsicoAvvisi · Campania</footer>
+<script src="feedback.js?v=056" defer></script>
+<script src="filters.js?v=056" defer></script>
+<script src="opportunities.js?v=059" defer></script>
+<script src="app.js?v=059" defer></script>
+</body>
+</html>

@@ -75,13 +75,20 @@ DIRECT_CALL=r"\b(?:bando\s+(?:di\s+avviso\s+)?(?:per\s+)?|avviso\s+pubblico\s+pe
 PROFESSIONAL_APPLICATION=r"\b(?:domand[ae]|istanz[ae]|candidatur[ae])\s+(?:di\s+partecipazione|di\s+ammissione|per\s+(?:l['’]\s*)?incaric\w*)\b|\b(?:presentar\w*|inviar\w*|trasmetter\w*)\s+(?:la\s+propria\s+)?candidatur\w*\b"
 SERVICE_COMMUNICATION=r"\b(?:sar[aà]|saranno|[eè]|sono)\s+(?:gi[aà]\s+)?attiv[oaie]\b|\b(?:attivit[aà]|servizi[oi]|sportell[oi])\s+sar[aà]\s+a\s+cura\b|\b(?:prenotazion\w*|prenotar\w*)\s+(?:dei\s+|de[gl]li\s+|per\s+i\s+)?(?:colloqui|incontri|appuntament\w*)\b|\b(?:gli\s+)?(?:studenti|studentesse|alunni|famiglie)\s+(?:interessat\w*\s+)?potranno\s+(?:rivolgersi|prenotar\w*|acceder\w*)\b"
 SERVICE_TOPIC=ROLE+'|'+ACTIVITY+'|'+r'\b(?:sportell[oi]|supporto psicologico|educazione emotiva|orientamento individuale)\b'
+SERVICE_ACCESS_FORM=r"\bdomand[ae] di partecipazione per (?:l['’]\s*)?utenz[ae] (?:adult\w*|minoren\w*)\b|\b(?:per accedere ai colloqui|per la fruizione del servizio|autorizzazione per gli alunni minorenni)\b"
+PROFESSIONAL_ROLE=r"\b(?:espert[oaie]|professionist[aei]|psicolog[oaie]|psicoterapeut[aei]|counsell?ors?|mentor)\b"
+SERVICE_RECRUITMENT=r"\b(?:selezion\w*|reclut\w*|conferimento|individuazione)\b[^.;]{0,80}"+PROFESSIONAL_ROLE
 def recruitment_signal(title,body=''):
     t=norm(title).replace('_',' '); b=norm(body)
     # A communication about a functioning service, without a professional call,
     # cannot be promoted merely because it contains psychology vocabulary.
     body_match=re.search(RECRUIT_INTENT+'|'+PROFESSIONAL_APPLICATION,b,re.I)
-    if hit(SERVICE_TOPIC,t+' '+b) and hit(SERVICE_COMMUNICATION,b) and not body_match:
-        return None
+    if hit(SERVICE_TOPIC,t+' '+b):
+        if hit(SERVICE_ACCESS_FORM,b) and not (
+                hit(SERVICE_RECRUITMENT+'|'+DIRECT_CALL,t) or hit(SERVICE_RECRUITMENT,b)):
+            return None
+        if hit(SERVICE_COMMUNICATION,b) and not body_match:
+            return None
     title_match=re.search(RECRUIT_INTENT+'|'+DIRECT_CALL,t,re.I)
     if title_match:
         return {'kind':'title','evidence':title_match[0]}
