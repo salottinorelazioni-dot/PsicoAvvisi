@@ -13,7 +13,7 @@ from validity import deadline_candidates, DATE, parsed_date, application_time
 from compensation import extract_hourly
 from notice_details import extract_details
 
-VERSION=5
+VERSION=6
 PREFERRED=re.compile(r"\b(?:costituisc[eo](?:no)?\s+)?titol[oi]\s+preferenzial[ei][^.;]{0,230}",re.I)
 SCORED=re.compile(r"\b(?:specializzazion\w*|esperienz\w*|laurea)[^.;]{0,130}?(?:[:–-]\s*)?(?:punti\s+\d+|\d+\s+punti)\b",re.I)
 LOGIC=re.compile(r"\brequisiti\s+(?:inderogabili\s+)?di\s+accesso\s*\(?\s*almeno\s+(?P<n>uno|due|tre|quattro|\d{1,2})\s+(?:tra\s+quelli\s+indicati|requisiti|tra\s+i\s+seguenti)\b",re.I)
@@ -418,14 +418,21 @@ def alternative_evidence(row,original,views,report,scoped=None):
         # contradictory candidates. Two engines on one page are a conservative
         # corroboration heuristic, not independent evidence.
         confirmed=[(p,d,m) for (p,d),m in dates.items() if len(m)>=2 and len({application_time(e) for e in m.values()})==1]
+        # Conflicting explicit hours on different pages are still conflicts,
+        # even when two engines agree locally. Prefer a confirmed explicit
+        # hour over a date-only group; never infer an unconfirmed hour.
+        hours={application_time(e) for matches in dates.values() for e in matches.values() if application_time(e)}
+        confirmed.sort(key=lambda group: (not bool(application_time(next(iter(group[2].values())))),group[0]))
         scoped_dates={x["date"] for x in (scoped or {}).get("audience_deadlines",[])} if (scoped or {}).get("audience_scope_verified") else set()
         if (not row.get("deadline") and not row.get("deadline_conflicts") and
-                not (scoped or {}).get("audience_deadlines") and len(values)==1 and confirmed):
+                not (scoped or {}).get("audience_deadlines") and len(values)==1 and len(hours)<=1 and confirmed):
             page,d,m=confirmed[0]
             evidence=next(iter(m.values()))
             row.update(deadline=d,deadline_evidence=evidence,deadline_source=original,deadline_document_read=True)
             row.setdefault("notice_details",{})["deadline_time"]=application_time(evidence)
             hints["deadline_recovered"]={"page":page,"engines":sorted(m),"source":original}
+        elif not row.get("deadline") and not (scoped or {}).get("audience_deadlines") and (len(values)>1 or len(hours)>1):
+            hints["deadline_review_required"]=True
         elif row.get("deadline") and values-({row["deadline"]}|scoped_dates):
             hints["deadline_review_required"]=True
         elif row.get("deadline") and not scoped_dates:
