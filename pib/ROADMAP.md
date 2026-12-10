@@ -1,0 +1,56 @@
+# PsicoAvvisi — programma operativo (12 fasi)
+Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimentale, test, verifica, correzioni, checkpoint, passaggio solo dopo criterio soddisfatto. La raccolta privata del corpus può procedere separatamente, senza usarlo per sviluppo.
+| Fase | Stato |
+|---|---|
+| 1 MultiExtractor (PIB 0.5) | in corso |
+| 2 SmartDiscovery | da avviare |
+| 3 AdaptiveCrawler | da avviare |
+| 4 SourceMemory | da avviare |
+| 5 SmartValidator | da avviare |
+| 6 Corpus indipendente | da completare |
+| 7 IA ibrida | da avviare |
+| 8 Benchmark indipendente | da avviare |
+| 9 Risorse | da avviare |
+| 10 Restyling | da avviare |
+| 11 Assistente candidature | da avviare |
+| 12 Validazione e pubblicazione | da avviare |
+
+## 1 MultiExtractor
+- Poppler Layout, RAW, PyPDF; Tesseract OCR condizionale; tabelle, colonne e frammentazione; integrità e completezza; confronto estrattori su sviluppo.
+- Gate: test verdi e miglioramento documentato rispetto all'estrattore attuale; nessun uso del holdout per tuning.
+## 2 SmartDiscovery
+- Allegati automatici; collegamenti a originali; pagine intermedie; recupero mancanti; errori e restrizioni di accesso.
+- Gate: aumento misurato del recupero autentico nel rispetto di robots.txt.
+## 3 AdaptiveCrawler
+- Strategie specifiche scuole, ASL, università, comuni/ambiti territoriali, portali istituzionali.
+- Gate: misurare copertura e opportunità individuate.
+## 4 SourceMemory
+- Caratteristiche delle fonti, URL/hash, nuovi/modificati, evitare ripetizioni, backoff.
+- Gate: ridurre richieste senza perdere opportunità.
+## 5 SmartValidator
+- Scadenze, proroghe/revoche/rettifiche, compensi/durata, requisiti obbligatori/preferenziali, accesso interno/esterno, distinguere selezioni da graduatorie e avvisi.
+- Gate: correttezza dei campi su sviluppo.
+## 6 Corpus indipendente
+- Ampliare/diversificare, conservazione privata, hash/famiglie, anti-contaminazione, congelare 50 positivi + 50 negativi verificati.
+- Gate: 100 originali conservati e integralmente verificati.
+## 7 IA ibrida
+- Regole Python, NB, E5 e alternative locali su sviluppo; decisione ibrida, conflitti, mai esclusione solo IA; congelare configurazione e criteri prima del benchmark.
+- Gate: candidato stabile predefinito.
+## 8 Benchmark indipendente
+- Precisione/recall, FP/FN, acquisizione/OCR/estrazione separati, catalogo, confronto produzione. Obiettivi indicativi: recall 98%, precisione 95%, scadenze 98%, requisiti/compensi 95%; definire denominatori e gate prima dello scoring; 50+50 non prova certezza statistica. Dopo tuning serve nuovo corpus indipendente.
+- Gate: criteri predefiniti superati.
+## 9 Risorse
+- Durata, Actions, richieste/download, scansione unica, costo zero.
+- Gate: misurare prestazioni e consumo compatibili.
+## 10 Restyling
+- Identità/palette, homepage, ricerca/filtri, schede, mobile, modalità chiara/scura; qualità ispirata a Rivelio senza copiarlo.
+- Gate: fruibilità e nessuna regressione.
+## 11 Assistente candidature
+- Profilo e requisiti, checklist, preferiti, promemoria, supporto domande, Telegram.
+- Gate: test funzionali, affidabilità, privacy.
+## 12 Validazione e pubblicazione
+- Suite completa Python/JS, sicurezza/privacy, regressioni, verifica sperimentale, rilascio, GitHub Pages solo dopo approvazione.
+- Gate: tutti i controlli superati.
+
+## Vincoli
+Zero euro, GitHub Actions/Pages, una scansione regionale effettiva al mattino, test e acquisizioni mirate separati, niente API AI a pagamento, rispetto robots.txt e restrizioni. Non modificare main o altri repository durante sperimentazione. Dataset supervisionato fermo alla verifica 64; negativi 59–64 separati. Non usare holdout per sviluppo; non pubblicare originali/testi con dati personali. Checkpoint aggiornato e prompt di ripresa prima del limite chat.
