@@ -1,6 +1,6 @@
 """Development regressions for qualified issuing protocols (synthetic)."""
 import unittest
-from smart_validator import cancellation_fact, match_verified_cancellations, protocol_identity
+from smart_validator import cancellation_fact, match_verified_cancellations, protocol_identity, co_published_amendment
 
 ACT="https://example.test/act.pdf"
 OLD="https://example.test/old.pdf"
@@ -35,3 +35,16 @@ class QualifiedProtocolTests(unittest.TestCase):
     def test_date_in_premise_must_be_unique(self):
         extra="PREMESSO che in data 05/02/2025 è stato pubblicato l’avviso per il servizio prot. n. 315/IV-6;\n"
         self.assertIsNone(cancellation_fact(TITLE,ACT,BODY.replace("DETERMINA\n",extra+"DETERMINA\n")))
+
+    def test_flattened_pdf_dispositive(self):
+        body=" ".join(BODY.split())
+        fact=cancellation_fact(TITLE,ACT,body)
+        self.assertIsNotNone(fact)
+        self.assertEqual(fact["protocol_refs"],[["315","2025-02-04"]])
+
+    def test_co_published_qualified_suffix_must_match(self):
+        links=[("Bando psicologo",OLD),("Revoca",ACT)]
+        matched=co_published_amendment(TITLE,"https://example.test/page",links,[(OLD,ORIGINAL),(ACT,BODY)])
+        self.assertTrue(matched["identity_verified"])
+        mismatched=co_published_amendment(TITLE,"https://example.test/page",links,[(OLD,ORIGINAL.replace("IV-6","IV-7")),(ACT,BODY)])
+        self.assertFalse(mismatched["identity_verified"])
