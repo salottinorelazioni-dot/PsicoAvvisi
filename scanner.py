@@ -18,6 +18,7 @@ from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
+from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -205,8 +206,9 @@ def strong_etag(value):
     return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180,browser_budget=None,semantic=None):
+    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
+        self.adaptive=adaptive
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.unisa_entries={}
@@ -429,6 +431,9 @@ class Crawler:
         failed=set(); observed=set(); documents_read=set(); metrics=Counter()
         checkpoint=None
         deferred={}
+        adaptive_deferred={}
+        adaptive_queue=[]
+        profile=profile_for(src)
         semantic_reviews=[]
         today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
         def problem(stage,url,message):
@@ -701,8 +706,12 @@ class Crawler:
         page_limit=10 if is_gazzetta else 7
         detail_limit=24 if is_gazzetta else 18
         reads_official_listing=False
-        while queue and pages<page_limit and self.count<self.max_requests:
-            url,depth=queue.pop(0)
+        while (queue or adaptive_queue) and pages<page_limit and self.count<self.max_requests:
+            if queue:
+                url,depth=queue.pop(0)
+            else:
+                url,depth=adaptive_queue.pop(0)
+                metrics['adaptive_navigation_attempts']+=1
             if url in visited: continue
             visited.add(url)
             issue=is_burc and checkpoint is not None and depth==1
@@ -838,6 +847,13 @@ class Crawler:
                     queue.append((link,depth+1))
                     continue
                 pagination=title=='Pagina successiva'
+                # Existing paths always retain priority. New same-origin routes
+                # are considered only after the legacy queue is exhausted.
+                if self.adaptive and depth<3 and not (is_gazzetta or is_burc or is_inpa or public_board) and len(adaptive_queue)<8:
+                    reason=navigation_reason(profile,title,actual,link)
+                    if reason and link not in visited and not any(q==link for q,_ in queue+adaptive_queue):
+                        adaptive_queue.append((link,depth+1))
+                        metrics['adaptive_'+reason+'_queued']+=1
                 school=src['sector']=='Scuole'
                 same_site=urlsplit(actual).hostname==urlsplit(link).hostname
                 school_archive=school and school_section(title,actual,link)
@@ -859,18 +875,27 @@ class Crawler:
                     same_host=urlsplit(link).hostname==urlsplit(actual).hostname
                     if same_host or link in self.institutional_attachments.get(actual,{}):
                         deferred.setdefault(link,(title,actual,entries.get(link)))
+                elif self.adaptive and route=='generic' and same_site and contextual_candidate(profile,title):
+                    # No change to title_route, rejection or document proof.
+                    adaptive_deferred.setdefault(link,(title,actual,entries.get(link)))
                 if route!='regular' or len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
         ordered=sorted(deferred.items(),key=lambda item: (
             not hit(GENERIC_CONTEXT,item[1][0]), not bool(self.institutional_attachments.get(item[1][1],{}).get(item[0])),
         ))
+        # Keep the original generic slots first; new contextual candidates
+        # fill only unused slots, never expand the per-source generic budget.
+        if self.adaptive:
+            ordered.extend((link,info) for link,info in adaptive_deferred.items() if link not in deferred)
         for link,(title,listing,metadata) in ordered[:GENERIC_LIMIT]:
             if self.count>=self.max_requests:
                 break
             if link in detail:
                 continue
             metrics['generic_read']+=1
+            if link in adaptive_deferred and link not in deferred:
+                metrics['adaptive_generic_read']+=1
             before=len(notices)
             scan_candidate(title,link,listing,metadata,False,is_gazzetta,is_specialty,exploratory=True)
             if len(notices)>before:
@@ -879,10 +904,11 @@ class Crawler:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
         if pages and not detail and not reads_official_listing and not errors:
             errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
-        if queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        if queue or adaptive_queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
         status='error' if pages==0 else 'partial' if errors or metrics['pending'] else 'ok'
         diagnostic={'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,
                     'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20],
+                    'navigation_profile':profile.name if self.adaptive else 'baseline',
                     'amendments':amendments,'acquisition':{'links':len(observed),'documents_read':len(documents_read),**metrics}}
         if checkpoint is not None:
             diagnostic['portal_checkpoint']=checkpoint

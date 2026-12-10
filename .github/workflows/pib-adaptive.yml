@@ -1,0 +1,34 @@
+name: PIB 0.5 - AdaptiveCrawler development
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'adaptive_crawler.py'
+      - 'pib/adaptive_benchmark.py'
+      - 'tests/test_adaptive_crawler.py'
+      - '.github/workflows/pib-adaptive.yml'
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: End-to-end sector comparison
+        run: |
+          set +e
+          python -m pib.adaptive_benchmark > pib-adaptive-results.json
+          status=$?
+          cat pib-adaptive-results.json
+          exit "$status"
+      - name: Full Python regression suite
+        if: always()
+        run: python -m unittest discover -s tests -v
+      - name: Full JavaScript regression suite
+        if: always()
+        run: node --test tests/*.test.js
