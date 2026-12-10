@@ -1,0 +1,25 @@
+name: PIB 0.5 - SmartValidator native regressions
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - '.github/workflows/pib-smartvalidator-native-regressions.yml'
+      - 'smart_validator.py'
+      - 'multi_pdf.py'
+      - 'scanner.py'
+      - 'dedup.py'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ita
+      - run: python -m pib.adaptive_benchmark
+      - run: python -m pib.sourcememory_benchmark

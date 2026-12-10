@@ -38,3 +38,8 @@ class DedupTests(unittest.TestCase):
   b=self.row('b','Bando psicologo progetto B','https://example.it/b')
   self.assertNotEqual(related_key(a),related_key(b))
 if __name__=='__main__': unittest.main()
+
+ def test_distinct_issuing_protocols_not_merged(self):
+  a=self.row('a','Avviso psicologo','https://example.it/bando',smart_protocol_identity=['1305','2022-03-28'])
+  b=self.row('b','Avviso psicologo','https://example.it/bando',smart_protocol_identity=['1716','2022-04-27'])
+  self.assertEqual(len(deduplicate([a,b])),2)

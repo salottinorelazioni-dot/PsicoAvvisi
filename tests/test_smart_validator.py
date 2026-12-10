@@ -129,12 +129,12 @@ class SmartValidatorTests(unittest.TestCase):
         change="https://example.test/revoca.pdf"
         page="https://example.test/dettaglio"
         links=[("Bando psicologo_prot",URL),("Revoca in autotutela bando Psicologo",change)]
-        body="Oggetto: revoca. Richiamato avviso Prot. N. 2463 del 23/11/2020. DISPONE di revocare in autotutela il seguente Avviso di selezione."
-        parts=[(URL,"Prot. 0002463 del 23/11/2020. Bando psicologo."),(change,body)]
+        body="Oggetto: revoca. Richiamato avviso Prot. N. 2463 del 23/11/2020. DISPONE di revocare in autotutela il seguente Avviso di selezione Prot. N. 2463 del 23/11/2020."
+        parts=[(URL,"Prot. 0002463 del 23/11/2020\nBando psicologo."),(change,body)]
         result=co_published_amendment("Bando sportello",page,links,parts)
         self.assertTrue(result["identity_verified"])
         self.assertEqual(result["original"],URL)
-        parts[0]=(URL,"Prot. 0009999 del 23/11/2020. Bando psicologo.")
+        parts[0]=(URL,"Prot. 0009999 del 23/11/2020\nBando psicologo.")
         self.assertFalse(co_published_amendment("Bando sportello",page,links,parts)["identity_verified"])
         self.assertIsNone(co_published_amendment("Bando sportello",page,links+[( "Avviso psicologo",OTHER)],parts))
 
@@ -186,3 +186,14 @@ class SmartValidatorTests(unittest.TestCase):
         self.assertEqual(result["type"],"annullamento")
         self.assertEqual(result["protocol_refs"],[["11893","2026-10-27"]])
         self.assertIsNone(cancellation_fact("Revoca avviso",URL,"VISTA la revoca dell'avviso. DECRETA di pubblicare il nuovo avviso di selezione."))
+
+    def test_cancellation_title_does_not_match_replacement(self):
+        from smart_validator import CANCEL_ACT_TITLE, co_published_amendment
+        self.assertIsNotNone(CANCEL_ACT_TITLE.search("Provvedimento di annullamento avviso psicologo"))
+        self.assertIsNone(CANCEL_ACT_TITLE.search("Nuovo avviso psicologo a seguito di revoca"))
+        self.assertIsNone(CANCEL_ACT_TITLE.search("Avviso selezione psicologo dopo annullamento"))
+        change="https://example.test/revoca.pdf"
+        links=[("Bando psicologo_prot",URL),("Revoca avviso psicologo",change)]
+        body="Richiamato avviso Prot. N. 2463 del 23/11/2020. DISPONE di revocare il seguente Avviso di selezione."
+        parts=[(URL,"Prot. 0002463 del 23/11/2020\nBando psicologo."),(change,body)]
+        self.assertFalse(co_published_amendment("Bando sportello",URL,links,parts)["identity_verified"])

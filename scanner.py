@@ -20,7 +20,7 @@ from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
 from source_memory import MemoryDeferred
-from smart_validator import validate as smart_validate, validate_amendment, co_published_amendment, match_verified_cancellations, cancellation_fact, CANCEL_TITLE, VERSION as SMART_VALIDATOR_VERSION
+from smart_validator import validate as smart_validate, validate_amendment, co_published_amendment, match_verified_cancellations, cancellation_fact, protocol_identity, CANCEL_ACT_TITLE, VERSION as SMART_VALIDATOR_VERSION
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -577,7 +577,10 @@ class Crawler:
                 reports=self.pdf_quality.get(fingerprint,[])
                 passage=next((body for part_url,body in pay_parts if part_url==resolved),None)
                 if passage and len(reports)==1 and not reports[0].get('flags'):
-                    cancellation_originals.append((url,passage))
+                    identity=protocol_identity(passage)
+                    if identity:
+                        row['smart_protocol_identity']=list(identity)
+                        cancellation_originals.append((url,passage))
             notices.append(row)
         def previous_pdf(title, link):
             if not src.get('revalidate_pdf'):
@@ -703,7 +706,7 @@ class Crawler:
                 # Keep the older evidence without marking the notice as newly read.
                 metrics['source_memory_temporary_document']+=1
                 return
-            if self.smart_validator and src['sector']=='Scuole' and CANCEL_TITLE.search(title[:150]):
+            if self.smart_validator and src['sector']=='Scuole' and CANCEL_ACT_TITLE.search(title[:150]):
                 for target,passage in pay_parts:
                     fingerprint=self.pdf_hashes.get(target)
                     reports=self.pdf_quality.get(fingerprint,[]) if fingerprint else []
@@ -713,7 +716,7 @@ class Crawler:
                 return
             change=None
             amended=(validate_amendment if self.smart_validator else linked_amendment)(title,link,sub,text) if update and o and typ=='html' else None
-            if amended:
+            if amended and (not self.smart_validator or src['sector']!='Scuole' or amended['type'] not in ('revoca','annullamento')):
                 amendments.append(amended)
             if self.smart_validator and o and typ=='html' and final not in visited:
                 change=co_published_amendment(title,final,sub,pay_parts)
@@ -937,7 +940,7 @@ class Crawler:
                     queue.append((link,depth+1))
                 if is_gazzetta and link not in entries: continue
                 if title.startswith('Albo pretorio ') and portal_kind(link): continue
-                update=bool((ANNOUNCEMENT.search(title[:100]) or (self.smart_validator and school and CANCEL_TITLE.search(title[:150]))) and hit(NOTICE,title))
+                update=bool((ANNOUNCEMENT.search(title[:100]) or (self.smart_validator and school and CANCEL_ACT_TITLE.search(title[:150]))) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
                 if (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):

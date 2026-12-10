@@ -13,7 +13,7 @@ from validity import deadline_candidates, DATE, parsed_date, application_time
 from compensation import extract_hourly
 from notice_details import extract_details
 
-VERSION=3
+VERSION=4
 PREFERRED=re.compile(r"\b(?:costituisc[eo](?:no)?\s+)?titol[oi]\s+preferenzial[ei][^.;]{0,230}",re.I)
 SCORED=re.compile(r"\b(?:specializzazion\w*|esperienz\w*|laurea)[^.;]{0,130}?(?:[:–-]\s*)?(?:punti\s+\d+|\d+\s+punti)\b",re.I)
 LOGIC=re.compile(r"\brequisiti\s+(?:inderogabili\s+)?di\s+accesso\s*\(?\s*almeno\s+(?P<n>uno|due|tre|quattro|\d{1,2})\s+(?:tra\s+quelli\s+indicati|requisiti|tra\s+i\s+seguenti)\b",re.I)
@@ -154,6 +154,7 @@ PROTOCOL_NUMBER=r"(?P<number>\d{2,12})(?:\s*/\s*[UuEe])?(?![\d/])"
 PROTOCOL_REF=re.compile(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?"+PROTOCOL_NUMBER+r"\s+del\s+"+DATE,re.I)
 PROTOCOL_LINE=re.compile(r"^\s*prot(?:ocollo)?\.?\s*(?:n\.?\s*)?"+PROTOCOL_NUMBER+r"(?:\s+del\s+|[ \t]+[A-Za-zÀ-ÖØ-öø-ÿ’'\- .]{3,80}\s+)"+DATE,re.I)
 CANCEL_TITLE=re.compile(r"\b(?:revoca|annullamento)\b",re.I)
+CANCEL_ACT_TITLE=re.compile(r"^\s*(?:(?:\d{1,3}[.)_-]*|timbro|firmato|sigillo|decreto\s+di|provvedimento\s+di|determina\s+di|atto\s+di)[\s_-]+)*(?:revoca|annullamento)(?:\b|_)",re.I)
 CANCEL_CLAUSE=re.compile(r"\b(?:di\s+)?(?:annullare|revocare)\b[^;]{0,650}?\bavvis[oi]\b[^;]{0,110}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,380}|\b(?:di\s+)?disporre\b[^;]{0,220}?\b(?:annullamento|revoca)\b[^;]{0,450}?\bavvis[oi]\b[^;]{0,100}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,220}",re.I)
 
 def protocol_identity(body):
@@ -267,6 +268,11 @@ def co_published_amendment(title,page,links,parts):
     refs=re.findall(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?0*(\d{2,12})\s*(?:[/\w.-]*\s*)?del\s+(\d{1,2}[./-]\d{1,2}[./-]20\d{2})",clean(a)[:1800],re.I)
     cited=re.findall(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?0*(\d{2,12})\s*(?:[/\w.-]*\s*)?del\s+(\d{1,2}[./-]\d{1,2}[./-]20\d{2})",clean(b),re.I)
     exact=bool(len(set(refs))==1 and set(refs)&set(cited))
+    if fact["type"] in ("revoca","annullamento"):
+        # A protocol in a recital is not proof of the operative target.
+        operative=cancellation_fact(label,url,b)
+        identity=protocol_identity(a)
+        exact=bool(operative and identity and list(identity) in operative["protocol_refs"])
     return {**fact,"original":original[0],"page":page,"title":label,
             "identity_verified":exact,"review_required":not exact}
 
