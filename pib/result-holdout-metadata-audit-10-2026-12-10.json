@@ -1,0 +1,68 @@
+{
+  "role": "holdout_metadata_audit_only",
+  "candidates": 68,
+  "positive_provisional": 34,
+  "negative_provisional": 34,
+  "status_counts": {
+    "capture_failed": 18,
+    "captured_pending_family_audit": 47,
+    "evidence_missing": 3
+  },
+  "historically_acquired_with_hashes": 50,
+  "quarantine": 19,
+  "development_exclusion_sources": 43,
+  "development_exclusion_urls": 78,
+  "development_exclusion_hashes": 37,
+  "known_overlap_flags": [],
+  "cross_candidate_flags": [
+    {
+      "a": "H001",
+      "b": "H002",
+      "reasons": [
+        "same_declared_family"
+      ]
+    },
+    {
+      "a": "H004",
+      "b": "H005",
+      "reasons": [
+        "same_declared_family"
+      ]
+    },
+    {
+      "a": "H011",
+      "b": "H012",
+      "reasons": [
+        "same_declared_family"
+      ]
+    },
+    {
+      "a": "H022",
+      "b": "H024",
+      "reasons": [
+        "same_declared_family"
+      ]
+    }
+  ],
+  "pending_family_audit_without_metadata_flag": 42,
+  "admitted_manifest_count": 0,
+  "scoring_executed": false,
+  "training_executed": false,
+  "network_requests": 0,
+  "limitations": [
+    "Metadata only; no full-text or template audit performed.",
+    "Historical acquisition and absence of exact match do not imply admission.",
+    "Development hashes only cover recorded original SHA-256 values. Manual family review remains mandatory."
+  ],
+  "run_id": 48666508387,
+  "job_id": 149580959497,
+  "commit": "189e0889a8dc807f3059b5fd90b5c49a09b05370",
+  "private_plan": {
+    "execute": false,
+    "states": {
+      "not_eligible": 18,
+      "restore_pending": 50
+    },
+    "admission_performed": false
+  }
+}
