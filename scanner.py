@@ -364,7 +364,7 @@ class Crawler:
                         if self.source_memory:
                             reports=self.pdf_quality.get(fingerprint,[])
                             report=reports[0] if reports else {}
-                            complete=(bool(report.get('declared_pages')) and report.get('declared_pages')==report.get('processed_pages') and not report.get('flags'))
+                            complete=(bool(report.get('declared_pages')) and report.get('declared_pages')==report.get('processed_pages') and not report.get('flags') and all(not p.get('flags') for p in report.get('pages',[])))
                             self.source_memory.remember_pdf(url,fingerprint,r.headers,complete=complete)
                     validator=r.headers.get('ETag','')
                     if kind in ('pdf','docx') and strong_etag(validator):
@@ -582,7 +582,7 @@ class Crawler:
             prior=previous.get(notice_id(src['id'],link),{})
             if self.source_memory and self.source_memory.reusable(src,title,link,prior,today,FILTER_VERSION,update=update,exploratory=exploratory):
                 # The listing was read today; the archived original is not claimed re-read.
-                if self.allowed(link):
+                if self.count<self.max_requests and self.allowed(link):
                     detail.add(link)
                     metrics['source_memory_reused']+=1
                     notices.append({**prior,'_source_memory_reused':True})

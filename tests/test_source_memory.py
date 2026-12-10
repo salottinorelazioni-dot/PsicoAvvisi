@@ -2,7 +2,8 @@ import unittest
 from datetime import datetime,timezone
 from email.utils import formatdate
 from source_memory import SourceMemory,freshness,digest,MemoryDeferred,MAX_FRESH_SECONDS
-from pib.sourcememory_benchmark import compare
+from pib.sourcememory_benchmark import compare,fixture_poppler
+from unittest.mock import patch
 
 NOW=1796886000
 URL="https://example.test/avviso.pdf"
@@ -59,7 +60,10 @@ class SourceMemoryTests(unittest.TestCase):
         self.assertFalse(m.records)
 
     def test_multi_day_end_to_end(self):
-        report=compare()
+        # Unit suite remains deterministic on systems without native PDF tools.
+        # The dedicated CLI benchmark below in CI runs actual Poppler.
+        with patch('multi_pdf.poppler',side_effect=fixture_poppler):
+            report=compare()
         self.assertTrue(report["gate_passed"],report)
         self.assertEqual(report["baseline"]["confirmed"],report["memory"]["confirmed"])
         self.assertEqual(report["baseline"]["catalog"],report["memory"]["catalog"])

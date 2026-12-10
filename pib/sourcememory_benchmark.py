@@ -4,7 +4,7 @@ from datetime import datetime,timezone,timedelta
 from email.utils import formatdate
 from io import BytesIO
 from unittest.mock import patch,Mock
-from pypdf import PdfWriter
+from pypdf import PdfWriter, PdfReader
 from pypdf.generic import DecodedStreamObject,DictionaryObject,NameObject
 from scanner import Crawler
 from source_memory import SourceMemory
@@ -19,7 +19,7 @@ def pdf(deadline):
     p[NameObject("/Resources")]=DictionaryObject({NameObject("/Font"):DictionaryObject({
         NameObject("/F1"):DictionaryObject({NameObject("/Type"):NameObject("/Font"),NameObject("/Subtype"):NameObject("/Type1"),NameObject("/BaseFont"):NameObject("/Helvetica")})})})
     stream=DecodedStreamObject()
-    stream.set_data(("BT /F1 14 Tf 50 700 Td (Avviso pubblico selezione psicologo professionista esterno. Presentare domanda entro il "+deadline+".) Tj ET").encode())
+    stream.set_data(("BT /F1 12 Tf 50 700 Td (Avviso pubblico selezione psicologo professionista esterno.) Tj 0 -25 Td (Presentare domanda entro il "+deadline+".) Tj ET").encode())
     p[NameObject("/Contents")]=w._add_object(stream)
     out=BytesIO();w.write(out);return out.getvalue()
 
@@ -101,10 +101,19 @@ def run(enabled):
         confirmed.append(current)
         catalogs.append(values)
         total+=len(calls)
+        # Metadata-only diagnostics for synthetic fixtures, no original text.
+        receipt=crawler.pdf_receipts.get(BASE+"/archive.pdf",{})
+        quality=crawler.pdf_quality.get(receipt.get("sha256"),[])
         days.append({"day":day+1,"requests":len(calls),"reused":diag["acquisition"].get("source_memory_reused",0),
+                     "memory_records":len(state.get("records",{})) if enabled else 0,
+                     "archive_quality_flags":quality[0]["flags"] if quality else [],
                      "confirmed":len(current),"catalog":len(values),"archived_requested":BASE+"/archive.pdf" in calls,
                      "active_requested":BASE+"/active.pdf" in calls,"listing_requested":SRC["url"] in calls})
     return {"requests":total,"days":days,"confirmed":confirmed,"catalog":catalogs}
+
+def fixture_poppler(path,mode):
+    """Deterministic view for unit tests only; CLI benchmark uses real Poppler."""
+    return [p.extract_text() or "" for p in PdfReader(path).pages]
 
 def compare():
     old,new=run(False),run(True)
