@@ -1,0 +1,74 @@
+{
+  "role": "authentic_smartvalidator_development_second",
+  "cases": [
+    {
+      "id": "A02",
+      "kind": "revoca",
+      "expected": {
+        "type": "revoca",
+        "deadline": null
+      },
+      "baseline_correct": [],
+      "smart_correct": [],
+      "published_document": false,
+      "published_original": false,
+      "status": "unavailable",
+      "requests": 2
+    },
+    {
+      "id": "R01",
+      "kind": "role",
+      "expected": {
+        "deadline": "2026-07-14",
+        "hourly": [
+          70
+        ],
+        "allocation": [
+          [
+            "ginecologo",
+            10
+          ],
+          [
+            "psicologo",
+            15
+          ]
+        ],
+        "computed": [
+          [
+            "ginecologo",
+            700
+          ],
+          [
+            "psicologo",
+            1050
+          ]
+        ]
+      },
+      "baseline_correct": [],
+      "smart_correct": [],
+      "status": "robots_unavailable",
+      "requests": 1
+    }
+  ],
+  "expected_fields": 6,
+  "baseline_correct": 0,
+  "smart_correct": 0,
+  "requests": 3,
+  "readable_documents": 0,
+  "alternative_recoveries": 0,
+  "holdout_read": false,
+  "regional_scan": false,
+  "training": false,
+  "limitations": [
+    "Known targeted development, not independent. Act recognition and actual automatic identity verification separate. Calculated pay is not declared total. Missing originals remain in denominator. No text persisted."
+  ],
+  "field_gate": false,
+  "verification": {
+    "tested_commit": "485bfa34fd6f7cc802d224018a149a886a94a988",
+    "run_id": 48567728507,
+    "conclusion": "success",
+    "regression_run_id": 48567728462,
+    "python_tests": 277,
+    "javascript_tests": 19
+  }
+}
