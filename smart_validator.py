@@ -341,6 +341,8 @@ def co_published_amendment(title,page,links,parts):
         operative=cancellation_fact(label,url,b)
         identity=protocol_identity(a)
         exact=bool(operative and identity and list(identity) in operative["protocol_refs"])
+        if exact and operative.get("protocol_qualifier"):
+            exact=qualified_protocol_identity(a)==(*identity,operative["protocol_qualifier"])
     return {**fact,"original":original[0],"page":page,"title":label,
             "identity_verified":exact,"review_required":not exact}
 
