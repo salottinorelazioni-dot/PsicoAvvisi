@@ -1,0 +1,359 @@
+{
+  "version": "PIB 0.4",
+  "role": "development_diagnostic",
+  "tested_commit": "67ef502ee00f9d0ebade521d0cf501039655b9eb",
+  "workflow_run": 48534788932,
+  "workflow_url": "https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48534788932",
+  "conclusion": "success",
+  "tests": {
+    "python": 215,
+    "javascript": 18,
+    "new_independent_unit_tests": 7
+  },
+  "holdout_audit": {
+    "ready": false,
+    "status": "collecting",
+    "positive": 0,
+    "negative": 0,
+    "families": 0,
+    "overlaps": [],
+    "production_enabled": false,
+    "manifest_sha256": "0c187e55facb1dfa64b4380c77ab3b447d49f4309aa3a7eda91581c7c592cc58",
+    "role": "independent_holdout"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "configured_provider": "CPUExecutionProvider",
+    "threads": {
+      "intra": 2,
+      "inter": 1
+    },
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "threshold": 0.035,
+    "packages": {
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3"
+    },
+    "files": {
+      "model.onnx": {
+        "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+        "bytes": 118346824
+      },
+      "tokenizer.json": {
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "bytes": 17082730
+      }
+    }
+  },
+  "semantic": {
+    "role": "development_diagnostic",
+    "fixed_threshold": 0.035,
+    "historical": {
+      "cases": [
+        {
+          "id": "unina-bs36",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0387,
+          "direct_margin": 0.038682
+        },
+        {
+          "id": "unina-bs16",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0377,
+          "direct_margin": 0.037659
+        },
+        {
+          "id": "unina-bs04",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0473,
+          "direct_margin": 0.047342
+        },
+        {
+          "id": "unina-cp03",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0419,
+          "direct_margin": 0.041851
+        },
+        {
+          "id": "c09",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0157,
+          "direct_margin": 0.01566
+        },
+        {
+          "id": "prima",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0283,
+          "direct_margin": 0.028327
+        },
+        {
+          "id": "asl-sa",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0099,
+          "direct_margin": 0.009869
+        },
+        {
+          "id": "ruggi-l3",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.037,
+          "direct_margin": 0.036973
+        },
+        {
+          "id": "unina-sociologia",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": 0.016008
+        },
+        {
+          "id": "n23-interni",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": -0.013696
+        },
+        {
+          "id": "unina-graduatoria",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": 0.008407
+        },
+        {
+          "id": "rummo-ascoltami",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0131,
+          "direct_margin": 0.013052
+        },
+        {
+          "id": "sele-contabile",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": -0.008656
+        },
+        {
+          "id": "pascale-prova",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": -0.0159,
+          "direct_margin": -0.011883
+        },
+        {
+          "id": "asl-sa-graduatoria",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": true,
+          "e5_ungated": false,
+          "passage_margin": 0.0364,
+          "direct_margin": 0.032318
+        },
+        {
+          "id": "procura-variazione",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0213,
+          "direct_margin": 0.01951
+        }
+      ],
+      "metrics": {
+        "rules": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": 1,
+          "recall_all_positives": 1,
+          "specificity_all_negatives": 1,
+          "f1_with_positive_abstention": 1
+        },
+        "e5_production_passages": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 3,
+          "tn": 3,
+          "abstain_positive": 0,
+          "abstain_negative": 4,
+          "coverage": 0.75,
+          "precision_scored": 0.8333333333333334,
+          "recall_all_positives": 0.625,
+          "specificity_all_negatives": 0.375,
+          "f1_with_positive_abstention": 0.7142857142857143
+        },
+        "e5_ungated": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 3,
+          "tn": 8,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": 1,
+          "recall_all_positives": 0.625,
+          "specificity_all_negatives": 1,
+          "f1_with_positive_abstention": 0.7692307692307693
+        }
+      }
+    },
+    "fresh_negatives": {
+      "cases": [
+        {
+          "id": "59",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0525,
+          "direct_margin": 0.04128
+        },
+        {
+          "id": "60",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0185,
+          "direct_margin": 0.018006
+        },
+        {
+          "id": "61",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": 0.001039
+        },
+        {
+          "id": "62",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0331,
+          "direct_margin": 0.02817
+        },
+        {
+          "id": "63",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": -0.0029,
+          "direct_margin": -0.005807
+        },
+        {
+          "id": "64",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": true,
+          "e5_ungated": false,
+          "passage_margin": 0.0352,
+          "direct_margin": 0.026665
+        }
+      ],
+      "metrics": {
+        "rules": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": null,
+          "recall_all_positives": null,
+          "specificity_all_negatives": 1,
+          "f1_with_positive_abstention": null
+        },
+        "e5_production_passages": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 3,
+          "abstain_positive": 0,
+          "abstain_negative": 1,
+          "coverage": 0.8333333333333334,
+          "precision_scored": 0,
+          "recall_all_positives": null,
+          "specificity_all_negatives": 0.5,
+          "f1_with_positive_abstention": 0
+        },
+        "e5_ungated": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 5,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": 0,
+          "recall_all_positives": null,
+          "specificity_all_negatives": 0.8333333333333334,
+          "f1_with_positive_abstention": 0
+        }
+      }
+    },
+    "elapsed_s": 1.572,
+    "limitations": [
+      "extracts rather than full PDFs",
+      "historical set already used in development",
+      "ungated chunking is experimental, not production behavior"
+    ]
+  },
+  "production_enabled": false,
+  "limitations": [
+    "Independent holdout not collected; no independent performance estimate",
+    "Same diagnostic extracts and frozen E5 threshold as PIB 0.3",
+    "Acquisition, full PDF extraction and site restyling not evaluated"
+  ]
+}
