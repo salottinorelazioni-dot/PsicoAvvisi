@@ -106,3 +106,34 @@ class SmartValidatorTests(unittest.TestCase):
                {"page":1,"engine":"pypdf","text":"Presentare domanda entro le ore 14:00 del 20/01/2027."}]
         validate(item,[(URL,"Avviso pubblico psicologo.")],original=URL,views=views,report=report)
         self.assertIsNone(item["deadline"])
+
+
+    def test_role_hours_are_balanced_not_combined(self):
+        item=row("Avviso pubblico psicologo.")
+        body="Figure coinvolte: Esperti esterni per 25 ore (10 ore Esperto Ginecologo - 15 ore Esperto Psicologo)."
+        validate(item,[(URL,body)],original=URL)
+        self.assertEqual([(x["role"],x["hours"]) for x in item["smart_validation"]["role_allocations"]],[("ginecologo",10),("psicologo",15)])
+        self.assertTrue(item["smart_validation"]["role_allocation_review_required"])
+        self.assertNotIn("role_allocations",validate(row("Avviso pubblico psicologo."),[(URL,body.replace("25 ore","30 ore"))],original=URL).get("smart_validation",{}))
+
+    def test_operative_change_not_historical_or_partial(self):
+        from smart_validator import amendment_document
+        self.assertIsNone(amendment_document("Revoca parziale avviso",URL,"DISPONE di revocare il seguente avviso di selezione."))
+        self.assertIsNone(amendment_document("Avviso pubblico",URL,"Il contratto può essere revocato."))
+        result=amendment_document("Proroga avviso",URL,"Vista la precedente data. DISPONE. Il termine ultimo di presentazione della domanda è fissato per il 19 maggio 2022 alle ore 12:30.")
+        self.assertEqual(result["deadline"],"2022-05-19")
+        self.assertEqual(result["deadline_time"],"12:30")
+
+    def test_co_published_revocation_requires_same_protocol(self):
+        from smart_validator import co_published_amendment
+        change="https://example.test/revoca.pdf"
+        page="https://example.test/dettaglio"
+        links=[("Bando psicologo_prot",URL),("Revoca in autotutela bando Psicologo",change)]
+        body="Oggetto: revoca. Richiamato avviso Prot. N. 2463 del 23/11/2020. DISPONE di revocare in autotutela il seguente Avviso di selezione."
+        parts=[(URL,"Prot. 0002463 del 23/11/2020. Bando psicologo."),(change,body)]
+        result=co_published_amendment("Bando sportello",page,links,parts)
+        self.assertTrue(result["identity_verified"])
+        self.assertEqual(result["original"],URL)
+        parts[0]=(URL,"Prot. 0009999 del 23/11/2020. Bando psicologo.")
+        self.assertFalse(co_published_amendment("Bando sportello",page,links,parts)["identity_verified"])
+        self.assertIsNone(co_published_amendment("Bando sportello",page,links+[( "Avviso psicologo",OTHER)],parts))

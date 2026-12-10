@@ -13,7 +13,7 @@ from validity import deadline_candidates, DATE, parsed_date, application_time
 from compensation import extract_hourly
 from notice_details import extract_details
 
-VERSION=1
+VERSION=2
 PREFERRED=re.compile(r"\b(?:costituisc[eo](?:no)?\s+)?titol[oi]\s+preferenzial[ei][^.;]{0,230}",re.I)
 SCORED=re.compile(r"\b(?:specializzazion\w*|esperienz\w*|laurea)[^.;]{0,130}?(?:[:–-]\s*)?(?:punti\s+\d+|\d+\s+punti)\b",re.I)
 LOGIC=re.compile(r"\brequisiti\s+(?:inderogabili\s+)?di\s+accesso\s*\(?\s*almeno\s+(?P<n>uno|due|tre|quattro|\d{1,2})\s+(?:tra\s+quelli\s+indicati|requisiti|tra\s+i\s+seguenti)\b",re.I)
@@ -70,7 +70,13 @@ def requirements(row,parts):
 
 def validate_amendment(title,url,links,body):
     change=linked_amendment(title,url,links,body)
-    if not change or change["type"]=="revoca":
+    if not change:
+        return None
+    if change['type']=='revoca':
+        # A partial revocation or a revocation of a single role is not a
+        # cancellation of the entire call.
+        if re.search(r'\brevoca\s+(?:parziale|di\s+(?:un|una|del)\s+(?:profilo|percorso|incarico))\b',title+' '+body,re.I):
+            return None
         return change
     dates={}
     for m in EXTENSION.finditer(clean(body)):
@@ -94,6 +100,90 @@ AUDIENCE_DEADLINE=re.compile(
     +DATE+r"\s+per\s+(?:il\s+)?personale\s+(?P<audience>interno(?:\s+e/o\s+appartenente\s+ad\s+altre\s+istituzioni\s+scolastiche(?:\s*\(collaborazioni plurime\))?)?|esterno)(?=\s|[.;,]|$)",re.I)
 SUBMISSION_CONTEXT=re.compile(r"\b(?:presentazion\w*|presentar\w*|presentat[aeio]|invi\w*|trasmett\w*|pervenire|consegn\w*)\b",re.I)
 APPLICATION_CONTEXT=re.compile(r"\b(?:domand[ae]|candidatur[ae]|istanz[ae])\b",re.I)
+
+
+# Dispositive clauses, not historical dates quoted in the preamble.
+FIXED_CLOSE=re.compile(r"\btermin[ei]\s+(?:ultimo\s+)?(?:di|per)\s+(?:la\s+)?presentazione\s+dell[ae]\s+(?:domand[ae]|candidatur[ae]|istanz[ae])\s+(?:[èe]|viene|sono|vengono)\s+fissat[oaie]\s+(?:per\s+)?(?:il|al|giorno)\s*"+DATE+r"(?:\s+alle\s+ore\s+(?:[01]?\d|2[0-3])[:.,][0-5]\d)?",re.I)
+PARTIAL_CHANGE=re.compile(r"\b(?:revoca\s+parziale|annullamento\s+parziale|limitatamente\s+al\s+(?:profilo|percorso|modulo|lotto)|revocare\s+(?:il\s+solo|esclusivamente\s+il)\s+(?:profilo|percorso|modulo|lotto))\b",re.I)
+OPERATIVE=re.compile(r"\b(?:DISPONE|DECRETA|DETERMINA)\b",re.I)
+ROLE=r"(?:psicoterapeuta|psicologo|ginecologo|tutor|mediatore\s+culturale|educatore)"
+ROLE_HOURS=re.compile(r"\b(?P<h>\d{1,3})\s+ore\s+(?:esperto\s+)?(?P<role>"+ROLE+r")(?![\w/])(?=\s*(?:[-–—)]|$))",re.I)
+ALTERNATIVE_ROLE=re.compile(r"\b(?:esperto\s+)?(?P<a>psicologo|psicoterapeuta)\s*/\s*(?P<b>psicologo|psicoterapeuta)\b",re.I)
+ROLE_GROUP=re.compile(r"\b(?:esperti\s+esterni|figure\s+coinvolte)\s*(?:[:–-]\s*)?(?:esperti\s+esterni\s+)?per\s+(?P<total>\d{1,3})\s+ore\s*\((?P<items>[^()]{5,180})\)",re.I)
+ROLE_PART=re.compile(r"^\s*(?P<h>\d{1,3})\s+ore\s+(?:esperto\s+)?(?P<role>"+ROLE+r")\s*$",re.I)
+
+def role_allocations(parts,original):
+    """Only explicit balanced allocations, not a sum of arbitrary role mentions.
+    Evidence is advisory: no inferred total or automatic role eligibility."""
+    items={}
+    for url,body in parts:
+        if url_key(url)!=url_key(original):continue
+        for group in ROLE_GROUP.finditer(clean(body)):
+            members=[ROLE_PART.fullmatch(x) for x in re.split(r"\s+[-–—]\s+|\s*;\s*",group["items"])]
+            if len(members)<2 or any(m is None for m in members):continue
+            if sum(int(m["h"]) for m in members)!=int(group["total"]):continue
+            roles=[m["role"].casefold() for m in members]
+            if len(set(roles))!=len(roles):continue
+            for m in members:
+                key=(m["role"].casefold(),int(m["h"]))
+                items[key]={"role":key[0],"hours":key[1],"relevant":key[0] in ("psicologo","psicoterapeuta"),"source":url,"evidence":group[0]}
+    if not items:return {}
+    if len({k[0] for k in items})!=len(items):return {"role_allocation_review_required":True}
+    return {"role_allocations":list(items.values()),"role_allocation_review_required":True}
+
+def amendment_document(title,url,body):
+    """Detect an operative act, not a title or a contractual revocation clause.
+    Does not assign an original by itself; that requires separate linkage."""
+    text=clean(body)
+    op=list(OPERATIVE.finditer(text))
+    if not op or PARTIAL_CHANGE.search(title+" "+text):return None
+    operative=text[op[-1].end():]
+    head=text[:op[-1].start()]
+    if re.search(r"\brevoca\b",title+" "+head[:1800],re.I):
+        m=re.search(r"\b(?:di\s+)?revocare\b[^;]{0,400}\bavvis[oi]\s+di\s+selezione\b",operative,re.I)
+        if m:return {"type":"revoca","source":url,"evidence":m[0][:240]}
+    if re.search(r"\b(?:proroga|rettifica|riapertura)\b",title+" "+head[:1800],re.I):
+        dates=deadline_candidates(operative)
+        for m in FIXED_CLOSE.finditer(operative):
+            try:dates[parsed_date(m).isoformat()]=m[0]
+            except ValueError:pass
+        for m in EXTENSION.finditer(operative):
+            try:dates[parsed_date(m).isoformat()]=m[0]
+            except ValueError:pass
+        if len(dates)==1:
+            d,e=next(iter(dates.items()))
+            kind=re.search(r"\b(proroga|rettifica|riapertura)\b",title+" "+head[:1800],re.I)[1].lower()
+            return {"type":kind,"source":url,"deadline":d,"deadline_evidence":e,"deadline_time":application_time(e)}
+    return None
+
+def co_published_amendment(title,page,links,parts):
+    """Same detail page: exactly one explicitly named call and one explicitly
+    named amendment, both read. No guessed URLs; no archive-wide association.
+    Require the original header protocol to match the referenced act for revocation.
+    If no original identity is verifiable, return a review hint, not a cancellation."""
+    original=[]; changes=[]
+    for label,url in links:
+        label=clean(label)
+        if re.search(r"\b(?:proroga|revoca|rettifica|riapertura)\b",label,re.I):
+            changes.append((label,url))
+        elif re.fullmatch(r"(?:\d+[.)]\s*)?(?:bando|avviso)(?:\s+(?:di\s+selezione|pubblico))?\s+(?:esperto\s+)?psicologo(?:[_\s]+prot\.?)?",label,re.I):
+            original.append(url)
+    original=list(dict.fromkeys(original))
+    changes=list(dict.fromkeys(changes))
+    if len(original)!=1 or len(changes)!=1:return None
+    label,url=changes[0]
+    bodies={url_key(u):b for u,b in parts}
+    b=bodies.get(url_key(url));a=bodies.get(url_key(original[0]))
+    if not b or not a:return None
+    fact=amendment_document(label,url,b)
+    if not fact:return None
+    from validity import protocol_evidence
+    _,quote=protocol_evidence(a)
+    refs=re.findall(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?0*(\d{2,12})\s*(?:[/\w.-]*\s*)?del\s+(\d{1,2}[./-]\d{1,2}[./-]20\d{2})",clean(a)[:1800],re.I)
+    cited=re.findall(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?0*(\d{2,12})\s*(?:[/\w.-]*\s*)?del\s+(\d{1,2}[./-]\d{1,2}[./-]20\d{2})",clean(b),re.I)
+    exact=bool(len(set(refs))==1 and set(refs)&set(cited))
+    return {**fact,"original":original[0],"page":page,"title":label,
+            "identity_verified":exact,"review_required":not exact}
 
 def audience_deadlines(row,parts,original):
     """Exactly one ordered internal/external pair; require local application
@@ -194,6 +284,8 @@ def validate(row,parts,*,original=None,views=(),report=None):
     trusted.discard("")
     parts=[(url,body) for url,body in parts if url_key(url) in trusted and body]
     result={"version":VERSION}
+    row["smart_validator_version"]=VERSION
+    result.update(role_allocations(parts,original))
     fields=row.setdefault("document_evidence",{})
     result.update(requirements(row,parts))
     access=fields.get("external_access")

@@ -20,7 +20,7 @@ from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
 from source_memory import MemoryDeferred
-from smart_validator import validate as smart_validate, validate_amendment
+from smart_validator import validate as smart_validate, validate_amendment, co_published_amendment, VERSION as SMART_VALIDATOR_VERSION
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -549,6 +549,8 @@ class Crawler:
             if fields:
                 row['document_evidence']=fields
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
+            if self.smart_validator:
+                row['smart_validator_version']=SMART_VALIDATOR_VERSION
             if scope is not None:
                 apply_position_scope(row,scope)
             elif self.smart_validator and not academic:
@@ -581,6 +583,8 @@ class Crawler:
                     and set(row.get('documents',[]))=={link}
                     and row.get('validity_version')==2 and row.get('filter_version')==FILTER_VERSION
                     and row.get('positions_version')==1 and not row.get('replaced_by')
+                    and (not self.smart_validator or row.get('smart_validator_version')==SMART_VALIDATOR_VERSION)
+                    and not row.get('smart_validation',{}).get('deadline_review_required')
                     and not row.get('deadline_conflicts') and row.get('deadline')
                     and row['deadline']>=today and row.get('deadline_evidence') and row.get('deadline_source')==link
                     and len(hashes)==1 and re.fullmatch(r'[0-9a-f]{64}',hashes[0])):
@@ -589,7 +593,7 @@ class Crawler:
 
         def scan_candidate(title,link,actual,metadata,update,is_gazzetta,is_specialty,exploratory=False):
             prior=previous.get(notice_id(src['id'],link),{})
-            if self.source_memory and self.source_memory.reusable(src,title,link,prior,today,FILTER_VERSION,update=update,exploratory=exploratory):
+            if self.source_memory and (not self.smart_validator or prior.get('smart_validator_version')==SMART_VALIDATOR_VERSION) and self.source_memory.reusable(src,title,link,prior,today,FILTER_VERSION,update=update,exploratory=exploratory):
                 # The listing was read today; the archived original is not claimed re-read.
                 if self.count<self.max_requests and self.allowed(link):
                     detail.add(link)
@@ -601,7 +605,9 @@ class Crawler:
                     or prior.get('url')!=link or prior.get('title')!=title[:400]
                     or set(prior.get('documents',[]))!={link}
                     or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION
-                    or prior.get('positions_version')!=1):
+                    or prior.get('positions_version')!=1
+                    or (self.smart_validator and prior.get('smart_validator_version')!=SMART_VALIDATOR_VERSION)
+                    or prior.get('smart_validation',{}).get('deadline_review_required')):
                 validator=None
             if self.extended_ocr_url is None and is_specialty(title,link):
                 self.extended_ocr_url=link
@@ -694,6 +700,13 @@ class Crawler:
             amended=(validate_amendment if self.smart_validator else linked_amendment)(title,link,sub,text) if update and o and typ=='html' else None
             if amended:
                 amendments.append(amended)
+            if self.smart_validator and o and typ=='html' and final not in visited:
+                change=co_published_amendment(title,final,sub,pay_parts)
+                if change and change['identity_verified'] and change['type']=='revoca':
+                    # Apply only to the uniquely linked original, not unrelated rows.
+                    amendments.append({**change,'url':change['source']})
+                    # A detail containing both acts may be the catalog URL.
+                    amendments.append({**change,'original':link,'url':change['source']})
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
             if row_primary in attachments:
                 named.add(row_primary)
