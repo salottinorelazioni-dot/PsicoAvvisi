@@ -1,0 +1,1017 @@
+{
+  "schema_version": 1,
+  "version": "PIB 0.3",
+  "tested_commit": "41cd8c062f50554464effe99601f134f58e1c108",
+  "workflow_run": 48530903434,
+  "workflow_url": "https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48530903434",
+  "role": "development_diagnostic",
+  "baseline": "PIB 0.2",
+  "suite_python_tests": 208,
+  "suite_python_success": true,
+  "suite_js_success": true,
+  "production_enabled": false,
+  "extraction": {
+    "role": "development_diagnostic",
+    "input_type": "reviewed_extracts",
+    "documents": 18,
+    "families": 13,
+    "metrics": {
+      "deadline": {
+        "correct": 12,
+        "missing": 6,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 18,
+        "accuracy": 0.6666666666666666
+      },
+      "deadline_time": {
+        "correct": 12,
+        "missing": 6,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 18,
+        "accuracy": 0.6666666666666666
+      },
+      "hourly": {
+        "correct": 18,
+        "missing": 0,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 18,
+        "accuracy": 1
+      },
+      "declared_totals": {
+        "correct": 7,
+        "missing": 0,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 7,
+        "accuracy": 1
+      },
+      "external_access": {
+        "correct": 4,
+        "missing": 0,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 4,
+        "accuracy": 1
+      },
+      "calculated_totals": {
+        "correct": 12,
+        "missing": 0,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 12,
+        "accuracy": 1
+      },
+      "registration_seniority": {
+        "correct": 2,
+        "missing": 0,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 2,
+        "accuracy": 1
+      },
+      "vat_requirement": {
+        "correct": 2,
+        "missing": 0,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 2,
+        "accuracy": 1
+      },
+      "preferred_experience": {
+        "correct": 2,
+        "missing": 0,
+        "wrong": 0,
+        "spurious": 0,
+        "n": 2,
+        "accuracy": 1
+      }
+    },
+    "cases": [
+      {
+        "id": "review-031",
+        "family": "multi_role_prior_payment",
+        "fields": {
+          "deadline": {
+            "expected": "2026-06-08",
+            "actual": null,
+            "status": "missing"
+          },
+          "deadline_time": {
+            "expected": "13:00",
+            "actual": null,
+            "status": "missing"
+          },
+          "hourly": {
+            "expected": [
+              70
+            ],
+            "actual": [
+              70
+            ],
+            "status": "correct"
+          },
+          "declared_totals": {
+            "expected": [
+              1750
+            ],
+            "actual": [
+              1750
+            ],
+            "status": "correct"
+          },
+          "external_access": {
+            "expected": "conditional",
+            "actual": "conditional",
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-034",
+        "family": "regional_school_template",
+        "fields": {
+          "deadline": {
+            "expected": "2025-01-31",
+            "actual": null,
+            "status": "missing"
+          },
+          "deadline_time": {
+            "expected": "14:00",
+            "actual": null,
+            "status": "missing"
+          },
+          "hourly": {
+            "expected": [
+              50
+            ],
+            "actual": [
+              50
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              5000
+            ],
+            "actual": [
+              5000
+            ],
+            "status": "correct"
+          },
+          "registration_seniority": {
+            "expected": true,
+            "actual": true,
+            "status": "correct"
+          },
+          "vat_requirement": {
+            "expected": true,
+            "actual": true,
+            "status": "correct"
+          },
+          "preferred_experience": {
+            "expected": true,
+            "actual": true,
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-035",
+        "family": "regional_school_template",
+        "fields": {
+          "deadline": {
+            "expected": "2025-01-28",
+            "actual": null,
+            "status": "missing"
+          },
+          "deadline_time": {
+            "expected": "23:59",
+            "actual": null,
+            "status": "missing"
+          },
+          "hourly": {
+            "expected": [
+              50
+            ],
+            "actual": [
+              50
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              5000
+            ],
+            "actual": [
+              5000
+            ],
+            "status": "correct"
+          },
+          "registration_seniority": {
+            "expected": true,
+            "actual": true,
+            "status": "correct"
+          },
+          "vat_requirement": {
+            "expected": true,
+            "actual": true,
+            "status": "correct"
+          },
+          "preferred_experience": {
+            "expected": true,
+            "actual": true,
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-036",
+        "family": "internal_only",
+        "fields": {
+          "deadline": {
+            "expected": "2025-03-26",
+            "actual": null,
+            "status": "missing"
+          },
+          "deadline_time": {
+            "expected": "13:00",
+            "actual": null,
+            "status": "missing"
+          },
+          "hourly": {
+            "expected": [
+              42
+            ],
+            "actual": [
+              42
+            ],
+            "status": "correct"
+          },
+          "external_access": {
+            "expected": "restricted",
+            "actual": "restricted",
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-037",
+        "family": "alternative_qualifications",
+        "fields": {
+          "deadline": {
+            "expected": "2024-01-12",
+            "actual": null,
+            "status": "missing"
+          },
+          "deadline_time": {
+            "expected": "13:00",
+            "actual": null,
+            "status": "missing"
+          },
+          "hourly": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "declared_totals": {
+            "expected": [
+              414.3
+            ],
+            "actual": [
+              414.3
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-038",
+        "family": "multi_role_conditional",
+        "fields": {
+          "deadline": {
+            "expected": "2026-06-12",
+            "actual": null,
+            "status": "missing"
+          },
+          "deadline_time": {
+            "expected": "12:00",
+            "actual": null,
+            "status": "missing"
+          },
+          "hourly": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "declared_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "external_access": {
+            "expected": "conditional",
+            "actual": "conditional",
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-048",
+        "family": "regional_school_template",
+        "fields": {
+          "deadline": {
+            "expected": "2026-03-16",
+            "actual": "2026-03-16",
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": "12:00",
+            "actual": "12:00",
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              40
+            ],
+            "actual": [
+              40
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              5000
+            ],
+            "actual": [
+              5000
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-049",
+        "family": "regional_school_template_ocr",
+        "fields": {
+          "deadline": {
+            "expected": "2025-06-04",
+            "actual": "2025-06-04",
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": "12:00",
+            "actual": "12:00",
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              50
+            ],
+            "actual": [
+              50
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              5000
+            ],
+            "actual": [
+              5000
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-051",
+        "family": "per_position",
+        "fields": {
+          "deadline": {
+            "expected": "2025-01-24",
+            "actual": "2025-01-24",
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": "12:00",
+            "actual": "12:00",
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              50
+            ],
+            "actual": [
+              50
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              2500
+            ],
+            "actual": [
+              2500
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-052",
+        "family": "regional_school_template",
+        "fields": {
+          "deadline": {
+            "expected": "2025-01-26",
+            "actual": "2025-01-26",
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": "24:00",
+            "actual": "24:00",
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              50
+            ],
+            "actual": [
+              50
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              5000
+            ],
+            "actual": [
+              5000
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-054",
+        "family": "regional_school_template",
+        "fields": {
+          "deadline": {
+            "expected": "2025-05-17",
+            "actual": "2025-05-17",
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": "12:00",
+            "actual": "12:00",
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              50
+            ],
+            "actual": [
+              50
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              3000
+            ],
+            "actual": [
+              3000
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-057",
+        "family": "multi_role",
+        "fields": {
+          "deadline": {
+            "expected": "2026-07-14",
+            "actual": "2026-07-14",
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": "12:00",
+            "actual": "12:00",
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              70
+            ],
+            "actual": [
+              70
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-59",
+        "family": "service_activation",
+        "fields": {
+          "deadline": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "declared_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-60",
+        "family": "ranking",
+        "fields": {
+          "deadline": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "declared_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-61",
+        "family": "annulment",
+        "fields": {
+          "deadline": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "declared_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-62",
+        "family": "assignment",
+        "fields": {
+          "deadline": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              50
+            ],
+            "actual": [
+              50
+            ],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [
+              5000
+            ],
+            "actual": [
+              5000
+            ],
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-63",
+        "family": "internal_only",
+        "fields": {
+          "deadline": {
+            "expected": "2022-03-09",
+            "actual": "2022-03-09",
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": "12:00",
+            "actual": "12:00",
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [
+              30
+            ],
+            "actual": [
+              30
+            ],
+            "status": "correct"
+          },
+          "external_access": {
+            "expected": "restricted",
+            "actual": "restricted",
+            "status": "correct"
+          }
+        }
+      },
+      {
+        "id": "review-64",
+        "family": "paid_course",
+        "fields": {
+          "deadline": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "deadline_time": {
+            "expected": null,
+            "actual": null,
+            "status": "correct"
+          },
+          "hourly": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "declared_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          },
+          "calculated_totals": {
+            "expected": [],
+            "actual": [],
+            "status": "correct"
+          }
+        }
+      }
+    ],
+    "limitations": [
+      "not independent",
+      "not full PDFs",
+      "raw extractors, not final archive gate",
+      "unlabelled fields not measured",
+      "requirement presence only, not logical scope"
+    ]
+  },
+  "semantic": {
+    "role": "development_diagnostic",
+    "fixed_threshold": 0.035,
+    "historical": {
+      "cases": [
+        {
+          "id": "unina-bs36",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0387,
+          "direct_margin": 0.038682
+        },
+        {
+          "id": "unina-bs16",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0377,
+          "direct_margin": 0.037659
+        },
+        {
+          "id": "unina-bs04",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0473,
+          "direct_margin": 0.047342
+        },
+        {
+          "id": "unina-cp03",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0419,
+          "direct_margin": 0.041851
+        },
+        {
+          "id": "c09",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0157,
+          "direct_margin": 0.01566
+        },
+        {
+          "id": "prima",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0283,
+          "direct_margin": 0.028327
+        },
+        {
+          "id": "asl-sa",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0099,
+          "direct_margin": 0.009869
+        },
+        {
+          "id": "ruggi-l3",
+          "expected": true,
+          "rules": true,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.037,
+          "direct_margin": 0.036973
+        },
+        {
+          "id": "unina-sociologia",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": 0.016008
+        },
+        {
+          "id": "n23-interni",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": -0.013696
+        },
+        {
+          "id": "unina-graduatoria",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": 0.008407
+        },
+        {
+          "id": "rummo-ascoltami",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0131,
+          "direct_margin": 0.013052
+        },
+        {
+          "id": "sele-contabile",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": -0.008656
+        },
+        {
+          "id": "pascale-prova",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": -0.0159,
+          "direct_margin": -0.011883
+        },
+        {
+          "id": "asl-sa-graduatoria",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": true,
+          "e5_ungated": false,
+          "passage_margin": 0.0364,
+          "direct_margin": 0.032318
+        },
+        {
+          "id": "procura-variazione",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0213,
+          "direct_margin": 0.01951
+        }
+      ],
+      "metrics": {
+        "rules": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": 1,
+          "recall_all_positives": 1,
+          "specificity_all_negatives": 1,
+          "f1_with_positive_abstention": 1
+        },
+        "e5_production_passages": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 3,
+          "tn": 3,
+          "abstain_positive": 0,
+          "abstain_negative": 4,
+          "coverage": 0.75,
+          "precision_scored": 0.8333333333333334,
+          "recall_all_positives": 0.625,
+          "specificity_all_negatives": 0.375,
+          "f1_with_positive_abstention": 0.7142857142857143
+        },
+        "e5_ungated": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 3,
+          "tn": 8,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": 1,
+          "recall_all_positives": 0.625,
+          "specificity_all_negatives": 1,
+          "f1_with_positive_abstention": 0.7692307692307693
+        }
+      }
+    },
+    "fresh_negatives": {
+      "cases": [
+        {
+          "id": "59",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": true,
+          "e5_ungated": true,
+          "passage_margin": 0.0525,
+          "direct_margin": 0.04128
+        },
+        {
+          "id": "60",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0185,
+          "direct_margin": 0.018006
+        },
+        {
+          "id": "61",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": null,
+          "e5_ungated": false,
+          "passage_margin": null,
+          "direct_margin": 0.001039
+        },
+        {
+          "id": "62",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": 0.0331,
+          "direct_margin": 0.02817
+        },
+        {
+          "id": "63",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": false,
+          "e5_ungated": false,
+          "passage_margin": -0.0029,
+          "direct_margin": -0.005807
+        },
+        {
+          "id": "64",
+          "expected": false,
+          "rules": false,
+          "e5_production_passages": true,
+          "e5_ungated": false,
+          "passage_margin": 0.0352,
+          "direct_margin": 0.026665
+        }
+      ],
+      "metrics": {
+        "rules": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": null,
+          "recall_all_positives": null,
+          "specificity_all_negatives": 1,
+          "f1_with_positive_abstention": null
+        },
+        "e5_production_passages": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 3,
+          "abstain_positive": 0,
+          "abstain_negative": 1,
+          "coverage": 0.8333333333333334,
+          "precision_scored": 0,
+          "recall_all_positives": null,
+          "specificity_all_negatives": 0.5,
+          "f1_with_positive_abstention": 0
+        },
+        "e5_ungated": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 5,
+          "abstain_positive": 0,
+          "abstain_negative": 0,
+          "coverage": 1,
+          "precision_scored": 0,
+          "recall_all_positives": null,
+          "specificity_all_negatives": 0.8333333333333334,
+          "f1_with_positive_abstention": 0
+        }
+      }
+    },
+    "elapsed_s": 1.73,
+    "limitations": [
+      "extracts rather than full PDFs",
+      "historical set already used in development",
+      "ungated chunking is experimental, not production behavior"
+    ]
+  },
+  "limitations": [
+    "Existing diagnostic corpus used for corrections; not independent validation.",
+    "Six deadline excerpts lack explicit application context; no relaxed rule accepting isolated dates.",
+    "E5 was not changed; first candidate run showed different E5 scores, second reproduced baseline; reproducibility requires investigation.",
+    "No crawler, full-document or external coverage evaluation."
+  ]
+}
