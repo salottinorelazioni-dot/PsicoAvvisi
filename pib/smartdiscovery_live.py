@@ -1,7 +1,9 @@
 """Targeted known development notices only; same live responses reused in both algorithms.
 No regional scan, no publication, no holdout, no document text in report.
 """
-import json
+import json,re
+from unittest.mock import patch
+import scanner
 from pathlib import Path
 from scanner import Crawler
 from smart_discovery import legacy_links,failure_category
@@ -34,8 +36,26 @@ def main():
                     failed[url]=failure_category(exc)
                     memo[url]=None
             return memo[url]
-        root=fetch(case["page"])
-        row={"id":case["id"],"expected":len(case["expected"]),"root_status":root[0] if root else "unavailable"}
+        # The locator is predeclared by inspection of the public page, not passed
+        # to discovery. Freeze its current literal value before either algorithm
+        # fetches an attachment. Required title terms and size are separate checks.
+        button=case.get("expected_button")
+        declared=[]
+        original_scoped=scanner.scoped_links
+        def observe(content,base,canonical,**kwargs):
+            if button and content is not None and not declared:
+                matches=content.select(button["selector"])
+                if len(matches)==1:
+                    raw=matches[0].get(button["attribute"],"")
+                    target=canonical(kwargs.get("resolution_base") or base,raw) if raw else ""
+                    if target:
+                        declared.append(target)
+            return original_scoped(content,base,canonical,**kwargs)
+        with patch("scanner.scoped_links",side_effect=observe):
+            root=fetch(case["page"])
+        row={"id":case["id"],"expected":len(case.get("expected",[]))+(1 if button else 0),"root_status":root[0] if root else "unavailable"}
+        if button:
+            row["published_button_present"]=len(declared)==1
         if not root or root[0]!="html":
             row.update(legacy_found=0,smart_found=0,requests=crawler.count-start,errors=list(failed.values()))
             rows.append(row);continue
@@ -58,7 +78,9 @@ def main():
             new_seen.add(url)
             return True
         new,extra=crawler.discover_attachments(final,initial,fetch,available=available)
-        expected={url_key(x) for x in case["expected"]}
+        expected_urls=[*case.get("expected",[]),*declared]
+        expected={url_key(x) for x in expected_urls}
+        button_key=url_key(declared[0]) if declared else None
         def matched(items):
             result={}
             for url,response in items:
@@ -71,6 +93,15 @@ def main():
                     continue
                 keys={url_key(url),url_key(final_url)}
                 for key in expected&keys:
+                    if button_key and key==button_key:
+                        receipt=crawler.pdf_receipts.get(final_url,{})
+                        body=response[1]
+                        if not all(re.search(pattern,body,re.I) for pattern in button["required_patterns"]):
+                            continue
+                        expected_bytes=button["size_kib"]*1024
+                        if not receipt.get("bytes") or abs(receipt["bytes"]-expected_bytes)>expected_bytes*0.02:
+                            continue
+                        row["button_document_content_and_size_verified"]=True
                     result[key]=sha
             return result
         old_found,new_found=matched(old),matched(new)
@@ -89,8 +120,8 @@ def main():
                    scoped_candidates=len(crawler.discovery_links.get(final,[])),
                    expected_failure_codes=sorted({code for url,code in failed.items() if url_key(url) in expected}),
                    published_base_used=crawler.discovery_bases.get(final,False),
-                   failed_path_matches_expected_filename=sum(any(urlsplit(url).path.rsplit("/",1)[-1]==urlsplit(target).path.rsplit("/",1)[-1] for target in case["expected"]) for url in failed),
-                   legacy_candidate_path_matches_expected_filename=sum(any(urlsplit(url).path.rsplit("/",1)[-1]==urlsplit(target).path.rsplit("/",1)[-1] for target in case["expected"]) for url in old_seen))
+                   failed_path_matches_expected_filename=sum(any(urlsplit(url).path.rsplit("/",1)[-1]==urlsplit(target).path.rsplit("/",1)[-1] for target in expected_urls) for url in failed),
+                   legacy_candidate_path_matches_expected_filename=sum(any(urlsplit(url).path.rsplit("/",1)[-1]==urlsplit(target).path.rsplit("/",1)[-1] for target in expected_urls) for url in old_seen))
         rows.append(row)
     crawler.session.close()
     report={"role":"authentic_known_development_only","cases":rows,

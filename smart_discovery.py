@@ -1,6 +1,6 @@
 """Conservative, bounded attachment discovery from explicitly published links."""
 import re
-from urllib.parse import urlsplit,unquote
+from urllib.parse import urlsplit,unquote,parse_qsl
 from acquisition import public_attachment
 from documents import looks_like_attachment
 import requests
@@ -81,25 +81,73 @@ def document_base(soup,base,canonical):
     target=canonical(base,tag["href"])
     return target if target and same_origin(base,target) else base
 
+def published_download_button(tag,base,canonical):
+    """Literal public WP Download Manager URL. Never submit forms, execute JS,
+    manufacture parameters, remove a lock, or use credentials."""
+    if tag.name not in ("a","button") or "wpdm-download-link" not in tag.get("class",[]):
+        return None
+    if not DOWNLOAD.search(tag.get_text(" ",strip=True)+" "+tag.get("aria-label","")+" "+tag.get("title","")):
+        return None
+    if tag.has_attr("disabled") or tag.get("aria-disabled")=="true" or tag.find_parent("form"):
+        return None
+    for node in [tag,*list(tag.parents)[:3]]:
+        if any("lock" in x.lower() or "password" in x.lower() for x in node.get("class",[])):
+            return None
+        if any(node.has_attr(key) for key in ("data-lock","data-password","data-token","data-nonce","data-captcha")):
+            return None
+        if node.select_one("input[type=password], .wpdm-lock, .wpdm-password, .g-recaptcha"):
+            return None
+    raw=tag.get("data-downloadurl","")
+    target=canonical(base,raw) if raw else None
+    if not target or target==base or not same_origin(base,target):
+        return None
+    p=urlsplit(target)
+    query=parse_qsl(p.query,keep_blank_values=True)
+    ids=[v for k,v in query if k=="wpdmdl"]
+    if len(ids)!=1 or not ids[0].isdecimal():
+        return None
+    if any(k not in {"wpdmdl","refresh","ind","filename"} for k,v in query):
+        return None
+    return target
+
+def viewer_original(target,base,canonical):
+    """Read only the explicit file parameter of a same-origin PDF.js viewer."""
+    p=urlsplit(target)
+    if not same_origin(target,base) or not re.search(r"/(?:pdfjs|pdf\.js)/(?:web/)?viewer\.html$",p.path,re.I):
+        return None
+    pairs=parse_qsl(p.query,keep_blank_values=True)
+    values=[v for k,v in pairs if k=="file"]
+    if len(values)!=1 or len(pairs)!=1:
+        return None
+    original=canonical(target,values[0])
+    if not original or not same_origin(base,original) or not public_attachment(original):
+        return None
+    return original
+
 def scoped_links(content,base,canonical,*,resolution_base=None):
     """Use only the notice content, not menu, other notices, scripts or forms."""
     if content is None:
         return []
     found={}
-    for tag in content.select("a[href], iframe[src], object[data], embed[src]"):
+    for tag in content.select("a[href], iframe[src], object[data], embed[src], a[data-downloadurl], button[data-downloadurl]"):
         if tag.find_parent(["nav","header","footer","aside","form"]):
             continue
         if any(set(p.get("class",[])) & {"related","related-posts","sidebar","menu","widget","breadcrumbs"} for p in tag.parents):
             continue
+        button=published_download_button(tag,resolution_base or base,canonical)
         href=tag.get("href") or tag.get("src") or tag.get("data")
-        if not href:
+        if not href and not button:
             continue
-        target=canonical(resolution_base or base,href)
+        target=button or canonical(resolution_base or base,href)
+        if target and re.search(r"/(?:pdfjs|pdf\.js)/(?:web/)?viewer\.html$",urlsplit(target).path,re.I):
+            target=viewer_original(target,base,canonical)
+            if not target:
+                continue
         if not target or target==base or not same_origin(base,target):
             continue
         label=" ".join(filter(None,[tag.get_text(" ",strip=True),tag.get("title",""),tag.get("aria-label",""),tag.get("download","")]))
         name=unquote(urlsplit(target).path.rsplit("/",1)[-1]).replace("_"," ").replace("-"," ")
-        explicit=bool(public_attachment(target) or looks_like_attachment(label) or tag.has_attr("download")
+        explicit=bool(button or public_attachment(target) or looks_like_attachment(label) or tag.has_attr("download")
                       or tag.get("type","").lower()=="application/pdf" or contextual_file(tag))
         wrapper=bool(DOWNLOAD.search(label) and (WRAPPER.search(urlsplit(target).path) or attachment_names_principal(label)))
         if LISTING.search(label) or not (explicit or wrapper or (re.search(r"\b(?:scarica(?:re)?|download|testo (?:integrale|originale|ufficiale))\b",label,re.I) and tag.name=="a")):

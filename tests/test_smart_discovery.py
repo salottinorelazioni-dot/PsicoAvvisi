@@ -199,3 +199,22 @@ class SmartDiscoveryTests(unittest.TestCase):
         self.assertEqual(receipt["declared_pages"],1)
         self.assertFalse(receipt["readable"])
         self.assertNotIn(url,crawler.pdf_hashes)
+
+
+    def test_literal_public_download_button_and_denials(self):
+        target=u("/download/notice/?wpdmdl=123&refresh=456")
+        links=parse('<main><a href="#" class="wpdm-download-link download-on-click" data-downloadurl="/download/notice/?wpdmdl=123&amp;refresh=456">Scarica</a></main>')
+        self.assertEqual([x[2] for x in links],[target])
+        for markup in [
+            '<main><a href="#" class="wpdm-download-link" data-downloadurl="https://elsewhere.test/?wpdmdl=123">Scarica</a></main>',
+            '<main><a href="#" class="wpdm-download-link" data-downloadurl="/download/?wpdmdl=123&amp;password=secret">Scarica</a></main>',
+            '<main><a href="#" class="wpdm-download-link" data-lock="1" data-downloadurl="/download/?wpdmdl=123">Scarica</a></main>',
+            '<main><form><a href="#" class="wpdm-download-link" data-downloadurl="/download/?wpdmdl=123">Scarica</a></form></main>',
+            '<main><a href="#" class="other" data-downloadurl="/download/?wpdmdl=123">Scarica</a></main>',
+        ]:
+            self.assertEqual(parse(markup),[])
+
+    def test_pdfjs_viewer_uses_only_declared_file(self):
+        links=parse('<main><iframe src="/pdfjs/web/viewer.html?file=%2Fnotice%2Fbando.pdf"></iframe></main>')
+        self.assertEqual([x[2] for x in links],[u("/notice/bando.pdf")])
+        self.assertEqual(parse('<main><iframe src="/pdfjs/web/viewer.html?file=https%3A%2F%2Felsewhere.test%2Fbando.pdf"></iframe></main>'),[])

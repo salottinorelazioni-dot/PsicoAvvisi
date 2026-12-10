@@ -1,0 +1,49 @@
+{
+  "role": "known_development_only",
+  "cases": [
+    {
+      "id": "E01",
+      "source": "official school download page; root-only probe 48555904528; public title and 499.69 KB, one file, 16 January 2026",
+      "page": "https://www.liceodestetivoli.edu.it/download/bando-di-selezione-per-il-reclutamento-di-uno-psicologo-scolastico-per-il-progetto-sportello-di-ascolto-di-attivita-di-monitoraggio-prevenzione-del-disagio-scolastico-di-percorsi-di-sostegn/",
+      "expected": [],
+      "expected_button": {
+        "selector": "a.wpdm-download-link[data-downloadurl]",
+        "attribute": "data-downloadurl",
+        "size_kib": 499.69,
+        "required_patterns": [
+          "psicolog\\w*",
+          "sportello",
+          "selezion\\w*",
+          "(?:2025\\s*[/–-]\\s*2026|2026)"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "source": "official school notice; root-only probe 48555904528",
+      "page": "https://icmichettifrancavilla.edu.it/avviso-per-sportello-dascolto-2024-2025/",
+      "expected": [
+        "https://icmichettifrancavilla.edu.it/media/2024_2025/avvisi/Avviso%20di%20selezione%20%20per%20Sportello%20d%27Ascolto%20A.S.%202024-2025-signed.pdf"
+      ]
+    },
+    {
+      "id": "E03",
+      "source": "official school notice; root-only probe 48555904528",
+      "page": "https://lnx.comprensivotoritto.edu.it/index.php/albo-on-line/1504-avviso-per-la-selezione-psicologo-psicoterapeuta-per-lo-sportello-psicologico-servizio-d-ascolto-a-s-2022-2023-2023-2024-2024-2025-n-1-servizio-psicologo-psicoterapeuta-per-la-scuola-primaria-e-infanzia",
+      "expected": [
+        "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Avviso Sportello psicologico PRIMARIA E INFANZIA  2022-2025.pdf"
+      ]
+    },
+    {
+      "id": "E04",
+      "source": "validation/campania-recente-2026-12-09.json; official inPA media link confirmed by root-only probe",
+      "page": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+      "expected": [
+        "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+      ]
+    }
+  ],
+  "notes": [
+    "All four root-probed cases included, no filtering on outcome. E01 URL volatile: freeze exact published attribute at run time, independently check readable PDF title terms and declared size. No query logged. E01–E03 external-region technical development only; E04 previously known regional development. Exclude procedures and families from holdout."
+  ]
+}

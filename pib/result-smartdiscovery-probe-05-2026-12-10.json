@@ -1,0 +1,240 @@
+{
+  "role": "development_root_only",
+  "cases": [
+    {
+      "id": "E01",
+      "status": "html",
+      "requests": 2,
+      "content_scope": true,
+      "candidates": [
+        {
+          "tag": "a",
+          "label": "Scarica",
+          "classes": [
+            "wpdm-download-link",
+            "download-on-click",
+            "btn",
+            "btn-primary"
+          ],
+          "pointers": {
+            "data-downloadurl": {
+              "host": "www.liceodestetivoli.edu.it",
+              "path": "/download/bando-di-selezione-per-il-reclutamento-di-uno-psicologo-scolastico-per-il-progetto-sportello-di-ascolto-di-attivita-di-monitoraggio-prevenzione-del-disagio-scolastico-di-percorsi-di-sostegn/",
+              "query_redacted": true
+            }
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "ALLEGATO-A.docx-1",
+          "classes": [],
+          "pointers": {
+            "href": "https://www.liceodestetivoli.edu.it/wp-content/uploads/2026/01/ALLEGATO-A.docx-1.doc"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "ALLEGATO-B.docx-1",
+          "classes": [],
+          "pointers": {
+            "href": "https://www.liceodestetivoli.edu.it/wp-content/uploads/2026/01/ALLEGATO-B.docx-1.doc"
+          },
+          "has_onclick": false
+        }
+      ],
+      "legacy_count": 2,
+      "scoped_count": 2
+    },
+    {
+      "id": "E02",
+      "status": "html",
+      "requests": 2,
+      "content_scope": false,
+      "candidates": [
+        {
+          "tag": "a",
+          "label": "Visualizza / Scarica l’avviso completo",
+          "classes": [],
+          "pointers": {
+            "href": "https://icmichettifrancavilla.edu.it/media/2024_2025/avvisi/Avviso%20di%20selezione%20%20per%20Sportello%20d%27Ascolto%20A.S.%202024-2025-signed.pdf"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Allegato A",
+          "classes": [],
+          "pointers": {
+            "href": "https://icmichettifrancavilla.edu.it/media/2024_2025/avvisi/Allegato%20%20A.docx"
+          },
+          "has_onclick": false
+        }
+      ],
+      "legacy_count": 5,
+      "scoped_count": 0
+    },
+    {
+      "id": "E03",
+      "status": "html",
+      "requests": 2,
+      "content_scope": true,
+      "candidates": [
+        {
+          "tag": "iframe",
+          "label": "",
+          "classes": [],
+          "pointers": {
+            "src": {
+              "host": "www.facebook.com",
+              "path": "/plugins/like.php",
+              "query_redacted": true
+            }
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Download this file (Allegato 1 Domanda Sportello PSICOLOGICO Primaria Infanzia.doc)",
+          "classes": [
+            "at_icon"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Allegato 1 Domanda Sportello PSICOLOGICO Primaria Infanzia.doc"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Allegato 1 Domanda Sportello PSICOLOGICO Primaria Infanzia.doc Download this file (Allegato 1 Domanda Sportello PSICOLOGICO Primaria Infanzia.doc)",
+          "classes": [
+            "at_url"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Allegato 1 Domanda Sportello PSICOLOGICO Primaria Infanzia.doc"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Download this file (Avviso Sportello psicologico PRIMARIA E INFANZIA  2022-2025.pdf)",
+          "classes": [
+            "at_icon"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Avviso Sportello psicologico PRIMARIA E INFANZIA  2022-2025.pdf"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Avviso Sportello psicologico PRIMARIA E INFANZIA  2022-2025.pdf Download this file (Avviso Sportello psicologico PRIMARIA E INFANZIA  2022-2025.pdf)",
+          "classes": [
+            "at_url"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Avviso Sportello psicologico PRIMARIA E INFANZIA  2022-2025.pdf"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Download this file (Dichiarazione_insussistenza_incompatibilità.doc)",
+          "classes": [
+            "at_icon"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Dichiarazione_insussistenza_incompatibilità.doc"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Dichiarazione_insussistenza_incompatibilità.doc Download this file (Dichiarazione_insussistenza_incompatibilità.doc)",
+          "classes": [
+            "at_url"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Dichiarazione_insussistenza_incompatibilità.doc"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Download this file (Dich_assenza_conflitto_ interesse.doc)",
+          "classes": [
+            "at_icon"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Dich_assenza_conflitto_ interesse.doc"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Dich_assenza_conflitto_ interesse.doc Download this file (Dich_assenza_conflitto_ interesse.doc)",
+          "classes": [
+            "at_url"
+          ],
+          "pointers": {
+            "href": "https://lnx.comprensivotoritto.edu.it/attachments/article/1504/Dich_assenza_conflitto_ interesse.doc"
+          },
+          "has_onclick": false
+        }
+      ],
+      "legacy_count": 4,
+      "scoped_count": 4
+    },
+    {
+      "id": "E04",
+      "status": "html",
+      "requests": 2,
+      "content_scope": true,
+      "candidates": [
+        {
+          "tag": "a",
+          "label": "Determina DG n.  385_2026 Approvazione  bando centro famiglia.pdf (Pubblicato il 27 Novembre 2026  14:00) Determina DG n.  385_2026 Approvazione  bando centro f",
+          "classes": [
+            "text-break"
+          ],
+          "pointers": {
+            "href": "https://portale.inpa.gov.it/api/media/f87153c0-482f-41b2-b65f-3de0331f82f8"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Allegato A) Concorso centro famiglia.pdf (Pubblicato il 27 Novembre 2026  14:00) Allegato A) Concorso centro famiglia.pdf Allegato A) Concorso centro famiglia.p",
+          "classes": [
+            "text-break"
+          ],
+          "pointers": {
+            "href": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+          },
+          "has_onclick": false
+        },
+        {
+          "tag": "a",
+          "label": "Allegato B) domanda di partecipazione.docx (Pubblicato il 27 Novembre 2026  14:00) Allegato B) domanda di partecipazione.docx Allegato B) domanda di partecipazi",
+          "classes": [
+            "text-break"
+          ],
+          "pointers": {
+            "href": "https://portale.inpa.gov.it/api/media/709f2b4d-301d-4200-ae48-6773814066e5"
+          },
+          "has_onclick": false
+        }
+      ],
+      "legacy_count": 3,
+      "scoped_count": 0
+    }
+  ],
+  "requests": 8,
+  "attachment_downloads": 0,
+  "verification": {
+    "run_id": 48555904528,
+    "conclusion": "success",
+    "commit": "8399967dc6abf8362c3a6e13c69e37bed6e20df6"
+  }
+}
