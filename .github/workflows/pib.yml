@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, pib-0.3, pib-0.4]
     paths:
+      - 'pib/deadline-context.json'
+      - 'pib/deadline_context.py'
       - 'pib/independent.py'
       - 'pib/holdout-manifest.json'
       - 'pib/environment.py'
@@ -46,6 +48,10 @@ jobs:
         run: |
           python -m pib.extraction > pib-extraction.json
           cat pib-extraction.json
+      - name: Scadenze con contesto documentale recuperato
+        run: |
+          python -m pib.deadline_context > pib-deadline-context.json
+          cat pib-deadline-context.json
       - name: Dipendenze E5 CPU
         run: pip install -r requirements-semantic.txt
       - uses: actions/cache@v4

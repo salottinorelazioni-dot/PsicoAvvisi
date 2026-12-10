@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "development_diagnostic_recovered_context",
+  "cases": [
+    {
+      "id": "review-031",
+      "source": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf",
+      "document_filename": "AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf",
+      "page": 4,
+      "clause": "Art. 3 Presentazione domande Le istanze di partecipazione, redatte sull’allegato modello A, debitamente firmata in calce, corredate dall’allegato B – autovalutazione titoli e dal curriculum redatto secondo il modello europeo (anche esse debitamente firmate), e da un documento di identità in corso di validità, dovranno pervenire mediante consegna a mano presso la segreteria amministrativa della scrivente istituzione scolastica o tramite posta certificata naic871003@pec.istruzione.it, entro le ore 13 del giorno 8 giugno 2026.",
+      "expected": {
+        "deadline": "2026-06-08",
+        "deadline_time": "13:00"
+      },
+      "provenance": "Original PDF supplied by user; contiguous submission clause transcribed from parsed document, page-break markers and layout whitespace removed."
+    },
+    {
+      "id": "review-034",
+      "source": "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf",
+      "document_filename": "Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf",
+      "page": 3,
+      "clause": "ART. 5 - TEMPI E MODALITÀ PER LA PRESENTAZIONE DELLE CANDIDATURE Gli interessati dovranno far pervenire la propria candidatura al conferimento dell’incarico a mezzo PEC all’indirizzo ceic8bb00x@pec.istruzione.it redatta su carta libera secondo gli schemi allegati (Allegato A, Informativa, Allegato B, curriculum vitae, fotocopia documento di riconoscimento in corso di validità), all’attenzione del Dirigente Scolastico dell’Istituto Comprensivo “Dante Alighieri” di Caserta con la dicitura “CANDIDATURA PER IL CONFERIMENTO DELL’INCARICO DI PSICOLOGO PER IL SERVIZIO DI PSICOLOGIA SCOLASTICA ANNO 2024-25” a pena di esclusione, entro le ore 14.00 del giorno 31 gennaio 2025;",
+      "expected": {
+        "deadline": "2025-01-31",
+        "deadline_time": "14:00"
+      },
+      "provenance": "Original PDF supplied by user; contiguous submission clause transcribed from parsed document, page-break markers and layout whitespace removed."
+    },
+    {
+      "id": "review-035",
+      "source": "https://www.icmirabellaeclano.edu.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-psicologo-IC-R.-Guarini-Mirabella-2-signed-3.pdf",
+      "document_filename": "timbro_Avviso-pubblico-psicologo-IC-R.-Guarini-Mirabella-2-signed-3.pdf",
+      "page": null,
+      "clause": "Gli interessati dovranno far pervenire la propria candidatura al conferimento dell’incarico a mezzo PEC all’indirizzo avic87000c@pec.istruzione.it redatta su carta libera secondo lo schema allegato, all’attenzione del Dirigente Scolastico dell’Istituto d i I s t r u z i o n e S u p e r i o r e “ E . F e r m i ” con la dicitura “CANDIDATURA PER IL CONFERIMENTO DELL’INCARICO DI PSICOLOGO PER IL SERVIZIO DI PSICOLOGIA SCOLASTICA ANNO 2024-25” a pena di esclusione, entro le ore 23.59 del giorno 28/01/2025.",
+      "expected": {
+        "deadline": "2025-01-28",
+        "deadline_time": "23:59"
+      },
+      "provenance": "Original PDF supplied by user; contiguous submission clause transcribed from parsed document, page-break markers and layout whitespace removed."
+    },
+    {
+      "id": "review-036",
+      "source": "https://www.icmontecorvinorovella.edu.it/wp-content/uploads/2025/03/timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf",
+      "document_filename": "timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf",
+      "page": [
+        3,
+        4
+      ],
+      "clause": "Art. 2 Presentazione domande Le istanze di partecipazione, redatte sull’allegato modello A, debitamente firmata in calce, corredate dall’allegato B – autovalutazione titoli, dalla dichiarazione di insussistenza di cause ostative e dal curriculum redatto secondo il modello europeo (anche esse debitamente firmate), e da un documento di identità in corso di validità devono pervenire, entro le ore 13:00 del 26/03/2025, esclusivamente a mano presso la segreteria dell’istituto o a mezzo PEC all’indirizzo saic8b3004@pec.istruzione.it.",
+      "expected": {
+        "deadline": "2025-03-26",
+        "deadline_time": "13:00"
+      },
+      "provenance": "Original PDF supplied by user; contiguous submission clause transcribed from parsed document, page-break markers and layout whitespace removed."
+    },
+    {
+      "id": "review-037",
+      "source": "https://www.icmarconibattipaglia.edu.it/wp-content/uploads/2024/01/SELEZIONE-ESPERTO-PSICOLOGO-CON-ALLEGATI.pdf",
+      "document_filename": "SELEZIONE-ESPERTO-PSICOLOGO-CON-ALLEGATI.pdf",
+      "page": null,
+      "clause": "Art. 3 Modalità di reclutamento Tutti gli interessati possono manifestare il proprio interesse inviando l’istanza via e mail all’indirizzo PEO: saic8ad009@istruzione.it - PEC: saic8ad009@pec.istruzione.it entro le ore 13 del giorno 12 gennaio 2024 un’istanza di candidatura (Format allegato) unitamente al proprio curriculum ,all’Allegato 1 e all’Allegato 2.",
+      "expected": {
+        "deadline": "2024-01-12",
+        "deadline_time": "13:00"
+      },
+      "provenance": "Original PDF supplied by user; contiguous submission clause transcribed from parsed document, page-break markers and layout whitespace removed."
+    },
+    {
+      "id": "review-038",
+      "source": "https://www.itilucarelli.edu.it/wp-content/uploads/2026/06/timbro_protocollo_DETERMINA_AVVIO_SELEZIONE_COMPARATIVA_Bando_Affettivamente_ESPERTI_.pdf",
+      "document_filename": "timbro_protocollo_DETERMINA_AVVIO_SELEZIONE_COMPARATIVA_Bando_Affettivamente_ESPERTI_.pdf",
+      "page": null,
+      "clause": "ART. 6 – MODALITÀ E TERMINI DI PRESENTAZIONE DELLE CANDIDATURE Gli aspiranti dovranno far pervenire la propria candidatura entro e non oltre le ore 12 del giorno 12 giugno 2026.",
+      "expected": {
+        "deadline": "2026-06-12",
+        "deadline_time": "12:00"
+      },
+      "provenance": "Original PDF supplied by user; contiguous submission clause transcribed from parsed document, page-break markers and layout whitespace removed."
+    }
+  ]
+}
