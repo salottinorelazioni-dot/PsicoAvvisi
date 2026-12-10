@@ -72,7 +72,8 @@ def rejected(title):
     # An explicit new call may mention the former revocation in a trailing
     # context phrase; do not strip unrelated post-selection markers.
     if re.match(r'^\s*nuov[oa]\s+(?:avviso|bando)\b',t):
-        t=re.sub(r'\s+(?:a seguito (?:di|della)|dopo(?: la)?)\s+(?:revoca|annullamento)(?:\s+del precedente (?:avviso|bando))?\s*hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
+        t=re.sub(r'\s+(?:a seguito (?:di|della)|dopo(?: la)?)\s+(?:revoca|annullamento)(?:\s+del precedente (?:avviso|bando))?\s*$', '',t)
+    service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
     sponsorship=bool(re.search(r'manifestazion\w*\s+d[’\x27]\s*interesse\s+a\s+supporto\s+del\s+progetto',t,re.I))
     return sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
