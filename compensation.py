@@ -45,36 +45,12 @@ def extract_hourly(body,url):
             if not re.search(PAY,context,re.I): continue
             if re.search(r'\b(?:penal[ei]|sanzion\w*|rimborso\s+spese|costo\s+del\s+materiale)\b',before[-55:],re.I): continue
             # Only label tax treatment when explicitly adjacent to the hourly rate.
-            qualifier=re.search(r'(?P<basis>'+QUAL+r')',m[0],re.I)
+            qualifier=re.search(QUAL,m[0],re.I)
             if not qualifier:
-                qualifier=re.match(r'^\s*(?:\([^)]{1,35}\)\s*)?[,;(]?\s*(?P<basis>'+QUAL+r')\b',after,re.I)
+                qualifier=re.match(r'^\s*(?:\([^)]{1,35}\)\s*)?[,;(]?\s*('+QUAL+r')\b',after,re.I)
             if not qualifier:
-                qualifier=re.search(r'(?P<basis>'+QUAL+r')\s*[:=]?\s*
-            basis=' '.join(qualifier['basis'].lower().split()) if qualifier else None
-            if re.search(r'\b(?:massim[oaie]|fino\s+a|non\s+superiore\s+a)\b',before[-40:]+m[0],re.I):
-                kind='massimo'
-            else: kind='indicato'
-            item={'amount':value,'currency':'EUR','basis':basis,'kind':kind,'source':url,'evidence':m[0][:160]}
-            if not any(x['amount']==value and x['basis']==basis and x['kind']==kind and x['source']==url for x in out): out.append(item)
-    # Preserve the second explicit gross basis of the same hourly rate.
-    for m in re.finditer(r'\b(?:corrispondent[ei]\s+ad?|equivalent[ei]\s+ad?)\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')\s*(?:\([^)]{1,60}\)\s*)?lordo\s+dipendente\b',text,re.I):
-        if not any(x['basis']=='lordo stato' for x in out):
-            continue
-        value=amount_value(m['amount'])
-        if value is not None and not any(x['amount']==value and x['basis']=='lordo dipendente' for x in out):
-            out.append({'amount':value,'currency':'EUR','basis':'lordo dipendente','kind':'indicato','source':url,'evidence':m[0][:160]})
-    return out[:12]
-
-def collect_hourly(parts):
-    out=[]
-    for url,body in parts:
-        for item in extract_hourly(body,url):
-            if not any(x['amount']==item['amount'] and x['basis']==item['basis'] and x['kind']==item['kind'] and x['source']==item['source'] for x in out):
-                out.append(item)
-    return out[:20]
-,before[-35:],re.I)
-            basis=qualifier[0].strip(' ,;(:=') if qualifier else None
-            if basis: basis=basis.lower()
+                qualifier=re.search(r'('+QUAL+r')\s*[:=]?\s*$',before[-35:],re.I)
+            basis=' '.join(qualifier.group(1 if qualifier.lastindex else 0).lower().split()) if qualifier else None
             if re.search(r'\b(?:massim[oaie]|fino\s+a|non\s+superiore\s+a)\b',before[-40:]+m[0],re.I):
                 kind='massimo'
             else: kind='indicato'
