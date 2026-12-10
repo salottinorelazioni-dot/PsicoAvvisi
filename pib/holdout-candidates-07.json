@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H043",
+      "expected_provisional": true,
+      "kind": "professional_contract",
+      "family": "ares_dna_external_2025",
+      "procedure": "ares-dtd973-2025",
+      "title": "ARES Sardegna — sei incarichi psicoterapeuti disturbi alimentari",
+      "source": "https://www.aressardegna.it/wp-content/uploads/2025/04/DTD-973-Bando-psicologo-2025.pdf",
+      "evidence": "6 incarichi di collaborazione esterna",
+      "section": "p.1",
+      "reason": "Bando allegato A, DTD 973 del 10/04/2025, compensi distinti per ASL; verificata p.1.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H044",
+      "expected_provisional": true,
+      "kind": "professional_contract",
+      "family": "asl_br_pnes_gender_2025",
+      "procedure": "aslbr-dg3167-2025-J83C25000980006",
+      "title": "ASL Brindisi — Il genere al centro della cura",
+      "source": "https://burp.regione.puglia.it/documents/20135/2721215/CONC_ASL_BR_2.pdf/f5f45766-e8b1-9fe9-25db-ae3dd444fd3e?t=1766505268871&version=1.0",
+      "evidence": "da conferire a n. 1 Psicologo",
+      "section": "p.1 BURP 102854",
+      "reason": "Avviso BURP 103 del 23/12/2025, scadenza relativa alla pubblicazione; p.1 verificata.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H045",
+      "expected_provisional": true,
+      "kind": "school_external_contract",
+      "family": "brisighella_school_support_2026",
+      "procedure": "raic80700a-629-2026",
+      "title": "IC Brisighella — incarico di assistenza psicologica",
+      "source": "https://www.icbrisighella.edu.it/wp-content/uploads/2026/01/FIRMATO_t-Avviso-selez.-pers.-interno-esterno-SportelloSuppPsicologico-26.pdf",
+      "evidence": "incarico professionale di esperto psicologico",
+      "section": "p.1",
+      "reason": "Avviso interno/esterno prot.629 del 31/01/2026; verificata p.1. Audit specifico template CNOP rispetto ai precedenti H022/H024.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H046",
+      "expected_provisional": false,
+      "kind": "ranking_approval",
+      "family": "ares_sulcis_stabilization_2024",
+      "procedure": "ares-dtd1587-2024-dtd275-2025",
+      "title": "ARES Sardegna — approvazione graduatoria Sulcis",
+      "source": "https://www.aressardegna.it/wp-content/uploads/2025/02/Determinazione-Dirigenziale-n-275-del-06-02-2025.pdf",
+      "evidence": "Proclamazione dei vincitori",
+      "section": "p.1",
+      "reason": "Ratifica e proclamazione, non nuova selezione; p.1 verificata. Procedura distinta da H043.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H047",
+      "expected_provisional": false,
+      "kind": "service_activation",
+      "family": "gino_strada_school_service_2025",
+      "procedure": "gino-strada-circ101-2025",
+      "title": "IC Gino Strada — comunicazione attivazione sportello",
+      "source": "https://www.icstradagino.edu.it/circolare/oggetto-attivazione-sportello-ascolto-psicologo-2025_26/",
+      "evidence": "Si comunica che è attivo lo sportello di ascolto",
+      "section": "Corpo pagina",
+      "reason": "Circolare 101 del 06/11/2025: indicazioni agli utenti, non selezione. Possibile template affine ad H010/H035/H041, audit necessario.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H048",
+      "expected_provisional": false,
+      "kind": "preliminary_procurement_decision",
+      "family": "carducci_pisa_preselection_2025",
+      "procedure": "pipm030002-20436-2025",
+      "title": "Liceo Carducci Pisa — determina di avvio selezione",
+      "source": "https://www.liceocarducci.edu.it/wp-content/uploads/2025/12/FIRMATO-Determina-avvio-procedura-bando-psicologo.pdf",
+      "evidence": "di autorizzare l’avvio di una selezione mediante bando",
+      "section": "Dispositivo",
+      "reason": "Determina 20436 del 01/12/2025; autorizzazione, modalità demandate a bando distinto, non nuovo bando autonomo. Istituto distinto da Carducci Bari.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q016",
+      "title": "ASL Salerno — graduatoria PTRP",
+      "source": "https://www.aslsalerno.it/archivio10_notizie-e-comunicati_0_1567.html",
+      "reason": "Escluso nuovo inserimento: stessa procedura del candidato H029; non acquisire nuovamente."
+    },
+    {
+      "id": "Q017",
+      "title": "ASL Salerno — 27 laureati psicologia Alzheimer",
+      "source": "https://www.aslsalerno.it/moduli/downloadFile.php?file=oggetto_notizie%2F262641011530O__OASL_SA_AVV.ALZHEIMER_CONCORSI.pdf",
+      "reason": "PDF non accessibile nella verifica preliminare, non tentare aggiramenti."
+    }
+  ],
+  "notes": [
+    "Campione integrativo extra Campania per diversità di template: non misura copertura geografica regionale.",
+    "Etichette provvisorie, nessuno scoring, training o ammissione; verifica integrale e audit famiglia obbligatori."
+  ]
+}
