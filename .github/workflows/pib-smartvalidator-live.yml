@@ -4,6 +4,7 @@ on:
     branches: [pib-0.5]
     paths:
       - 'pib/smartvalidator-development-register-01.json'
+      - 'pib/smartvalidator_live.py'
 permissions:
   contents: read
 jobs:

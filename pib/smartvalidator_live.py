@@ -48,7 +48,13 @@ def main():
     register=json.loads((ROOT/"pib/smartvalidator-development-register-01.json").read_text())
     assert register["role"]=="known_development_only" and len(register["cases"])<=6
     data=json.loads((ROOT/"supervised/reviews.json").read_text())
-    reviews={r["id"]:r for r in data["reviews"] if 30<=int(r["id"].split("-")[-1])<=58}
+    allowed={"review-031","review-032","review-034","review-035","review-039","review-040"}
+    requested={case["id"] for case in register["cases"]}
+    if requested!=allowed:
+        raise ValueError("Unexpected development register")
+    reviews={r["id"]:r for r in data["reviews"] if r["id"] in allowed}
+    if set(reviews)!=allowed:
+        raise ValueError("Missing development reviews")
     rows=[]
     for case in register["cases"]:
         review=reviews[case["id"]]
