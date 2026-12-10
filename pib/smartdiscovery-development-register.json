@@ -1,0 +1,37 @@
+{
+  "role": "known_development_only",
+  "cases": [
+    {
+      "id": "A01",
+      "source": "supervised/legacy_reviews",
+      "page": "https://www.isniglio.edu.it/categoria/comunicazioni-del-ds/2832/decreto-avvio-procedura-e-avviso-di-selezione-con-allegati-agenda-sud-dm-175-25-percorsi-di-mentoring/",
+      "expected": [
+        "https://www.isniglio.edu.it/public/files/FIRMATO_Avviso%20di%20Selezione%20Procedura%20Agenda%20Sud_DM%20175_Percorsi%20di%20mentoring%20con%20allegati.pdf"
+      ]
+    },
+    {
+      "id": "A02",
+      "source": "supervised/legacy_reviews",
+      "page": "https://www.liceoettoremajorana.edu.it/albo-online/171/avviso-pubblico-di-selezione-per-conferimento-incarico-professionale-di-esperto-psicologo/",
+      "expected": [
+        "https://www.liceoettoremajorana.edu.it/allegati/files/albo/171/timbro_firmato_avviso_selezione_esperto_psicologo_26-27_.pdf"
+      ]
+    },
+    {
+      "id": "A03",
+      "source": "supervised/legacy_reviews + validation/campania-2026-12-09.json",
+      "page": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "expected": [
+        "https://sangiovannieruggi.patisweb.it/download/2811259.html"
+      ]
+    },
+    {
+      "id": "A04",
+      "source": "validation/campania-2026-12-09.json",
+      "page": "https://www.dipsum.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+      "expected": [
+        "https://www.dipsum.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf"
+      ]
+    }
+  ]
+}

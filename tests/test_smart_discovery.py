@@ -62,3 +62,6 @@ class SmartDiscoveryTests(unittest.TestCase):
 
     def test_related_and_forms_excluded(self):
         self.assertEqual(parse('<main><div class="related"><a href="/other.pdf">Bando</a></div><form><a href="/form.pdf">Scarica</a></form></main>'),[])
+
+    def test_generic_document_listing_not_new_link(self):
+        self.assertEqual(parse('<main><a href="/news">Documenti</a><a href="/archivio">Tutti i bandi</a></main>'),[])

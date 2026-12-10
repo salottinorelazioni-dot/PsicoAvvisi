@@ -47,7 +47,7 @@ def scoped_links(content,base,canonical):
         explicit=bool(public_attachment(target) or looks_like_attachment(label) or tag.has_attr("download")
                       or tag.get("type","").lower()=="application/pdf")
         wrapper=bool(DOWNLOAD.search(label) and (WRAPPER.search(urlsplit(target).path) or attachment_names_principal(label)))
-        if LISTING.search(label) or not (explicit or wrapper or (DOWNLOAD.search(label) and tag.name=="a")):
+        if LISTING.search(label) or not (explicit or wrapper or (re.search(r"\b(?:scarica(?:re)?|download|testo (?:integrale|originale|ufficiale))\b",label,re.I) and tag.name=="a")):
             continue
         principal=bool(attachment_names_principal(label) or attachment_names_principal(name)) and not AUX.search(label+" "+name)
         auxiliary=bool(AUX.search(label+" "+name))

@@ -1,0 +1,90 @@
+"""Targeted known development notices only; same live responses reused in both algorithms.
+No regional scan, no publication, no holdout, no document text in report.
+"""
+import json
+from pathlib import Path
+from scanner import Crawler
+from smart_discovery import legacy_links,recover
+from dedup import url_key
+
+ROOT=Path(__file__).resolve().parent
+LIMIT=64
+
+def main():
+    register=json.loads((ROOT/"smartdiscovery-development-register.json").read_text(encoding="utf-8"))
+    if register["role"]!="known_development_only" or len(register["cases"])>4:
+        raise ValueError("Invalid bounded register")
+    crawler=Crawler(max_requests=LIMIT)
+    rows=[]
+    for case in register["cases"]:
+        failed={}
+        memo={}
+        start=crawler.count
+        def fetch(url):
+            if url not in memo:
+                try:
+                    memo[url]=crawler.get(url)
+                except Exception as exc:
+                    message=str(exc).lower()
+                    failed[url]="robots" if "robots" in message else "budget" if "limite" in message or "crawl-delay" in message else "unavailable"
+                    memo[url]=None
+            return memo[url]
+        root=fetch(case["page"])
+        row={"id":case["id"],"expected":len(case["expected"]),"root_status":root[0] if root else "unavailable"}
+        if not root or root[0]!="html":
+            row.update(legacy_found=0,smart_found=0,requests=crawler.count-start,errors=list(failed.values()))
+            rows.append(row);continue
+        final=root[3]
+        initial=[u for _,u in legacy_links(root[2])]
+        # Same per-source attachment ceiling for both; reserve in order.
+        old_seen=set()
+        old=[]
+        for url in dict.fromkeys(initial):
+            if url==final or len(old_seen)>=16:
+                continue
+            old_seen.add(url)
+            response=fetch(url)
+            if response and response[0] in ("pdf","docx","zip"):
+                old.append((url,response))
+        new_seen=set()
+        def available(url):
+            if url==final or (url not in new_seen and len(new_seen)>=16):
+                return False
+            new_seen.add(url)
+            return True
+        new,extra=recover(final,initial,lambda u:crawler.discovery_links.get(u,[]) if u==final or crawler.content_link_count.get(u,141)<=20 else [],fetch,available=available)
+        expected={url_key(x) for x in case["expected"]}
+        def matched(items):
+            result={}
+            for url,response in items:
+                # The crawler sets a SHA-256 only on fetched readable PDFs.
+                if response[0]!="pdf":
+                    continue
+                final_url=response[3]
+                sha=crawler.pdf_hashes.get(final_url)
+                if not sha:
+                    continue
+                keys={url_key(url),url_key(final_url)}
+                for key in expected&keys:
+                    result[key]=sha
+            return result
+        old_found,new_found=matched(old),matched(new)
+        row.update(legacy_found=len(old_found),smart_found=len(new_found),
+                   legacy_documents=len(old),smart_documents=len(new),
+                   legacy_attempts=len(old_seen),smart_attempts=len(new_seen),
+                   extra_attempts=extra,requests=crawler.count-start,
+                   legacy_verified_hashes=sorted(old_found.values()),smart_verified_hashes=sorted(new_found.values()),
+                   errors=sorted(failed.values()))
+        rows.append(row)
+    crawler.session.close()
+    report={"role":"authentic_known_development_only","cases":rows,
+            "legacy_found":sum(r["legacy_found"] for r in rows),
+            "smart_found":sum(r["smart_found"] for r in rows),
+            "expected":sum(r["expected"] for r in rows),"requests":crawler.count,
+            "holdout_read":False,"regional_scan":False,"production_enabled":False,
+            "limitations":["Known development URLs only; not an independent sample. Shared live fetch/cache. Unmatched documents not counted as verified targets. No original or text retained."]}
+    report["gate_passed"]=report["smart_found"]>report["legacy_found"] and all(r["smart_found"]>=r["legacy_found"] for r in rows)
+    print(json.dumps(report,indent=2))
+
+if __name__=="__main__":
+    main()

@@ -610,7 +610,7 @@ class Crawler:
                 return True
             if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140 and not exploratory:
                 recovered,extra=recover(final,attachments_to_read,
-                    lambda target:self.discovery_links.get(target,[]),
+                    lambda target:self.discovery_links.get(target,[]) if target==final or self.content_link_count.get(target,141)<=20 else [],
                     lambda target:get(target,stage='document'),available=reserve_document)
                 metrics['smart_discovery_attempts']+=extra
             else:
