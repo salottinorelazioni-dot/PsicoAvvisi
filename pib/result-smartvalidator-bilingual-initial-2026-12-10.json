@@ -1,0 +1,122 @@
+{
+  "role": "authentic_bilingual_development_only",
+  "cases": [
+    {
+      "id": "D06",
+      "family": "APSP Fondazione San Nicolo Merano 2024 bilingual psychologist competition",
+      "expected": {
+        "date": "2024-05-24",
+        "time": "12:00",
+        "page": 1,
+        "pages": 17
+      },
+      "status": "readable",
+      "exclusive_recovery": false,
+      "sha256": "135611b7eb70c7ef5f15dcc6ad8773173c8e5b0328af558b641cd93f0548859d",
+      "processed_pages": 17,
+      "flags": [],
+      "primary_candidates": [],
+      "primary_deadline": null,
+      "primary_time": null,
+      "final_deadline": "2024-05-24",
+      "final_time": "12:00",
+      "recovery_page": 5,
+      "recovery_engines": [
+        "pypdf",
+        "raw"
+      ],
+      "alternate_candidates": [
+        {
+          "page": 1,
+          "engine": "raw",
+          "date": "2024-05-24",
+          "time": null
+        },
+        {
+          "page": 1,
+          "engine": "pypdf",
+          "date": "2024-05-24",
+          "time": null
+        },
+        {
+          "page": 5,
+          "engine": "raw",
+          "date": "2024-05-24",
+          "time": "12:00"
+        },
+        {
+          "page": 5,
+          "engine": "pypdf",
+          "date": "2024-05-24",
+          "time": "12:00"
+        }
+      ],
+      "review_required": false,
+      "requests": 2
+    },
+    {
+      "id": "D07",
+      "family": "ASSB Bolzano decree 61 of 2022 two psychologists competition",
+      "expected": {
+        "date": "2022-03-18",
+        "time": null,
+        "page": 1,
+        "pages": 16
+      },
+      "status": "readable",
+      "exclusive_recovery": false,
+      "sha256": "1c529d3126c2db6553645a8a11907d85a7e5df28eddb93aba46f8ac37321117a",
+      "processed_pages": 16,
+      "flags": [],
+      "primary_candidates": [
+        "2022-03-18"
+      ],
+      "primary_deadline": "2022-03-18",
+      "primary_time": null,
+      "final_deadline": "2022-03-18",
+      "final_time": null,
+      "recovery_page": null,
+      "recovery_engines": [],
+      "alternate_candidates": [
+        {
+          "page": 1,
+          "engine": "raw",
+          "date": "2022-03-18",
+          "time": null
+        },
+        {
+          "page": 1,
+          "engine": "pypdf",
+          "date": "2022-03-18",
+          "time": null
+        },
+        {
+          "page": 6,
+          "engine": "raw",
+          "date": "2022-03-18",
+          "time": null
+        },
+        {
+          "page": 6,
+          "engine": "pypdf",
+          "date": "2022-03-18",
+          "time": null
+        }
+      ],
+      "review_required": false,
+      "requests": 2
+    }
+  ],
+  "exclusive_recoveries": 0,
+  "explicit_time_exclusive_recoveries": 0,
+  "readable": 2,
+  "requests": 4,
+  "holdout_read": false,
+  "training": false,
+  "regional_scan": false,
+  "gate": false,
+  "run_id": 48625457781,
+  "job_id": 149434831345,
+  "commit": "16fff2f12ff256a749974c804e3facf3d45921ea",
+  "note": "D06 recovered correct date/time on p5, independently verified in original as well as p1, but strict first probe expected p1; initial formal gate false. D07 control correct primary."
+}
