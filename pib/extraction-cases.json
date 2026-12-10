@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "role": "development_diagnostic",
+  "description": "Estratti documentali già supervisionati; non test finale indipendente. La scadenza attesa è quella della selezione professionale, anche se interna; non un termine per reclami, servizio o corso. Gli importi sono quelli dell'incarico pertinente, anche se già conferito o interno. Campi omessi non valutati. Famiglie documentali ripetute non sono campioni indipendenti.",
+  "cases": [
+    {
+      "id": "review-031",
+      "family": "multi_role_prior_payment",
+      "source": "https://www.icbuonocorefiengameta.edu.it/wp-content/uploads/2026/05/AVVISO-PER-RECLUTAMENTO-PSICOLOGO-E-O-PSICOTERAPEUTA-RIVOLTO-A-FIGURE-PROFESSIONALI-ESPERTI-INTERNI-ED-ESTERNI.pdf",
+      "title": "Reclutamento psicologo e/o psicoterapeuta – Emozioni in Movimento",
+      "body": "Premesse\nVISTI gli incarichi attribuiti a: DSGA ... per 15 ore, compenso orario di € 27,00 (lordo dipendente), per un totale complessivo di € 405,00. Docente ... Responsabile Esterno dell’Operazione (REO) ... per 25 ore, compenso orario di € 25,55 (lordo dipendente), per un totale complessivo di € 638,75.\n\nPremesse, tabella progetto\nEmozioni in Movimento ... Finanziamento € 5.175,00\n\nArt. 2\nPer l’incarico affidato e per le ore previste (25) il compenso è quello definito nel progetto approvato, ovvero 70,00 euro/ora omnicomprensivi di ogni onere e ritenuta. Per un totale massimo corrisposto omnicomprensivo di 1.750,00 euro.\n\nArt. 3\nentro le ore 13 del giorno 8 giugno 2026\n\nArt. 6\nSolo in caso di assenza di candidature INTERNE o in COLLOBORAZIONE PLURIMA, ritenute valide e ammesse, sarà escussa la graduatoria per esperti aventi presentato istanza di partecipazione come lavoro autonomo/prestazione occasionale.\n\nCriteri di valutazione\nSpecializzazione o scuola di psicoterapia anche in corso 15\n\nArt. 9\nPsicologo e/o Psicoterapeuta (Sono escluse altre figure professionali)",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2026-06-08",
+        "deadline_time": "13:00",
+        "hourly": [
+          70
+        ],
+        "declared_totals": [
+          1750
+        ],
+        "external_access": "conditional"
+      }
+    },
+    {
+      "id": "review-034",
+      "family": "regional_school_template",
+      "source": "https://www.scuoladantecaserta.edu.it/wp-content/uploads/2025/01/Bando_PSICOLOGO_SCOLASTICO.pdf.pades_.pdf",
+      "title": "Avviso pubblico per l'individuazione di un professionista psicologo per il servizio di psicologia scolastica 2024-25",
+      "body": "Segnatura\nProt. 0000593/U del 16/01/2025\n\nArt.1\nLe attività del Servizio dovranno avere carattere di continuità per una durata minima di almeno 6 mesi. Pertanto, le attività del Servizio di Psicologia Scolastica potranno eventualmente protrarsi anche nel successivo anno scolastico e non oltre l’anno solare 2025.\n\nArt.3\nL’incarico non costituisce rapporto di impiego subordinato. Per l’attività professionale oggetto dell’incarico sarà corrisposto un compenso orario € 50,00 (cinquanta) omnicomprensivo di tutti gli oneri accessori (cassa professionale ed imposta di bollo se dovuta), per un totale massimo di 100 ore.\n\nArt.3\nsarà erogato solo a seguito di presentazione di fattura elettronica intestata all’Ordine degli Psicologi, il quale Ordine provvederà alla liquidazione degli importi in fattura.\n\nArt.4\nDiploma di laurea in psicologia; Essere iscritti da almeno due anni all’albo professionale degli Psicologi; Essere in regola con il versamento delle quote annuali di iscrizione all’Ordine degli Psicologi e non risultare sospesi a seguito di provvedimenti deontologici e/o amministrativi; Essere titolari di Partita IVA.\n\nArt.5\na pena di esclusione, entro le ore 14.00 del giorno 31 gennaio 2025\n\nArt.7\nSpecializzazione post-laurea specifica in psicologia o psicoterapia (incluse scuole di formazione riconosciute dal MIUR, percorso concluso): punti 2\n\nArt.7\ncostituisce titolo preferenziale l’esperienza professionale di almeno 2 anni, anche non continuativi, con famiglie e minori ivi incluse quelle eventualmente assolte all’interno delle istituzioni scolastiche.",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2025-01-31",
+        "deadline_time": "14:00",
+        "hourly": [
+          50
+        ],
+        "calculated_totals": [
+          5000
+        ],
+        "registration_seniority": true,
+        "vat_requirement": true,
+        "preferred_experience": true
+      }
+    },
+    {
+      "id": "review-035",
+      "family": "regional_school_template",
+      "source": "https://www.icmirabellaeclano.edu.it/wp-content/uploads/2025/01/timbro_Avviso-pubblico-psicologo-IC-R.-Guarini-Mirabella-2-signed-3.pdf",
+      "title": "Avviso pubblico per l'individuazione di un professionista psicologo per il servizio di psicologia scolastica 2024-25",
+      "body": "Intestazione\nIstituto Comprensivo Statale R. Guarini – Codice Meccanografico AVIC87000C\n\nArt.1\nLe attività del Servizio dovranno avere carattere di continuità per una durata minima di almeno 6 mesi. Pertanto, le attività del Servizio di Psicologia Scolastica potranno eventualmente protrarsi anche nel successivo anno scolastico e non oltre l’anno solare 2025.\n\nArt.3\nL’incarico non costituisce rapporto di impiego subordinato. Per l’attività professionale oggetto dell’incarico sarà corrisposto un compenso orario € 50,00 (cinquanta) omnicomprensivo di tutti gli oneri accessori (cassa professionale ed imposta di bollo se dovuta), per un totale massimo di 100 ore.\n\nArt.3\nsarà erogato solo a seguito di presentazione di fattura elettronica intestata all’Ordine degli Psicologi.\n\nArt.4\nDiploma di laurea in psicologia; Essere iscritti da almeno due anni all’albo professionale degli Psicologi; Essere in regola con il versamento delle quote annuali di iscrizione all’Ordine degli Psicologi e non risultare sospesi a seguito di provvedimenti deontologici e/o amministrativi; Essere titolari di Partita IVA.\n\nArt.5\nall’attenzione del Dirigente Scolastico dell’Istituto di Istruzione Superiore E. Fermi ... entro le ore 23.59 del giorno 28/01/2025.\n\nArt.7\ncostituisce titolo preferenziale l’esperienza professionale di almeno 2 anni, anche non continuativi, con famiglie e minori ivi incluse quelle eventualmente assolte all’interno delle istituzioni scolastiche.\n\nAllegato A\nAl Dirigente Scolastico dell’I. C. R. Guarini di Mirabella Eclano (AV)\n\nAllegato B tabella\nVoto di laurea: 110 e lode 4; da 106 a 110 3; da 100 a 105 2; da 100 in giù 1; max punti 10\n\nAllegato B\n1 punto per ogni incarico non inferiore a tre mesi",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2025-01-28",
+        "deadline_time": "23:59",
+        "hourly": [
+          50
+        ],
+        "calculated_totals": [
+          5000
+        ],
+        "registration_seniority": true,
+        "vat_requirement": true,
+        "preferred_experience": true
+      }
+    },
+    {
+      "id": "review-036",
+      "family": "internal_only",
+      "source": "https://www.icmontecorvinorovella.edu.it/wp-content/uploads/2025/03/timbro_DETERMINA-AVVIO-PROCEDURA-DI-RECLUTAMENTO-E-AVVISO-PERCORSI-SINGOLI-ALUNNI-AZIONI-DI-RECUPERO-COMPETENZE-DI-BASE-MENTORING-signed-3.pdf",
+      "title": "Determina e avviso integrato rivolto a figure professionali interne",
+      "body": "Oggetto e segnatura\nProt. 0003521 del 18/03/2025 ... AVVISO INTEGRATO RIVOLTO A FIGURE PROFESSIONALI INTERNE ESPERTI\n\nArt.1 tabella\nEsperto in motivazione orientamento supporto | 8 | 20 ... compenso è di 42,00 euro/ora omnicomprensivi di ogni onere e ritenuta\n\nArt.2\ndevono pervenire, entro le ore 13:00 del 26/03/2025\n\nArt.5\ndi reiterare l’avviso interno ovvero di adottare sistemi di reclutamento per le figure mancanti, all’esterno della istituzione scolastica\n\nArt.8\nrequisiti inderogabili di accesso (almeno due requisiti)\n\nArt.8\nIl requisito di accesso per il conferimento dell’incarico in oggetto è essere docente della scuola in servizio da almeno 5 anni.\n\nAllegato B criteri di ammissione\nin aggiunta, essere docente interno per tutto il periodo dell’incarico",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2025-03-26",
+        "deadline_time": "13:00",
+        "hourly": [
+          42
+        ],
+        "external_access": "restricted"
+      }
+    },
+    {
+      "id": "review-037",
+      "family": "alternative_qualifications",
+      "source": "https://www.icmarconibattipaglia.edu.it/wp-content/uploads/2024/01/SELEZIONE-ESPERTO-PSICOLOGO-CON-ALLEGATI.pdf",
+      "title": "Selezione esperto psicologo scolastico 2023/2024 – Esploriamo le storie: cineforum, benessere ed orientamento",
+      "body": "Segnatura grafica\nProt. 0011472 del 28/12/2023\n\nPremesse\ndestinatario di un finanziamento di € 1189.59\n\nOggetto\nIl presente avviso pubblico per la selezione di un esperto psicologo scolastico necessario alla realizzazione del Progetto Esploriamo le storie: cineforum, benessere ed orientamento ... nonchè per attività di sportello psicologico\n\nArt.2\nUN MINIMO DI TRE ANNI DI ANZIANITÀ DI ISCRIZIONE ALL’ALBO DEGLI PSICOLOGI O ALMENO UN ANNO DI LAVORO IN AMBITO SCOLASTICO,DOCUMENTATO E RETRIBUITO OPPURE FORMAZIONE SPECIFICA ACQUISITA PRESSO ISTITUZIONI FORMATIVE PUBBLICHE O PRIVATE ACCREDITATE,DI DURATA NON INFERIORE AD UN ANNO O 500 ORE.\n\nArt.2\nl’impossibilità, per tutta la durata dell’incarico, da parte dello psicologo selezionato, di stabilire rapporti professionali di natura diversa rispetto a quelli oggetto del presente Protocollo con il personale scolastico e con gli studenti, e loro familiari, delle istituzioni scolastiche nelle quali prestano il supporto psicologico\n\nArt.3\nentro le ore 13 del giorno 12 gennaio 2024\n\nArt.3\nessere in possesso del requisito della particolare e comprovata specializzazione universitaria strettamente correlata al contenuto della prestazione richiesta\n\nArt.8\nL’importo complessivo per il compenso disponibile in bilancio è pari a € 414,30 onnicomprensivi di ritenuta d’acconto, IRPEF ed ogni altro onere\n\nAllegato 1\nSpecializzazione in psicoterapia (solo percorso concluso) 12\n\nAllegato 2\nAbilitazione alla professione di psicologo (criterio necessario, minimo da 3 anni l’iscrizione all’Albo)",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2024-01-12",
+        "deadline_time": "13:00",
+        "hourly": [],
+        "declared_totals": [
+          414.3
+        ]
+      }
+    },
+    {
+      "id": "review-038",
+      "family": "multi_role_conditional",
+      "source": "https://www.itilucarelli.edu.it/wp-content/uploads/2026/06/timbro_protocollo_DETERMINA_AVVIO_SELEZIONE_COMPARATIVA_Bando_Affettivamente_ESPERTI_.pdf",
+      "title": "Determina di avvio selezione comparativa esperti – Affettivamente inclusivi",
+      "body": "Oggetto\nPRIORITARIAMENTE RIVOLTO AL PERSONALE INTERNO E, IN SUBORDINE, AL PERSONALE ESTERNO FINALIZZATO ALL’INDIVIDUAZIONE DI ESPERTI\n\nEMANA\nn. 1 Esperto Psicologo/a; n. 1 Sociologo esperto di dinamiche giovanili; n.1 Counselor/ Coach motivazionale\n\nArt.2\nIl progetto si articolerà in tre percorsi laboratoriali (per un totale di 25 ore). Percorso1–Conoscere le emozioni (8 ore) Guidato da uno psicologo\n\nArt.3 A\nLaurea magistrale/specialistica in Psicologia; iscrizione all’Albo professionale degli Psicologi; comprovata esperienza professionale in ambito scolastico, educativo o socio-assistenziale; esperienza nella conduzione di laboratori emotivi e relazionali rivolti a minori; competenze specifiche coerenti con le tematiche del progetto\n\nArt.3 C\nCostituisce requisito essenziale la comprovata competenza nella conduzione di laboratori didattici multimediali per la produzione di podcast, video e contenuti digitali\n\nArt.5\nIl compenso orario lordo sarà determinato in base alla normativa vigente e alle disponibilità finanziarie del progetto.\n\nArt.6\nentro e non oltre le ore 12 del giorno 12 giugno 2026\n\nArt.6\nCandidatura Esterna Esperto Psicologo – Progetto AFFETTIVAMENTE INCLUSIVI\n\nArt.8\nmediante contratto di prestazione d’opera professionale al personale esterno",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2026-06-12",
+        "deadline_time": "12:00",
+        "hourly": [],
+        "declared_totals": [],
+        "external_access": "conditional"
+      }
+    },
+    {
+      "id": "review-048",
+      "family": "regional_school_template",
+      "source": "https://www.trasparenza-pa.net/action/download.php?file_id=7417036",
+      "title": "Reclutamento psicologo scolastico",
+      "body": "Candidatura\nTutta la documentazione dovrà pervenire entro e non oltre le ore 12,00 del giorno 16/03/2026\n\nCompenso\nL’incarico si compone di massimo 125 ore; compenso orario onnicomprensivo, pari ad € 40,00.",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2026-03-16",
+        "deadline_time": "12:00",
+        "hourly": [
+          40
+        ],
+        "calculated_totals": [
+          5000
+        ]
+      }
+    },
+    {
+      "id": "review-049",
+      "family": "regional_school_template_ocr",
+      "source": "https://www.liceoscientificodecarlo.edu.it/circolare/avviso-pubblico-per-la-selezione-di-un-professionista-psicologo/",
+      "title": "Reclutamento psicologo scolastico",
+      "body": "Candidatura\na pena di esclusione, entro le ore 12.00 del giorno 04.06.2025\n\nCompenso\ncompenso orario pari ad £ 50,00 (cinquanta,00 euro) ... per un totale massimo di 100 ore",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2025-06-04",
+        "deadline_time": "12:00",
+        "hourly": [
+          50
+        ],
+        "calculated_totals": [
+          5000
+        ]
+      }
+    },
+    {
+      "id": "review-051",
+      "family": "per_position",
+      "source": "https://trasparenza-pa.net/?codcli=SC29079&node=995217",
+      "title": "Selezione due psicologi scolastici",
+      "body": "Candidatura\na pena di esclusione, entro le ore 12:00 del giorno 24/01/2025\n\nCompenso\ncompenso orario € 50,00 (cinquanta) ... totale massimo di 50 ore ciascuno",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2025-01-24",
+        "deadline_time": "12:00",
+        "hourly": [
+          50
+        ],
+        "calculated_totals": [
+          2500
+        ]
+      }
+    },
+    {
+      "id": "review-052",
+      "family": "regional_school_template",
+      "source": "https://lnx.liceovirgiliometa.it/wp-content/uploads/2025/01/timbro_avviso-psicologo-signed.pdf",
+      "title": "Equilibrio, Consapevolezza e Successo – psicologia scolastica",
+      "body": "Candidatura\nentro le ore 24,00 del giorno 26/01/2025\n\nCompenso\ncompenso orario € 50,00 (cinquanta) ... totale massimo di 100 ore",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2025-01-26",
+        "deadline_time": "24:00",
+        "hourly": [
+          50
+        ],
+        "calculated_totals": [
+          5000
+        ]
+      }
+    },
+    {
+      "id": "review-054",
+      "family": "regional_school_template",
+      "source": "https://www.liceogiannonecaserta.edu.it/wp-content/uploads/2025/05/Avviso_selezione_professionista_esterno_potenziamento_psicologico_prot.pdf",
+      "title": "Integrazione Servizio di Psicologia Scolastica",
+      "body": "Candidatura\nentro le ore 12.00 del giorno 17/05/2025\n\nCompenso\ncompenso orario € 50,00 (cinquanta) ... totale massimo di n. 60 ore",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2025-05-17",
+        "deadline_time": "12:00",
+        "hourly": [
+          50
+        ],
+        "calculated_totals": [
+          3000
+        ]
+      }
+    },
+    {
+      "id": "review-057",
+      "family": "multi_role",
+      "source": "https://www.iccarinolafalciano.edu.it/wp-content/uploads/2026/06/Avviso_selezione_Esperti_Psicologo_Psicoterapeuta_e_Ginecologo_progetto_Emozioni_in_cerchio_affettivit__e_uguaglianza_per_crescere.pdf.pades_.pdf",
+      "title": "Selezione esperti Psicologo, Psicoterapeuta e Ginecologo",
+      "body": "Candidatura\nimprorogabilmente entro le ore 12.00 del 14 luglio 2026\n\nCompenso\n70,00 (settanta/00) euro/ora omnicomprensivo di tutte le eventuali spese, oneri e ritenute",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2026-07-14",
+        "deadline_time": "12:00",
+        "hourly": [
+          70
+        ]
+      }
+    },
+    {
+      "id": "review-59",
+      "family": "service_activation",
+      "source": "https://www.41console.edu.it/public/files/art_4246/timbro_circolare_n_41sportello_ascolto_261009_210838_.pdf",
+      "title": "ATTIVAZIONE PROGETTO UOMO: Sportello di ascolto",
+      "body": "Si comunica che nell'Istituto I.C. 41 Console inizieranno le attività inerenti il progetto Uomo con lo psicologo. La professionista di cui si allega il curriculum vitae e incaricata di tale progetto, sarà presente per interventi e colloqui al Plesso Fornari ogni venerdì dal 16 ottobre 2026 dalle ore 9 alle ore 13 su prenotazione alla mail dedicata. Si invitano i genitori a inviare i consensi informati in allegato al fine di far partecipare i propri figli a tale progetto.",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": null,
+        "deadline_time": null,
+        "hourly": [],
+        "declared_totals": [],
+        "calculated_totals": []
+      }
+    },
+    {
+      "id": "review-60",
+      "family": "ranking",
+      "source": "https://www.1circolomercatosanseverino.edu.it/wp-content/uploads/2025/01/timbro_DECRETO-GRADUATORIA-PROVVISORIA-SELEZIONE-PSICOLOGO-SPORTELLO-ASCOLTO-2025-signed.pdf",
+      "title": "DECRETO PUBBLICAZIONE GRADUATORIA PROVVISORIA PER LA FIGURA PROFESSIONALE DI ESPERTO PSICOLOGO",
+      "body": "VISTO l’Avviso Pubblico prot. n°3 del 06/01/2025 per il reclutamento di personale esterno per l’attività di sportello psicologico volto a offrire consulenza, supporto e orientamento agli studenti; VISTE le domande pervenute n° 30 (trenta) entro i termini previsti dal bando di selezione; DECRETA la pubblicazione della graduatoria provvisoria per la figura professionale di Esperto Psicologo. Avverso il presente provvedimento potrà essere presentata domanda di reclamo per iscritto entro cinque giorni successivi alla data di pubblicazione.",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": null,
+        "deadline_time": null,
+        "hourly": [],
+        "declared_totals": [],
+        "calculated_totals": []
+      }
+    },
+    {
+      "id": "review-61",
+      "family": "annulment",
+      "source": "https://oprc.it/wp-content/uploads/2021/11/7909-ic-agerola-prot-decreto_annullamento_avviso__signed.pdf",
+      "title": "Decreto di annullamento in autotutela dell’Avviso pubblico di indizione procedura di selezione aperta per l’individuazione di uno psicologo (interno o in subordine esterno)",
+      "body": "Ciascuna istituzione scolastica deve effettuare una valutazione di opportunità, caso per caso, affinché non si verifichino conflitti di interesse e/o relazionali con colleghi, studenti e famiglie. TENUTO CONTO della necessità quindi di emanare un bando che recepisca le raccomandazioni ministeriali. DECRETA L’annullamento in autotutela della procedura di selezione di cui al prot. n. 0002726/VII.8 del 24/11/2020 e di tutti gli atti conseguenti;",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": null,
+        "deadline_time": null,
+        "hourly": [],
+        "declared_totals": [],
+        "calculated_totals": []
+      }
+    },
+    {
+      "id": "review-62",
+      "family": "assignment",
+      "source": "https://www.itfederico2.it/wp-content/uploads/2025/02/timbro_Provvedimento-di-nomina-Psicologa-Scolastica-Copia.pdf",
+      "title": "DECRETO CONFERIMENTO NOMINA PROFESSIONISTA PSICOLOGO PER L’ATTIVAZIONE E POTENZIAMENTO DEL SERVIZIO DI PSICOLOGIA SCOLASTICA",
+      "body": "VISTO l’Avviso di selezione prot. n. 266 del 13/01/2025. VISTA la rinuncia da parte delle dott.sse collocatesi rispettivamente alla posizione n° 1 e n° 2 della Graduatoria definitiva; DECRETA Art.1 Affidamento incarico Viene affidato il seguente incarico: in qualità di ESPERTO PSICOLOGO n° 100 ore. L’incarico affidato è da svolgere a partire dalla data della nomina fino al termine del progetto, comunque non oltre il 31/12/2025. L’incarico non costituisce rapporto di impiego subordinato. compenso orario € 50,00 omnicomprensivo di tutti gli oneri accessori per un totale massimo di 100 ore.",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": null,
+        "deadline_time": null,
+        "hourly": [
+          50
+        ],
+        "calculated_totals": [
+          5000
+        ]
+      }
+    },
+    {
+      "id": "review-63",
+      "family": "internal_only",
+      "source": "https://www.iisminzoni.edu.it/archived_files/files/INSIDEOUT/AVVISO_SELEZIONE_TUTOR.pdf",
+      "title": "Avviso di selezione interna per il reclutamento di docenti Tutor da impiegare nella realizzazione del Progetto Insideout@school",
+      "body": "Interventi di sostegno agli studenti caratterizzati da particolari fragilità, tra cui anche persone con disabilità (azioni di tutoring e mentoring, attività di sostegno didattico e di counselling). EMANA il presente avviso di selezione interna per il reclutamento, tra il personale docente in servizio con contratto a tempo indeterminato presso l’I.I.S. G. Minzoni di Giugliano in Campania, di n. 9 docenti da impiegare in qualità di tutor (30 ore per ciascun tutor). improrogabilmente entro le ore 12:00 del giorno 09 marzo 2022. La misura del compenso orario è stabilita in euro 30,00 omnicomprensivi.\nModalità e termini di presentazione delle domande di partecipazione\nLe domande di candidatura, redatte secondo il modello disponibile sul sito internet, devono essere corredate del Curriculum vitae in formato europeo, datato e firmato, dell’Elenco dei titoli posseduti e valutabili (da documentare su richiesta) secondo le voci della seguente tabella, del documento di identità in corso di validità, e dovranno essere inviate online, attraverso il portale “Scuola Next”, improrogabilmente entro le ore 12:00 del giorno 09 marzo 2022.",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": "2022-03-09",
+        "deadline_time": "12:00",
+        "hourly": [
+          30
+        ],
+        "external_access": "restricted"
+      }
+    },
+    {
+      "id": "review-64",
+      "family": "paid_course",
+      "source": "https://www.demi.unina.it/documents/11958/111853487/Psico_Scol_26-27_bando.pdf",
+      "title": "Bando di ammissione al Corso di Perfezionamento in Psicologia Scolastica: Modelli di Intervento",
+      "body": "È indetto per l’anno accademico 2026/2027, il concorso per l’ammissione al Corso di Perfezionamento in Psicologia Scolastica: Modelli di Intervento per n. 50 posti. Titolo di accesso per la frequenza al Corso: Laurea Magistrale in Psicologia LM/51 Laurea Specialistica in Psicologia 58/S. La domanda di partecipazione al concorso dovrà essere indirizzata alla segreteria organizzativa del corso entro e non oltre le ore 12 del 23 dicembre. L’importo del contributo d’iscrizione al Corso è di € 500,00, pagabili in unica soluzione. Gli ammessi al Corso di Perfezionamento sono tenuti a versare la rata d’iscrizione entro il 18 gennaio 2027.",
+      "input_type": "reviewed_extracts",
+      "expected": {
+        "deadline": null,
+        "deadline_time": null,
+        "hourly": [],
+        "declared_totals": [],
+        "calculated_totals": []
+      }
+    }
+  ]
+}

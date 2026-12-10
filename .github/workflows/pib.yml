@@ -1,0 +1,52 @@
+name: PIB - diagnostica offline
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pib/extraction.py'
+      - 'pib/extraction-cases.json'
+      - 'pib/semantic_eval.py'
+      - '.github/workflows/pib.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Controllo sintassi e classificatori
+        run: |
+          python -m py_compile pib/extraction.py pib/semantic_eval.py
+          node --check pib/benchmark.js
+          node pib/benchmark.js > pib-classification.json
+      - name: Dipendenze estrattori
+        run: pip install -r requirements.txt
+      - name: Estrazione documentale
+        run: |
+          python -m pib.extraction > pib-extraction.json
+          cat pib-extraction.json
+      - name: Dipendenze E5 CPU
+        run: pip install -r requirements-semantic.txt
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/psico-e5
+          key: psico-e5-614241f6-onnx-int8
+      - name: Valutazione E5 senza prefiltro
+        timeout-minutes: 6
+        run: |
+          python -m pib.semantic_eval "$RUNNER_TEMP/psico-e5" --prepare > pib-semantic.json
+          cat pib-semantic.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pib-diagnostic-results
+          path: pib-*.json
+          if-no-files-found: warn
+          retention-days: 14

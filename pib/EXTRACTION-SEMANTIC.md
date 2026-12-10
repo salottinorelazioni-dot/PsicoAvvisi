@@ -1,0 +1,9 @@
+# PIB 0.2 — estrazione ed E5
+
+Questa estensione del PIB 0.1 è esclusivamente diagnostica. Non cambia la versione pubblica, il catalogo, le regole o il classificatore operativo. Non avvia scansioni regionali.
+
+- `python -m pib.extraction` misura gli estrattori effettivi del repository su 18 documenti già supervisionati, usando gli estratti conservati e le etichette documentali. I campi non etichettati non entrano nel denominatore. Scadenza professionale distinta da data di reclamo/fine incarico/iscrizione; importi distinti per posizione e ruolo. Le metriche separano mancanze, valori errati e valori spuri.
+- `python -m pib.semantic_eval /tmp/psico-e5 --prepare` usa i pesi E5 già fissati in semantic.py, valuta 16 estratti storici e 6 nuovi negativi. Confronta le regole, E5 con selezione dei passaggi e E5 su chunk di tutti i testi senza prefiltro. Le astensioni sono riportate esplicitamente; non si aggiusta la soglia sul campione. Il risultato non è un test finale indipendente.
+- I requisiti sono valutati soltanto come rilevazione di evidenze (anzianità Albo, IVA, esperienza preferenziale, accesso esterni), non come comprensione completa di AND/OR o obbligatorio/preferenziale. L'estrazione grezza può trovare importi veri anche in atti conclusi, senza implicare pubblicazione. Gli estratti incompleti possono produrre mancanze; distinguere qualità del testo e qualità dell'estrattore.
+- Il workflow PIB separato esegue soltanto queste prove e conserva i report come artefatti temporanei. Non ha permessi di scrittura, non pubblica Pages e non manda notifiche. Le inferenze E5 richiedono il download gratuito dei pesi e la disponibilità del runner standard.
+- Nessun modello viene promosso automaticamente. Campione finale 100 documenti autentici, audit delle famiglie e suite di acquisizione ancora da completare.
