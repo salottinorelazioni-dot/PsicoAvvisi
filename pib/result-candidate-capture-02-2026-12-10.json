@@ -1,0 +1,116 @@
+{
+  "version": "PIB 0.4",
+  "tested_commit": "9f336ad63db0c7ddbc790c0b740f074cd79e5557",
+  "workflow_run": 48538315155,
+  "workflow_url": "https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48538315155",
+  "conclusion": "success",
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H013",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://amministrazionetrasparente.uniparthenope.it/download/1184160.html",
+      "document_sha256": "c8b5a9c63746dd4c2ae47f05231373c6e539fd33b9279ac2411ea9cb50de0165",
+      "text_sha256": "cdb0bc8603fc8c730ad1fc7a3788f427cf24b9571c64f2120cab1f31033c43aa",
+      "bytes": 322681,
+      "normalized_chars": 23384,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 10,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H014",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.unina.it/documents/20117/3512472/Bando%2BDII_CP_PROBEN_03.pdf/46ff2dd6-0130-7308-9f38-e25575218209?t=1767090600025&version=1.0",
+      "document_sha256": "3e302b4ccfd15789dddc2b2dc59a2f13960b25ab6bfe367353d16d072cd0d47d",
+      "text_sha256": "c7c91e38589d5a6593df5ffedb3225a51056cdfb66e95ca3ba9064caca659806",
+      "bytes": 472123,
+      "normalized_chars": 27021,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "pages": 9,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H015",
+      "status": "capture_failed",
+      "error": "robots denied/unavailable or request limit"
+    },
+    {
+      "id": "H016",
+      "status": "capture_failed",
+      "error": "404 Client Error: Not Found for url: https://www.comune.salerno.it/sites/default/files/2022-11/Avviso%20pubblico%20affidamenti%20difficili%20formazione%20equipe.pdf"
+    },
+    {
+      "id": "H017",
+      "status": "capture_failed",
+      "error": "robots denied/unavailable or request limit"
+    },
+    {
+      "id": "H018",
+      "status": "capture_failed",
+      "error": "robots denied/unavailable or request limit"
+    },
+    {
+      "id": "H019",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://trasparenza.aslnapoli2nord.it/archivio22_bandi-di-concorso_0_15987_874_1.html",
+      "document_sha256": "a0da550271b92cad3265b6a9ee1858347d729ac437ecb4157414b9a901b4b80c",
+      "text_sha256": "e497480bf6aa5e763cbbbd801102f5b89771594718274aec0e8254c72f132c23",
+      "bytes": 90090,
+      "normalized_chars": 4834,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H020",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.studiumanistici.unina.it/preavviso-bando-consulenza-professionale-resp-scientifico-prof-bacchini/",
+      "document_sha256": "84dd3257bf9fedd18c1d83294b4a4b9b44c895b86c9232da988204d6e24121d7",
+      "text_sha256": "cc0b43f5621c6a35307a17c2122bf1abb5d748396ac722afb8cc555f84172bd7",
+      "bytes": 60541,
+      "normalized_chars": 936,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H021",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.regione.campania.it/normativa/item.php?7b7fec2087f982d694b26f0cc9f850d6=1a6c927c5491b20f04e924b6b55290e3&b79f7d70f28fffc18af20b3afb0a87ac=cb94dbe85cd3a0838340189e46594ae0&id_doc_type=3&id_tema=26&pgCode=G19I238R1997&refresh=on",
+      "document_sha256": "6055467e4f7cfed9693944f7b82a52dabb5d8c8bcc9e96cc4d8bcfb48fe7734f",
+      "text_sha256": "da10bc3840f05c8a2d82260fea88ecd8b56a3e0e9b2bbc7ebb9147a289fe3d57",
+      "bytes": 47245,
+      "normalized_chars": 15540,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    }
+  ],
+  "counts": {
+    "captured_pending_family_audit": 5,
+    "capture_failed": 4
+  },
+  "requests": 15,
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ]
+}
