@@ -1,0 +1,46 @@
+name: PIB 0.5 - MultiExtractor development
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'multi_pdf.py'
+      - 'documents.py'
+      - 'acquisition.py'
+      - 'scanner.py'
+      - 'tests/test_multi_pdf.py'
+      - 'pib/multiextractor_benchmark.py'
+      - '.github/workflows/pib-multiextractor.yml'
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml pillow reportlab
+      - name: Local PDF and OCR tools
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null || ! command -v tesseract >/dev/null || ! tesseract --list-langs 2>/dev/null | grep -qx ita; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita fonts-dejavu-core
+          fi
+          pdftotext -v
+          tesseract --version
+      - name: Synthetic development benchmark (no holdout or network)
+        run: |
+          python -m pib.multiextractor_benchmark > pib-multiextractor-results.json
+          cat pib-multiextractor-results.json
+      - name: Full regression suite
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pib-multiextractor-development
+          path: pib-multiextractor-results.json
+          retention-days: 14

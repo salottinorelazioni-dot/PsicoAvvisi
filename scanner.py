@@ -14,7 +14,7 @@ from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
-from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf,
+from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from render_public import render_public
@@ -215,6 +215,7 @@ class Crawler:
         self.content_link_count={}
         self.notice_page_primary={}
         self.document_text={}
+        self.pdf_quality={}
         self.document_layout={}
         self.extended_ocr_url=None
         self.document_etags={}
@@ -301,9 +302,17 @@ class Crawler:
                     self.ocr_count+=1
                     return ocr_pdf(pdf,pages=16) if extended else ocr_pdf(pdf)
 
+                def targeted_ocr_with_budget(pdf,page_numbers):
+                    if self.ocr_count>=2:
+                        return {}
+                    self.ocr_count+=1
+                    return ocr_pdf_pages(pdf,page_numbers,max_pages=16 if extended else 3)
+
                 document=self.document_text.get(fingerprint)
                 if document is None:
-                    document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended)
+                    document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended,
+                                              ocr_pages=targeted_ocr_with_budget,
+                                              pdf_diagnostics=lambda report:self.pdf_quality.setdefault(fingerprint,[]).append(report))
                 if document:
                     kind, body=document
                     if not body.strip():
