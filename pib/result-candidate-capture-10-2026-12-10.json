@@ -1,0 +1,104 @@
+{
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H061",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.comune.torino.it/media/5703",
+      "document_sha256": "4b7e984c75afa686ced4a64d42ae40b8eed2df22c6b7da238dd6ed6530f373ea",
+      "text_sha256": "59b0e1f6ae042f96526c0b4fbd5ac35319b8aad340cc10def14345d5545c6b85",
+      "bytes": 411316,
+      "normalized_chars": 48838,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 19,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H062",
+      "status": "capture_failed",
+      "error": "robots.txt: HTTPSConnectionPool(host='asugi.sanita.fvg.it', port=443): Max retries exceeded with url: /robots.tx"
+    },
+    {
+      "id": "H063",
+      "status": "capture_failed",
+      "error": "404 Client Error: Not Found for url: https://www.comune.milazzo.me.it/wp-content/uploads/2024/12/determina-e-bando-psicologi.pdf"
+    },
+    {
+      "id": "H064",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://bur.regione.veneto.it/BurvServices/pubblica/DettaglioConcorso.aspx?id=552476",
+      "document_sha256": "4b14051f65cfc0c0b3894a31a2ad4eb3e8d12ca9036908ca7ab4a1fc9e175eb6",
+      "text_sha256": "1870a759f7b379cf773b6e61efdd6ad1ab19f792de9cab7e0019d5d2710594a5",
+      "bytes": 112478,
+      "normalized_chars": 34424,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H065",
+      "status": "capture_failed",
+      "error": "robots.txt: HTTPSConnectionPool(host='www.asst-pini-cto.it', port=443): Max retries exceeded with url: /robots.t"
+    },
+    {
+      "id": "H066",
+      "status": "capture_failed",
+      "error": "robots.txt: HTTPSConnectionPool(host='aslvc.piemonte.it', port=443): Max retries exceeded with url: /robots.txt "
+    },
+    {
+      "id": "H067",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.liceoluciopiccolo.edu.it/wp-content/uploads/2025/01/2025-01-14-prot-n-801-Reclutamento-psicologo-AS-2024-2025-Graduatoria-Provvisoria-Rettifica.pdf",
+      "document_sha256": "1e388932839df0ff6e038d9f4e8a7ffa15a2884341d94f6ad4549ab54753b862",
+      "text_sha256": "22cc4982c9e252415d02d3569db9c6272b3a0e3ea896ec7d13bbf0f576372fd2",
+      "bytes": 241644,
+      "normalized_chars": 3532,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 2,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H068",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.inpa.gov.it/comunicazioni/dettaglio-comunicazione/?comunicazione_id=65e26e155ab54ed2bf2f4db76c4cec7a",
+      "document_sha256": "012cffcee33442929863df7e1e1a4676b1c290f73f6dd25861989fcef7c6f40e",
+      "text_sha256": "868697089fd95d73c15cd22d64cd445e7cfb1e12b93ef8cf8592af7c2c5ce9a2",
+      "bytes": 108682,
+      "normalized_chars": 1662,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    }
+  ],
+  "counts": {
+    "captured_pending_family_audit": 4,
+    "capture_failed": 4
+  },
+  "requests": 13,
+  "within_batch_family_flags": [],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ],
+  "run_id": 48666348191,
+  "job_id": 149580412963,
+  "commit": "a2cda9b3a72dc03cdf661cb497fc751e5add5894"
+}
