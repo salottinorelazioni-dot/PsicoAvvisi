@@ -1,0 +1,94 @@
+{
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H049",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.asst-pg23.it/sites/default/files/upload/Concorsi/2025/12/09/Dipartimento%20salute%20mentale%20-%20psicologo%20psicoterapeuta__.pdf",
+      "document_sha256": "a4c6cdc273c98ee39d2e20439ccec7d62849000aecd2f5145d4a3a0b00767fb0",
+      "text_sha256": "3d50b807cb314f9d09b443895303e9e751eb11c5241b0f3cfaff513ea008ed64",
+      "bytes": 554625,
+      "normalized_chars": 16355,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 6,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H050",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://bandi.unibo.it/s/apos1/avviso-pubblico-di-selezione-per-titoli-e-colloquio-per-l-affidamento-di-n-23-incarichi-libero-professionali-a-psicologi-con-specializzazione-in-psicoterapia-della-durata-di-quindici-mesi-per-un-totale-di-600-ore-per-le-esigenze-dell-area-benessere-salute/bando/bando-abess-sap-23-incarichi.pdf/@@download/file/Bando%20ABESS-SAP%2023%20incarichi.pdf",
+      "document_sha256": "cd7c24bb4247238a073727ff37471dbd046ee4765378d7b612c4bcbda9a481c3",
+      "text_sha256": "678f1bdd9839c4f6a5237f904289393b25ba5662fef5821951aed096db6c71c0",
+      "bytes": 430999,
+      "normalized_chars": 21832,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 9,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H051",
+      "status": "capture_failed",
+      "error": "robots.txt: accesso non consentito"
+    },
+    {
+      "id": "H052",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.icb.edu.it/wp-content/uploads/2023/11/6._DETERMINA_AGGIUDICAZIONE_PROGETTO_SPORTELLO_PSICOLOGICO_A.S._2023-2024.pdf.pades_.pdf",
+      "document_sha256": "923f6435e8aaaca5ab43247a8ac85946c9b14990d46314be885efd5638475b6c",
+      "text_sha256": "165bb254ff95dad3668f9235c3799311317bc4c89586b857903e9a743376866c",
+      "bytes": 344707,
+      "normalized_chars": 6216,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 3,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H053",
+      "status": "capture_failed",
+      "error": "404 Client Error: Not Found for url: https://www.unipd.it/sites/unipd.it/files/2025/Ordinanza%20Ministeriale%20n.%20428%20del%2019-06-2025%20per%20gli%20esami%20di%20Stato%20di%20abilitazione%20all%27esercizio%20delle%20professioni%20regola"
+    },
+    {
+      "id": "H054",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://icdiotti.edu.it/sites/default/files/att-negoziale/determina/segnatura-1670332683-determina-affidamento-diretto-incarico-esperto-psicologo-s-2022-23.pdf",
+      "document_sha256": "402ee2524125f7ed3f4cfe9a47a5126da1d97ed3bc2c46f0791ee379b4e934c9",
+      "text_sha256": "d9fb5963579fb411683bd66e203fbd6dc320f079d8d22998348ea86f21337b41",
+      "bytes": 275285,
+      "normalized_chars": 3389,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 2,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    }
+  ],
+  "counts": {
+    "captured_pending_family_audit": 4,
+    "capture_failed": 2
+  },
+  "requests": 11,
+  "within_batch_family_flags": [],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ],
+  "run_id": 48664262635,
+  "job_id": 149573053697,
+  "commit": "5d67e04bbdaa053888fffd6afed281fb84524541"
+}
