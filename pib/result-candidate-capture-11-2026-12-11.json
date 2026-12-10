@@ -1,0 +1,94 @@
+{
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H069",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.asst-mantova.it/system/files/bando_di_concorso/files/19222/38082/Bando%20concorso%20n.%201%20Dir.%20Psicologo.pdf",
+      "document_sha256": "8420f07619fae3ec8ed67719d08c68fd004e127462af2470f6596be9813bfcdf",
+      "text_sha256": "a53b035a09cec45add5d869b14c6f6678e20fad8348414f9142a308f251bd82f",
+      "bytes": 234431,
+      "normalized_chars": 41440,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 10,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H070",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.asst-crema.it/system/files/bando_di_concorso/files/3978/12411/Bando%20N.%20106%20NPI.pdf",
+      "document_sha256": "ee61f5de3336eeba1d495ef6f8a37b048432f148ae58a496c6288474a4833ab7",
+      "text_sha256": "1ad08e326f111efc6d2eff452b1eb59fb43382d1313171929e6604eaf6b49a51",
+      "bytes": 193859,
+      "normalized_chars": 30411,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 13,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H071",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.asst-cremona.it/system/files/bando_di_concorso/files/12043/30858/AVVISO%20Promozione%20Salute.pdf",
+      "document_sha256": "b0074c99acb25221d043845effea93951ca190a9a4a2c79f2e06a3c5bf45fc46",
+      "text_sha256": "2fcf83c0491f5346a26e16d4cd8a1586eb510a4c0fee19a8b5c40636a4814799",
+      "bytes": 363332,
+      "normalized_chars": 25820,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 9,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H072",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://ats-valpadana.it/system/files/bando_di_concorso/files/4305/16481/Determinazione%20n.%20225%20del%2004.08.2025%20-%20Nomina%20commissione%20e%20ammissione%20candidati.pdf",
+      "document_sha256": "6b54f016cbf6dcf8c1ef02f3c0221c77d525ffe13fdf91abff71a578eedc9cc6",
+      "text_sha256": "6794510c19980addd01226d4d7d91cb32e76eae8d3238d4632c762c661fa8994",
+      "bytes": 87263,
+      "normalized_chars": 5795,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 3,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H073",
+      "status": "capture_failed",
+      "error": "robots.txt: accesso non consentito"
+    },
+    {
+      "id": "H074",
+      "status": "capture_failed",
+      "error": "robots.txt: HTTPSConnectionPool(host='asfo.sanita.fvg.it', port=443): Max retries exceeded with url: /robots.txt"
+    }
+  ],
+  "counts": {
+    "captured_pending_family_audit": 4,
+    "capture_failed": 2
+  },
+  "requests": 10,
+  "within_batch_family_flags": [],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ],
+  "run_id": 48668881167,
+  "job_id": 149589270739,
+  "commit": "1934438cf34076dda77739d41aaa4ef8c8507a01"
+}
