@@ -1,0 +1,105 @@
+{
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H037",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://burc.regione.campania.it/eBurcWeb/directServlet?ATTACH_ID=218706&DOCUMENT_ID=00144331",
+      "document_sha256": "bdec1cab364f1924710a160e50967505d5fd4b33f169910245810cbcb4f714c0",
+      "text_sha256": "523102f9a36c12a112edf7e80e7b384d1c001a18149f85b2fd5c5375b77cb74f",
+      "bytes": 542577,
+      "normalized_chars": 22438,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 7,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H038",
+      "status": "capture_failed",
+      "error": "404 Client Error: Not Found for url: https://www.comune.salerno.it/sites/default/files/2025-04/Avviso%20-%20short%20list%20-%20Psicologo_signed.pdf"
+    },
+    {
+      "id": "H039",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://fse.regione.campania.it/wp-content/uploads/2024/10/42-08012024-scabec-avviso-pubblico-manifestazione-di-interesse-progetto-esseri-umani.pdf",
+      "document_sha256": "ad02c74ae417e0e68570c462dac06d9036373bd5b7e09e8603cd205d466e1f2e",
+      "text_sha256": "535ecfd7c694aa0c2fd978f0ab9f99a47fc87765081d47086188b7e884841b7b",
+      "bytes": 325049,
+      "normalized_chars": 9121,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 4,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H040",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://trasparenza.aslnapoli2nord.it/archivio22_bandi-di-concorso_0_26914_874_1.html",
+      "document_sha256": "be6089804e035be079faad379a8a200ab982c8d8c141850f42b0fad88f64ede8",
+      "text_sha256": "abe575af00cbcd92561c22a2fc2ff39cb2e42136aea3360ce7d6adc7f6bf83c0",
+      "bytes": 83271,
+      "normalized_chars": 1977,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    },
+    {
+      "id": "H041",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.istitutocomprensivodd2bosco.edu.it/old/wp-content/uploads/2020/12/Circolare-ATTIVAZIONE-SPORTELLO-SUPPORTO-PSICOLOGICO.pdf",
+      "document_sha256": "2ee4ff53fbedce50ae1628e35f585125ce30aeb2d1a5e7d5d9a1682767c0525f",
+      "text_sha256": "b10bc1b9f2d8402ea95fa07663646a441ffdd83c6304fbb3e8e5f3a4144578cd",
+      "bytes": 396017,
+      "normalized_chars": 10021,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 3,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H042",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.regione.campania.it/normativa/item.php?b79f7d70f28fffc18af20b3afb0a87ac=a1928ee3e41d86629d05fe4ac19eb5ea&id_doc_type=1&id_tema=9&pgCode=G19I231R1940&refresh=on",
+      "document_sha256": "6020675935eaef770ba5148ad69830572011d3d538b2b691c5c6d1eb63babd61",
+      "text_sha256": "c3a17aac26cb8fc7be01b5c266fb633d3f008dce762dd0f4e121fa3d1f034d56",
+      "bytes": 243484,
+      "normalized_chars": 120959,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "extraction": "html-main",
+      "pages": null,
+      "low_text_pages": null
+    }
+  ],
+  "counts": {
+    "captured_pending_family_audit": 5,
+    "capture_failed": 1
+  },
+  "requests": 13,
+  "within_batch_family_flags": [],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ],
+  "run_id": 48649205338,
+  "job_id": 149519667104,
+  "commit": "d2a1c69e41ff529ad501477e6fbe30b6240ec474"
+}
