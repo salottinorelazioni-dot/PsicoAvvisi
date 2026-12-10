@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H049",
+      "expected_provisional": true,
+      "kind": "healthcare_professional_contract",
+      "family": "bergamo_asst_smartm_2025",
+      "procedure": "asstpg23-del1986-2025",
+      "title": "ASST Papa Giovanni XXIII — SMART-M",
+      "source": "https://www.asst-pg23.it/sites/default/files/upload/Concorsi/2025/12/09/Dipartimento%20salute%20mentale%20-%20psicologo%20psicoterapeuta__.pdf",
+      "evidence": "Specializzazione in psicoterapia",
+      "section": "p.1",
+      "reason": "Selezione comparativa, delibera 1986 del 4/12/2025; scadenza storica 24/12/2025. Pagina chiave verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H050",
+      "expected_provisional": true,
+      "kind": "university_multiple_contracts",
+      "family": "unibo_abess_sap_2025",
+      "procedure": "unibo-219015-4192-2025",
+      "title": "Università di Bologna — 23 incarichi SAP",
+      "source": "https://bandi.unibo.it/s/apos1/avviso-pubblico-di-selezione-per-titoli-e-colloquio-per-l-affidamento-di-n-23-incarichi-libero-professionali-a-psicologi-con-specializzazione-in-psicoterapia-della-durata-di-quindici-mesi-per-un-totale-di-600-ore-per-le-esigenze-dell-area-benessere-salute/bando/bando-abess-sap-23-incarichi.pdf/@@download/file/Bando%20ABESS-SAP%2023%20incarichi.pdf",
+      "evidence": "A PSICOLOGI CON SPECIALIZZAZIONE IN PSICOTERAPIA",
+      "section": "p.1",
+      "reason": "Prot. 219015 del 09/07/2025; selezione aperta anche agli esterni, scadenza 28/07/2025. Pagina chiave verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H051",
+      "expected_provisional": true,
+      "kind": "restricted_public_mobility",
+      "family": "venezia_ipab_orbp_mobility",
+      "procedure": "orbp-04-2025-1437",
+      "title": "IPAB Opere Riunite Buon Pastore — mobilità psicologo",
+      "source": "https://portale.inpa.gov.it/api/media/4185f9c3-2758-483b-b318-c834aa13c26f",
+      "evidence": "nel profilo di Psicologo",
+      "section": "p.3 art.1",
+      "reason": "Mobilità riservata a dipendenti PA a tempo indeterminato; non concorso aperto a tutti. Prima pagina verificata visivamente. Escludere altri bandi stessa procedura/famiglia.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H052",
+      "expected_provisional": false,
+      "kind": "procurement_award",
+      "family": "bresso_open_procurement_award_2023",
+      "procedure": "miic8gf00l-5969-2023",
+      "title": "IC Via Bologna Bresso — aggiudicazione sportello",
+      "source": "https://www.icb.edu.it/wp-content/uploads/2023/11/6._DETERMINA_AGGIUDICAZIONE_PROGETTO_SPORTELLO_PSICOLOGICO_A.S._2023-2024.pdf.pades_.pdf",
+      "evidence": "di aggiudicare la procedura per l’affidamento dei servizi",
+      "section": "p.2 dispositivo",
+      "reason": "Aggiudicazione già decisa, prot.5969 del 13/10/2023. Dispositivo verificato visivamente, non pubblicare nominativi.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H053",
+      "expected_provisional": false,
+      "kind": "professional_licensing_regulation",
+      "family": "mur_professional_exams_2025",
+      "procedure": "mur-om428-2025",
+      "title": "MUR — ordinanza esami di Stato 2025",
+      "source": "https://www.unipd.it/sites/unipd.it/files/2025/Ordinanza%20Ministeriale%20n.%20428%20del%2019-06-2025%20per%20gli%20esami%20di%20Stato%20di%20abilitazione%20all%27esercizio%20delle%20professioni%20regolamentate%20ex%20D.P.R.%20328%20del%202001%20e%20Tabella%20delle%20sedi.pdf",
+      "evidence": "L’abilitazione all’esercizio della professione di psicologo",
+      "section": "art.9",
+      "reason": "Regolamento esami professionali, non reclutamento. Testo indicizzato verificato; screenshot non disponibile, revisione visiva obbligatoria.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    },
+    {
+      "id": "H054",
+      "expected_provisional": false,
+      "kind": "direct_award",
+      "family": "diotti_direct_award_2022",
+      "procedure": "cric80100e-4919-2022",
+      "title": "IC G. Diotti — affidamento diretto sportello",
+      "source": "https://icdiotti.edu.it/sites/default/files/att-negoziale/determina/segnatura-1670332683-determina-affidamento-diretto-incarico-esperto-psicologo-s-2022-23.pdf",
+      "evidence": "Di procedere tramite affidamento diretto all’incarico di esperto psicologo",
+      "section": "p.2 dispositivo",
+      "reason": "Affidamento nominativo dopo precedente selezione, non nuova candidatura. Testo indicizzato verificato; screenshot non disponibile, revisione visiva obbligatoria. Non ripubblicare nominativi.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-10"
+    }
+  ],
+  "quarantine": [],
+  "notes": [
+    "Etichette provvisorie: la rilevanza della mobilità è distinta dalla compatibilità individuale e dallo stato temporale.",
+    "Nessuno scoring o training; revisione integrale e privata obbligatoria.",
+    "H053/H054 screenshot indisponibile; non dichiarare verifica visiva."
+  ]
+}
