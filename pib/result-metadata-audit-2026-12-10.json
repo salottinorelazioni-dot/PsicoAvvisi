@@ -1,0 +1,51 @@
+{
+  "role": "candidate_metadata_audit",
+  "candidates": 30,
+  "positive_provisional": 15,
+  "negative_provisional": 15,
+  "quarantine": 12,
+  "capture_statuses": {
+    "capture_failed": 10,
+    "captured_pending_family_audit": 18,
+    "evidence_missing": 2
+  },
+  "originals_recovered": 20,
+  "evidence_confirmed": 18,
+  "without_capture_report": [],
+  "flags": [
+    {
+      "reason": "family",
+      "ids": [
+        "H001",
+        "H002"
+      ]
+    },
+    {
+      "reason": "family",
+      "ids": [
+        "H004",
+        "H005"
+      ]
+    },
+    {
+      "reason": "family",
+      "ids": [
+        "H011",
+        "H012"
+      ]
+    },
+    {
+      "reason": "family",
+      "ids": [
+        "H022",
+        "H024"
+      ]
+    }
+  ],
+  "admitted": 0,
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Metadata only: no full-document review, no cross-batch text shingle audit, no proof of independent sample."
+  ]
+}

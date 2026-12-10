@@ -1,0 +1,32 @@
+name: PIB - diagnostica mirata documenti
+on:
+  push:
+    branches: [pib-0.4]
+    paths:
+      - 'pib/capture-diagnostics.json'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdfsig >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - run: |
+          python -m py_compile pib/diagnose_capture.py
+          python -m pib.diagnose_capture > pib-capture-diagnostics.json
+          cat pib-capture-diagnostics.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pib-capture-diagnostics-metadata
+          path: pib-capture-diagnostics.json
+          retention-days: 14
