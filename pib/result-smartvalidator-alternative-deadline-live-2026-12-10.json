@@ -1,0 +1,121 @@
+{
+  "role": "authentic_deadline_development_only",
+  "cases": [
+    {
+      "id": "D03",
+      "family": "Carducci Bari 2026 psychologist selection",
+      "expected": {
+        "date": "2026-03-31",
+        "time": "12:00",
+        "page": 5,
+        "pages": 14
+      },
+      "status": "readable",
+      "exclusive_recovery": false,
+      "sha256": "258035b6f1d68fabaa27de83122ab8b33ddeff03956bf96511f480a3c68f0a16",
+      "processed_pages": 14,
+      "flags": [],
+      "primary_candidates": [
+        "2026-03-31"
+      ],
+      "primary_deadline": "2026-03-31",
+      "primary_time": "12:00",
+      "final_deadline": "2026-03-31",
+      "final_time": "12:00",
+      "recovery_page": null,
+      "recovery_engines": [],
+      "alternate_candidates": [
+        {
+          "page": 5,
+          "engine": "raw",
+          "date": "2026-03-31",
+          "time": "12:00"
+        },
+        {
+          "page": 5,
+          "engine": "pypdf",
+          "date": "2026-03-31",
+          "time": "12:00"
+        }
+      ],
+      "review_required": false,
+      "requests": 2
+    },
+    {
+      "id": "D04",
+      "family": "Siotto Pintor Cagliari PROGRESSI AIUTIAMOCI 2024",
+      "expected": {
+        "date": "2024-04-27",
+        "time": "23:59",
+        "page": 8,
+        "pages": 10
+      },
+      "status": "readable",
+      "exclusive_recovery": false,
+      "sha256": "a76586a751e060941dd498b239d5c3ff74ae01f9c218eea9cb677226b09c827a",
+      "processed_pages": 10,
+      "flags": [],
+      "primary_candidates": [
+        "2024-04-27"
+      ],
+      "primary_deadline": "2024-04-27",
+      "primary_time": "23:59",
+      "final_deadline": "2024-04-27",
+      "final_time": "23:59",
+      "recovery_page": null,
+      "recovery_engines": [],
+      "alternate_candidates": [],
+      "review_required": false,
+      "requests": 2
+    },
+    {
+      "id": "D05",
+      "family": "Ferraris Ragusa BeTheFuture Agenda Sud 2026",
+      "expected": {
+        "date": "2026-03-02",
+        "time": "18:00",
+        "page": 3,
+        "pages": 9
+      },
+      "status": "readable",
+      "exclusive_recovery": false,
+      "sha256": "5821f69c60005e87f8e7aa89f8c3010ad59a29275f45dac5aac45ea58439d662",
+      "processed_pages": 9,
+      "flags": [],
+      "primary_candidates": [
+        "2026-03-02"
+      ],
+      "primary_deadline": "2026-03-02",
+      "primary_time": "18:00",
+      "final_deadline": "2026-03-02",
+      "final_time": "18:00",
+      "recovery_page": null,
+      "recovery_engines": [],
+      "alternate_candidates": [
+        {
+          "page": 3,
+          "engine": "raw",
+          "date": "2026-03-02",
+          "time": "18:00"
+        },
+        {
+          "page": 3,
+          "engine": "pypdf",
+          "date": "2026-03-02",
+          "time": "18:00"
+        }
+      ],
+      "review_required": false,
+      "requests": 2
+    }
+  ],
+  "exclusive_recoveries": 0,
+  "readable": 3,
+  "requests": 6,
+  "holdout_read": false,
+  "training": false,
+  "regional_scan": false,
+  "gate": false,
+  "run_id": 48620957751,
+  "tested_commit": "40886330e2297d36014fccf72d6454e50c8c65db"
+}
