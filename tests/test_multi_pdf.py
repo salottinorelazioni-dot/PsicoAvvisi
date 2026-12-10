@@ -84,3 +84,18 @@ class MultiPDFTests(unittest.TestCase):
         crawler.remember_pdf_extraction("other",result)
         self.assertEqual(crawler.pdf_alternatives["other"],[[]])
         self.assertTrue(crawler.pdf_quality["other"][0]["alternative_cache_truncated"])
+
+
+    def test_sparse_raster_header_is_not_a_complete_text_layer(self):
+        header="Prot. 0012345/U del 13/11/2026 Istituto comprensivo"
+        body=(LONG+" ") * 10
+        callback=Mock(return_value={1:body})
+        with patch("multi_pdf.poppler",side_effect=[[header],[header]]),patch("multi_pdf.sparse_raster_page",return_value=True):
+            result=extract_pdf(pdf(1),ocr_pages=callback)
+        self.assertEqual(callback.call_args.args[1],[1])
+        self.assertEqual(result.pages[0].selected,"ocr")
+        self.assertNotIn("unresolved_pages",result.flags)
+        with patch("multi_pdf.poppler",side_effect=[[header],[header]]),patch("multi_pdf.sparse_raster_page",return_value=True):
+            result=extract_pdf(pdf(1),ocr_pages=lambda *_:{})
+        self.assertIn("sparse_raster_unresolved",result.pages[0].flags)
+        self.assertIn("unresolved_pages",result.flags)

@@ -131,7 +131,7 @@ def apply_amendments(rows,diagnostics):
             row['amendment_history']=items
             # A revocation dominates when the order is unknown. A later notice still needs verification.
             if any(not item.get('publication') for item in items):
-                row['replaced_by']=next((item for item in reversed(items) if item['type']=='revoca'),items[-1])
+                row['replaced_by']=next((item for item in reversed(items) if item['type'] in ('revoca','annullamento')),items[-1])
             else:
                 row['replaced_by']=items[-1]
 

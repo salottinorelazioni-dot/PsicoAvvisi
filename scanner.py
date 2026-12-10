@@ -20,7 +20,7 @@ from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
 from source_memory import MemoryDeferred
-from smart_validator import validate as smart_validate, validate_amendment, co_published_amendment, VERSION as SMART_VALIDATOR_VERSION
+from smart_validator import validate as smart_validate, validate_amendment, co_published_amendment, match_verified_cancellations, cancellation_fact, CANCEL_TITLE, VERSION as SMART_VALIDATOR_VERSION
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -440,6 +440,7 @@ class Crawler:
         archived_aliases={alias:row for row in previous.values()
                           if row.get('source_id')==src['id'] and row.get('status')=='scaduto'
                           for alias in row.get('alias_ids',[])}
+        cancellation_acts=[]; cancellation_originals=[]
         errors=[]; notices=[]; amendments=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
         failed=set(); observed=set(); documents_read=set(); metrics=Counter()
         checkpoint=None
@@ -572,6 +573,11 @@ class Crawler:
                 row['notice_details']['deadline_time']=old.get('notice_details',{}).get('deadline_time')
             if not row.get('deadline_source'):
                 metrics['missing_deadline']+=1
+            if self.smart_validator and src['sector']=='Scuole' and resolved and fingerprint:
+                reports=self.pdf_quality.get(fingerprint,[])
+                passage=next((body for part_url,body in pay_parts if part_url==resolved),None)
+                if passage and len(reports)==1 and not reports[0].get('flags'):
+                    cancellation_originals.append((url,passage))
             notices.append(row)
         def previous_pdf(title, link):
             if not src.get('revalidate_pdf'):
@@ -697,13 +703,21 @@ class Crawler:
                 # Keep the older evidence without marking the notice as newly read.
                 metrics['source_memory_temporary_document']+=1
                 return
+            if self.smart_validator and src['sector']=='Scuole' and CANCEL_TITLE.search(title[:150]):
+                for target,passage in pay_parts:
+                    fingerprint=self.pdf_hashes.get(target)
+                    reports=self.pdf_quality.get(fingerprint,[]) if fingerprint else []
+                    if len(reports)==1 and not reports[0].get('flags') and cancellation_fact(title,target,passage):
+                        cancellation_acts.append((title,target,passage))
+                # Never turn a cancellation into a new recruitment.
+                return
             change=None
             amended=(validate_amendment if self.smart_validator else linked_amendment)(title,link,sub,text) if update and o and typ=='html' else None
             if amended:
                 amendments.append(amended)
             if self.smart_validator and o and typ=='html' and final not in visited:
                 change=co_published_amendment(title,final,sub,pay_parts)
-                if change and change['identity_verified'] and change['type']=='revoca':
+                if change and change['identity_verified'] and change['type'] in ('revoca','annullamento'):
                     # Apply only to the uniquely linked original, not unrelated rows.
                     amendments.append({**change,'url':change['source']})
                     # Do not mark the listing/detail URL until the principal is identified.
@@ -730,7 +744,7 @@ class Crawler:
                     primary_url=linked_notice
                     if linked_notice not in attachments:
                         attachments.append(linked_notice)
-            if change and change['identity_verified'] and change['type']=='revoca' and primary_url==change['original']:
+            if change and change['identity_verified'] and change['type'] in ('revoca','annullamento') and primary_url==change['original']:
                 amendments.append({**change,'original':link,'url':change['source']})
             if exploratory and thematic_attachment_candidate(title):
                 # Do not combine a tutor-only call, a communication and the
@@ -923,7 +937,7 @@ class Crawler:
                     queue.append((link,depth+1))
                 if is_gazzetta and link not in entries: continue
                 if title.startswith('Albo pretorio ') and portal_kind(link): continue
-                update=bool(ANNOUNCEMENT.search(title[:100]) and hit(NOTICE,title))
+                update=bool((ANNOUNCEMENT.search(title[:100]) or (self.smart_validator and school and CANCEL_TITLE.search(title[:150]))) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
                 if (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
@@ -960,6 +974,10 @@ class Crawler:
         if pages and not detail and not reads_official_listing and not errors:
             errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
         if queue or adaptive_queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        if self.smart_validator and src['sector']=='Scuole':
+            verified_updates=match_verified_cancellations(cancellation_acts,cancellation_originals)
+            amendments.extend(verified_updates)
+            metrics['verified_cancellations']+=len(verified_updates)
         status='error' if pages==0 else 'partial' if errors or metrics['pending'] else 'ok'
         diagnostic={'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,
                     'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20],

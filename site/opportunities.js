@@ -3,7 +3,7 @@
 const noticeOpportunities = (() => {
  const datePattern=/^\d{4}-\d{2}-\d{2}$/;
  const hourPattern=/^(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/;
- const updates=new Set(['proroga','revoca','riapertura','rettifica']);
+ const updates=new Set(['proroga','revoca','annullamento','riapertura','rettifica']);
  const remote=value=>{
   try{
    const url=new URL(value);

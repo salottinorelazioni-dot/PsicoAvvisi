@@ -77,9 +77,28 @@ class Extraction:
                 "flags":p.flags,"view_chars":{k:len(v) for k,v in p.views.items()}} for p in self.pages],
                 "complete_verified":False}
 
+def sparse_raster_page(reader,index,page):
+    """Short text overlay on a large raster sheet; metadata only."""
+    if reader is None or index>=len(reader.pages) or max((quality(t) for t in page.views.values()),default=0)>450:
+        return False
+    try:
+        resources=reader.pages[index].get("/Resources")
+        if not resources:return False
+        objects=resources.get_object().get("/XObject")
+        if not objects:return False
+        for ref in list(objects.get_object().values())[:40]:
+            item=ref.get_object()
+            if item.get("/Subtype")=="/Image" and int(item.get("/Width",0))>=1000 and int(item.get("/Height",0))>=1000:
+                return True
+    except Exception:
+        return False
+    return False
+
 def choose_page(page):
     # Preserve physical layout whenever adequate. Do not mix alternative views
     # or choose a view using expected evidence / downstream classifications.
+    if "sparse_raster_text" in page.flags and quality(page.views.get("ocr",""))>=max(300,2*max((quality(v) for k,v in page.views.items() if k!="ocr"),default=0)):
+        return "ocr"
     if usable(page.views.get("layout","")):
         return "layout"
     order=("layout","raw","pypdf","ocr")
@@ -141,8 +160,10 @@ def extract_pdf(data,ocr=None,*,ocr_pages=None,extended=False):
                         page.flags.append("pypdf_text_limit")
             except Exception:
                 page.flags.append("pypdf_page_error")
+        if sparse_raster_page(reader,i,page):
+            page.flags.append("sparse_raster_text")
         page.selected=choose_page(page)
-        if not usable(page.text):
+        if not usable(page.text) or "sparse_raster_text" in page.flags:
             missing.append(i+1)
         result.pages.append(page)
     if missing:
@@ -168,6 +189,8 @@ def extract_pdf(data,ocr=None,*,ocr_pages=None,extended=False):
         for number in missing:
             page=result.pages[number-1]
             page.selected=choose_page(page)
+            if "sparse_raster_text" in page.flags and page.selected!="ocr":
+                page.flags.append("sparse_raster_unresolved")
             if not usable(page.text):
                 page.flags.append("low_text_unresolved")
             elif page.selected=="ocr":
@@ -177,7 +200,7 @@ def extract_pdf(data,ocr=None,*,ocr_pages=None,extended=False):
             if total>n or index>n:
                 result.flags.append("printed_page_count_mismatch")
                 break
-    if any("low_text_unresolved" in p.flags for p in result.pages):
+    if any("low_text_unresolved" in p.flags or "sparse_raster_unresolved" in p.flags for p in result.pages):
         result.flags.append("unresolved_pages")
     result.flags=list(dict.fromkeys(result.flags))
     return result

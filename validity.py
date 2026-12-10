@@ -320,7 +320,7 @@ def set_status(row,today,seen):
     d=row.get('deadline')
     positions=row.get('positions',[])
     position_dates=[p['deadline'] for p in positions if p.get('deadline') and p.get('deadline_evidence') and p.get('source')]
-    if row.get('replaced_by'): status='revocato' if row['replaced_by']['type']=='revoca' else 'da ricontrollare'
+    if row.get('replaced_by'): status={'revoca':'revocato','annullamento':'annullato'}.get(row['replaced_by']['type'],'da ricontrollare')
     elif row.get('portal_status') in ('chiuso','sospeso','revocato','annullato'): status=row['portal_status']
     elif row.get('smart_validation',{}).get('deadline_review_required'): status='da ricontrollare'
     elif d and d<today: status='scaduto'

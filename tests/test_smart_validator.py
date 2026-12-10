@@ -159,3 +159,30 @@ class SmartValidatorTests(unittest.TestCase):
         body="Figure coinvolte: Esperti esterni per 25 ore (10 ore Esperto Ginecologo - 15 ore Esperto Psicologo). Art. 4 – Importi. L'attività a i t r e e s pe r t i sarà retribuita per le ore di effettivo impegno, per le quali sarà corrisposto un compenso orario pari a: 70,00 euro/ora."
         r=role_allocations([(URL,body)],URL)
         self.assertEqual({i["role"]:i["calculated_eur"] for i in r["role_allocations"]},{"ginecologo":700,"psicologo":1050})
+
+
+    def test_protocol_cancel_does_not_close_replacement_or_other_date(self):
+        from smart_validator import match_verified_cancellations
+        from evidence import apply_amendments
+        from validity import set_status
+        act="DECRETO DI ANNULLAMENTO\nDECRETA\n di annullare d'ufficio le procedure relative all'avviso di selezione (Prot. n. 1305 del 28/03/2022 e Prot. n. 1655 del 22/04/2022); di ripubblicare l'avviso."
+        old="Prot. 1305    Comune 28/03/2022\nAvviso di selezione psicologo"
+        new="Prot. 1716    Comune 27/04/2022\nAvviso di selezione psicologo"
+        other="Prot. 1305    Comune 28/03/2023\nAvviso di selezione psicologo"
+        a,b,d=URL,OTHER,"https://example.test/other.pdf"
+        updates=match_verified_cancellations([("Annullamento avviso", "https://example.test/act.pdf",act)],[(a,old),(b,new),(d,other)])
+        self.assertEqual([x["original"] for x in updates],[a])
+        rows=[{"url":u,"source_id":"school","sector":"Scuole","deadline":"2027-01-20","deadline_source":u,"deadline_evidence":"domanda entro il 20/01/2027","last_seen":"now","validity_version":2} for u in (a,b,d)]
+        apply_amendments(rows,[{"id":"school","amendments":updates}])
+        for item in rows:set_status(item,"2026-12-10","now")
+        self.assertEqual([x["status"] for x in rows],["annullato","scadenza rilevata","scadenza rilevata"])
+        self.assertFalse(match_verified_cancellations([("Annullamento avviso","https://example.test/act.pdf",act)],[(a,old),(b,old)]))
+        self.assertFalse(match_verified_cancellations([("Annullamento parziale avviso","https://example.test/act.pdf",act)],[(a,old)]))
+
+    def test_combined_cancellation_operative_not_recital(self):
+        from smart_validator import cancellation_fact
+        body="Oggetto: annullamento/revoca avviso.\nDETERMINA\n di disporre, ai sensi della legge, l'annullamento/la revoca in autotutela della Determina di indizione prot. n. 0011893/U del 27/10/2026 e del relativo Avviso pubblico esterno di selezione per esperto psicologo; di disporre la pubblicazione."
+        result=cancellation_fact("Annullamento/revoca avviso",URL,body)
+        self.assertEqual(result["type"],"annullamento")
+        self.assertEqual(result["protocol_refs"],[["11893","2026-10-27"]])
+        self.assertIsNone(cancellation_fact("Revoca avviso",URL,"VISTA la revoca dell'avviso. DECRETA di pubblicare il nuovo avviso di selezione."))

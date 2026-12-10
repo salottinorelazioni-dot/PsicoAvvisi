@@ -13,7 +13,7 @@ from validity import deadline_candidates, DATE, parsed_date, application_time
 from compensation import extract_hourly
 from notice_details import extract_details
 
-VERSION=2
+VERSION=3
 PREFERRED=re.compile(r"\b(?:costituisc[eo](?:no)?\s+)?titol[oi]\s+preferenzial[ei][^.;]{0,230}",re.I)
 SCORED=re.compile(r"\b(?:specializzazion\w*|esperienz\w*|laurea)[^.;]{0,130}?(?:[:–-]\s*)?(?:punti\s+\d+|\d+\s+punti)\b",re.I)
 LOGIC=re.compile(r"\brequisiti\s+(?:inderogabili\s+)?di\s+accesso\s*\(?\s*almeno\s+(?P<n>uno|due|tre|quattro|\d{1,2})\s+(?:tra\s+quelli\s+indicati|requisiti|tra\s+i\s+seguenti)\b",re.I)
@@ -147,9 +147,76 @@ def role_allocations(parts,original):
             break
     return result
 
+# Explicit issuing-header number AND date, never a project code or a
+# reference appearing in a recital. Dates separated by a city in the same line
+# are permitted; competing dates on a line are not.
+PROTOCOL_NUMBER=r"(?P<number>\d{2,12})(?:\s*/\s*[UuEe])?(?![\d/])"
+PROTOCOL_REF=re.compile(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?"+PROTOCOL_NUMBER+r"\s+del\s+"+DATE,re.I)
+PROTOCOL_LINE=re.compile(r"^\s*prot(?:ocollo)?\.?\s*(?:n\.?\s*)?"+PROTOCOL_NUMBER+r"(?:\s+del\s+|[ \t]+[A-Za-zÀ-ÖØ-öø-ÿ’'\- .]{3,80}\s+)"+DATE,re.I)
+CANCEL_TITLE=re.compile(r"\b(?:revoca|annullamento)\b",re.I)
+CANCEL_CLAUSE=re.compile(r"\b(?:di\s+)?(?:annullare|revocare)\b[^;]{0,650}?\bavvis[oi]\b[^;]{0,110}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,380}|\b(?:di\s+)?disporre\b[^;]{0,220}?\b(?:annullamento|revoca)\b[^;]{0,450}?\bavvis[oi]\b[^;]{0,100}?\b(?:selezion\w*|reclutament\w*)\b[^;]{0,220}",re.I)
+
+def protocol_identity(body):
+    first=(body or "").split("\f",1)[0][:2200]
+    matches=set()
+    for line in first.splitlines():
+        if len(list(re.finditer(DATE,line,re.I)))!=1:continue
+        m=PROTOCOL_LINE.search(line)
+        if not m:continue
+        try:matches.add((str(int(m["number"])),parsed_date(m).isoformat()))
+        except ValueError:continue
+    return next(iter(matches)) if len(matches)==1 else None
+
+def cancellation_fact(title,url,body):
+    """Operative act, not a title, recital or contractual penalty."""
+    text=clean(body)
+    if not CANCEL_TITLE.search(title[:150]+" "+text[:1800]) or PARTIAL_CHANGE.search(title+" "+text):
+        return None
+    headings=list(re.finditer(r"(?im)^\s*(?:DISPONE|DECRETA|DETERMINA)\s*[:.]?\s*$",body or ""))
+    if headings:
+        operative=clean(body[headings[-1].end():])
+    else:
+        op=list(OPERATIVE.finditer(text))
+        if not op:return None
+        operative=text[op[-1].end():]
+    clauses=list(CANCEL_CLAUSE.finditer(operative[:2000]))
+    if len(clauses)!=1:return None
+    clause=clauses[0][0]
+    if re.search(r"\b(?:solo|soltanto|limitatamente|parzialmente)\b",clause,re.I):return None
+    refs=set()
+    for m in PROTOCOL_REF.finditer(clause):
+        try:refs.add((str(int(m["number"])),parsed_date(m).isoformat()))
+        except ValueError:continue
+    kind="annullamento" if re.search(r"\bannull(?:are|amento)\b",clause,re.I) else "revoca"
+    return {"type":kind,"source":url,"evidence":clause[:400],
+            "protocol_refs":[list(x) for x in sorted(refs)]}
+
+def match_verified_cancellations(acts,originals):
+    """Caller scopes inputs to a single issuing school and actually read PDFs.
+    Match exact number AND date, never titles or CUP; ambiguous identities fail."""
+    indexed=defaultdict(set)
+    for url,body in originals:
+        ident=protocol_identity(body)
+        if ident:indexed[ident].add(url)
+    updates={}
+    for title,url,body in acts:
+        fact=cancellation_fact(title,url,body)
+        if not fact:continue
+        for ref in fact["protocol_refs"]:
+            matches=indexed.get(tuple(ref),set())
+            if len(matches)!=1:continue
+            original=next(iter(matches))
+            if url_key(original)==url_key(url):continue
+            updates[(url_key(url),url_key(original))]={**fact,"url":url,"original":original,
+                "title":title[:400],"identity_verified":True}
+    return list(updates.values())
+
 def amendment_document(title,url,body):
     """Detect an operative act, not a title or a contractual revocation clause.
     Does not assign an original by itself; that requires separate linkage."""
+    cancellation=cancellation_fact(title,url,body)
+    if cancellation:
+        return cancellation
     text=clean(body)
     op=list(OPERATIVE.finditer(text))
     if not op or PARTIAL_CHANGE.search(title+" "+text):return None

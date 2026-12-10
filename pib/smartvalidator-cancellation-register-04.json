@@ -1,0 +1,41 @@
+{
+  "role": "known_development_only",
+  "notes": [
+    "Two new extra-regional development procedure families; exclude from holdout. Authentic issuing pages; explicit published links only, respect robots and request limits. Vieste is recognition only (original determination not registered); Sant'Eufemia original 1305 and replacement 1716 must remain distinct. No publication or regional scan."
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "page": "https://www.iissvieste.edu.it/provvedimento-di-annullamento-revoca-in-autotutela-della-determina-di-indizione-prot-n-0011893-u-del-27-10-2026-e-del-relativo-avviso-pubblico-esterno-di-selezione-per-la-figura-di-n-1-esperto-psic/",
+      "title": "Annullamento/revoca avviso pubblico esterno di selezione psicologo",
+      "act": "https://www.iissvieste.edu.it/wp-content/uploads/2026/11/timbro_protocollo_Annullamento_determina-13112026204112.pdf",
+      "expected_type": "annullamento",
+      "originals": []
+    },
+    {
+      "id": "C02",
+      "page": "https://www.icsanteufemiasinopolimelicucca.edu.it/pagine/pon---por",
+      "title": "Annullamento in autotutela avviso di selezione psicologo e pedagogista",
+      "act": "https://cspace.spaggiari.eu/pub/RCME0018/pon%20-%20por/31-60/55%20annullamento%20in%20autotutela%20dell%20avviso%20di%20selezione%20psicologo%20e%20pedagogista.pdf",
+      "expected_type": "annullamento",
+      "originals": [
+        {
+          "url": "https://cspace.spaggiari.eu/pub/RCME0018/pon%20-%20por/61-80/61%20Avviso%20psicologo%20e%20pedagogista.pdf",
+          "protocol": [
+            "1305",
+            "2022-03-28"
+          ],
+          "expected_cancelled": true
+        },
+        {
+          "url": "https://cspace.spaggiari.eu/pub/RCME0018/pon%20-%20por/31-60/54%20avviso%20psicologo%20e%20pedagogista.pdf",
+          "protocol": [
+            "1716",
+            "2022-04-27"
+          ],
+          "expected_cancelled": false
+        }
+      ]
+    }
+  ]
+}
