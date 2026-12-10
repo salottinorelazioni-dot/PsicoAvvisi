@@ -19,6 +19,7 @@ from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
+from source_memory import MemoryDeferred
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -206,9 +207,10 @@ def strong_etag(value):
     return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True):
+    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.adaptive=adaptive
+        self.source_memory=source_memory
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.unisa_entries={}
@@ -291,6 +293,8 @@ class Crawler:
         if not public_http_url(url):
             raise RuntimeError('Collegamento non pubblico')
         if url in self.cache: return self.cache[url]
+        if self.source_memory:
+            self.source_memory.before_request(url)
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
         if not self.allowed(url): raise RuntimeError(self.robots_errors.get(urlsplit(url).scheme+'://'+urlsplit(url).netloc) or 'robots.txt: accesso non consentito')
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
@@ -298,6 +302,8 @@ class Crawler:
             raise RuntimeError('Crawl-delay superiore al tempo disponibile')
         headers={'If-None-Match':etag} if etag else None
         with self.session.get(url,headers=headers,timeout=(5,12),stream=True,allow_redirects=False) as r:
+            if self.source_memory:
+                self.source_memory.note_http(url,r.status_code,r.headers)
             if r.status_code==304 and etag:
                 return ('unchanged','',[],url)
             if r.is_redirect:
@@ -355,6 +361,11 @@ class Crawler:
                         self.document_layout[url]=body
                     if kind=='pdf':
                         self.pdf_hashes[url]=fingerprint
+                        if self.source_memory:
+                            reports=self.pdf_quality.get(fingerprint,[])
+                            report=reports[0] if reports else {}
+                            complete=(bool(report.get('declared_pages')) and report.get('declared_pages')==report.get('processed_pages') and not report.get('flags'))
+                            self.source_memory.remember_pdf(url,fingerprint,r.headers,complete=complete)
                     validator=r.headers.get('ETag','')
                     if kind in ('pdf','docx') and strong_etag(validator):
                         self.document_etags[url]=validator
@@ -451,7 +462,7 @@ class Crawler:
                 result=self.get(url,**request)
             except Exception as e:
                 failed.add(url)
-                category=failure_category(e)
+                category='source_memory_retry_after' if isinstance(e,MemoryDeferred) else failure_category(e)
                 self.discovery_failures[url]=category
                 metrics['acquisition_'+category]+=1
                 problem(stage,url,str(e)[:180])
@@ -569,6 +580,13 @@ class Crawler:
 
         def scan_candidate(title,link,actual,metadata,update,is_gazzetta,is_specialty,exploratory=False):
             prior=previous.get(notice_id(src['id'],link),{})
+            if self.source_memory and self.source_memory.reusable(src,title,link,prior,today,FILTER_VERSION,update=update,exploratory=exploratory):
+                # The listing was read today; the archived original is not claimed re-read.
+                if self.allowed(link):
+                    detail.add(link)
+                    metrics['source_memory_reused']+=1
+                    notices.append({**prior,'_source_memory_reused':True})
+                    return
             validator=prior.get('document_etag')
             if (not strong_etag(validator) or prior.get('source_id')!=src['id']
                     or prior.get('url')!=link or prior.get('title')!=title[:400]
@@ -581,6 +599,9 @@ class Crawler:
             fingerprint=previous_pdf(title,link) if not update else None
             detail.add(link); o=get(link,None if fingerprint else validator,stage='detail',expected_hash=fingerprint)
             text=''; attachments=[]; pay_parts=[]; official_article=None
+            if not o and self.discovery_failures.get(link)=='source_memory_retry_after':
+                # Do not replace previous document evidence with a title-only row.
+                return
             if o and o[0]=='unchanged':
                 if self.extended_ocr_url==link:
                     self.extended_ocr_url=None
@@ -910,6 +931,8 @@ class Crawler:
                     'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20],
                     'navigation_profile':profile.name if self.adaptive else 'baseline',
                     'amendments':amendments,'acquisition':{'links':len(observed),'documents_read':len(documents_read),**metrics}}
+        if self.source_memory:
+            diagnostic['source_memory_checkpoint']=self.source_memory.checkpoint(profile.name,status)
         if checkpoint is not None:
             diagnostic['portal_checkpoint']=checkpoint
         if semantic_reviews:

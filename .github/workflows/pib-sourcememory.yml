@@ -1,0 +1,35 @@
+name: PIB 0.5 - SourceMemory development
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'source_memory.py'
+      - 'regional.py'
+      - 'pib/sourcememory_benchmark.py'
+      - 'tests/test_source_memory.py'
+      - '.github/workflows/pib-sourcememory.yml'
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Multi-day offline comparison
+        run: |
+          set +e
+          python -m pib.sourcememory_benchmark > pib-sourcememory-results.json
+          status=$?
+          cat pib-sourcememory-results.json
+          exit "$status"
+      - name: Full Python regression suite
+        if: always()
+        run: python -m unittest discover -s tests -v
+      - name: Full JavaScript regression suite
+        if: always()
+        run: node --test tests/*.test.js
