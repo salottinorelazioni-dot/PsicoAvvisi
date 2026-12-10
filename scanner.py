@@ -17,7 +17,7 @@ from validity import apply_reviewed_deadlines, deadline, verify, set_status, sem
 from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
-from smart_discovery import scoped_links, recover, failure_category, access_challenge
+from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -214,6 +214,7 @@ class Crawler:
         self.institutional_attachments={}
         self.principal_links={}
         self.discovery_links={}
+        self.discovery_bases={}
         self.discovery_failures={}
         self.content_link_count={}
         self.notice_page_primary={}
@@ -406,7 +407,9 @@ class Crawler:
                             hosted[target]=None
                     if len(hosted)==1:
                         self.notice_page_primary[url]=next(iter(hosted))
-                self.discovery_links[url]=scoped_links(content,url,canonical)
+                resolution_base=document_base(soup,url,canonical)
+                self.discovery_bases[url]=resolution_base!=url
+                self.discovery_links[url]=scoped_links(content,url,canonical,resolution_base=resolution_base)
                 self.content_link_count[url]=len(content.select('a[href]')) if content else len(links)
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)

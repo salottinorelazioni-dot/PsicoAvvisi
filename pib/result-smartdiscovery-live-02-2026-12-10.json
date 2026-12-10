@@ -1,0 +1,153 @@
+{
+  "role": "authentic_known_development_only",
+  "cases": [
+    {
+      "id": "B01",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 0,
+      "smart_found": 0,
+      "legacy_documents": 0,
+      "smart_documents": 0,
+      "legacy_attempts": 1,
+      "smart_attempts": 1,
+      "extra_attempts": 0,
+      "requests": 3,
+      "legacy_verified_hashes": [],
+      "smart_verified_hashes": [],
+      "errors": [
+        "http_404"
+      ],
+      "scoped_candidates": 1,
+      "expected_failure_codes": []
+    },
+    {
+      "id": "B02",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 1,
+      "smart_found": 1,
+      "legacy_documents": 3,
+      "smart_documents": 3,
+      "legacy_attempts": 4,
+      "smart_attempts": 4,
+      "extra_attempts": 0,
+      "requests": 6,
+      "legacy_verified_hashes": [
+        "cd477145cc7ae7091b2b1756c1dc00ccf2a846951b3b5d0499bfdd2979bec115"
+      ],
+      "smart_verified_hashes": [
+        "cd477145cc7ae7091b2b1756c1dc00ccf2a846951b3b5d0499bfdd2979bec115"
+      ],
+      "errors": [
+        "unreadable_document"
+      ],
+      "scoped_candidates": 4,
+      "expected_failure_codes": []
+    },
+    {
+      "id": "B03",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 1,
+      "smart_found": 1,
+      "legacy_documents": 4,
+      "smart_documents": 4,
+      "legacy_attempts": 4,
+      "smart_attempts": 4,
+      "extra_attempts": 0,
+      "requests": 7,
+      "legacy_verified_hashes": [
+        "f1162bf750b0001991b8fa58aff90b322d31bbe12e21f0235bb535b2573bfa62"
+      ],
+      "smart_verified_hashes": [
+        "f1162bf750b0001991b8fa58aff90b322d31bbe12e21f0235bb535b2573bfa62"
+      ],
+      "errors": [],
+      "scoped_candidates": 2,
+      "expected_failure_codes": []
+    },
+    {
+      "id": "B04",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 1,
+      "smart_found": 1,
+      "legacy_documents": 4,
+      "smart_documents": 4,
+      "legacy_attempts": 4,
+      "smart_attempts": 4,
+      "extra_attempts": 0,
+      "requests": 6,
+      "legacy_verified_hashes": [
+        "ecf49ae6d5eb5e94301d51ed27911839455ebb03e16010c09bd7a716deb08104"
+      ],
+      "smart_verified_hashes": [
+        "ecf49ae6d5eb5e94301d51ed27911839455ebb03e16010c09bd7a716deb08104"
+      ],
+      "errors": [],
+      "scoped_candidates": 0,
+      "expected_failure_codes": []
+    },
+    {
+      "id": "B05",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 0,
+      "smart_found": 0,
+      "legacy_documents": 1,
+      "smart_documents": 1,
+      "legacy_attempts": 2,
+      "smart_attempts": 2,
+      "extra_attempts": 0,
+      "requests": 4,
+      "legacy_verified_hashes": [],
+      "smart_verified_hashes": [],
+      "errors": [
+        "unreadable_document"
+      ],
+      "scoped_candidates": 0,
+      "expected_failure_codes": [
+        "unreadable_document"
+      ]
+    },
+    {
+      "id": "B06",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 0,
+      "smart_found": 0,
+      "legacy_documents": 1,
+      "smart_documents": 1,
+      "legacy_attempts": 2,
+      "smart_attempts": 2,
+      "extra_attempts": 0,
+      "requests": 3,
+      "legacy_verified_hashes": [],
+      "smart_verified_hashes": [],
+      "errors": [
+        "unreadable_document"
+      ],
+      "scoped_candidates": 0,
+      "expected_failure_codes": [
+        "unreadable_document"
+      ]
+    }
+  ],
+  "legacy_found": 3,
+  "smart_found": 3,
+  "expected": 6,
+  "requests": 29,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "limitations": [
+    "Known development URLs only; not an independent sample. Shared live fetch/cache. Unmatched documents not counted as verified targets. No original or text retained."
+  ],
+  "gate_passed": false,
+  "verification": {
+    "tested_commit": "1dea2d27e63138ef1fe0f08a32529f2032a76fb1",
+    "run_id": 48553196254,
+    "gate_passed": false
+  }
+}

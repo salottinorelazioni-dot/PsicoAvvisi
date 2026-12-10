@@ -125,3 +125,52 @@ class SmartDiscoveryTests(unittest.TestCase):
         row=next(row for row in rows if original in row.get("documents",[]))
         self.assertEqual(row.get("primary_document_url"),original)
         self.assertNotIn(wrapper,row["documents"])
+
+
+    def test_published_base_preserves_origin(self):
+        from smart_discovery import document_base
+        url=u("/home/bandi")
+        soup=BeautifulSoup('<head><base href="/"></head><main><a href="uploads/bando.pdf">Bando</a></main>',"html.parser")
+        base=document_base(soup,url,canonical)
+        self.assertEqual(base,u("/"))
+        self.assertEqual(scoped_links(soup.main,url,canonical,resolution_base=base)[0][2],u("/uploads/bando.pdf"))
+        bad=BeautifulSoup('<head><base href="https://elsewhere.test/"></head>',"html.parser")
+        self.assertEqual(document_base(bad,url,canonical),url)
+
+    def test_base_link_comparison_keeps_baseline_unmodified(self):
+        from scanner import Crawler
+        from unittest.mock import patch,Mock
+        from pib.smartdiscovery_benchmark import pdf_bytes
+        crawler=Crawler(max_requests=16)
+        self.addCleanup(crawler.session.close)
+        detail=u("/home/bandi")
+        original=u("/uploads/bando.pdf")
+        wrong=u("/home/uploads/bando.pdf")
+        bodies={detail:b'<html><head><base href="/"></head><main><a href="uploads/bando.pdf">Bando</a></main></html>',
+                original:pdf_bytes()}
+        calls=[]
+        def network(url,**kwargs):
+            calls.append(url)
+            if url not in bodies:
+                raise RuntimeError("unavailable")
+            body=bodies[url]
+            r=Mock()
+            r.status_code=200;r.is_redirect=False
+            r.headers={"Content-Type":"application/pdf" if body.startswith(b"%PDF-") else "text/html"}
+            r.iter_content.return_value=[body]
+            r.__enter__=lambda self:self
+            r.__exit__=lambda self,*args:None
+            return r
+        def fetch(url):
+            try:return crawler.get(url)
+            except RuntimeError:return None
+        def reserve(url):
+            crawler.count+=1
+            return True
+        with patch.object(crawler,"allowed",return_value=True),patch.object(crawler,"wait_for_host",side_effect=reserve),patch.object(crawler.session,"get",side_effect=network):
+            root=fetch(detail)
+            initial=[target for _,target in legacy_links(root[2])]
+            self.assertEqual(initial,[wrong])
+            rows,_=crawler.discover_attachments(detail,initial,fetch,available=lambda x:True)
+        self.assertEqual([x[0] for x in rows],[original])
+        self.assertTrue(crawler.discovery_bases[detail])

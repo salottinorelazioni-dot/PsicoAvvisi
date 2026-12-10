@@ -1,0 +1,17 @@
+{
+  "role": "known_development_only",
+  "cases": [
+    {
+      "id": "C01",
+      "source": "validation/campania-2026-12-09.json",
+      "page": "https://www.dipsum.unisa.it/home/bandi?anno=2026&bando=15035&modulo=139",
+      "expected": [
+        "https://www.dipsum.unisa.it/uploads/rescue/139/15035/bando-dispc-tit69-2-.pdf"
+      ],
+      "reason": "Test newly supported explicitly declared same-origin HTML base. No guessed URLs; expected unchanged."
+    }
+  ],
+  "notes": [
+    "One targeted request sequence only after code change; no retry if access denied."
+  ]
+}

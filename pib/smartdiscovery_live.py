@@ -6,6 +6,7 @@ from pathlib import Path
 from scanner import Crawler
 from smart_discovery import legacy_links,failure_category
 from dedup import url_key
+from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parent
 LIMIT=64
@@ -79,7 +80,10 @@ def main():
                    legacy_verified_hashes=sorted(old_found.values()),smart_verified_hashes=sorted(new_found.values()),
                    errors=sorted(failed.values()),
                    scoped_candidates=len(crawler.discovery_links.get(final,[])),
-                   expected_failure_codes=sorted({code for url,code in failed.items() if url_key(url) in expected}))
+                   expected_failure_codes=sorted({code for url,code in failed.items() if url_key(url) in expected}),
+                   published_base_used=crawler.discovery_bases.get(final,False),
+                   failed_path_matches_expected_filename=sum(any(urlsplit(url).path.rsplit("/",1)[-1]==urlsplit(target).path.rsplit("/",1)[-1] for target in case["expected"]) for url in failed),
+                   legacy_candidate_path_matches_expected_filename=sum(any(urlsplit(url).path.rsplit("/",1)[-1]==urlsplit(target).path.rsplit("/",1)[-1] for target in case["expected"]) for url in old_seen))
         rows.append(row)
     crawler.session.close()
     report={"role":"authentic_known_development_only","cases":rows,

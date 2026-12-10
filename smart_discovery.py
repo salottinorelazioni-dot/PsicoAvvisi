@@ -73,7 +73,15 @@ def contextual_file(tag):
             return True
     return False
 
-def scoped_links(content,base,canonical):
+def document_base(soup,base,canonical):
+    """Honor the first published HTML base only if it stays on the same origin."""
+    tag=soup.select_one("head base[href]")
+    if not tag:
+        return base
+    target=canonical(base,tag["href"])
+    return target if target and same_origin(base,target) else base
+
+def scoped_links(content,base,canonical,*,resolution_base=None):
     """Use only the notice content, not menu, other notices, scripts or forms."""
     if content is None:
         return []
@@ -86,7 +94,7 @@ def scoped_links(content,base,canonical):
         href=tag.get("href") or tag.get("src") or tag.get("data")
         if not href:
             continue
-        target=canonical(base,href)
+        target=canonical(resolution_base or base,href)
         if not target or target==base or not same_origin(base,target):
             continue
         label=" ".join(filter(None,[tag.get_text(" ",strip=True),tag.get("title",""),tag.get("aria-label",""),tag.get("download","")]))

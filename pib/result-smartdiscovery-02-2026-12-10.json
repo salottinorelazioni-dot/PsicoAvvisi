@@ -1,0 +1,164 @@
+{
+  "role": "synthetic_development_only",
+  "cases": [
+    {
+      "id": "S01",
+      "expected": 1,
+      "legacy": {
+        "found": 1,
+        "unexpected": 0,
+        "requests": 2,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 1,
+        "unexpected": 0,
+        "requests": 2,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      }
+    },
+    {
+      "id": "S02",
+      "expected": 1,
+      "legacy": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 1,
+        "unexpected": 0,
+        "requests": 2,
+        "extra_attempts": 1,
+        "blocked_not_fetched": true
+      }
+    },
+    {
+      "id": "S03",
+      "expected": 1,
+      "legacy": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 1,
+        "unexpected": 0,
+        "requests": 3,
+        "extra_attempts": 2,
+        "blocked_not_fetched": true
+      }
+    },
+    {
+      "id": "S04",
+      "expected": 1,
+      "legacy": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 1,
+        "unexpected": 0,
+        "requests": 4,
+        "extra_attempts": 3,
+        "blocked_not_fetched": true
+      }
+    },
+    {
+      "id": "S05",
+      "expected": 1,
+      "legacy": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 1,
+        "unexpected": 0,
+        "requests": 3,
+        "extra_attempts": 2,
+        "blocked_not_fetched": true
+      }
+    },
+    {
+      "id": "S06",
+      "expected": 0,
+      "legacy": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 1,
+        "blocked_not_fetched": true
+      }
+    },
+    {
+      "id": "S07",
+      "expected": 0,
+      "legacy": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 2,
+        "extra_attempts": 1,
+        "blocked_not_fetched": true
+      }
+    },
+    {
+      "id": "S08",
+      "expected": 1,
+      "legacy": {
+        "found": 0,
+        "unexpected": 0,
+        "requests": 1,
+        "extra_attempts": 0,
+        "blocked_not_fetched": true
+      },
+      "smart": {
+        "found": 1,
+        "unexpected": 0,
+        "requests": 2,
+        "extra_attempts": 1,
+        "blocked_not_fetched": true
+      }
+    }
+  ],
+  "expected": 6,
+  "legacy_found": 1,
+  "smart_found": 6,
+  "legacy_requests": 9,
+  "smart_requests": 19,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "verification": {
+    "tested_commit": "1dea2d27e63138ef1fe0f08a32529f2032a76fb1",
+    "run_id": 48553196312,
+    "python_tests": 243,
+    "javascript_tests": 18,
+    "conclusion": "success"
+  }
+}
