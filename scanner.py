@@ -220,6 +220,7 @@ class Crawler:
         self.notice_page_primary={}
         self.document_text={}
         self.pdf_quality={}
+        self.pdf_receipts={}
         self.pdf_alternatives={}
         self.pdf_alternative_chars=0
         self.document_layout={}
@@ -340,6 +341,11 @@ class Crawler:
                                               pdf_result=lambda result:self.remember_pdf_extraction(fingerprint,result))
                 if document:
                     kind, body=document
+                    if kind=='pdf' and bytes(data).startswith(b'%PDF-'):
+                        reports=self.pdf_quality.get(fingerprint,[])
+                        report=reports[0] if reports else {}
+                        self.pdf_receipts[url]={'sha256':fingerprint,'bytes':len(data),
+                            'declared_pages':report.get('declared_pages'),'readable':bool(body.strip())}
                     if not body.strip():
                         raise RuntimeError(f'{kind.upper()} non leggibile o senza testo estraibile')
                     self.document_text[fingerprint]=document

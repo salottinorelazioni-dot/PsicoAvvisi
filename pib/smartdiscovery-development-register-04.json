@@ -1,0 +1,26 @@
+{
+  "role": "known_development_only",
+  "cases": [
+    {
+      "id": "D01",
+      "source": "supervised/legacy_reviews; official published link inspected",
+      "page": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+      "expected": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-mobilit---Psicologo.pdf"
+      ],
+      "reason": "Separate acquisition receipt from OCR readability; install Italian OCR for both algorithms."
+    },
+    {
+      "id": "D02",
+      "source": "supervised/legacy_reviews; official published link inspected",
+      "page": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-a-tempo-determinato-per-n-01-dirigente-psicologo-under-40-per-le-finalita-del-progetto-pnrr/",
+      "expected": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-di-Avviso-Psicologo-PNRR.pdf"
+      ],
+      "reason": "Separate acquisition receipt from OCR readability; install Italian OCR for both algorithms."
+    }
+  ],
+  "notes": [
+    "Only previously unreadable hospital originals. Identical extraction configuration for old/new. Gate remains readable gain; receipt count reported separately."
+  ]
+}

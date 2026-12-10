@@ -174,3 +174,28 @@ class SmartDiscoveryTests(unittest.TestCase):
             rows,_=crawler.discover_attachments(detail,initial,fetch,available=lambda x:True)
         self.assertEqual([x[0] for x in rows],[original])
         self.assertTrue(crawler.discovery_bases[detail])
+
+
+    def test_receipt_is_not_readability(self):
+        from scanner import Crawler
+        from unittest.mock import patch,Mock
+        from pypdf import PdfWriter
+        from io import BytesIO
+        writer=PdfWriter()
+        writer.add_blank_page(width=595,height=842)
+        buffer=BytesIO();writer.write(buffer);data=buffer.getvalue()
+        crawler=Crawler(max_requests=8)
+        self.addCleanup(crawler.session.close)
+        url=u("/blank.pdf")
+        r=Mock()
+        r.status_code=200;r.is_redirect=False;r.headers={"Content-Type":"application/pdf"}
+        r.iter_content.return_value=[data]
+        r.__enter__=lambda self:self
+        r.__exit__=lambda self,*args:None
+        with patch.object(crawler,"allowed",return_value=True),patch.object(crawler,"wait_for_host",return_value=True),patch.object(crawler.session,"get",return_value=r),patch("scanner.ocr_pdf_pages",return_value={}):
+            with self.assertRaises(RuntimeError):
+                crawler.get(url)
+        receipt=crawler.pdf_receipts[url]
+        self.assertEqual(receipt["declared_pages"],1)
+        self.assertFalse(receipt["readable"])
+        self.assertNotIn(url,crawler.pdf_hashes)

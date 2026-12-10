@@ -25,6 +25,7 @@ def main():
         failed={}
         memo={}
         start=crawler.count
+        crawler.ocr_count=0  # separate targeted procedure; same budget for both algorithms
         def fetch(url):
             if url not in memo:
                 try:
@@ -73,7 +74,13 @@ def main():
                     result[key]=sha
             return result
         old_found,new_found=matched(old),matched(new)
+        def receipts(attempted):
+            return {url_key(url):r["sha256"] for url in attempted for r in [crawler.pdf_receipts.get(url,{})]
+                    if url_key(url) in expected and r.get("declared_pages") and r.get("sha256")}
+        old_receipts,new_receipts=receipts(old_seen),receipts(new_seen)
         row.update(legacy_found=len(old_found),smart_found=len(new_found),
+                   legacy_originals_received=len(old_receipts),smart_originals_received=len(new_receipts),
+                   legacy_receipt_hashes=sorted(old_receipts.values()),smart_receipt_hashes=sorted(new_receipts.values()),
                    legacy_documents=len(old),smart_documents=len(new),
                    legacy_attempts=len(old_seen),smart_attempts=len(new_seen),
                    extra_attempts=extra,requests=crawler.count-start,
@@ -90,6 +97,8 @@ def main():
             "legacy_found":sum(r["legacy_found"] for r in rows),
             "smart_found":sum(r["smart_found"] for r in rows),
             "expected":sum(r["expected"] for r in rows),"requests":crawler.count,
+            "legacy_originals_received":sum(r.get("legacy_originals_received",0) for r in rows),
+            "smart_originals_received":sum(r.get("smart_originals_received",0) for r in rows),
             "holdout_read":False,"regional_scan":False,"production_enabled":False,
             "limitations":["Known development URLs only; not an independent sample. Shared live fetch/cache. Unmatched documents not counted as verified targets. No original or text retained."]}
     report["gate_passed"]=report["smart_found"]>report["legacy_found"] and all(r["smart_found"]>=r["legacy_found"] for r in rows)

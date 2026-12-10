@@ -1,0 +1,44 @@
+{
+  "role": "authentic_known_development_only",
+  "cases": [
+    {
+      "id": "C01",
+      "expected": 1,
+      "root_status": "html",
+      "legacy_found": 0,
+      "smart_found": 0,
+      "legacy_documents": 0,
+      "smart_documents": 0,
+      "legacy_attempts": 1,
+      "smart_attempts": 1,
+      "extra_attempts": 0,
+      "requests": 3,
+      "legacy_verified_hashes": [],
+      "smart_verified_hashes": [],
+      "errors": [
+        "http_404"
+      ],
+      "scoped_candidates": 1,
+      "expected_failure_codes": [],
+      "published_base_used": false,
+      "failed_path_matches_expected_filename": 1,
+      "legacy_candidate_path_matches_expected_filename": 1
+    }
+  ],
+  "legacy_found": 0,
+  "smart_found": 0,
+  "expected": 1,
+  "requests": 3,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "limitations": [
+    "Known development URLs only; not an independent sample. Shared live fetch/cache. Unmatched documents not counted as verified targets. No original or text retained."
+  ],
+  "gate_passed": false,
+  "verification": {
+    "tested_commit": "721561a698983272cd6c348399dbcd41b8fda58a",
+    "run_id": 48553560708,
+    "gate_passed": false
+  }
+}
