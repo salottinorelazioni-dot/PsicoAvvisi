@@ -1,0 +1,27 @@
+name: PIB 0.5 - SmartValidator bilingual deadline authentic
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'pib/smartvalidator_bilingual_deadline.py'
+      - '.github/workflows/pib-smartvalidator-bilingual-deadline.yml'
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Native PDF and Italian OCR
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null || ! command -v tesseract >/dev/null || ! tesseract --list-langs 2>/dev/null | grep -qx ita; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
+          fi
+      - name: Real native bilingual deadline probe
+        run: python -m pib.smartvalidator_bilingual_deadline
