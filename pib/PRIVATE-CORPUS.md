@@ -43,3 +43,20 @@ python -m pib.capture_candidates --register pib/holdout-candidates-05.json --onl
 ```
 
 I comandi sono istruzioni per la macchina privata, non un ripristino eseguito. Eventuali nuovi fallimenti o divergenze hash sospendono il caso. Il salvataggio non implica ammissione; verificare documento integrale, famiglia, evidenza e indipendenza, in particolare H022/H028/H033. Nessun classificatore o scoring.
+
+## Ripristino cumulativo su PC privato — branch pib-0.5
+
+Il comando `pib.restore_private` permette di pianificare tutti i lotti che possiedono un report di acquisizione univoco. Eseguire dalla radice del clone aggiornato con dipendenze Python e Poppler già installati. Il percorso deve essere esterno al repository, su disco cifrato e protetto da ACL locali; nessun upload e nessun uso di Actions per il ripristino.
+
+```powershell
+$corpus = Join-Path $env:USERPROFILE "PsicoAvvisi-holdout-private"
+python -m pib.restore_private --corpus-dir "$corpus"
+```
+
+Il piano è senza rete e non scrive file. Solo dopo aver verificato il piano e l'archivio privato autorizzato:
+
+```powershell
+python -m pib.restore_private --corpus-dir "$corpus" --execute
+```
+
+Il ripristino verifica le impronte già registrate, evita copie differenti e non ritenta candidati senza acquisizione precedente. I report di ripristino rimangono nella cartella privata. Non inviare originali o ricevute contenenti dati personali al repository pubblico. Il risultato del ripristino non equivale ad ammissione nel manifest; eseguire poi revisione integrale e audit famiglie. Se un lotto è ancora in acquisizione e manca il report, attendere il suo consolidamento prima di usare il comando. Nessuna esecuzione reale sulla macchina privata è stata verificata da questa sessione.
