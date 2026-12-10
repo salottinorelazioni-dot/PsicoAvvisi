@@ -13,7 +13,7 @@ from validity import deadline_candidates, DATE, parsed_date, application_time
 from compensation import extract_hourly
 from notice_details import extract_details
 
-VERSION=4
+VERSION=5
 PREFERRED=re.compile(r"\b(?:costituisc[eo](?:no)?\s+)?titol[oi]\s+preferenzial[ei][^.;]{0,230}",re.I)
 SCORED=re.compile(r"\b(?:specializzazion\w*|esperienz\w*|laurea)[^.;]{0,130}?(?:[:–-]\s*)?(?:punti\s+\d+|\d+\s+punti)\b",re.I)
 LOGIC=re.compile(r"\brequisiti\s+(?:inderogabili\s+)?di\s+accesso\s*\(?\s*almeno\s+(?P<n>uno|due|tre|quattro|\d{1,2})\s+(?:tra\s+quelli\s+indicati|requisiti|tra\s+i\s+seguenti)\b",re.I)
@@ -163,9 +163,56 @@ DIRECT_CANCEL_CLAUSE=re.compile(
     r"\b(?:di\s+)?(?:annullare|revocare)\s+(?:in\s+autotutela\s+)?(?:l[’']|il\s+)?avviso\s+(?:pubblico\s+)?"
     +PROTOCOL_REF.pattern+r"(?=\s*(?:[;.]|$|e\s+tutti\s+gli\s+atti\s+consequenziali\b))",re.I)
 
+# Classification suffixes in administrative protocols are not part of the
+# serial number. Retain the qualifier separately for exact cancellation matching.
+QUALIFIED_REF=(r"\bprot(?:ocollo)?\.?\s*(?:n\.?\s*)?(?P<qnumber>\d{2,12})\s*/\s*"
+               r"(?P<section>[IVXLCDM]{1,6})\s*-\s*(?P<subsection>\d{1,3})(?![\w/-])")
+QUALIFIED_HEADER=re.compile(r"^\s*"+QUALIFIED_REF+r"\s+del\s+"+DATE+r"(?=\s|$)",re.I)
+QUALIFIED_PUBLICATION=re.compile(
+    r"\bin\s+data\s+"+DATE+r"\s+[èe]\s+stat[oa]\s+pubblicat[oa]\s+l[’']avviso\b[^;]{0,350}?"
+    +QUALIFIED_REF+r"(?=\s*(?:[;.]|$))",re.I)
+QUALIFIED_CANCEL=re.compile(
+    r"^(?:\d{1,2}[.)]\s*)?(?:l[’']\s*)?(?P<kind>annullamento|revoca)\s+dell[’']\s*avviso\s+(?:pubblico\s+)?[^;]{0,300}?"
+    +QUALIFIED_REF+r"(?=\s*(?:[;.]|$))",re.I)
+
+def qualifier(m):
+    return m["section"].upper()+"-"+m["subsection"]
+
+def qualified_protocol_identity(body):
+    head=re.split(r"\boggetto\b",(body or "").split("\f",1)[0][:2200],maxsplit=1,flags=re.I)[0]
+    matches=set()
+    for line in head.splitlines():
+        if len(list(re.finditer(DATE,line,re.I)))!=1:continue
+        m=QUALIFIED_HEADER.search(line)
+        if not m:continue
+        try:matches.add((str(int(m["qnumber"])),parsed_date(m).isoformat(),qualifier(m)))
+        except ValueError:continue
+    return next(iter(matches)) if len(matches)==1 else None
+
+def qualified_cancellation(preamble,region,url):
+    # The dispositive part must itself identify the full serial and qualifier.
+    # A unique, explicit publication date of that exact notice may be supplied
+    # by its recital. A recital alone never authorizes cancellation.
+    m=QUALIFIED_CANCEL.search(region)
+    if not m or re.search(r"\b(?:solo|soltanto|limitatamente|parzialmente|parziale)\b",m[0],re.I):
+        return None
+    if re.search(r"\b(?:revocare|revoca|annullare|annullamento)\b",region[m.end():],re.I):
+        return None
+    num=str(int(m["qnumber"])); q=qualifier(m)
+    dates=set()
+    for published in QUALIFIED_PUBLICATION.finditer(preamble):
+        if str(int(published["qnumber"]))!=num or qualifier(published)!=q:continue
+        try:dates.add(parsed_date(published).isoformat())
+        except ValueError:continue
+    if len(dates)!=1:return None
+    return {"type":m["kind"].lower(),"source":url,"evidence":m[0][:400],
+            "protocol_refs":[[num,next(iter(dates))]],"protocol_qualifier":q}
+
 def protocol_identity(body):
     first=(body or "").split("\f",1)[0][:2200]
     matches=set()
+    qualified=qualified_protocol_identity(body)
+    if qualified:matches.add(qualified[:2])
     for line in first.splitlines():
         if len(list(re.finditer(DATE,line,re.I)))!=1:continue
         m=PROTOCOL_LINE.search(line)
@@ -182,10 +229,12 @@ def cancellation_fact(title,url,body):
     headings=list(re.finditer(r"(?im)^\s*(?:DISPONE|DECRETA|DETERMINA)\s*[:.]?\s*$",body or ""))
     if headings:
         operative=clean(body[headings[-1].end():])
+        preamble=clean(body[:headings[-1].start()])
     else:
         op=list(OPERATIVE.finditer(text))
         if not op:return None
         operative=text[op[-1].end():]
+        preamble=text[:op[-1].start()]
     region=operative[:2000]
     clauses=list(CANCEL_CLAUSE.finditer(region))
     direct=list(DIRECT_CANCEL_CLAUSE.finditer(region))
@@ -195,6 +244,8 @@ def cancellation_fact(title,url,body):
         if len(direct)!=1 or any(not (m.start()<=direct[0].start()<m.end() or direct[0].start()<=m.start()<direct[0].end()) for m in clauses):
             return None
         clauses=direct
+    if not clauses:
+        return qualified_cancellation(preamble,region,url)
     if len(clauses)!=1:return None
     clause=clauses[0][0]
     if re.search(r"\b(?:solo|soltanto|limitatamente|parzialmente)\b",clause,re.I):return None
@@ -210,7 +261,9 @@ def match_verified_cancellations(acts,originals):
     """Caller scopes inputs to a single issuing school and actually read PDFs.
     Match exact number AND date, never titles or CUP; ambiguous identities fail."""
     indexed=defaultdict(set)
+    qualifiers={}
     for url,body in originals:
+        qualifiers[url]=qualified_protocol_identity(body)
         ident=protocol_identity(body)
         if ident:indexed[ident].add(url)
     updates={}
@@ -221,6 +274,7 @@ def match_verified_cancellations(acts,originals):
             matches=indexed.get(tuple(ref),set())
             if len(matches)!=1:continue
             original=next(iter(matches))
+            if fact.get("protocol_qualifier") and qualifiers.get(original)!=(*ref,fact["protocol_qualifier"]):continue
             if url_key(original)==url_key(url):continue
             updates[(url_key(url),url_key(original))]={**fact,"url":url,"original":original,
                 "title":title[:400],"identity_verified":True}
