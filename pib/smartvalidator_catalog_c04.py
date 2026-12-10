@@ -3,6 +3,8 @@ The three documents are never persisted or printed. This probes the actual
 document acquisition and catalogue transformation functions, not a regional scan.
 """
 import json
+import re
+import smart_validator as sv
 from copy import deepcopy
 from scanner import Crawler
 from smart_validator import cancellation_fact, match_verified_cancellations, protocol_identity, validate
@@ -60,6 +62,31 @@ def run():
                 item["status"]=failure_category(exc)
         if "act" in loaded:
             u,b,_,_=loaded["act"]
+            # Metadata-only diagnostics: no document text or personal data in logs.
+            t=sv.clean(b)
+            heads=list(re.finditer(r"(?im)^\s*(?:DISPONE|DECRETA|DETERMINA)\s*[:.]?\s*$",b))
+            ops=list(sv.OPERATIVE.finditer(t))
+            if heads:
+                pre=sv.clean(b[:heads[-1].start()]); region=sv.clean(b[heads[-1].end():])[:2000]
+            elif ops:
+                pre=t[:ops[-1].start()]; region=t[ops[-1].end():][:2000]
+            else:
+                pre="";region=""
+            report["diagnostics"]={
+                "title":bool(sv.CANCEL_TITLE.search(ACT_TITLE+" "+t[:1800])),
+                "partial":bool(sv.PARTIAL_CHANGE.search(ACT_TITLE+" "+t)),
+                "headings":len(heads),"operative_tokens":len(ops),
+                "legacy_clauses":len(list(sv.CANCEL_CLAUSE.finditer(region))),
+                "direct_clauses":len(list(sv.DIRECT_CANCEL_CLAUSE.finditer(region))),
+                "qualified_target":bool(sv.QUALIFIED_CANCEL.search(region)),
+                "qualified_publications":len(list(sv.QUALIFIED_PUBLICATION.finditer(pre))),
+                "qualified_refs_in_preamble":len(list(re.finditer(sv.QUALIFIED_REF,pre,re.I))),
+                "qualified_refs_in_region":len(list(re.finditer(sv.QUALIFIED_REF,region,re.I))),
+                "target_prefix":bool(re.search(r"^\d{1,2}[.)]\s*l[’']?\s*annullamento",region,re.I)),
+                "nominal_clause":bool(re.search(r"\bannullamento\b",region,re.I)),
+                "recital_date_present":bool(re.search(sv.DATE,pre,re.I)),
+                "qualified_fact":bool(sv.qualified_cancellation(pre,region,u))
+            }
             fact=cancellation_fact(ACT_TITLE,u,b)
             report["actual_type"]=fact.get("type") if fact else None
             report["actual_protocol_refs"]=fact.get("protocol_refs",[]) if fact else []
