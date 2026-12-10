@@ -1,0 +1,162 @@
+{
+  "role": "authentic_adaptive_development_only",
+  "cases": [
+    {
+      "id": "L01",
+      "profile": "school",
+      "expected": 1,
+      "baseline": {
+        "matched": [
+          0
+        ],
+        "found": 1,
+        "listing_pages": 1,
+        "logical_requests": 3,
+        "scope_blocked": 12,
+        "detail_candidates": 1,
+        "status": "partial",
+        "navigation_attempts": 0,
+        "errors": [],
+        "unreviewed_rows": 0
+      },
+      "adaptive": {
+        "matched": [
+          0
+        ],
+        "found": 1,
+        "listing_pages": 1,
+        "logical_requests": 3,
+        "scope_blocked": 12,
+        "detail_candidates": 1,
+        "status": "partial",
+        "navigation_attempts": 1,
+        "errors": [],
+        "unreviewed_rows": 0
+      },
+      "network_requests": 4
+    },
+    {
+      "id": "L02",
+      "profile": "health",
+      "expected": 2,
+      "baseline": {
+        "matched": [
+          0,
+          1
+        ],
+        "found": 2,
+        "listing_pages": 1,
+        "logical_requests": 5,
+        "scope_blocked": 13,
+        "detail_candidates": 8,
+        "status": "partial",
+        "navigation_attempts": 0,
+        "errors": [],
+        "unreviewed_rows": 0
+      },
+      "adaptive": {
+        "matched": [
+          0,
+          1
+        ],
+        "found": 2,
+        "listing_pages": 1,
+        "logical_requests": 5,
+        "scope_blocked": 13,
+        "detail_candidates": 8,
+        "status": "partial",
+        "navigation_attempts": 1,
+        "errors": [],
+        "unreviewed_rows": 0
+      },
+      "network_requests": 6
+    },
+    {
+      "id": "L03",
+      "profile": "local",
+      "expected": 1,
+      "baseline": {
+        "matched": [],
+        "found": 0,
+        "listing_pages": 1,
+        "logical_requests": 2,
+        "scope_blocked": 12,
+        "detail_candidates": 9,
+        "status": "partial",
+        "navigation_attempts": 0,
+        "errors": [],
+        "unreviewed_rows": 0
+      },
+      "adaptive": {
+        "matched": [],
+        "found": 0,
+        "listing_pages": 1,
+        "logical_requests": 2,
+        "scope_blocked": 13,
+        "detail_candidates": 9,
+        "status": "partial",
+        "navigation_attempts": 1,
+        "errors": [],
+        "unreviewed_rows": 0
+      },
+      "network_requests": 3
+    },
+    {
+      "id": "L04",
+      "profile": "portal",
+      "expected": 2,
+      "baseline": {
+        "matched": [
+          0
+        ],
+        "found": 1,
+        "listing_pages": 1,
+        "logical_requests": 2,
+        "scope_blocked": 7,
+        "detail_candidates": 5,
+        "status": "partial",
+        "navigation_attempts": 0,
+        "errors": [],
+        "unreviewed_rows": 1
+      },
+      "adaptive": {
+        "matched": [
+          0,
+          1
+        ],
+        "found": 2,
+        "listing_pages": 2,
+        "logical_requests": 4,
+        "scope_blocked": 16,
+        "detail_candidates": 11,
+        "status": "partial",
+        "navigation_attempts": 4,
+        "errors": [],
+        "unreviewed_rows": 2
+      },
+      "network_requests": 5
+    }
+  ],
+  "expected": 6,
+  "baseline_found": 4,
+  "adaptive_found": 5,
+  "baseline_listing_pages": 4,
+  "adaptive_listing_pages": 5,
+  "network_requests": 18,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "limitations": [
+    "Explicit development subgraphs, not a whole-source scan; no unreviewed row is scored.",
+    "A match means the registered detail was fetched and the scanner returned a recruitment row; not a claim that the original PDF was recovered or the notice remains open.",
+    "Shared response cache; equal logical budgets and unchanged scanner page/detail limits."
+  ],
+  "gate_passed": true,
+  "verification": {
+    "tested_commit": "e6eceda5ecf5cbdc6c6aa9fd2ca8f15017cf7ef5",
+    "run_id": 48558584876,
+    "job_id": 149194434786,
+    "conclusion": "success",
+    "gate_passed": true
+  }
+}

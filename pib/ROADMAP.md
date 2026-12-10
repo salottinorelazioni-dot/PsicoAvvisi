@@ -4,8 +4,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 |---|---|
 | 1 MultiExtractor (PIB 0.5) | completata: gate tecnico |
 | 2 SmartDiscovery | completata: gate autentico di sviluppo |
-| 3 AdaptiveCrawler | prossima |
-| 4 SourceMemory | da avviare |
+| 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
+| 4 SourceMemory | prossima |
 | 5 SmartValidator | da avviare |
 | 6 Corpus indipendente | da completare |
 | 7 IA ibrida | da avviare |
@@ -60,3 +60,6 @@ Run 48544892981 verde, commit 3c7e4d2621812eb5c906a4f1bb816392f30d5260: 232 test
 
 ## Verifica fase 2 (10 dicembre 2026)
 Run 48556325891 e 48556325907 verdi, commit cf4759ba7337c9f374bc2235da9ab26db458edbc: 248 Python + 18 JavaScript, sintetico 1/6 → 6/6; lotto autentico 05, 2/4 → 3/4 con originale Tivoli via pulsante WPDM verificato per contenuto, dimensione e hash, nessuna perdita e diniego robots InPA rispettato. Gate di sviluppo soddisfatto; non è validazione indipendente o regionale. PDF.js verificato solo sinteticamente, stabilità URL WPDM non dimostrata. Report pib/result-smartdiscovery-live-05-2026-12-10.json. Nessuna pubblicazione; fase 3 prossima.
+
+## Verifica fase 3 (10 dicembre 2026)
+Run 48558584589 e 48558584876 verdi, commit e6eceda5ecf5cbdc6c6aa9fd2ca8f15017cf7ef5: 254 Python + 18 JavaScript, sintetico end-to-end 5/10 -> 10/10, zero negativi. Lotto autentico mirato 01, 4/6 -> 5/6 procedure classificate con dettaglio letto, pagine elenco 4 -> 5, nessuna perdita; OPRC paginazione con concorso storico Polizia 2024, non nuova opportunità attiva. Report pib/result-adaptive-live-2026-12-10.json. Gate sviluppo soddisfatto, non prova regionale o indipendente; università verificata sinteticamente, non nel lotto autentico. Nessuna pubblicazione; fase 4 prossima.
