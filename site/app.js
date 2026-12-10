@@ -469,6 +469,14 @@ function renderNotice(r,matches=[]){
    link('Pubblicazione ufficiale',review.publication_url));
  }
  for(const item of r.deadline_conflicts||[])more.append(el('p',fmt(item.date)+' · '+item.evidence,'meta'),link('Fonte della data',item.source));
+ const validation=r.smart_validation;
+ if(validation?.deadline_review_required)more.append(el('p','Scadenza da ricontrollare: estrazioni dello stesso documento discordanti.','meta'));
+ if(validation?.deadline_recovered)more.append(el('p',`Scadenza recuperata da viste concordanti · pagina ${validation.deadline_recovered.page}`,'meta'));
+ for(const item of validation?.audience_deadlines||[]){
+  const audience=item.audience==='external'?'Esterni':'Interni / altri istituti';
+  more.append(el('p',`${audience} · ${fmt(item.date)} ${item.time}${validation.audience_scope_verified?'':' · da verificare'}`,'meta'),link('Fonte della data',item.source));
+ }
+ for(const item of validation?.access_list_logic||[])more.append(el('p',`Elenco requisiti · almeno ${item.value.minimum} (verificare i requisiti professionali specifici)`, 'meta'),link('Fonte dei requisiti',item.source));
  const evidenceLabels={profession:'Profilo riportato',degree:'Titolo di studio',register:'Iscrizione all’albo',specialization:'Specializzazione',eligibility:'Ammissibilità indicativa',external_access:'Accesso per esterni',academic_subject:'Insegnamento',activity:'Attività',positions:'Posti o incarichi',publication:'Data di pubblicazione',portal_publication:'Pubblicazione sul portale',municipality:'Comune',registration_seniority:'Anzianità Albo',vat_requirement:'Partita IVA',preferred_experience:'Esperienza preferenziale'};
  for(const [key,item] of Object.entries(r.document_evidence||{})){
   if(!evidenceLabels[key])continue;

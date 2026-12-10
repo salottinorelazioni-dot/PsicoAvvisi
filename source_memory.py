@@ -140,6 +140,7 @@ class SourceMemory:
             and prior.get("deadline_source")==url and prior.get("deadline_evidence")
             and prior.get("recruitment_evidence") and prior.get("compensation_checked")
             and prior.get("status")=="scaduto"
+            and not prior.get("smart_validation",{}).get("deadline_review_required")
             and not any(prior.get(k) for k in ("deadline_conflicts","replaced_by","amendment","positions","portal_status","deadline_review","manual_review"))
             and prior.get("primary_hashes")==[record.get("sha256")]
             and isinstance(validator,str) and ETAG.fullmatch(validator)

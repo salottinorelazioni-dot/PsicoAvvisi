@@ -15,6 +15,7 @@ const noticeOpportunities = (() => {
   return datePattern.test(date||'')&&(date<today||(date===today&&hourPattern.test(hour||'')&&hour<clock));
  }
  function isExpiredNotice(row,today,clock){
+  if(row.smart_validation?.deadline_review_required&&!row.replaced_by&&!row.portal_status)return false;
   if(row.status==='scaduto')return true;
   if(row.replaced_by||row.portal_status||row.deadline_conflicts?.length)return false;
   const positions=row.positions?.length?row.positions:[row];
@@ -27,7 +28,7 @@ const noticeOpportunities = (() => {
  function verifiedDeadline(row,position,today,clock){
   const date=position.deadline,hour=position.notice_details?.deadline_time||'';
   const source=remote(position.deadline_source||position.source);
-  if(row.validity_version!==2||row.status!=='scadenza rilevata'||row.replaced_by||
+  if(row.validity_version!==2||row.status!=='scadenza rilevata'||row.replaced_by||row.smart_validation?.deadline_review_required||position.smart_validation?.deadline_review_required||
      !source||!position.deadline_evidence||position.deadline_conflicts?.length||
      !datePattern.test(date||'')||date<today||(hour&&!hourPattern.test(hour))||
      (date===today&&hour&&hour<clock)||

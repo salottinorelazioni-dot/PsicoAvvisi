@@ -52,7 +52,7 @@ class SmartValidatorTests(unittest.TestCase):
 
     def test_alternatives_no_single_view_promotion_or_conflict_overwrite(self):
         item=row("Avviso pubblico psicologo.")
-        report={"flags":[],"pages":[{"page":1,"flags":[]}]}
+        report={"flags":[],"declared_pages":1,"processed_pages":1,"pages":[{"page":1,"flags":[]}]}
         view={"page":1,"engine":"raw","text":"Presentare domanda entro il 20/01/2027."}
         validate(item,[(URL,"Avviso pubblico psicologo.")],original=URL,views=[view],report=report)
         self.assertIsNone(item["deadline"])
@@ -67,7 +67,42 @@ class SmartValidatorTests(unittest.TestCase):
     def test_alternative_flags_and_conflicts(self):
         item=row("Avviso pubblico psicologo.")
         view={"page":1,"engine":"raw","text":"Presentare domanda entro il 20/01/2027."}
-        validate(item,[(URL,"Avviso pubblico psicologo.")],original=URL,views=[view,{**view,"engine":"pypdf"}],report={"flags":["page_limit"],"pages":[{"page":1,"flags":[]}]})
+        validate(item,[(URL,"Avviso pubblico psicologo.")],original=URL,views=[view,{**view,"engine":"pypdf"}],report={"flags":["page_limit"],"declared_pages":1,"processed_pages":1,"pages":[{"page":1,"flags":[]}]})
         self.assertIsNone(item["deadline"])
-        validate(item,[(URL,"Avviso pubblico psicologo.")],original=URL,views=[view,{**view,"engine":"pypdf","text":"Presentare domanda entro il 22/01/2027."}],report={"flags":[],"pages":[{"page":1,"flags":[]}]})
+        validate(item,[(URL,"Avviso pubblico psicologo.")],original=URL,views=[view,{**view,"engine":"pypdf","text":"Presentare domanda entro il 22/01/2027."}],report={"flags":[],"declared_pages":1,"processed_pages":1,"pages":[{"page":1,"flags":[]}]})
+        self.assertIsNone(item["deadline"])
+
+
+    def test_scoped_deadlines_only_with_application_context(self):
+        pair="1) le ore 10:00 del giorno 09/11/2026 per il personale interno e/o appartenente ad altre istituzioni scolastiche (collaborazioni plurime) 2) le ore 10:00 del giorno 12/11/2026 per il personale esterno."
+        body="Le domande di partecipazione devono essere presentate entro i seguenti termini: "+pair
+        item=row(body)
+        validate(item,[(URL,body)],original=URL)
+        self.assertEqual(item["deadline"],"2026-11-12")
+        self.assertEqual(item["notice_details"]["deadline_time"],"10:00")
+        self.assertTrue(item["smart_validation"]["audience_scope_verified"])
+        self.assertEqual(len(item["smart_validation"]["audience_deadlines"]),2)
+        item=row(pair)
+        validate(item,[(URL,pair)],original=URL)
+        self.assertIsNone(item["deadline"])
+        self.assertFalse(item["smart_validation"]["audience_scope_verified"])
+        item=row(body+" Presentare domanda entro il 20/11/2026.")
+        validate(item,[(URL,body+" Presentare domanda entro il 20/11/2026.")],original=URL)
+        self.assertFalse(item["smart_validation"]["audience_scope_verified"])
+
+    def test_conflicting_view_prevents_false_expiry_and_reminder(self):
+        from validity import set_status
+        item=row("Presentare domanda entro il 01/12/2026.")
+        report={"flags":[],"declared_pages":1,"processed_pages":1,"pages":[{"page":1,"flags":[]}]}
+        view={"page":1,"engine":"raw","text":"Presentare domanda entro il 20/01/2027."}
+        validate(item,[(URL,"Presentare domanda entro il 01/12/2026.")],original=URL,views=[view],report=report)
+        self.assertEqual(set_status(item,"2026-12-10","now")["status"],"da ricontrollare")
+        self.assertEqual(item["deadline"],"2026-12-01")
+
+    def test_alternative_time_disagreement_not_confirmed(self):
+        item=row("Avviso pubblico psicologo.")
+        report={"flags":[],"declared_pages":1,"processed_pages":1,"pages":[{"page":1,"flags":[]}]}
+        views=[{"page":1,"engine":"raw","text":"Presentare domanda entro le ore 12:00 del 20/01/2027."},
+               {"page":1,"engine":"pypdf","text":"Presentare domanda entro le ore 14:00 del 20/01/2027."}]
+        validate(item,[(URL,"Avviso pubblico psicologo.")],original=URL,views=views,report=report)
         self.assertIsNone(item["deadline"])

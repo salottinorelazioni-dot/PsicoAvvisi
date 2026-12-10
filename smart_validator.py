@@ -18,7 +18,7 @@ PREFERRED=re.compile(r"\b(?:costituisc[eo](?:no)?\s+)?titol[oi]\s+preferenzial[e
 SCORED=re.compile(r"\b(?:specializzazion\w*|esperienz\w*|laurea)[^.;]{0,130}?(?:[:–-]\s*)?(?:punti\s+\d+|\d+\s+punti)\b",re.I)
 LOGIC=re.compile(r"\brequisiti\s+(?:inderogabili\s+)?di\s+accesso\s*\(?\s*almeno\s+(?P<n>uno|due|tre|quattro|\d{1,2})\s+(?:tra\s+quelli\s+indicati|requisiti|tra\s+i\s+seguenti)\b",re.I)
 CONDITIONAL=re.compile(r"\bin\s+caso\s+di\s+(?:accertata\s+)?assenza\s+di\s+candidatur\w*[^.;]{0,150}\b(?:personale\s+docente\s+in\s+servizio|personale\s+interno)\b[^.;]{0,180}\b(?:personale\s+esterno|professionisti\s+esterni)\b",re.I)
-EXTENSION=re.compile(r"\b(?:termin[ei]\s+(?:ultimo\s+)?(?:per|di)\s+(?:la\s+)?presentazione\s+dell[ae]\s+(?:domand[ae]|candidatur[ae]|istanz[ae])|scadenza\s+(?:delle\s+domande|del\s+bando))\s+(?:[èe]|viene|sono|vengono)\s+(?:prorogat[oaie]|riapert[oaie])\s+(?:fino\s+)?(?:al|alle\s+ore\s+\d{1,2}[:.]\d{2}\s+del|al\s+giorno)\s*"+DATE,re.I)
+EXTENSION=re.compile(r"\b(?:termin[ei]\s+(?:ultimo\s+)?(?:per|di)\s+(?:la\s+)?presentazione\s+dell[ae]\s+(?:domand[ae]|candidatur[ae]|istanz[ae])|scadenza\s+(?:delle\s+domande|del\s+bando))\s+(?:[èe]|viene|sono|vengono)\s+(?:prorogat[oaie]|riapert[oaie]|rettificat[oaie])\s+(?:fino\s+)?(?:al|alle\s+ore\s+\d{1,2}[:.]\d{2}\s+del|al\s+giorno)\s*"+DATE,re.I)
 MAX_HOURS=re.compile(r"\b(?:fino\s+ad?\s+un\s+massimo\s+di|per\s+un\s+totale\s+massimo\s+di)\s+(?P<n>\d{1,4})\s+ore\b",re.I)
 CONTRACT_HOURS=re.compile(r"\b(?:per\s+l[’']incarico\s+affidato\s+e\s+per\s+le\s+ore\s+previste)\s*\((?P<n>\d{1,4})\)",re.I)
 
@@ -37,11 +37,11 @@ def requirements(row,parts):
         scores=list(SCORED.finditer(text))
         for m in prefs:
             if EXPERIENCE_REQUIRED.search(m[0]):
-                preferred.append(proof("preferred",m,url))
+                preferred.append(proof(m[0][:280],m,url))
         for m in scores:
             scored.append(proof("scored",m,url))
         for m in EXPERIENCE_REQUIRED.finditer(text):
-            if not any(p.start()<=m.start() and m.end()<=p.end() for p in prefs+scores):
+            if not any(p.start()<=m.start() and m.end()<=p.end() for p in prefs):
                 other.append(proof(m[0],m,url))
         for m in LOGIC.finditer(text):
             n={"uno":1,"due":2,"tre":3,"quattro":4}.get(m["n"].lower())
@@ -54,7 +54,7 @@ def requirements(row,parts):
     # to an explicitly preferred or scored clause in the same source.
     old=fields.get("experience")
     if old and any(p["source"]==old.get("source") and clean(old.get("evidence","")).casefold() in clean(p["evidence"]).casefold()
-                   for p in preferred+scored):
+                   for p in preferred):
         if other:
             fields["experience"]=other[0]
         else:
@@ -70,7 +70,7 @@ def requirements(row,parts):
 
 def validate_amendment(title,url,links,body):
     change=linked_amendment(title,url,links,body)
-    if not change or change["type"]=="revoca" or change.get("deadline"):
+    if not change or change["type"]=="revoca":
         return change
     dates={}
     for m in EXTENSION.finditer(clean(body)):
@@ -78,12 +78,71 @@ def validate_amendment(title,url,links,body):
         except ValueError:continue
     if len(dates)==1:
         d,e=next(iter(dates.items()))
-        change.update(deadline=d,deadline_evidence=e)
+        if change.get("deadline") and change["deadline"]!=d:
+            change["deadline_conflicts"]=[{"date":change.pop("deadline"),"evidence":change.pop("deadline_evidence")},{"date":d,"evidence":e}]
+        else:
+            change.update(deadline=d,deadline_evidence=e)
+    elif len(dates)>1:
+        change.pop("deadline",None)
+        change.pop("deadline_evidence",None)
+        change["deadline_conflicts"]=[{"date":d,"evidence":e} for d,e in sorted(dates.items())]
     # No automatic reopening: existing amendment/status policy still applies.
     return change
 
-def alternative_evidence(row,original,views,report):
-    if not original or not views or not report or report.get("flags"):
+AUDIENCE_DEADLINE=re.compile(
+    r"(?<!\d)(?P<ordinal>[12])\)\s*(?:le\s+)?ore\s+(?P<h>[01]?\d|2[0-4])[:.](?P<m>[0-5]\d)\s+(?:del\s+giorno|del|di|il)\s+"
+    +DATE+r"\s+per\s+(?:il\s+)?personale\s+(?P<audience>interno(?:\s+e/o\s+appartenente\s+ad\s+altre\s+istituzioni\s+scolastiche(?:\s*\(collaborazioni plurime\))?)?|esterno)(?=\s|[.;,]|$)",re.I)
+SUBMISSION_CONTEXT=re.compile(r"\b(?:presentazion\w*|invi\w*|trasmett\w*|pervenire|consegn\w*)\b",re.I)
+APPLICATION_CONTEXT=re.compile(r"\b(?:domand[ae]|candidatur[ae]|istanz[ae])\b",re.I)
+
+def audience_deadlines(row,parts,original):
+    """Exactly one ordered internal/external pair; require local application
+    context before choosing the external deadline. Excerpts alone give hints."""
+    if row.get("sector")!="Scuole" or row.get("positions") or row.get("amendment") or row.get("replaced_by"):
+        return {}
+    if row.get("document_evidence",{}).get("external_access",{}).get("value") in ("restricted","conflict"):
+        return {}
+    candidates=[]
+    for url,body in parts:
+        if url_key(url)!=url_key(original):continue
+        text=clean(body)
+        matches=list(AUDIENCE_DEADLINE.finditer(text))
+        if len(matches)!=2 or [m["ordinal"] for m in matches]!=["1","2"]:
+            continue
+        if not matches[0]["audience"].lower().startswith("interno") or matches[1]["audience"].lower()!="esterno" or matches[1].start()-matches[0].end()>120:
+            continue
+        values=[]
+        for m in matches:
+            if int(m["h"])==24 and m["m"]!="00":break
+            try:d=parsed_date(m).isoformat()
+            except ValueError:break
+            values.append({"audience":"external" if m["audience"].lower()=="esterno" else "internal_and_other_school_staff" if "altre istituzioni" in m["audience"].lower() else "internal",
+                           "date":d,"time":f'{int(m["h"]):02d}:{m["m"]}',"evidence":m[0],"source":url})
+        if len(values)!=2 or (values[0]["date"],values[0]["time"])>(values[1]["date"],values[1]["time"]):
+            continue
+        prefix=text[max(0,matches[0].start()-450):matches[0].start()]
+        # A complaint/appeal schedule is not an application deadline.
+        contextual=bool(SUBMISSION_CONTEXT.search(prefix) and APPLICATION_CONTEXT.search(prefix)
+                        and not re.search(r"\b(?:reclam[oi]|ricors[oi]|graduatoria)\b",prefix,re.I))
+        candidates.append((values,contextual))
+    if len(candidates)!=1:return {}
+    items,context=candidates[0]
+    result={"audience_deadlines":items,"audience_scope_verified":False}
+    known={d for d in [row.get("deadline"),*(item.get("date") for item in row.get("deadline_conflicts",[]))] if d}
+    allowed={item["date"] for item in items}
+    conflict_sources={url_key(item.get("source")) for item in row.get("deadline_conflicts",[])}
+    if context and known<=allowed and conflict_sources<={url_key(original)} and (
+        not row.get("deadline_source") or url_key(row["deadline_source"])==url_key(original)):
+        chosen=items[1]
+        row.update(deadline=chosen["date"],deadline_evidence=chosen["evidence"],deadline_source=chosen["source"],deadline_document_read=True)
+        row.pop("deadline_conflicts",None)
+        row.setdefault("notice_details",{})["deadline_time"]=chosen["time"]
+        result["audience_scope_verified"]=True
+    return result
+
+def alternative_evidence(row,original,views,report,scoped=None):
+    if (not original or not views or not report or report.get("flags") or
+            not report.get("declared_pages") or report.get("declared_pages")!=report.get("processed_pages")):
         return {}
     pages={p["page"]:p for p in report.get("pages",[]) if not any(
         flag in p.get("flags",[]) for flag in ("low_text_unresolved","pypdf_page_error","pypdf_text_limit"))}
@@ -107,16 +166,21 @@ def alternative_evidence(row,original,views,report):
         # Never replace a known date, clear prior conflicts or choose among
         # contradictory candidates. Two engines on one page are a conservative
         # corroboration heuristic, not independent evidence.
-        confirmed=[(p,d,m) for (p,d),m in dates.items() if len(m)>=2]
+        confirmed=[(p,d,m) for (p,d),m in dates.items() if len(m)>=2 and len({application_time(e) for e in m.values()})==1]
+        scoped_dates={x["date"] for x in (scoped or {}).get("audience_deadlines",[])} if (scoped or {}).get("audience_scope_verified") else set()
         if (not row.get("deadline") and not row.get("deadline_conflicts") and
-                len(values)==1 and confirmed):
+                not (scoped or {}).get("audience_deadlines") and len(values)==1 and confirmed):
             page,d,m=confirmed[0]
             evidence=next(iter(m.values()))
             row.update(deadline=d,deadline_evidence=evidence,deadline_source=original,deadline_document_read=True)
             row.setdefault("notice_details",{})["deadline_time"]=application_time(evidence)
             hints["deadline_recovered"]={"page":page,"engines":sorted(m),"source":original}
-        elif row.get("deadline") and values-{row["deadline"]}:
+        elif row.get("deadline") and values-({row["deadline"]}|scoped_dates):
             hints["deadline_review_required"]=True
+        elif row.get("deadline") and not scoped_dates:
+            primary_time=row.get("notice_details",{}).get("deadline_time")
+            if primary_time and any(application_time(e) and application_time(e)!=primary_time for (_,d),matches in dates.items() if d==row["deadline"] for e in matches.values()):
+                hints["deadline_review_required"]=True
     if rates:
         hints["hourly_views"]=[{"page":key[0],"amount":key[1],"basis":key[2],"kind":key[3],
                                 "engines":sorted(matches),"source":original} for key,matches in rates.items()][:12]
@@ -157,7 +221,9 @@ def validate(row,parts,*,original=None,views=(),report=None):
         elif len(details["durations"])==1 and details["durations"][0]["hours"]==item["hours"] and item.get("maximum"):
             details["durations"][0]["maximum"]=True
     if not row.get("positions") and not row.get("amendment") and not row.get("replaced_by"):
-        result.update(alternative_evidence(row,original,views,report))
+        scope=audience_deadlines(row,parts,original)
+        result.update(scope)
+        result.update(alternative_evidence(row,original,views,report,scope))
     if len(result)>1:row["smart_validation"]=result
     if not fields:row.pop("document_evidence",None)
     return row

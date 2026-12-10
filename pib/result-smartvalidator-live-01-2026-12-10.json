@@ -1,0 +1,198 @@
+{
+  "role": "authentic_smartvalidator_development_only",
+  "cases": [
+    {
+      "id": "review-031",
+      "expected": {
+        "deadline": "2026-06-08",
+        "hourly": [
+          70
+        ],
+        "hours": 25,
+        "access": "conditional"
+      },
+      "baseline_correct": [
+        "deadline",
+        "hourly",
+        "hours",
+        "access"
+      ],
+      "smart_correct": [
+        "deadline",
+        "hourly",
+        "hours",
+        "access"
+      ],
+      "status": "readable",
+      "sha256": "cd477145cc7ae7091b2b1756c1dc00ccf2a846951b3b5d0499bfdd2979bec115",
+      "baseline_values": {
+        "deadline": "2026-06-08",
+        "hourly": [
+          70
+        ],
+        "hours": 25,
+        "access": "conditional"
+      },
+      "smart_values": {
+        "deadline": "2026-06-08",
+        "hourly": [
+          70
+        ],
+        "hours": 25,
+        "access": "conditional"
+      },
+      "alternative_views": 12,
+      "requests": 2
+    },
+    {
+      "id": "review-032",
+      "expected": {
+        "deadline": "2025-07-28",
+        "hourly": [
+          42
+        ],
+        "logic_minimum": 1
+      },
+      "baseline_correct": [
+        "deadline",
+        "hourly"
+      ],
+      "smart_correct": [
+        "deadline",
+        "hourly",
+        "logic_minimum"
+      ],
+      "status": "readable",
+      "sha256": "f1162bf750b0001991b8fa58aff90b322d31bbe12e21f0235bb535b2573bfa62",
+      "baseline_values": {
+        "deadline": "2025-07-28",
+        "hourly": [
+          42
+        ],
+        "logic_minimum": null
+      },
+      "smart_values": {
+        "deadline": "2025-07-28",
+        "hourly": [
+          42
+        ],
+        "logic_minimum": 1
+      },
+      "alternative_views": 12,
+      "requests": 2
+    },
+    {
+      "id": "review-034",
+      "expected": {
+        "deadline": "2025-01-31",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      },
+      "baseline_correct": [],
+      "smart_correct": [],
+      "status": "robots_unavailable",
+      "requests": 1
+    },
+    {
+      "id": "review-035",
+      "expected": {
+        "deadline": "2025-01-28",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      },
+      "baseline_correct": [
+        "deadline",
+        "hourly",
+        "hours",
+        "registration_seniority"
+      ],
+      "smart_correct": [
+        "deadline",
+        "hourly",
+        "hours",
+        "preferred_separated",
+        "registration_seniority"
+      ],
+      "status": "readable",
+      "sha256": "68e69cd8c98375a94553de647830862165485051161b1b0feb7e32c61acfeeda",
+      "baseline_values": {
+        "deadline": "2025-01-28",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": false,
+        "registration_seniority": true
+      },
+      "smart_values": {
+        "deadline": "2025-01-28",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      },
+      "alternative_views": 4,
+      "requests": 2
+    },
+    {
+      "id": "review-039",
+      "expected": {
+        "deadline": "2025-01-15",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      },
+      "baseline_correct": [],
+      "smart_correct": [],
+      "status": "robots_denied",
+      "requests": 1
+    },
+    {
+      "id": "review-040",
+      "expected": {
+        "deadline": "2025-01-17",
+        "hourly": [
+          50
+        ],
+        "hours": 100,
+        "preferred_separated": true,
+        "registration_seniority": true
+      },
+      "baseline_correct": [],
+      "smart_correct": [],
+      "status": "robots_denied",
+      "requests": 1
+    }
+  ],
+  "expected_fields": 27,
+  "baseline_correct": 10,
+  "smart_correct": 12,
+  "requests": 9,
+  "readable_documents": 3,
+  "holdout_read": false,
+  "regional_scan": false,
+  "training": false,
+  "limitations": [
+    "Known reviewed originals, not independent. Same fetched bytes, parsed field-layer comparison, not full catalog scan. No text persisted. Unreadable/blocked cases remain in denominator."
+  ],
+  "gate_passed": true,
+  "verification": {
+    "tested_commit": "08317dd4dd07e533808654d520fbd10dad2cc94d",
+    "run_id": 48563033099,
+    "conclusion": "success",
+    "gate_passed": true
+  }
+}
