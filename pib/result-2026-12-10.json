@@ -1,0 +1,1284 @@
+{
+  "training_before": {
+    "positive": 24,
+    "negative": 2
+  },
+  "training_candidate": {
+    "positive": 24,
+    "negative": 8
+  },
+  "models": {
+    "multinomial": {
+      "historical_before": {
+        "tp": 8,
+        "tn": 0,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "specificity": 0,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.5,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "historical_after": {
+        "tp": 7,
+        "tn": 4,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.6363636363636364,
+        "recall": 0.875,
+        "specificity": 0.5,
+        "f1": 0.7368421052631579,
+        "accuracy": 0.6875,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_before": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_group_holdout": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      }
+    },
+    "normalized": {
+      "historical_before": {
+        "tp": 8,
+        "tn": 1,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.5333333333333333,
+        "recall": 1,
+        "specificity": 0.125,
+        "f1": 0.6956521739130435,
+        "accuracy": 0.5625,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "historical_after": {
+        "tp": 4,
+        "tn": 6,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "specificity": 0.75,
+        "f1": 0.5714285714285714,
+        "accuracy": 0.625,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_before": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_group_holdout": {
+        "tp": 0,
+        "tn": 1,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0.16666666666666666,
+        "f1": 0,
+        "accuracy": 0.16666666666666666,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      }
+    },
+    "bernoulli": {
+      "historical_before": {
+        "tp": 8,
+        "tn": 0,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "specificity": 0,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.5,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "historical_after": {
+        "tp": 8,
+        "tn": 0,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "specificity": 0,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.5,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_before": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_group_holdout": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      }
+    },
+    "centroid": {
+      "historical_before": {
+        "tp": 8,
+        "tn": 0,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "specificity": 0,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.5,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "historical_after": {
+        "tp": 6,
+        "tn": 5,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.75,
+        "specificity": 0.625,
+        "f1": 0.7058823529411765,
+        "accuracy": 0.6875,
+        "cases": [
+          {
+            "id": "unina-bs36",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs16",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "unina-bs04",
+            "kind": null,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "id": "unina-cp03",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "c09",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "prima",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "asl-sa",
+            "kind": null,
+            "expected": true,
+            "predicted": true
+          },
+          {
+            "id": "ruggi-l3",
+            "kind": null,
+            "expected": true,
+            "predicted": false
+          },
+          {
+            "id": "unina-sociologia",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "n23-interni",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "unina-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "rummo-ascoltami",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "sele-contabile",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "pascale-prova",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "asl-sa-graduatoria",
+            "kind": null,
+            "expected": false,
+            "predicted": false
+          },
+          {
+            "id": "procura-variazione",
+            "kind": null,
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_before": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      },
+      "fresh_group_holdout": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "specificity": 0,
+        "f1": 0,
+        "accuracy": 0,
+        "cases": [
+          {
+            "id": "59",
+            "kind": "service_activation",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "60",
+            "kind": "ranking",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "61",
+            "kind": "annulment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "62",
+            "kind": "assignment",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "63",
+            "kind": "internal_only",
+            "expected": false,
+            "predicted": true
+          },
+          {
+            "id": "64",
+            "kind": "paid_course",
+            "expected": false,
+            "predicted": true
+          }
+        ]
+      }
+    }
+  }
+}

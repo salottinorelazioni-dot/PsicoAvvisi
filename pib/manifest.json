@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "base_commit": "c72dbc43b1074decd4c0a65dc8f102dd612182d5",
+  "baseline_version": "0.5.15",
+  "created": "2026-12-10",
+  "stage": "diagnostic_only",
+  "final_holdout_status": "not_collected",
+  "target_final": {
+    "positive": 50,
+    "negative": 50
+  },
+  "historical": {
+    "role": "development_diagnostic",
+    "count": 16
+  },
+  "fresh": {
+    "role": "training_candidate_group_holdout",
+    "count": 6
+  },
+  "production_enabled": false
+}

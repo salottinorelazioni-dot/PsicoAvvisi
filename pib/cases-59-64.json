@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "id": "59",
+      "group": "console",
+      "kind": "service_activation",
+      "expected": false,
+      "title": "ATTIVAZIONE PROGETTO UOMO: Sportello di ascolto",
+      "body": "Si comunica che nell'Istituto I.C. 41 Console inizieranno le attività inerenti il progetto Uomo con lo psicologo. La Dott.ssa Arena Rosa, professionista di cui si allega il curriculum vitae e incaricata di tale progetto, sarà presente per interventi e colloqui al Plesso Fornari ogni venerdì dal 16 ottobre 2026 dalle ore 9 alle ore 13 su prenotazione alla mail dedicata. Si invitano i genitori a inviare i consensi informati in allegato al fine di far partecipare i propri figli a tale progetto.",
+      "source": "https://www.41console.edu.it/public/files/art_4246/timbro_circolare_n_41sportello_ascolto_261009_210838_.pdf"
+    },
+    {
+      "id": "60",
+      "group": "mercato",
+      "kind": "ranking",
+      "expected": false,
+      "title": "DECRETO PUBBLICAZIONE GRADUATORIA PROVVISORIA PER LA FIGURA PROFESSIONALE DI ESPERTO PSICOLOGO",
+      "body": "VISTO l’Avviso Pubblico prot. n°3 del 06/01/2025 per il reclutamento di personale esterno per l’attività di sportello psicologico volto a offrire consulenza, supporto e orientamento agli studenti; VISTE le domande pervenute n° 30 (trenta) entro i termini previsti dal bando di selezione; DECRETA la pubblicazione della graduatoria provvisoria per la figura professionale di Esperto Psicologo. Avverso il presente provvedimento potrà essere presentata domanda di reclamo per iscritto entro cinque giorni successivi alla data di pubblicazione.",
+      "source": "https://www.1circolomercatosanseverino.edu.it/wp-content/uploads/2025/01/timbro_DECRETO-GRADUATORIA-PROVVISORIA-SELEZIONE-PSICOLOGO-SPORTELLO-ASCOLTO-2025-signed.pdf"
+    },
+    {
+      "id": "61",
+      "group": "agerola",
+      "kind": "annulment",
+      "expected": false,
+      "title": "Decreto di annullamento in autotutela dell’Avviso pubblico di indizione procedura di selezione aperta per l’individuazione di uno psicologo (interno o in subordine esterno)",
+      "body": "Ciascuna istituzione scolastica deve effettuare una valutazione di opportunità, caso per caso, affinché non si verifichino conflitti di interesse e/o relazionali con colleghi, studenti e famiglie. TENUTO CONTO della necessità quindi di emanare un bando che recepisca le raccomandazioni ministeriali. DECRETA L’annullamento in autotutela della procedura di selezione di cui al prot. n. 0002726/VII.8 del 24/11/2020 e di tutti gli atti conseguenti;",
+      "source": "https://oprc.it/wp-content/uploads/2021/11/7909-ic-agerola-prot-decreto_annullamento_avviso__signed.pdf"
+    },
+    {
+      "id": "62",
+      "group": "capua",
+      "kind": "assignment",
+      "expected": false,
+      "title": "DECRETO CONFERIMENTO NOMINA PROFESSIONISTA PSICOLOGO PER L’ATTIVAZIONE E POTENZIAMENTO DEL SERVIZIO DI PSICOLOGIA SCOLASTICA",
+      "body": "VISTO l’Avviso di selezione prot. n. 266 del 13/01/2025. VISTA la rinuncia da parte delle dott.sse collocatesi rispettivamente alla posizione n° 1 e n° 2 della Graduatoria definitiva; DECRETA Art.1 Affidamento incarico Viene affidato il seguente incarico: in qualità di ESPERTO PSICOLOGO n° 100 ore. L’incarico affidato è da svolgere a partire dalla data della nomina fino al termine del progetto, comunque non oltre il 31/12/2025. L’incarico non costituisce rapporto di impiego subordinato. compenso orario € 50,00 omnicomprensivo di tutti gli oneri accessori per un totale massimo di 100 ore.",
+      "source": "https://www.itfederico2.it/wp-content/uploads/2025/02/timbro_Provvedimento-di-nomina-Psicologa-Scolastica-Copia.pdf"
+    },
+    {
+      "id": "63",
+      "group": "minzoni",
+      "kind": "internal_only",
+      "expected": false,
+      "title": "Avviso di selezione interna per il reclutamento di docenti Tutor da impiegare nella realizzazione del Progetto Insideout@school",
+      "body": "Interventi di sostegno agli studenti caratterizzati da particolari fragilità, tra cui anche persone con disabilità (azioni di tutoring e mentoring, attività di sostegno didattico e di counselling). EMANA il presente avviso di selezione interna per il reclutamento, tra il personale docente in servizio con contratto a tempo indeterminato presso l’I.I.S. G. Minzoni di Giugliano in Campania, di n. 9 docenti da impiegare in qualità di tutor (30 ore per ciascun tutor). improrogabilmente entro le ore 12:00 del giorno 09 marzo 2022. La misura del compenso orario è stabilita in euro 30,00 omnicomprensivi.",
+      "source": "https://www.iisminzoni.edu.it/archived_files/files/INSIDEOUT/AVVISO_SELEZIONE_TUTOR.pdf"
+    },
+    {
+      "id": "64",
+      "group": "unina-course",
+      "kind": "paid_course",
+      "expected": false,
+      "title": "Bando di ammissione al Corso di Perfezionamento in Psicologia Scolastica: Modelli di Intervento",
+      "body": "È indetto per l’anno accademico 2026/2027, il concorso per l’ammissione al Corso di Perfezionamento in Psicologia Scolastica: Modelli di Intervento per n. 50 posti. Titolo di accesso per la frequenza al Corso: Laurea Magistrale in Psicologia LM/51 Laurea Specialistica in Psicologia 58/S. La domanda di partecipazione al concorso dovrà essere indirizzata alla segreteria organizzativa del corso entro e non oltre le ore 12 del 23 dicembre. L’importo del contributo d’iscrizione al Corso è di € 500,00, pagabili in unica soluzione. Gli ammessi al Corso di Perfezionamento sono tenuti a versare la rata d’iscrizione entro il 18 gennaio 2027.",
+      "source": "https://www.demi.unina.it/documents/11958/111853487/Psico_Scol_26-27_bando.pdf"
+    }
+  ]
+}
