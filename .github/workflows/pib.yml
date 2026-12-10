@@ -1,12 +1,17 @@
 name: PIB - diagnostica offline
 on:
   push:
-    branches: [main]
+    branches: [main, pib-0.3]
     paths:
       - 'pib/extraction.py'
       - 'pib/extraction-cases.json'
       - 'pib/semantic_eval.py'
       - '.github/workflows/pib.yml'
+      - 'scanner.py'
+      - 'compensation.py'
+      - 'notice_details.py'
+      - 'evidence.py'
+      - 'tests/test_pib_regressions.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +32,7 @@ jobs:
           node --check pib/benchmark.js
           node pib/benchmark.js > pib-classification.json
       - name: Dipendenze estrattori
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt lxml
       - name: Estrazione documentale
         run: |
           python -m pib.extraction > pib-extraction.json
@@ -43,6 +48,10 @@ jobs:
         run: |
           python -m pib.semantic_eval "$RUNNER_TEMP/psico-e5" --prepare > pib-semantic.json
           cat pib-semantic.json
+      - name: Suite completa Python e JavaScript
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

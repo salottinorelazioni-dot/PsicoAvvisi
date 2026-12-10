@@ -59,12 +59,15 @@ SERVICE_UPDATE=r'\b(?:riapertura|attivazione|avvio|ripresa|prosecuzione|sospensi
 PUBLIC_SERVICE=r'\b(?:sportell[oi]|servizi[oi]|sostegno|supporto)\b'
 RECRUITMENT_TERMS=r'\b(?:selezion\w*|reclut\w*|conferimento|incaric\w*|individuazione|candidatur\w*|scadenza|termini)\b'
 PROCEDURE_UPDATE=r'\b(?:nessuna banca dati|pubblicazione (?:della |delle )?banc[hae] dat[io]|istruzioni per la prova)\b'
+# A procedural act and admission to a training course are not new professional calls.
+ANNULMENT_TITLE=r"^\s*(?:(?:decret\w*|determin\w*|provvediment\w*|avvis\w*|comunicazion\w*)\s+(?:(?:di|del|dell['’])\s*)?)?annullament\w*\s+(?:in\s+autotutela\s+)?(?:del|della|dell['’]|di|procedur\w*|avvis\w*|band\w*)"
+COURSE_ADMISSION_TITLE=r"\b(?:ammissione|accesso|iscrizione)\s+(?:al|alla|ai|alle|ad\s+un|a)\s+(?:cors[oi]\s+(?:di\s+)?(?:perfezionamento|formazione|specializzazione|laurea)|master\b)"
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
     service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
     sponsorship=bool(re.search(r'manifestazion\w*\s+d[’\x27]\s*interesse\s+a\s+supporto\s+del\s+progetto',t,re.I))
-    return sponsorship or service_only or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    return sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
 
 
@@ -112,6 +115,12 @@ def classify_detail(title, body=''):
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
     if not b or not hit(GENERIC,t): return None
     # Generic calls require specific professional evidence in the notice, not navigation or project buzzwords.
+    # Explicit numbered professional profiles in a collaborative research call.
+    if hit(r'\bcollaborazion\w*\s+scientific\w*',t) and hit(r'\b(?:selezion\w*|reclut\w*|avvis\w*)\b',t) and hit(r'(?:^|[.;]\s*|\s)[a-z0-9]{1,3}\)\s*(?:psicolog[oaie]|psicoterapeut[aei])\b',b):
+        return ('da verificare','Psicologia','Profilo professionale esplicito nell’elenco del documento')
+    # A branch with an explicit request for a psychologist is distinct from a generic health call.
+    if hit(r'\bspecialistica\s+ambulatoriale\b',t) and hit(r'\bbranca\s+(?:di\s+)?psicologia\b',b) and hit(r'\brichied\w*\s+(?:un[ao]?\s+)?psicolog[oaie]\b',b):
+        return ('da verificare','Psicologia','Branca Psicologia e richiesta professionale esplicita')
     if hit(REQUIREMENT,b) or hit(DEGREE_LIST,b): return ('da verificare','Psicologia','Requisito di psicologia rilevato nel documento')
     if hit(BODYROLE+r'(?:'+ROLE+'|'+ACTIVITY+')',b):
         return ('da verificare','Mentoring / counseling' if hit(ACTIVITY,b) else 'Psicologia','Profilo o attività associati a una selezione nel documento')
@@ -130,7 +139,7 @@ def thematic_attachment_candidate(title):
 
 def attachment_recruitment(title,body):
     """Only independent attachment text with application evidence can qualify."""
-    if not body or not deadline(body)[0] or not recruitment_signal('',body):
+    if not body or hit(ANNULMENT_TITLE,norm(title).replace('_',' ')) or hit(COURSE_ADMISSION_TITLE,norm(title).replace('_',' ')) or not deadline(body)[0] or not recruitment_signal('',body):
         return False
     if not hit(PROFESSIONAL_APPLICATION,body) and not hit(r'\b(?:far\s+pervenire|presentare|inviare)\b.{0,100}\bcandidatur\w*\b',body):
         return False

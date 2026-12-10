@@ -7,7 +7,11 @@ CURRENCY=r'(?:€|eur(?:o)?\b)'
 QUAL=r'(?:lord[oaie](?:\s+stato|\s+dipendente)?|netti?|netto|netta|omnicomprensiv[oaie]|onnicomprensiv[oaie])'
 HOURLY=r"(?:/\s*(?:h\b|or[ae]\b)|\b(?:all['’]\s*ora|l['’]\s*ora|(?:per|ad|a)\s+(?:ogni\s+)?ora\b|orar[ioae]\b))"
 PAY=r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*|remunerazion\w*|emolument\w*|import[oi]\s+orar\w*|cost[oi]\s+orari\w*|psicolog\w*|psicoterap\w*|mentor\w*|counsell?\w*|espert\w*|professionist\w*)\b'
+# Some notices spell out the amount between digits and the explicit EUR unit.
+PAREN_AMOUNT=r'(?:\s*\([^()]{1,45}\))?'
 PATTERNS=[
+ re.compile(r'(?P<amount>'+NUMBER+r')'+PAREN_AMOUNT+r'\s*'+CURRENCY+r'\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
+ re.compile(r'\b(?:compens\w*|retribuzion\w*|onorari\w*|corrispettiv\w*|tariff\w*)\s+orar\w*\s*(?:'+QUAL+r'\s*)?[,;:]?\s*(?:[èe]\s+)?(?:stabilit[oa]\s+in|pari\s+ad?|determinat[oa]\s+in)\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')',re.I),
  re.compile(r'(?P<amount>'+NUMBER+r')\s*'+CURRENCY+r'\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(CURRENCY+r'\s*(?P<amount>'+NUMBER+r')\s*(?:'+QUAL+r'\s*)?'+HOURLY,re.I),
  re.compile(CURRENCY+r'\s*'+HOURLY+r'\s*[:=]?\s*(?P<amount>'+NUMBER+r')',re.I),
@@ -30,6 +34,15 @@ def extract_hourly(body,url):
     if start and re.search(r'\bincarichi\s+(?:già\s+)?attribuiti\s+a\b',text[:start.start()],re.I):
         operative=text[start.start():]
         if any(p.search(operative) for p in PATTERNS):
+            text=operative
+    # Recitals can quote pay already awarded to other people. Prefer the
+    # actual numbered articles only if the preamble explicitly records such awards
+    # and there is a new explicit rate in the dispositive text.
+    first_article=re.search(r'\bart(?:icolo)?\.?\s*\d+\b',text,re.I)
+    if first_article:
+        preamble=text[:first_article.start()]
+        operative=text[first_article.start():]
+        if re.search(r'\b(?:vist[oi e]|preso\s+atto)\s+(?:gli\s+|degli\s+)?incarichi\s+(?:già\s+)?attribuiti\s+a\b',preamble,re.I) and any(p.search(operative) for p in PATTERNS):
             text=operative
     # Repair a misread euro symbol only if explicit textual EUR corroboration exists.
     text=re.sub(r'(\b(?:compenso|corrispettivo|tariffa)\s+orari[oa]\s+(?:pari\s+ad?\s+|di\s+)?)[£]\s*('+NUMBER+r')(?=\s*\([^)]{1,60}\beuro\b[^)]*\))',r'\1€ \2',text,flags=re.I)
