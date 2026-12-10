@@ -12,7 +12,7 @@ permissions:
 jobs:
   capture:
     if: github.ref == 'refs/heads/pib-0.4'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +20,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt lxml
-      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Verifica Poppler (installa solo se assente)
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v
       - name: Acquisizione esplicita, senza scansione o classificazione
         run: |
           python -m py_compile pib/capture_candidates.py
