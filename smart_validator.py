@@ -92,7 +92,7 @@ def validate_amendment(title,url,links,body):
 AUDIENCE_DEADLINE=re.compile(
     r"(?<!\d)(?P<ordinal>[12])\)\s*(?:le\s+)?ore\s+(?P<h>[01]?\d|2[0-4])[:.](?P<m>[0-5]\d)\s+(?:del\s+giorno|del|di|il)\s+"
     +DATE+r"\s+per\s+(?:il\s+)?personale\s+(?P<audience>interno(?:\s+e/o\s+appartenente\s+ad\s+altre\s+istituzioni\s+scolastiche(?:\s*\(collaborazioni plurime\))?)?|esterno)(?=\s|[.;,]|$)",re.I)
-SUBMISSION_CONTEXT=re.compile(r"\b(?:presentazion\w*|invi\w*|trasmett\w*|pervenire|consegn\w*)\b",re.I)
+SUBMISSION_CONTEXT=re.compile(r"\b(?:presentazion\w*|presentar\w*|presentat[aeio]|invi\w*|trasmett\w*|pervenire|consegn\w*)\b",re.I)
 APPLICATION_CONTEXT=re.compile(r"\b(?:domand[ae]|candidatur[ae]|istanz[ae])\b",re.I)
 
 def audience_deadlines(row,parts,original):

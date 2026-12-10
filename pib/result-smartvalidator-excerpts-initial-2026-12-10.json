@@ -1,0 +1,76 @@
+{
+  "role": "authentic_review_excerpts_development_only",
+  "cases": [
+    {
+      "id": "X01",
+      "review": "review-033",
+      "section": "Art.2",
+      "expected": "conditional",
+      "baseline": null,
+      "smart": "conditional",
+      "baseline_correct": false,
+      "smart_correct": true
+    },
+    {
+      "id": "X02",
+      "review": "review-042",
+      "section": "Art.9",
+      "expected": [
+        "2026-11-09",
+        "2026-11-12"
+      ],
+      "baseline": [],
+      "smart": [
+        "2026-11-09",
+        "2026-11-12"
+      ],
+      "baseline_correct": false,
+      "smart_correct": true
+    },
+    {
+      "id": "X03",
+      "review": "review-042",
+      "section": "Art.5–6",
+      "expected": 40,
+      "baseline": null,
+      "smart": 40,
+      "baseline_correct": false,
+      "smart_correct": true
+    },
+    {
+      "id": "X04",
+      "review": "review-041",
+      "section": "Oggetto",
+      "expected": true,
+      "baseline": true,
+      "smart": true,
+      "baseline_correct": true,
+      "smart_correct": true
+    },
+    {
+      "id": "X05",
+      "review": "review-047",
+      "section": "Dispositivo punto 5",
+      "expected": true,
+      "baseline": true,
+      "smart": true,
+      "baseline_correct": true,
+      "smart_correct": true
+    }
+  ],
+  "baseline_correct": 2,
+  "smart_correct": 5,
+  "expected_fields": 5,
+  "holdout_read": false,
+  "regional_scan": false,
+  "limitations": [
+    "Exact previously reviewed excerpts, not full documents. Scope dates from excerpt are review hints, not an asserted application deadline. Existing classification negative controls unchanged. Do not combine counts with full-PDF benchmark."
+  ],
+  "gate_passed": true,
+  "verification": {
+    "tested_commit": "836df370b33385046acec2dd83d84d805958074e",
+    "run_id": 48564014177,
+    "excerpt_gate_passed": true,
+    "suite_conclusion": "failure"
+  }
+}
