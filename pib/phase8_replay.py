@@ -155,10 +155,12 @@ def main():
     truth={c["id"]:c["expected"] for c in FIXTURES}
     results={}
     for version in PINS:
-        folder=a.checkouts/version
+        folder=(a.checkouts/version).resolve()
         process=subprocess.run([sys.executable,str(Path(__file__).resolve()),"--child",version,
-             "--checkout",str(folder),"--model-dir",str(a.model_dir)],input=json.dumps(inputs),
-             capture_output=True,text=True,check=True,timeout=90,cwd=folder)
+             "--checkout",str(folder),"--model-dir",str(a.model_dir.resolve())],input=json.dumps(inputs),
+             capture_output=True,text=True,check=False,timeout=90,cwd=folder)
+        if process.returncode:
+            raise RuntimeError(f'Synthetic replay {version}: {process.stderr[-3000:]}')
         r=json.loads(process.stdout)
         if r["input_sha256"]!=sha(inputs) or r["commit"]!=PINS[version] or r["semantic_error"]:
             raise ValueError("Replay integrity or model error")
