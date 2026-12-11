@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H133",
+      "expected_provisional": true,
+      "kind": "public_social_services_contract",
+      "family": "asp_ferrara_712_2024",
+      "procedure": "asp-ferrara-det712-2024",
+      "title": "ASP Ferrara — cinque incarichi psicologi",
+      "source": "https://www.aspfe.it/media/uploads/allegati/5/bando-psicologi-2024.pdf",
+      "evidence": "SCADENZA DEL 7 GENNAIO 2025",
+      "section": "p.1",
+      "reason": "Determina 712 del 05/12/2024, cinque incarichi in un unico bando; prima pagina verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H134",
+      "expected_provisional": true,
+      "kind": "healthcare_autonomous_contract",
+      "family": "parma_budget_salute_2026",
+      "procedure": "parma-538-2025",
+      "title": "AUSL Parma — Budget di Salute",
+      "source": "https://bur.regione.emilia-romagna.it/dettaglio-inserzione?i=fdd189548b05402e96a974dbfcd9494e",
+      "evidence": "PSICOLOGI CON SPECIALIZZAZIONE IN PSICOTERAPIA",
+      "section": "requisiti",
+      "reason": "Del.538 del 31/12/2025, BUR 18 del 21/01/2026, due incarichi; audit template.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H135",
+      "expected_provisional": true,
+      "kind": "healthcare_autonomous_contract",
+      "family": "modena_digitale_npia_2026",
+      "procedure": "modena-bur252-2026",
+      "title": "AUSL Modena — sanità digitale NPIA",
+      "source": "https://bur.regione.emilia-romagna.it/dettaglio-inserzione?i=cb69697e23274394945456be63dad5f2",
+      "evidence": "Documentata esperienza professionale",
+      "section": "requisiti",
+      "reason": "BUR 252 del 30/09/2026, esperienza post specializzazione e preferenze distinte; audit template.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H136",
+      "expected_provisional": true,
+      "kind": "healthcare_autonomous_contract",
+      "family": "ferrara_agenas_1472_2026",
+      "procedure": "ferrara-1472-2026",
+      "title": "AUSL Ferrara — AGENAS telemedicina anziani",
+      "source": "https://bur.regione.emilia-romagna.it/area-bollettini/novembre-periodico-parte-terza-1a-quindicina-4/avviso-pubblico-di-procedura-comparativa-per-conferimento-di-un-incarico-libero-professionale-a-professionista-psicologo-nell2019ambito-del-progetto-agenas-pnrr-201ctelemedicina-per-un-miglior-supporto-ai-pazienti-cronici201d-grandi-anziani-dalla/testo",
+      "evidence": "Compenso omnicomprensivo",
+      "section": "specifiche",
+      "reason": "Det.1472 del 30/10/2026, ammette specializzandi dal terzo anno; audit famiglia Ferrara.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H137",
+      "expected_provisional": true,
+      "kind": "university_counseling_contract",
+      "family": "unibg_counseling_2022",
+      "procedure": "unibg-counseling-2022-09",
+      "title": "Università Bergamo — counseling sperimentale 2022",
+      "source": "https://www.unibg.it/sites/default/files/media/documents/2022-09-26/Bando_reclutamento_counselling_psicologico%20%281%29_0.pdf",
+      "evidence": "QUATTRO INCARICHI LIBERO PROFESSIONALI",
+      "section": "titolo",
+      "reason": "Testo indicizzato, scadenza 10/10/2022; screenshot non disponibile, verificare versione e integrità.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H138",
+      "expected_provisional": false,
+      "kind": "school_service_activation",
+      "family": "azeglio_sportello_2025",
+      "procedure": "azeglio-circ18-2025",
+      "title": "IC Azeglio — ripresa sportello",
+      "source": "https://www.icazeglio.edu.it/circolare/circ-n-18-2025-2026/",
+      "evidence": "riprendono le attività dello Sportello di Ascolto psicologico",
+      "section": "comunicazione",
+      "reason": "Circ.18 del 25/09/2025, scadenza consenso genitori, non candidature professionali.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H139",
+      "expected_provisional": false,
+      "kind": "school_service_activation",
+      "family": "bramante_roma_2026",
+      "procedure": "bramante-circ59-2026",
+      "title": "IIS Bramante Roma — sportello di ascolto",
+      "source": "https://www.iisbramante.edu.it/images/allegati%20pdf/2026/circolari/Circolare%20ascolto.pdf",
+      "evidence": "L’accesso allo sportello è sempre spontaneo",
+      "section": "p.1",
+      "reason": "Circ.59 del 12/01/2026, servizio già assegnato; prima pagina verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H140",
+      "expected_provisional": false,
+      "kind": "direct_award",
+      "family": "cermenate_7089_2025",
+      "procedure": "cermenate-7089-2025",
+      "title": "IC Cermenate — conferimento incarico",
+      "source": "https://www.iccermenate.edu.it/system/files/albo/2025/timbro_conferimento-incarico-di-psicologo-al-primo-classificato-della-graduatoria-definitiva-_bando.pdf",
+      "evidence": "Di conferire l’incarico di Psicologo al primo classificato",
+      "section": "dispositivo",
+      "reason": "Prot.7089 del 10/09/2025; atto conclusivo, prima pagina verificata visivamente.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H141",
+      "expected_provisional": false,
+      "kind": "commission_appointment",
+      "family": "torino_asl_direzione_psicologia_2025",
+      "procedure": "torino-1114-2025",
+      "title": "ASL Città di Torino — nomina commissione",
+      "source": "https://www.aslcittaditorino.it/wp-content/uploads/2025/07/Determina-nomina-commissione-SC-Psicologia-Aziendale-1.pdf.p7m.p7m-1.pdf?x70523=",
+      "evidence": "di costituire la Commissione di selezione",
+      "section": "p.2 dispositivo",
+      "reason": "Det.1114 del 29/09/2025, nomina commissione; p.2 verificata visivamente. Nessun allegato nominativo separato.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H142",
+      "expected_provisional": false,
+      "kind": "school_service_activation_notice",
+      "family": "marconi_vairano_2025",
+      "procedure": "marconi-2025-05-05",
+      "title": "ISISS Marconi Vairano — avviso attivazione sportello",
+      "source": "https://www.isissmarconi.edu.it/avviso-attivazione-sportello-di-ascolto-psicologico/",
+      "evidence": "circolare di avvio sportello di ascolto psicologico",
+      "section": "comunicazione",
+      "reason": "Pubblicazione 05/05/2025, breve comunicazione agli utenti e non bando. Verificare sufficienza dell'unità HTML.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q022",
+      "title": "Medio Olona — tutela minori",
+      "source": "https://mycity.s3.sbg.io.cloud.ovh.net/4366518/BANDO%20PSICOLOGO%20TUTELA%20MINORI.pdf",
+      "reason": "PDF raster di 6 pagine, prima pagina verificata visivamente; nessun testo disponibile nella consultazione. Da verificare integralmente in percorso OCR separato."
+    },
+    {
+      "id": "Q023",
+      "title": "Giannone De Amicis — attivazione sportello",
+      "source": "https://www.icgiannonedeamicisce.edu.it/wp-content/uploads/2025/03/ATTIVAZIONE_DELLO_SPORTELLO_DI_ASCOLTO_E_PSICOLOGIA_SCOLASTICA.pdf",
+      "reason": "PDF di una pagina con solo segnatura in estrazione; testo raster verificato visivamente. Richiede OCR e audit schema regionale."
+    },
+    {
+      "id": "Q024",
+      "title": "Carafa Giustiniani — graduatoria definitiva",
+      "source": "https://www.carafagiustiniani.edu.it/wp-content/uploads/2025/02/graduatoria_definitiva_sportello_psicologico_decreto_662_-1.pdf",
+      "reason": "DD 662/24 Campania già rappresentato in sviluppo; rischio di contaminazione familiare, non conteggiare."
+    },
+    {
+      "id": "Q025",
+      "title": "ASL Latina — nomina commissione",
+      "source": "https://www.ausl.latina.it/AlboOnLine/page1md.do?fllbck=.sv1md&hold=8730&kcond1md.att3=2459&shells=",
+      "reason": "Atto indicizzato, URL restituisce Session Expired alla verifica visiva. Cercare copia stabile, non aggirare."
+    }
+  ],
+  "notes": [
+    "10 candidati di riserva bilanciati, fonti ufficiali verificate in consultazione. Non tutti i PDF sono stati letti integralmente. Quattro atti separati in quarantena.",
+    "Nessuna ammissione o scoring. Non inserire originali o nominativi nel repository."
+  ]
+}
