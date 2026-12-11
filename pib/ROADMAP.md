@@ -7,8 +7,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
 | 4 SourceMemory | completata: gate tecnico di sviluppo |
 | 5 SmartValidator | completata: gate autentico di sviluppo |
-| 6 Corpus indipendente | in corso: 160 candidati, 124 originali archiviati, 28 pre-selezionati, 0/100 ammessi definitivamente |
-| 7 IA ibrida | da avviare |
+| 6 Corpus indipendente | infrastruttura e archivio completati; gate revisione integrale 50+50 trasferito all'ingresso fase 8 per autorizzazione esplicita |
+| 7 IA ibrida | in corso: candidato locale ibrido advisory |
 | 8 Benchmark indipendente | da avviare |
 | 9 Risorse | da avviare |
 | 10 Restyling | da avviare |
@@ -32,11 +32,12 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 - Gate: correttezza dei campi su sviluppo.
 ## 6 Corpus indipendente
 - Ampliare/diversificare, conservazione privata, hash/famiglie, anti-contaminazione, congelare 50 positivi + 50 negativi verificati.
-- Gate: 100 originali conservati e integralmente verificati.
+- Gate tecnico fase 6: archivio privato e infrastruttura operativi. Gate integrale 100 originali verificati e congelati trasferito all'ingresso fase 8, senza riduzione dei requisiti.
 ## 7 IA ibrida
 - Regole Python, NB, E5 e alternative locali su sviluppo; decisione ibrida, conflitti, mai esclusione solo IA; congelare configurazione e criteri prima del benchmark.
 - Gate: candidato stabile predefinito.
 ## 8 Benchmark indipendente
+- Blocco di ingresso obbligatorio: 50+50 originali verificati e congelati, ground truth per campi e criteri predefiniti; nessun scoring prima del superamento.
 - Precisione/recall, FP/FN, acquisizione/OCR/estrazione separati, catalogo, confronto produzione. Obiettivi indicativi: recall 98%, precisione 95%, scadenze 98%, requisiti/compensi 95%; definire denominatori e gate prima dello scoring; 50+50 non prova certezza statistica. Dopo tuning serve nuovo corpus indipendente.
 - Gate: criteri predefiniti superati.
 ## 9 Risorse
@@ -100,3 +101,6 @@ Ground truth per campi separata e vincolata al manifest congelato, verificata co
 Revisione PDF: 7/7 test dedicati, 36 note e 16 selezioni provvisorie (5+11), gate 6 aperto.
 
 Lotto 19: 124 originali, 43 note e 28 selezioni provvisorie (6+22); capienza teorica 52+53. Gate 6 aperto.
+
+## Modifica autorizzata alla sequenza (11 dicembre 2026)
+L'utente autorizza esplicitamente lo spostamento del gate di validazione completa all'ingresso della fase 8. La fase 6 è chiusa soltanto per infrastruttura/archiviazione (124 originali, 28 preselezioni, 0 ammessi definitivamente); il debito di validazione resta obbligatorio e bloccante prima dello scoring. Le annotazioni e il corpus riservato sono esclusi da fase 7. Le precedenti note sequenziali rimangono storiche. Fase 7 avviata sul ramo sperimentale. Nessuna pubblicazione.

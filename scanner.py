@@ -524,7 +524,7 @@ class Crawler:
                         if not result:
                             continue
                         metrics['semantic_read']+=1
-                        if result['margin']>=REVIEW_MARGIN:
+                        if (result['review_recommended'] if 'review_recommended' in result else result['margin']>=REVIEW_MARGIN):
                             semantic_reviews.append({'id':notice_id(src['id'],url),'url':url,'title':title[:400],
                                                      'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),
                                                      'sector':src['sector'],'source_id':src['id'],'source':source,

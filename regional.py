@@ -14,6 +14,8 @@ from evidence import apply_amendments
 from scanner import Crawler, ROOT, rejected, retain_notice
 from render_public import BrowserBudget
 from semantic import SemanticAssessor
+from hybrid import HybridAssessor, load_training, review_sort_key
+from supervised_model import fit
 from schools import refresh, site_key
 from supervised_archive import apply_supervised_archive
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
@@ -113,6 +115,7 @@ def main():
                         help='Aggiorna solo le fonti selezionate e l’anagrafe, senza scansione regionale.')
     parser.add_argument('--browser-pages', type=int, default=0, help='Numero massimo di albi JavaScript nel run.')
     parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
+    parser.add_argument('--hybrid-review', action='store_true', help='PIB sperimentale: NB + E5 solo revisione, nessuna autorità sul catalogo.')
     parser.add_argument('--source-memory', action='store_true', help='Memoria metadati sperimentale; riuso solo di PDF storici esplicitamente immutabili.')
     parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
     args = parser.parse_args()
@@ -158,6 +161,12 @@ def main():
         except Exception as exc:
             semantic_error=str(exc)[:180]
             print('Modello semantico non disponibile:',semantic_error,flush=True)
+    if args.hybrid_review:
+        try:
+            semantic=HybridAssessor(fit(load_training()),semantic)
+        except Exception as exc:
+            semantic_error="Hybrid unavailable: "+str(exc)[:140]
+            print(semantic_error,flush=True)
     with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as executor:
         futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress,args.source_memory) for batch in groups.values()]
         for future in as_completed(futures):
@@ -202,7 +211,7 @@ def main():
         reviews.extend(row for row in previous.get('semantic_reviews',[]) if row['source_id'] not in completed)
     known_urls={url_key(url) for row in merged for url in (row['url'],*row.get('alternate_urls',[]),*row.get('documents',[]))}
     unique_reviews={}
-    for row in sorted(reviews,key=lambda r:(-r['margin'],r['url'])):
+    for row in sorted(reviews,key=review_sort_key):
         key=url_key(row['url'])
         if semantic_review_current(row,today) and key and key not in known_urls and url_key(row['source']) not in known_urls:
             unique_reviews.setdefault(key,row)
@@ -216,10 +225,14 @@ def main():
             'notices':sorted(merged,key=lambda row:row['last_seen'],reverse=True)[:3000],'school_registry':registry_info,
             'semantic_reviews':list(unique_reviews.values())[:24]}
     if semantic:
-        data['semantic']={'model':'multilingual-e5-small','documents':semantic.scored,
+        data['semantic']={'model':'hybrid-1' if isinstance(semantic,HybridAssessor) else 'multilingual-e5-small','documents':semantic.scored,
                           'positive_signal':semantic.positive,'to_review':len(data['semantic_reviews']),'error':semantic.error,
                           'generic_reads':sum(d.get('acquisition',{}).get('generic_read',0) for d in diagnostics if d['id'] in completed),
                           'generic_matches':sum(d.get('acquisition',{}).get('generic_matches',0) for d in diagnostics if d['id'] in completed)}
+        if isinstance(semantic,HybridAssessor):
+            data['semantic']['hybrid']=semantic.summary()
+        if semantic_error:
+            data['semantic']['setup_warning']=semantic_error
     elif semantic_error:
         data['semantic']={'error':semantic_error}
     elif args.institutions_only and 'semantic' in previous:

@@ -1,0 +1,33 @@
+name: PIB 0.5 - hybrid development gate
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - hybrid.py
+      - scanner.py
+      - regional.py
+      - pib/hybrid_eval.py
+      - tests/test_hybrid.py
+      - .github/workflows/pib-hybrid.yml
+      - requirements-hybrid.txt
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml -r requirements-hybrid.txt
+      - name: Full regression suite
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - name: Local E5 and hybrid development diagnostic
+        timeout-minutes: 5
+        run: python -m pib.hybrid_eval "$RUNNER_TEMP/psico-e5"
