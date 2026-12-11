@@ -1,0 +1,42 @@
+name: PIB 0.5 - Operational integration rehearsal
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'pib/operational_rehearsal.py'
+      - '.github/workflows/pib-operational-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml pillow reportlab
+      - name: Native PDF prerequisites
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null || ! command -v tesseract >/dev/null || ! tesseract --list-langs 2>/dev/null | grep -qx ita; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita fonts-dejavu-core
+          fi
+      - name: Combined operational rehearsal
+        run: python -m pib.operational_rehearsal
+      - name: Full regression suite
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+          node --check site/app.js
+          node --check site/opportunities.js
+      - name: Previously verified development benchmarks
+        run: |
+          python -m pib.multiextractor_benchmark
+          python -m pib.smartdiscovery_benchmark
+          python -m pib.adaptive_benchmark
+          python -m pib.sourcememory_benchmark
+          python -m pib.smartvalidator_review_benchmark
+      - name: Verify no catalogue or source changes
+        run: git diff --exit-code -- site/data.json site/schools.json portal_state.json sources.json supervised/reviews.json
