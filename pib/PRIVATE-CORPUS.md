@@ -126,3 +126,5 @@ L'utente ha autorizzato un repository GitHub privato separato in sostituzione de
 Aggiornamento: 116 originali privati, 28 note di revisione, 9 selezioni provvisorie (2+7) sottoposte ad audit offline senza overlap rilevati; non sono approvazioni umane o corpus congelato. Continuare con revisione effettiva dei PDF e delle restanti unità HTML nel repository riservato. Nessun PC necessario.
 
 Aggiornamento: il wrapper riservato supporta anche revisione PDF con controllo pagina per pagina e provenienza. 16 preselezioni, nessun congelamento. Le evidenze e le annotazioni restano nel repository privato.
+
+Aggiornamento: 124 originali archiviati e 28 preselezioni (6+22), nessun congelamento. Capienza teorica aggiornata 52+53. Annotazioni e manifest esclusivamente nel repository privato.
