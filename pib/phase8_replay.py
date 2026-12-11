@@ -52,6 +52,20 @@ def pin(root,version):
 
 def child(version,root,model_dir,cases,profile='native'):
     validate_inputs(cases)
+    return replay_cases(version,root,model_dir,cases,profile)
+
+def replay_cases(version,root,model_dir,cases,profile="native"):
+    """Internal label-free scanner replay; public CLI remains synthetic-only.
+
+    Private callers must validate the frozen manifests and isolate the inputs
+    before invoking this function. Do not call with production network URLs.
+    """
+    if not cases or len({c["id"] for c in cases})!=len(cases):
+        raise ValueError("Missing or duplicate replay inputs")
+    if any(set(c)!=INPUT_KEYS or not all(isinstance(v,str) and v.strip() for v in c.values())
+           or c["format"] not in ("html","pdf") or not c["id"].isascii()
+           or not c["id"].isalnum() for c in cases):
+        raise ValueError("Invalid blind input schema")
     pin(root,version)
     sys.path.insert(0,str(root))
     import scanner
