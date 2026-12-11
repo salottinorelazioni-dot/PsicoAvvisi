@@ -1,6 +1,6 @@
 # PsicoAvvisi, validazione di fase 12
 
-Aggiornamento dell’11 dicembre 2026. La produzione pubblica verificata è 0.6.0; i 99 avvisi, le 2.869 fonti diagnosticate e il file pubblicato sono quelli di `a012c088a8795259079ee0f6915ef8a62b580a6b`. Il ramo `phase12-integration` deriva da quel commit e da `7b6a89fb8dd6726e2391919a7d06a00bc37bb1c5`. Non è stata inviata alcuna notifica Telegram e non è stata avviata una scansione regionale.
+Aggiornamento del 12 dicembre 2026. **Versione 1.0.0 non approvabile.** Tutte e quattro le configurazioni mancano le soglie del benchmark documentale. La produzione pubblica verificata è 0.6.0; i 99 avvisi, le 2.869 fonti diagnosticate e il file pubblicato sono quelli di `a012c088a8795259079ee0f6915ef8a62b580a6b`. Il ramo `phase12-integration` deriva da quel commit e da `7b6a89fb8dd6726e2391919a7d06a00bc37bb1c5`. Non è stata inviata alcuna notifica Telegram e non è stata avviata una scansione regionale.
 
 ## Stato delle fasi
 
@@ -11,13 +11,13 @@ Aggiornamento dell’11 dicembre 2026. La produzione pubblica verificata è 0.6.
 | 3 AdaptiveCrawler | Gate di sviluppo superato. Copertura regionale da misurare su scansione ordinaria. |
 | 4 SourceMemory | Gate di sviluppo superato. |
 | 5 SmartValidator | Gate di sviluppo superato. Accuratezza dei campi indipendente in attesa. |
-| 6 Corpus indipendente | Manifesto di classificazione privato congelato con 50+50 originali e 100 famiglie. Annotazioni dei campi in corso. |
-| 7 IA ibrida | Candidato Hybrid-1 congelato. Variabilità E5 su CPU distinte riprodotta. |
-| 8 Benchmark indipendente | Nessuno scoring. Mancano il congelamento dei campi, l’ultima verifica di completezza del protocollo e le prove end-to-end di acquisizione e collegamento atti. |
+| 6 Corpus indipendente | Classi, metadati, campi e protocollo congelati prima di ogni scoring. 50 avvisi pertinenti, 50 documenti non pertinenti, 100 famiglie distinte. |
+| 7 IA ibrida | Candidato Hybrid-1 congelato. Su CPU native distinte E5 resta variabile. Il profilo virtuale ha superato i controlli sintetici e le repliche sul testo del corpus. |
+| 8 Benchmark indipendente | Confronto autentico eseguito sui quattro pin. Soglie mancate. Restano aperte le verifiche di acquisizione, OCR e collegamento degli atti. |
 | 9 Risorse | Gate tecnico superato. Nessun risparmio dichiarato per l’intera regione. |
 | 10 Restyling | Regressioni su Chromium e WebKit superate. |
 | 11 Assistente candidature | Regressioni su Chromium e WebKit superate, inclusi profilo locale, cancellazione, tastiera e cache della shell. |
-| 12 Validazione e pubblicazione | In lavorazione. La 1.0.0 richiede il superamento dei gate e l’approvazione esplicita. |
+| 12 Validazione e pubblicazione | Rilascio bloccato dai risultati. Produzione 0.6.0; ramo sperimentale di sviluppo per le correzioni successive. |
 
 ## Risultati verificati
 
@@ -37,8 +37,73 @@ Le condizioni professionali comprendono titoli, abilitazione, albo, specializzaz
 
 [Ottimizzazione delle risorse](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48826425825) · [Restyling](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48828401269) · [Assistente candidature](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48830583817).
 
-## Ultimi passaggi verificati
+## Passaggi preliminari dell’11 dicembre
 
 - [E5 con CPU virtuale fissa](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48870421829). Entrambi i job verdi, su host Intel Xeon 6975P-C e AMD EPYC 7763. Il profilo QEMU Haswell-v4, a pacchetto e binario verificati per SHA-256, ha riprodotto il digest dei vettori e tutti i margini delle sei sentinelle nelle tre inferenze per job. Due repliche locali su AMD hanno prodotto gli stessi risultati. La riproducibilità vale per questa prova sintetica nel profilo emulato. La variabilità del profilo nativo rimane documentata e l’equivalenza fra i profili non è stabilita.
 - [Replay dopo il consolidamento dell’adapter](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48869691269). Replay nativo del candidato verde. Entrambe le repliche seriali senza emulazione sono state bloccate dalle sentinelle. Il comparatore adesso rappresenta compensi massimi senza inventare un minimo, basi lorde distinte e titoli a punteggio. Suite locale 358 Python e 28 JavaScript superata.
 - Bozza privata dei campi. Tipologia annotata per 100 documenti. Nei 50 avvisi pertinenti, 48 scadenze determinabili, una assente e una ambigua. Compenso numerico documentato in 42 e assente in 8. Le annotazioni sono ancora da controllare e completare per requisiti, accesso e durata, inclusi profili multipli e atti collegati. Il preflight verifica il manifesto di classe e si ferma correttamente in assenza del file congelato dei campi. Nessuno scoring indipendente.
+
+## Benchmark indipendente del 12 dicembre 2026
+
+Il preflight ha verificato gli hash di 71 PDF e 29 HTML, i relativi testi, la separazione dallo sviluppo indicizzato e 100 famiglie distinte. Il manifesto dei campi e i denominatori sono stati congelati sul branch privato in `b012ecb90ddbebb9f0c2c477b813c90eaff5b6f2` prima dell’accesso dei motori ai documenti. Le tre configurazioni storiche sono quelle del protocollo. Il candidato indipendente è `ef11066e7f9d7fd9a284e9cd0afb9f43033cd2b1`. I commit di sviluppo successivi richiederanno un nuovo holdout.
+
+### Classificazione nelle tre repliche native
+
+| Input | Configurazione | VP | FP | FN | VN | Precisione | Recall | F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Testo comune | 0.5.15 | 47 | 5 | 3 | 45 | 90,38% | 94% | 92,16% |
+| Testo comune | 0.6.0 | 47 | 4 | 3 | 46 | 92,16% | 94% | 93,07% |
+| Testo comune | Hybrid-1 | 47 | 4 | 3 | 46 | 92,16% | 94% | 93,07% |
+| Testo comune | Integrato | 47 | 4 | 3 | 46 | 92,16% | 94% | 93,07% |
+| Originali | 0.5.15 | 46 | 5 | 4 | 45 | 90,20% | 92% | 91,09% |
+| Originali | 0.6.0 | 46 | 4 | 4 | 46 | 92% | 92% | 92% |
+| Originali | Hybrid-1 | 46 | 4 | 4 | 46 | 92% | 92% | 92% |
+| Originali | Integrato | 46 | 4 | 4 | 46 | 92% | 92% | 92% |
+
+Nessuna variazione di catalogo o revisione fra le repliche native sullo stesso host AMD EPYC 9V45. Ogni versione ha fatto una sola inferenza semantica per replica nel percorso effettivamente seguito dal suo scanner. Il confronto non dimostra un vantaggio di Hybrid-1 rispetto a 0.6.0. Nell’implementazione esaminata le valutazioni semantiche concorrono a segnalazioni di revisione dopo i controlli deterministici, senza scegliere autonomamente cosa escludere. La durata cumulata delle repliche native è stata 44,9 s sul testo e 153,7 s sugli originali, esclusi il preflight e il salvataggio del report.
+
+### Estrazione del candidato integrato
+
+| Campo | Testo comune | Originali | Soglia |
+| --- | ---: | ---: | ---: |
+| Scadenza completa | 19/48 | 20/48 | 98% |
+| Requisiti strutturati | 0/48 | 0/48 | 95% |
+| Compenso completo | 2/42 | 2/42 | 95% |
+| Accesso per profilo | 1/51 | 1/51 | — |
+| Durata completa | 1/48 | 1/48 | — |
+| Tipo di atto e riferimento | 46/100 | 46/100 | — |
+
+Ogni valore indica l’esattezza dell’insieme strutturato, comprensivo di profilo e qualificatori. Il comparatore usa il testo normalizzato per il confronto dei requisiti e l’adapter conservativo può lasciare non mappate evidenze reali. Lo 0/48 riguarda la ricostruzione dell’insieme strutturato completo. Non misura la sola presenza di parole o passaggi pertinenti nel documento. Il comparatore è rimasto identico per tutte le versioni e tutti i risultati.
+
+Negli originali il candidato ha richiesto il dettaglio di 68 atti su 100 e restituito testo leggibile per 52 dei 71 PDF e 14 dei 29 HTML. Una invocazione OCR verificata con Tesseract 5.5.0, dati italiani disponibili e Poppler 25.03.0. I documenti non richiesti sono inclusi nei denominatori. Questi conteggi non sono una misura di correttezza dell’OCR. Il replay offline non forniva allegati o atti collegati. Le relative verifiche di recupero, collegamento, aggiornamento del catalogo e sostituzione del bando restano aperte. Negli atti di modifica non c’è un tipo con riferimento completamente corretto nella replica sugli originali. Nel sottoinsieme dei sei avvisi con profili distinti non è stato ricostruito integralmente alcun insieme di requisiti.
+
+### Copertura, sviluppo e verifiche
+
+- Cinque gruppi scolastici prima privi di URL sono stati associati a siti istituzionali verificati, con quattro albi raggiunti e inseriti tra gli ingressi. Il confronto sulla stessa anagrafe e sugli stessi identificativi mantiene 2.864 sorgenti configurate e riduce i gruppi senza sito da 1.181 a 1.176. Questo è un confronto della configurazione, distinto dai 2.869 record di diagnostica della scansione pubblica. Il probe mirato sui sei URL candidati ha contato 24 richieste e 21,41 s. Il sesto URL era un percorso non valido per un istituto già corretto. I portali delegati per cui robots.txt non era verificabile o vietava l’accesso sono stati esclusi dal probe, senza rimuovere le fonti scolastiche. La pagina bandi del Dipartimento di Psicologia dell’Università Vanvitelli è stata identificata ma robots.txt non era disponibile al crawler; non è stata integrata come fonte verificata.
+- La correzione dei siti è in `4895c69dc74d3f4aae3ea67abe5d9e5fc8e1a3ed`. Verificati 358 test Python, 28 JavaScript, parità con il catalogo esistente e Chromium/WebKit. [GitHub Actions](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48898752566).
+- Il successivo sviluppo `8abf5d561edc181d804be1fa7a1554c728cb5ae3` espone nella candidatura i titoli a punteggio documentati di SmartValidator, vincolati al profilo corrente. Il codice separa la clausola di esperienza con punteggio esplicito dall’esperienza generica. Verificate le regressioni locali e i cinque estratti storici di sviluppo. Dei quattro PDF originali di sviluppo controllati, due sono stati letti con esiti invariati nel confronto dei campi scelti e due erano esclusi da robots.txt. La correzione richiede una nuova validazione indipendente prima di trarne conclusioni di accuratezza. I primi cinque originali di riserva, disgiunti per hash e famiglia dal primo benchmark, sono registrati nel ramo privato per completare il nuovo campione.
+- La produzione effettiva risponde con 0.6.0, 99 avvisi e lo stesso SHA-256 già osservato sul catalogo pubblico. Nessun aggiornamento di main, rilascio, invio Telegram o scansione regionale avviata durante questa valutazione. Non ci sono prove su smartphone fisico o consegna di notifiche. Le verifiche browser sono avvenute in emulazione Chromium e WebKit.
+
+| Priorità scolastica nella scansione pubblica | Gruppi | OK | Parziali | Errore | Senza sito |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Istituti comprensivi | 473 | 0 | 252 | 208 | 13 |
+| Secondarie di primo grado | 578 | 1 | 250 | 295 | 32 |
+| Licei e altri istituti secondari di secondo grado | 732 | 3 | 251 | 239 | 239 |
+| Totale dopo deduplicazione | 1.406 | 4 | 544 | 587 | 271 |
+
+Il raggruppamento usa le tipologie dei plessi nell’anagrafe MIM e riunisce gli identificativi della fonte manuale e del relativo gruppo scolastico. Le tre righe possono condividere gruppi. Fra le altre fonti pubbliche, Sanità 10 parziali e 5 con errori, Enti pubblici 3 OK, 17 parziali e 1 con errore, Ordine professionale 1 parziale. Le correzioni sperimentali non forniscono ancora una nuova misura della copertura regionale.
+
+### Regressioni dopo la correzione dei titoli
+
+- [GitHub Actions 48899668210](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48899668210). Sul commit `8abf5d561edc181d804be1fa7a1554c728cb5ae3` 359 test Python e 29 JavaScript passati. Chromium e WebKit verdi con i titoli a punteggio, cache PWA v36, parità con il catalogo originale e nessuna richiesta esterna o POST osservati.
+- Quattro originali HTML ufficiali aggiunti alla riserva privata in due acquisizioni circoscritte, oltre ai cinque originali isolati dall’archivio precedente. I due PDF contattati sono rimasti indisponibili per timeout nella verifica di robots.txt. La riserva contiene nove candidati acquisiti, quattro pertinenti e cinque non pertinenti in via provvisoria, senza ammissioni o scoring per il nuovo campione.
+
+### Riproducibilità E5
+
+- [Sentinelle E5 su Intel e AMD](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48870421829). Tre inferenze per host con CPU virtuale Haswell-v4, stesso digest di riferimento. [Replay sintetico completo](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48896361446). Due job verdi sullo stesso modello di CPU Intel, digest delle predizioni uguali per ogni configurazione. Il guard controlla il digest del binario QEMU e le sentinelle prima dell’avvio.
+- [Riproduzione della divergenza nativa](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48896361501). Replay nativo verde, una replica seriale verde e una replica seriale su AMD EPYC 9V74 bloccata dal controllo con due margini differenti. Il blocco è conservato.
+- Sul corpus autentico, 12 processi QEMU sul testo comune, tre per versione, 582,4 s cumulati. Gli esiti di conferma e revisione sono identici fra le repliche virtuali e rispetto a quelle native sullo stesso host AMD. Il tracciato semantico differisce fra i due profili per una delle 100 unità in ciascuna configurazione. L’equivalenza numerica al motore nativo e la riproducibilità dell’intero corpus su CPU fisiche distinte rimangono da dimostrare.
+
+### Diagnostica degli stati basata su scadenze assolute
+
+Prova separata, successiva al benchmark congelato. Per i 36 avvisi con una scadenza assoluta comune a tutti i candidati, alla data di riferimento 34 risultano scaduti e due aperti. Il candidato ha attribuito lo stato corretto a 20 scaduti e a un aperto. Quindici sono rimasti senza uno stato risolto, con zero scambi tra aperto e scaduto nel sottoinsieme. I risultati coincidono in tre repliche. Il controllo esegue la funzione di stato sul risultato del singolo avviso a partire dal documento originale, senza fusione con il catalogo o aggiornamenti procedurali provenienti da altri atti.
