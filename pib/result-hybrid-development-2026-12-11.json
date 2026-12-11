@@ -1,0 +1,549 @@
+{
+  "role": "development_only_hybrid_diagnostic",
+  "policy": "hybrid-1",
+  "training_blob": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
+  "training_sha256": "e6074738f1cd28712333a2d70ea103157a093d40f26ccaf983a817601c1469d9",
+  "training_counts": {
+    "True": 24,
+    "False": 2
+  },
+  "training_groups": 25,
+  "evaluation_blobs": {
+    "historical": "cf36af470c0bb081983fb34ba8de8f5f78003695",
+    "negative_controls": "f2950f3d237e12cc3d9397de2653b0c36e9f8b0e"
+  },
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "thresholds": {
+    "nb": 0.1,
+    "nb_hits": 8,
+    "nb_coverage": 0.15,
+    "e5": 0.035
+  },
+  "runtime": {
+    "numpy": "2.2.6",
+    "onnxruntime": "1.22.1",
+    "tokenizers": "0.21.4"
+  },
+  "elapsed_seconds": 2.3,
+  "engine": {
+    "policy": "hybrid-1",
+    "training_blob": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
+    "budget": 48,
+    "nb_errors": 0,
+    "e5_errors": 0,
+    "e5_available": true,
+    "catalog_authority": false
+  },
+  "e5_scored": 17,
+  "results": {
+    "historical": {
+      "cases": [
+        {
+          "id": "unina-bs36",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": true,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "positive",
+          "conflict": false
+        },
+        {
+          "id": "unina-bs16",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": true,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "positive",
+          "conflict": false
+        },
+        {
+          "id": "unina-bs04",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": true,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "positive",
+          "conflict": false
+        },
+        {
+          "id": "unina-cp03",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": true,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "positive",
+          "conflict": false
+        },
+        {
+          "id": "c09",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "prima",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "asl-sa",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "ruggi-l3",
+          "expected": true,
+          "rules": true,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": true,
+          "rules_or_hybrid_review": true,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": true,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "unina-sociologia",
+          "expected": false,
+          "rules": false,
+          "nb_signal": false,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "abstain",
+          "e5_vote": "abstain",
+          "conflict": false
+        },
+        {
+          "id": "n23-interni",
+          "expected": false,
+          "rules": false,
+          "nb_signal": false,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "abstain",
+          "e5_vote": "abstain",
+          "conflict": false
+        },
+        {
+          "id": "unina-graduatoria",
+          "expected": false,
+          "rules": false,
+          "nb_signal": false,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "abstain",
+          "e5_vote": "abstain",
+          "conflict": false
+        },
+        {
+          "id": "rummo-ascoltami",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "sele-contabile",
+          "expected": false,
+          "rules": false,
+          "nb_signal": false,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "abstain",
+          "e5_vote": "abstain",
+          "conflict": false
+        },
+        {
+          "id": "pascale-prova",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "asl-sa-graduatoria",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "procura-variazione",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        }
+      ],
+      "excluded_overlap": [],
+      "metrics": {
+        "rules": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "nb_signal": {
+          "tp": 8,
+          "fp": 4,
+          "fn": 0,
+          "tn": 4,
+          "precision": 0.6666666666666666,
+          "recall": 1,
+          "f1": 0.8
+        },
+        "e5_signal": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "tn": 8,
+          "precision": 1,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "rules_or_e5_review": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "rules_or_hybrid_review": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "confirmed": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "review_only": 0,
+      "extra_review": 0,
+      "false_extra_review": 0
+    },
+    "negative_controls": {
+      "cases": [
+        {
+          "id": "59",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": true,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "positive",
+          "conflict": false
+        },
+        {
+          "id": "60",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "61",
+          "expected": false,
+          "rules": false,
+          "nb_signal": false,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "abstain",
+          "e5_vote": "abstain",
+          "conflict": false
+        },
+        {
+          "id": "62",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "63",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        },
+        {
+          "id": "64",
+          "expected": false,
+          "rules": false,
+          "nb_signal": true,
+          "e5_signal": false,
+          "rules_or_e5_review": false,
+          "rules_or_hybrid_review": false,
+          "review_only": false,
+          "e5_review_only": false,
+          "confirmed": false,
+          "nb_vote": "positive",
+          "e5_vote": "neutral",
+          "conflict": false
+        }
+      ],
+      "excluded_overlap": [],
+      "metrics": {
+        "rules": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "nb_signal": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "tn": 1,
+          "precision": 0,
+          "recall": null,
+          "f1": 0
+        },
+        "e5_signal": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 5,
+          "precision": 0,
+          "recall": null,
+          "f1": 0
+        },
+        "rules_or_e5_review": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "rules_or_hybrid_review": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "confirmed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "review_only": 0,
+      "extra_review": 0,
+      "false_extra_review": 0
+    }
+  },
+  "technical_gate": true,
+  "holdout_read": false,
+  "catalog_written": false,
+  "limitations": [
+    "Development extracts, not independent test.",
+    "Historical rules and E5 previously evaluated on these cases.",
+    "Rules plus review coverage is not catalogue precision/recall. No dates or acquisition simulated.",
+    "Overlap filter is exact metadata/text, not a complete family audit. NB training has few negatives."
+  ],
+  "tested_commit": "33a658614d619875692d1ac7f43a331579f19559",
+  "run_id": 48785113491,
+  "job_id": 149983333862,
+  "python_tests": 334,
+  "javascript_tests": 19,
+  "regression_workflows": [
+    {
+      "id": 48785113270,
+      "name": "PIB 0.5 - SourceMemory development",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48785113457,
+      "name": "PIB 0.5 - SmartValidator native regressions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48785113491,
+      "name": "PIB 0.5 - hybrid development gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48785113391,
+      "name": "PIB 0.5 - SmartDiscovery development",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48785113297,
+      "name": "PIB 0.5 - MultiExtractor development",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "dependency_install_log": [
+    "Successfully installed beautifulsoup4-4.15.0 certifi-2026.11.20 charset_normalizer-3.5.3 coloredlogs-15.0.1 et-xmlfile-2.0.0 filelock-4.5.0 flatbuffers-25.12.19 fsspec-2026.9.0 hf-xet-1.8.2 huggingface-hub-0.36.2 humanfriendly-10.1 idna-3.22 lxml-6.2.1 mpmath-1.3.0 numpy-2.2.6 onnxruntime-1.22.1 openpyxl-3.1.5 packaging-26.4 protego-0.7.0 protobuf-7.37.0 pypdf-6.21.4 pyyaml-6.0.4 requests-2.34.2 soupsieve-4.1.4 sympy-1.14.0 tokenizers-0.21.4 tqdm-4.70.1 typing-extensions-4.16.0 urllib3-2.8.0"
+  ],
+  "independent_scoring": false,
+  "private_corpus_accessed": false
+}

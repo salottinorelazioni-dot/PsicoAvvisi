@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "role": "frozen_phase7_candidate_specification",
+  "status": "frozen_for_future_independent_evaluation",
+  "candidate": "Hybrid-1",
+  "code_commit": "33a658614d619875692d1ac7f43a331579f19559",
+  "code_blobs": {
+    "hybrid.py": "a01293d0306f61aa369198d06f3d93211482094f",
+    "scanner.py": "570465110258409a0fa73a37cf962dd45a68fd24",
+    "regional.py": "b34e925f71ca36d809fec093a5845087359b2890",
+    "semantic.py": "69731e6c89b8f8f064562416bc9cac0b479f44d3",
+    "supervised_model.py": "990e075bb3ec8e8c69ea29cdc9dc27ddbd0585c3",
+    "requirements-hybrid.txt": "0ae946abdc6884b214b6bda8f85904ac5267566b",
+    "requirements.txt": "34cb4d1412f08c2e1458ab4ec9fc8cde180db9ad",
+    "pib/hybrid_eval.py": "884d0bc7237374d0a2fcfc4d042dac68cbd41728",
+    "tests/test_hybrid.py": "c2cc1dd0a349a6c51d93aeb43878f6debe56e665",
+    "supervised/reviews.json": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
+    "validation/risultato-modelli-048.json": "e5d00f4afd227cb49bbdc3b6ccd3150d416a452d"
+  },
+  "development_report": "pib/result-hybrid-development-2026-12-11.json",
+  "production_baseline": {
+    "version": "0.6.0",
+    "commit": "a012c088a8795259079ee0f6915ef8a62b580a6b"
+  },
+  "historical_baseline": {
+    "version": "0.5.15",
+    "commit": "ee0b1ba28bfd05b405e24e80f912f6dc99955feb"
+  },
+  "training": {
+    "archive": "supervised/reviews.json",
+    "git_blob": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
+    "sha256": "e6074738f1cd28712333a2d70ea103157a093d40f26ccaf983a817601c1469d9",
+    "counts": {
+      "True": 24,
+      "False": 2
+    },
+    "groups": 25,
+    "allowlist": "pinned archive only",
+    "negative_controls_training": false,
+    "holdout_training": false
+  },
+  "semantic": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "files": {
+      "onnx_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+      "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    },
+    "runtime": {
+      "numpy": "2.2.6",
+      "onnxruntime": "1.22.1",
+      "tokenizers": "0.21.4"
+    },
+    "provider": "CPUExecutionProvider",
+    "threads": {
+      "intra": 2,
+      "inter": 1
+    }
+  },
+  "policy": {
+    "version": "hybrid-1",
+    "opt_in": "--hybrid-review",
+    "thresholds": {
+      "nb": 0.1,
+      "nb_hits": 8,
+      "nb_coverage": 0.15,
+      "e5": 0.035
+    },
+    "global_assessments": 48,
+    "per_source_semantic_reads": 6,
+    "output_review_limit": 24,
+    "models_catalog_authority": false,
+    "review_positive_either_model": true,
+    "preserve_existing_e5_priority_in_output": true,
+    "conflict": "review only",
+    "unavailable": "abstain/fallback to other available signal; rules unchanged",
+    "eligibility": "existing scanner source, evidence, status and scope guards"
+  },
+  "entry_gate_phase8": {
+    "private_frozen_originals": {
+      "positive": 50,
+      "negative": 50
+    },
+    "require_full_document_family_review": true,
+    "require_manifest_digest": true,
+    "require_fields_frozen": true,
+    "require_field_manifest_digest": true,
+    "require_provenance_and_no_overlap": true,
+    "require_benchmark_adapter_and_protocol_before_scoring": true,
+    "require_same_input_for_all_versions": true,
+    "score_now": false
+  },
+  "provisional_benchmark_targets": {
+    "confirmed_recall": 0.98,
+    "confirmed_precision": 0.95,
+    "deadline_accuracy": 0.98,
+    "requirements_accuracy": 0.95,
+    "compensation_accuracy": 0.95
+  },
+  "protocol_constraints": [
+    "Report confirmed catalogue metrics separately from review-only coverage; review candidates are not confirmed true positives.",
+    "Abstained or unprocessed positives count as not confirmed; report acquisition and extraction failures separately, not silently excluded.",
+    "Dates evaluated against adjudicated values and audience; applicable, absent, ambiguous and non-applicable fields tracked separately, with denominators locked before scoring.",
+    "Report per-profile requirements and compensation with explicit normalization, exact/partial results and denominators fixed before opening predictions.",
+    "Never modify candidate, thresholds or truth after inspecting independent results; any tuning requires a new untouched independent corpus."
+  ],
+  "limitations": [
+    "Development sample has 24 positives and only 2 negatives in training; raw NB is prone to false signals.",
+    "Development diagnostic showed no improvement in confirmed recall or review coverage vs rules; no real-world gain established.",
+    "Live queue cap and evaluation order can affect coverage; final sort preserves E5-positive priority but does not prove no E5 displacement under real scan budgets.",
+    "Historical GTE/base comparison reused development sample and older runtime; no new model comparison run in this session.",
+    "Only model-runtime top-level packages pinned here; dependency installation log recorded, no full platform lock.",
+    "Phase 8 scoring adapter is not yet implemented for all three versions; independent corpus is not frozen."
+  ],
+  "production_enabled": false
+}

@@ -8,8 +8,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 4 SourceMemory | completata: gate tecnico di sviluppo |
 | 5 SmartValidator | completata: gate autentico di sviluppo |
 | 6 Corpus indipendente | infrastruttura e archivio completati; gate revisione integrale 50+50 trasferito all'ingresso fase 8 per autorizzazione esplicita |
-| 7 IA ibrida | in corso: candidato locale ibrido advisory |
-| 8 Benchmark indipendente | da avviare |
+| 7 IA ibrida | completata: gate tecnico Hybrid-1 congelato, miglioramento non ancora dimostrato |
+| 8 Benchmark indipendente | ingresso bloccato: completare corpus 50+50 e ground truth, protocollo e adapter |
 | 9 Risorse | da avviare |
 | 10 Restyling | da avviare |
 | 11 Assistente candidature | da avviare |
@@ -104,3 +104,10 @@ Lotto 19: 124 originali, 43 note e 28 selezioni provvisorie (6+22); capienza teo
 
 ## Modifica autorizzata alla sequenza (11 dicembre 2026)
 L'utente autorizza esplicitamente lo spostamento del gate di validazione completa all'ingresso della fase 8. La fase 6 è chiusa soltanto per infrastruttura/archiviazione (124 originali, 28 preselezioni, 0 ammessi definitivamente); il debito di validazione resta obbligatorio e bloccante prima dello scoring. Le annotazioni e il corpus riservato sono esclusi da fase 7. Le precedenti note sequenziali rimangono storiche. Fase 7 avviata sul ramo sperimentale. Nessuna pubblicazione.
+
+
+## Fase 7 — gate tecnico superato, candidato congelato (11 dicembre 2026)
+- Autorizzazione utente: gate integrale fase 6 spostato all'ingresso fase 8; infrastruttura fase 6 chiusa (124 originali privati, 28 preselezioni, 0 definitivi), non corpus validato. Nessun accesso al repository privato durante fase 7.
+- Hybrid-1, commit testato 33a658614d619875692d1ac7f43a331579f19559: integrazione scanner/regional opt-in, NB con priors bilanciati e pesatura famiglia, astensione su copertura insufficiente, E5 locale verificato SHA, review su segnale positivo di uno dei modelli, conflitti espliciti, nessuna autorità sul catalogo, guard documentali preesistenti. Max 48 valutazioni globali, 6 letture semantiche per fonte, 24 review output; priorità E5 nell'ordinamento finale, non garanzia di non-displacement al budget reale. Nessuna modifica alle regole di conferma. Nessuna attivazione nella produzione.
+- Training immutabile: 26 esempi (24+2), 25 gruppi, blob 77dea626bfdc7eca87780c5130bf941ec2723ac1; negativi 59–64 soltanto controllo sviluppo, nessun holdout. Run 48785113491 verde: 334/334 Python e 19/19 JS; quattro regressioni supplementari verdi. E5 CPU reale, 17 valutazioni, nessun errore NB/E5. 16 estratti storici (8+8) e 6 negativi: regole 8 TP, 0 FP, 0 FN, 14 TN; ibrido stessi risultati e nessuna nuova review. NB grezzo 8 TP, 9 FP sui 22; E5 grezzo 4 TP, 1 FP. Nessun miglioramento misurato rispetto alle regole, non interpretare risultati di sviluppo come precisione reale. Modello alternativo GTE/base già confrontato storicamente nel report 048, non rieseguito ora: small/base 6 opportunità con review, GTE 8 ma peak RSS 1176 MiB vs small 495 MiB; candidato conserva small per contenere costo e risorse, da verificare fase 9. Report e dipendenze in pib/result-hybrid-development-2026-12-11.json.
+- Gate fase 7 tecnico soddisfatto: candidato stabile e configurazione congelati prima di ogni scoring, in pib/hybrid-candidate.json. Fase 8 BLOCCATA al congelamento dei 100 originali (50+50) e ground truth per campi, protocollo e adapter comparativo da completare prima dello scoring. Confronti previsti 0.5.15, 0.6.0 e Hybrid-1; non cambiare candidato dopo esame risultati indipendenti. Nessuna scansione, nessun rilascio, nessuna API AI a pagamento; quota account non verificabile.
