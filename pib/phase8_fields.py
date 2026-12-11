@@ -38,11 +38,13 @@ def normalized_set(field,values):
         raise ValueError("Duplicate normalized values")
     return result
 
-def field_score(truth,predictions,confirmed):
+def field_score(truth,predictions,confirmed,expected_class):
     """truth: frozen annotation rows; predictions: independently normalized maps.
 
-    Missing, unconfirmed or unsupported prediction is counted as missing for
-    every present field. Do not equate missing with successful abstention.
+    Missing or unsupported predictions count as missing for present fields.
+    For positive acts, failure to enter the catalogue also fails professional
+    fields. Act type and explicitly applicable negative fields are evaluated
+    separately, even when the negative is correctly excluded. Do not equate missing with successful abstention.
     A nonempty prediction for absent/non-applicable truth is spurious.
     """
     t={}
@@ -59,6 +61,8 @@ def field_score(truth,predictions,confirmed):
         p[cid]=row["fields"]
     if set(confirmed)-set(t) or any(type(v) is not bool for v in confirmed.values()):
         raise ValueError("Invalid confirmation map")
+    if set(expected_class)!=set(t) or any(type(v) is not bool for v in expected_class.values()):
+        raise ValueError("Invalid expected classification map")
     counts={f:Counter() for f in FIELDS}
     for cid,row in t.items():
         for f,gold in row["fields"].items():
@@ -73,7 +77,7 @@ def field_score(truth,predictions,confirmed):
                 wanted=normalized_set(f,[i["value"] for i in gold["items"]])
                 if not wanted:
                     raise ValueError("Empty present truth")
-                if not confirmed.get(cid,False):
+                if expected_class[cid] and f!="act" and not confirmed.get(cid,False):
                     c["unconfirmed_present"]+=1
                     actual=set()
                 hit=len(wanted&actual)
