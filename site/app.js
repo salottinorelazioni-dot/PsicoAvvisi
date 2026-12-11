@@ -34,6 +34,8 @@ function render(){
  $('filters').hidden=!browsing;
  $('directory').hidden=!browsing&&tab!=='saved';
  $('home-aside').hidden=tab!=='home';
+ $('search-title').textContent=tab==='list'?'Trova il bando giusto.':'Il tuo prossimo incarico.';
+ $('sort-field').hidden=!browsing;
  $('saved-updates').hidden=tab!=='saved';
  $('notifications').hidden=tab!=='notifications';
  $('monitor').hidden=tab!=='monitor';
@@ -105,7 +107,10 @@ function render(){
   return true;
  });
  const learned=noticeFeedback.profiles(feedback);
+ const sort=tab==='saved'?'relevance':$('sort-order').value;
+ const compareDeadline=(a,b)=>{const x=daysUntil(a),y=daysUntil(b);return x===y?0:x<y?-1:1;};
  rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||
+   (sort==='deadline'?compareDeadline(a,b):sort==='newest'?(b.first_seen||'').localeCompare(a.first_seen||''):0)||
    (tab==='saved'?0:noticeFeedback.penalty(feedback,learned,a)-noticeFeedback.penalty(feedback,learned,b))||
    scores.get(b.id)-scores.get(a.id)|| (a.deadline||'9999').localeCompare(b.deadline||'9999'));
  const reviews=browsing&&status==='unknown'?(data.semantic_reviews||[]).filter(r=>
@@ -214,6 +219,7 @@ function renderActiveFilters(){
  count.textContent=String(selected.length);
 }
 for(const id of noticeFilters.profileFields)$(id).addEventListener('input',updateFilters);
+$('sort-order').addEventListener('change',render);
 function updateFilters(){
  $('min-pay').disabled=!['hourly','total','annual'].includes($('pay').value);
  render();
@@ -292,6 +298,17 @@ function restoreProfile(profile){
 }
 const defaultProfile=Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
 const profileMessage=$('profile-message');
+const themeChoice=$('theme-choice');
+const themeKey='psicoavvisi-theme-v1';
+function applyTheme(value){
+ const theme=['system','light','dark'].includes(value)?value:'system';
+ if(theme==='system')delete document.documentElement.dataset.theme;
+ else document.documentElement.dataset.theme=theme;
+ themeChoice.value=theme;
+ return theme;
+}
+applyTheme(readSetting(themeKey,'system'));
+themeChoice.onchange=()=>{const theme=applyTheme(themeChoice.value);storeSetting(themeKey,theme);};
 const profileAlerts=$('profile-alerts');
 profileAlerts.checked=Boolean(readSetting(alertOptionKey,false));
 profileAlerts.onchange=()=>{
@@ -434,7 +451,7 @@ function renderNotice(r,matches=[]){
  const status=closedStatuses[r.status]||(r.deadline_conflicts?.length?'Scadenze in conflitto':
   expired(r)?'Scaduto':verified(r)?(remains<=7?'In scadenza':'Aperto'):
   r.status==='documento da acquisire'?'Documento da acquisire':'Da verificare');
- const tone=expired(r)?'expired':status==='Aperto'?'active':'unknown';
+ const tone=expired(r)?'expired':status==='Aperto'?'active':status==='In scadenza'?'urgent':'unknown';
  const tag=el('span',status,'status-chip '+tone);
  const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(isSaved(r)));heart.onclick=()=>{toggleSaved(r);heart.setAttribute('aria-pressed',String(isSaved(r)));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render();else if(tab==='home')$('saved-count').textContent=String(data.notices.filter(isSaved).length);};
  top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));if(r.procedure_type)c.append(el('p',r.procedure_type,'meta'));
@@ -510,7 +527,7 @@ function renderNotice(r,matches=[]){
  more.append(link('Condividi su Telegram',share.href),renderFeedback(r));
  const action=link(/\.pdf(?:$|[?#])/i.test(target)?'Apri PDF originale':r.primary_document_url?'Apri documento originale':'Apri avviso ufficiale',target);
  action.classList.add('view-notice');
- c.append(more,action);return c
+ const actions=el('div',null,'notice-actions');actions.append(action,more);c.append(actions);return c
 }
 
 function renderRelated(group,matches){
