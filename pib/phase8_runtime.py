@@ -42,6 +42,6 @@ def verify_sentinels(engine,fixtures):
         result=engine.assess(c["title"],c["body"])
         rows[c["id"]]=result["margin"] if result else None
     if rows!=SENTINELS or engine.error:
-        raise ValueError("Phase 8 synthetic runtime sentinel mismatch")
+        raise ValueError(f"Phase 8 synthetic runtime sentinel mismatch: actual={rows!r}; expected={SENTINELS!r}; error={engine.error!r}")
     return {"reference_sha256":reference,"sentinels":rows,
             "profile":"serial_deterministic","verified":True}
