@@ -51,7 +51,7 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 - Gate: test funzionali, affidabilità, privacy.
 ## 12 Validazione e pubblicazione
 - Suite completa Python/JS, sicurezza/privacy, regressioni, verifica sperimentale, rilascio, GitHub Pages solo dopo approvazione.
-- Gate: tutti i controlli superati.
+- Gate: tutti i controlli superati. Stato operativo in [PHASE12-REPORT.md](PHASE12-REPORT.md). Il manifesto di classificazione privato 50+50 è congelato. Restano obbligatori l’audit dei campi, la riproducibilità E5, il benchmark indipendente e la verifica di acquisizione/catalogo. Rilascio soggetto ad approvazione.
 
 ## Vincoli
 Zero euro, GitHub Actions/Pages, una scansione regionale effettiva al mattino, test e acquisizioni mirate separati, niente API AI a pagamento, rispetto robots.txt e restrizioni. Non modificare main o altri repository durante sperimentazione. Dataset supervisionato fermo alla verifica 64; negativi 59–64 separati. Non usare holdout per sviluppo; non pubblicare originali/testi con dati personali. Checkpoint aggiornato e prompt di ripresa prima del limite chat.

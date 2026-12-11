@@ -22,7 +22,7 @@ ACTS = {"recruitment", "reopening", "extension", "correction", "revocation",
 ACCESS = {"external", "internal_only", "public_employee_mobility",
           "reserved", "internal_priority_external", "other"}
 UNITS = {"hour", "day", "month", "year", "total", "session", "other"}
-BASES = {"gross", "net", "unspecified"}
+BASES = {"gross", "gross_employer", "gross_employee", "net", "all_inclusive", "unspecified"}
 ROLE = "independent_field_review"
 VERSION = 1
 
@@ -68,14 +68,16 @@ def validate_value(field, v):
         require(nonempty(v["profile"]) and v["category"] in ACCESS, "Invalid access")
     elif field == "requirements":
         keys(v, ("profile", "obligation", "requirement"))
-        require(nonempty(v["profile"]) and v["obligation"] in ("mandatory", "preferred")
+        require(nonempty(v["profile"]) and v["obligation"] in ("mandatory", "preferred", "scored")
                 and nonempty(v["requirement"]), "Invalid requirement")
     elif field == "compensation":
         keys(v, ("profile", "amount_eur", "maximum_eur", "unit", "basis"))
         require(nonempty(v["profile"]) and v["unit"] in UNITS and v["basis"] in BASES, "Invalid compensation profile/unit/basis")
-        lower = amount(v["amount_eur"])
-        if v["maximum_eur"] is not None:
-            require(amount(v["maximum_eur"]) >= lower, "Inverted compensation range")
+        lower = amount(v["amount_eur"]) if v["amount_eur"] is not None else None
+        upper = amount(v["maximum_eur"]) if v["maximum_eur"] is not None else None
+        require(lower is not None or upper is not None, "Compensation amount or ceiling required")
+        if lower is not None and upper is not None:
+            require(upper >= lower, "Inverted compensation range")
     elif field == "duration":
         keys(v, ("profile", "duration"))
         require(nonempty(v["profile"]) and nonempty(v["duration"]), "Invalid duration")

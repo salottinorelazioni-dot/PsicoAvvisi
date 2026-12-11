@@ -1,4 +1,4 @@
-"""Conservative native-output adapter, identical policy for all three Phase 8 pins.
+"""Conservative native-output adapter, identical policy for all replay pins.
 
 Does not read source bodies or labels. Unsupported facts remain missing rather
 than being reconstructed from expected answers or a new extractor.
@@ -28,11 +28,11 @@ def profile(row,scoped=False):
 def basis(item):
     v=canonical_text(str(item.get("basis") or ""))
     if re.fullmatch(r"lord[oaie]",v): return "gross"
+    if re.fullmatch(r"lord[oaie] stato",v): return "gross_employer"
+    if re.fullmatch(r"lord[oaie] dipendente",v): return "gross_employee"
     if re.fullmatch(r"nett[oaie]",v): return "net"
-    if not v or v in ("omnicomprensivo","onnicomprensivo"): return "unspecified"
-    # Gross-state and gross-employee are materially different; schema v1
-    # cannot express the distinction. Do not silently collapse them.
-    return None
+    if re.fullmatch(r"o(?:mni|nni)comprensiv[oaie]",v): return "all_inclusive"
+    return "unspecified" if not v else None
 
 def adapt(prediction):
     fields={f:[] for f in FIELDS}
@@ -104,15 +104,16 @@ def adapt(prediction):
                     issues.append("compensation:unverified_native_item")
                     continue
                 b=basis(item)
-                if b is None or item.get("kind")=="massimo" or item.get("maximum"):
-                    issues.append("compensation:unsupported_basis_or_ceiling")
+                if b is None:
+                    issues.append("compensation:unsupported_basis")
                     continue
                 try: amount=format(Decimal(str(item["amount"])),"f")
                 except (ArithmeticError,KeyError,ValueError):
                     issues.append("compensation:invalid_amount")
                     continue
-                add("compensation",{"profile":name,"amount_eur":amount,
-                                    "maximum_eur":None,"unit":unit,"basis":b})
+                ceiling=item.get("kind")=="massimo" or item.get("maximum") is True
+                add("compensation",{"profile":name,"amount_eur":None if ceiling else amount,
+                                    "maximum_eur":amount if ceiling else None,"unit":unit,"basis":b})
         # No calculated_totals are copied as declared compensation.
         for key,number,unit in (("months","months","months"),("durations","hours","hours"),
                                  ("weekly","hours","hours/week")):

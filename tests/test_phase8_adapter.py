@@ -34,7 +34,9 @@ class NativeAdapterTests(unittest.TestCase):
     def test_no_invented_compensation_or_deadline(self):
         r=adapt({"id":"S99","native_row":{"deadline":"2027-01-15",
             "document_evidence":{"profession":item("Psicologo")},
-            "notice_details":{"totals":[item(None,amount=99,kind="massimo"),
+            "notice_details":{"totals":[item(None,amount=99,kind="massimo",basis="lordo stato"),
                 {"amount":100}], "calculated_totals":[item(None,amount=500)]}}})
-        self.assertEqual(r["fields"]["compensation"],[])
+        self.assertEqual(r["fields"]["compensation"],[{
+            "profile":"psicologo","amount_eur":None,"maximum_eur":"99",
+            "unit":"total","basis":"gross_employer"}])
         self.assertEqual(r["fields"]["deadline"],[])
