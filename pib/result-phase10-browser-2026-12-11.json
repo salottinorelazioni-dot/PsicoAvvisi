@@ -1,0 +1,126 @@
+{
+  "role": "phase10_browser_rehearsal",
+  "archive_version": "0.6.0",
+  "archive_notices": 99,
+  "comparisons": [
+    {
+      "status": "open",
+      "province": "",
+      "sector": "",
+      "query": "",
+      "results": "2 risultati"
+    },
+    {
+      "status": "all",
+      "province": "",
+      "sector": "",
+      "query": "",
+      "results": "99 risultati"
+    },
+    {
+      "status": "expired",
+      "province": "Napoli",
+      "sector": "Scuole",
+      "query": "",
+      "results": "18 risultati"
+    },
+    {
+      "status": "unknown",
+      "province": "",
+      "sector": "",
+      "query": "",
+      "results": "31 risultati"
+    },
+    {
+      "status": "all",
+      "province": "",
+      "sector": "",
+      "query": "psicologia",
+      "results": "75 risultati"
+    },
+    {
+      "status": "document",
+      "province": "",
+      "sector": "",
+      "query": "",
+      "results": "8 risultati"
+    },
+    {
+      "status": "imminent",
+      "province": "",
+      "sector": "",
+      "query": "",
+      "results": "2 risultati"
+    },
+    {
+      "status": "recent",
+      "province": "",
+      "sector": "",
+      "query": "",
+      "results": "2 risultati"
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": 320,
+      "theme": "light",
+      "min_contrast": 5.62
+    },
+    {
+      "viewport": 320,
+      "theme": "dark",
+      "min_contrast": 7.65
+    },
+    {
+      "viewport": 390,
+      "theme": "light",
+      "min_contrast": 5.62
+    },
+    {
+      "viewport": 390,
+      "theme": "dark",
+      "min_contrast": 7.65
+    },
+    {
+      "viewport": 768,
+      "theme": "light",
+      "min_contrast": 5.62
+    },
+    {
+      "viewport": 768,
+      "theme": "dark",
+      "min_contrast": 7.65
+    },
+    {
+      "viewport": 1280,
+      "theme": "light",
+      "min_contrast": 5.62
+    },
+    {
+      "viewport": 1280,
+      "theme": "dark",
+      "min_contrast": 7.65
+    }
+  ],
+  "fixture_interactions": "passed",
+  "calendar_download": true,
+  "errors": [],
+  "external_requests": [],
+  "catalog_written": false,
+  "technical_gate": true,
+  "limitations": [
+    "Chromium only; no physical iOS/Android device test.",
+    "Screenshots from local rehearsal; no live deployment.",
+    "Contrast checks selected palette token pairs, not complete accessibility audit."
+  ],
+  "verification": {
+    "run_id": 48828401269,
+    "job_id": 150135836866,
+    "commit": "bbaf23189581aef677512ac44e798fbe7e9c56aa",
+    "python_tests": 356,
+    "js_tests": 19,
+    "previous_tablet_failure_run": 48827759747,
+    "previous_pass": 48828127657,
+    "baseline_commit": "613bd4a70b969a307ecf6ccc28a2fe28758aac5c"
+  }
+}
