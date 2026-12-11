@@ -357,14 +357,20 @@ function assistantPanel(row,position,index){
    if(!persistApplications(noticeApplications.edit(applications,row,position,index,patch))){
     status.textContent='Salvataggio locale non disponibile o limite raggiunto.';return false;
    }
-   if(tab==='saved')renderApplicationDashboard($('my-applications'));
+   const parent=box.closest('.application-item');
+   const updated=noticeApplications.current(applications,row,position,index);
+   if(parent){
+    const progress=parent.querySelector('.application-progress');
+    if(progress)progress.textContent=(updated.stage==='submitted'?'Invio autodichiarato':'In preparazione')+' · '+updated.checked.length+'/6 controlli';
+   }else if(tab==='saved')renderApplicationDashboard($('my-applications'));
    status.textContent='Salvato su questo dispositivo.';return true;
   }
   for(const [key,title] of noticeApplications.checklist){
    const label=el('label',null,'application-check'),input=el('input');input.type='checkbox';input.checked=checked.includes(key);
    input.dataset.check=key;label.append(input,el('span',title));checkList.append(label);
    input.onchange=()=>{
-    const next=input.checked?[...new Set([...checked,key])]:checked.filter(k=>k!==key);
+    const latest=noticeApplications.current(applications,row,position,index).checked;
+    const next=input.checked?[...new Set([...latest,key])]:latest.filter(k=>k!==key);
     if(update({checked:next})){checked=next;header.textContent='Assistente candidatura · '+checked.length+'/6';}
     else input.checked=checked.includes(key);
    };
@@ -373,10 +379,11 @@ function assistantPanel(row,position,index){
   const tools=el('div',null,'application-tools');
   const track=el('button',entry.tracked?(entry.changed?'Ricontrolla e aggiorna candidatura':'Candidatura in preparazione'):'Segui candidatura');track.type='button';
   track.disabled=entry.tracked&&!entry.changed;
-  track.onclick=()=>{if(update({checked,stage:'preparing'}))refresh();};
+  track.onclick=()=>{if(update({checked:noticeApplications.current(applications,row,position,index).checked,stage:'preparing'}))refresh();};
   const submitted=el('button',entry.stage==='submitted'?'Segna di nuovo in preparazione':'Segna come inviata');submitted.type='button';
   submitted.onclick=()=>{
-   if(update({checked,stage:noticeApplications.current(applications,row,position,index).stage==='submitted'?'preparing':'submitted'}))refresh();
+   const latest=noticeApplications.current(applications,row,position,index);
+   if(update({checked:latest.checked,stage:latest.stage==='submitted'?'preparing':'submitted'}))refresh();
   };
   if(!entry.tracked||entry.changed)tools.append(track);else tools.append(submitted);
   if(entry.tracked&&!entry.changed)body.append(el('p',entry.stage==='submitted'?'Invio dichiarato da te (non verificato dal portale).':'Candidatura in preparazione.','meta'));
@@ -388,7 +395,7 @@ function assistantPanel(row,position,index){
   if(share)tools.append(link('Condividi bando su Telegram',share));
   if(entry.tracked){
    const remove=el('button','Rimuovi dalla lista candidature','quiet-button');remove.type='button';
-   remove.onclick=()=>{if(persistApplications(noticeApplications.remove(applications,entry.id))){if(tab==='saved')renderApplicationDashboard($('my-applications'));refresh();}else status.textContent='Impossibile rimuovere la candidatura.';};
+   remove.onclick=()=>{if(persistApplications(noticeApplications.remove(applications,entry.id))){if(tab==='saved')renderApplicationDashboard($('my-applications'));else if(tab==='notifications')renderApplicationDashboard($('application-reminders'),true);refresh();}else status.textContent='Impossibile rimuovere la candidatura.';};
    tools.append(remove);
   }
   body.append(tools,status);
@@ -400,6 +407,7 @@ function renderApplicationDashboard(root,reminders=false){
  root.replaceChildren();
  root.append(el('h3',reminders?'Promemoria candidature':'Le mie candidature'));
  root.append(el('p',reminders?'Scadenze documentate entro 7 giorni delle candidature in preparazione. Questi avvisi sono visibili nell’app; non sono notifiche push.':'Checklist e stato conservati solo su questo browser, anche senza aggiungere il bando ai preferiti.','meta'));
+ if(!data.last_scan&&Object.keys(applications).length){root.append(el('p','Archivio in caricamento: le candidature sono conservate localmente.','meta'));return;}
  const rows=new Map(data.notices.map(r=>[r.id,r]));
  let visible=0;
  for(const [id,stored] of Object.entries(applications)){
@@ -408,14 +416,14 @@ function renderApplicationDashboard(root,reminders=false){
   const entry=position&&noticeApplications.current(applications,row,position,index);
   const term=entry&&!entry.changed&&noticeOpportunities.verifiedDeadline(row,position,today(),italyTime());
   const days=term?civilDays(today(),term.date):Infinity;
-  if(reminders&&(!entry?.changed&&entry?.stage==='submitted'||entry&&!entry.changed&&days>7))continue;
+  if(reminders&&entry&&!entry.changed&&(entry.stage==='submitted'||days>7))continue;
   if(reminders&&!entry&&!data.last_scan)continue;
   visible++;
   const item=el('div',null,'application-item');
   item.append(el('strong',position?prettyTitle(position.title):'Avviso non più presente nell’archivio'));
-  if(!position||entry.changed)item.append(el('p','Da ricontrollare: collegamento o documento modificato.','application-warning'));
+  if(!position||entry.changed)item.append(el('p','Da ricontrollare: collegamento o documento modificato.','application-warning application-progress'));
   else{
-   item.append(el('p',(entry.stage==='submitted'?'Invio autodichiarato':'In preparazione')+' · '+entry.checked.length+'/6 controlli','meta'));
+   item.append(el('p',(entry.stage==='submitted'?'Invio autodichiarato':'In preparazione')+' · '+entry.checked.length+'/6 controlli','meta application-progress'));
    if(term)item.append(el('p',fmt(term.date)+(term.hour?' ore '+term.hour:'')+(days<=7?' · entro 7 giorni':''),'application-term'));
    else item.append(el('p','Nessun termine utilizzabile per un promemoria.','meta'));
   }
