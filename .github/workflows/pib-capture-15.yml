@@ -1,0 +1,27 @@
+name: PIB 0.5 - Candidate capture metadata only
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'pib/holdout-candidates-15.json'
+      - '.github/workflows/pib-capture-15.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Native PDF prerequisites
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Explicit candidate capture, metadata only
+        run: python -m pib.capture_candidates --register pib/holdout-candidates-15.json
