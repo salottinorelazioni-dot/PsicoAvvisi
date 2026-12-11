@@ -7,7 +7,7 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
 | 4 SourceMemory | completata: gate tecnico di sviluppo |
 | 5 SmartValidator | completata: gate autentico di sviluppo |
-| 6 Corpus indipendente | in corso: 102 candidati, 80 acquisizioni storiche, 0/100 ammessi |
+| 6 Corpus indipendente | in corso: 132 candidati, 103 acquisizioni storiche (102 potenzialmente ripristinabili), 0/100 ammessi |
 | 7 IA ibrida | da avviare |
 | 8 Benchmark indipendente | da avviare |
 | 9 Risorse | da avviare |
@@ -79,3 +79,6 @@ Pubblicata 0.6.0: cinque componenti tecniche delle fasi 1–5, SourceMemory atti
 
 ## Ripresa fase 6 (11 dicembre 2026)
 Lotti 13–14: 20 nuovi candidati bilanciati, 18 acquisizioni riuscite; run 48686001755 e 48686396914 verdi. 102 candidati (51+51), 80 acquisizioni storiche (40+40), 21 quarantene, 22 fallimenti, nessun originale ammesso/congelato. Gate 6 non superato: archivio privato e revisione integrale/familiare, ulteriori acquisizioni. Nessuna fase successiva avviata. Audit cumulativo run 48686600593 verde, 20/20 test mirati; 71 candidati pending_family_audit senza flag metadata, nessun originale ammesso.
+
+## Ripresa lotti 15–16 (11 dicembre 2026)
+30 nuovi candidati bilanciati, 23 acquisizioni con hash (una collisione nota H129 da escludere); 132 candidati complessivi, 103 acquisizioni storiche, 102 potenzialmente ripristinabili. Run 48754255871 e 48754961480 verdi. Gate 6 non superato: archivio privato e revisione integrale/familiare obbligatori; audit cumulativo da verificare. Nessuna fase successiva avviata.

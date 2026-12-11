@@ -63,3 +63,6 @@ Il ripristino verifica le impronte già registrate, evita copie differenti e non
 
 ## Aggiornamento lotti 13–14 (11 dicembre 2026)
 Il piano cumulativo read-only ora include 80 restore_pending e 22 not_eligible (run 48686600593). I due nuovi report sono consolidati. Il comando cumulativo sopra rimane invariato; non è stato eseguito in modalità --execute. H097 richiede revisione pagina, H088 e H099 non riprovare senza motivo documentato. Non è un corpus congelato: 0/100 ammessi.
+
+## Lotti 15–16 (11 dicembre 2026)
+Report consolidati. 103 acquisizioni storiche con hash, di cui H129 known_overlap da escludere; 102 potenzialmente ripristinabili. Audit cumulativo da verificare. Usare il comando cumulativo documentato sopra esclusivamente su PC privato autorizzato; non è stato eseguito il ripristino effettivo.

@@ -1,0 +1,137 @@
+{
+  "role": "candidate_capture_only",
+  "cases": [
+    {
+      "id": "H123",
+      "status": "capture_failed",
+      "error": "robots.txt HTTP 403"
+    },
+    {
+      "id": "H124",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.ambito-altoebassopavese.com/wp-content/uploads/2025/06/AVVISO-PUBBLICO-PER-CONFERIMENTO-INCARICO-DI-PSICOLOGO-PER-IL-SERVIZIO-FAMIGLIA-E-MINORI.pdf",
+      "document_sha256": "35bf9355efb39d85785bc10743fc631b2070b1a0e171e340432a0c2e44014bba",
+      "text_sha256": "786d82e3cbf68cbeec3cbf18970c9a4942424ea2422482ec1884c3a6232c4507",
+      "bytes": 391261,
+      "normalized_chars": 27050,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 9,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H125",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.unipr.it/sites/default/files/2025-12/avviso%20selezione%20CAI%2007-01-26%20monitoraggio%20DR%202107-25%20rif.%202.pdf",
+      "document_sha256": "905385a88819d5a10d4022079b3e7879cc740f6935af065f9eb2dc22bf15c93f",
+      "text_sha256": "6cc36f57aeb316f8aae2013e4b2a513fcafea752ca0d0bc25de8d8e297c9b8e9",
+      "bytes": 308533,
+      "normalized_chars": 9948,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 5,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H126",
+      "status": "capture_failed",
+      "error": "robots.txt: HTTPSConnectionPool(host='asur.marche.it', port=443): Max retries exceeded with url: /robots.txt (Ca"
+    },
+    {
+      "id": "H127",
+      "status": "capture_failed",
+      "error": "robots.txt: HTTPSConnectionPool(host='www.regione.fvg.it', port=443): Max retries exceeded with url: /robots.txt"
+    },
+    {
+      "id": "H128",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://icpertinibusto.edu.it/wp-content/uploads/2026/04/4.ANNULLAMENTO_IN_AUTOTUTELA_BANDO_LABORATORI_DI_COMUNICAZIONE_NON_VIOLEN_compressed.pdf",
+      "document_sha256": "e657e0e4530331408117e17acae630946c14fcc6eb46819544599f8d6af9bd4e",
+      "text_sha256": "afec761e501a758829c35ae328d2cf85c21b1e39e32b7fe0a17c3ef7df647d11",
+      "bytes": 133849,
+      "normalized_chars": 3245,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 2,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H129",
+      "status": "known_overlap",
+      "final_url": "https://www.iissvieste.edu.it/wp-content/uploads/2026/11/timbro_protocollo_Annullamento_determina-13112026204112.pdf",
+      "document_sha256": "452eec03bcb590060689db9128bda0cbad757e74be5b9cd488e9b8e9f2c2ee23",
+      "text_sha256": "fc5aad11588a847041708e9d8b7fff156a890153792ab42eef8a129910c7cf0c",
+      "bytes": 848308,
+      "normalized_chars": 343,
+      "evidence_found": false,
+      "known_url_overlap": true,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 2,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H130",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://www.unipr.it/sites/default/files/2024-11/RIF.5%20-%20PSICHIATRA_PROGETTO_PRISMA.pdf",
+      "document_sha256": "c780ce485226463ca3f4d55607d4cf3b401b71be4c4d8f7e130b8fe561737d2c",
+      "text_sha256": "051e44ee063d78d118247dfb168f9ef130310da523c0cdb1e746c17894391aa5",
+      "bytes": 199958,
+      "normalized_chars": 9116,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 5,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H131",
+      "status": "captured_pending_family_audit",
+      "final_url": "https://serviziweb.asur.marche.it/ALBI/ASUR2019/gf.php?file=atti%2Fdocs%2F24401_3674953_determinan.1129del12settembre2025.pdf",
+      "document_sha256": "2143a9c7d2dbc777470535e389d1c0246c0e6a304c5aa9b9e2304f40bd92ee49",
+      "text_sha256": "55167a6818efa9c02565ca516de0da6ca05718b958dc1e3d8aa4d955d3679103",
+      "bytes": 289809,
+      "normalized_chars": 11911,
+      "evidence_found": true,
+      "known_url_overlap": false,
+      "known_hash_overlap": false,
+      "known_text_overlap_flags": [],
+      "pages": 5,
+      "low_text_pages": 0,
+      "extraction": "pdftotext-layout"
+    },
+    {
+      "id": "H132",
+      "status": "capture_failed",
+      "error": "404 Client Error: 404 for url: https://piao.dfp.gov.it/data/documents/158840/_2025_000011_2.PDF"
+    }
+  ],
+  "counts": {
+    "capture_failed": 4,
+    "captured_pending_family_audit": 5,
+    "known_overlap": 1
+  },
+  "requests": 16,
+  "within_batch_family_flags": [],
+  "classification_executed": false,
+  "production_enabled": false,
+  "limitations": [
+    "Evidence match is not a full-document review or family audit",
+    "No OCR in this bounded initial capture; low-text pages require review"
+  ],
+  "run_id": 48754961480,
+  "job_id": 149879927080,
+  "commit": "7f1ee75f906cb2ac583416596ca01c28b5fc681b"
+}
