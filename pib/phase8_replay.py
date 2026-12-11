@@ -62,7 +62,11 @@ def child(version,root,model_dir,cases,profile='native'):
                 raise ValueError("Model digest mismatch")
     runtime={"profile":"native","verified":False}
     if profile=="serial_deterministic":
-        from pib.phase8_runtime import make_engine,verify_sentinels
+        from importlib.util import spec_from_file_location,module_from_spec
+        spec=spec_from_file_location('phase8_runtime_guard',Path(__file__).with_name('phase8_runtime.py'))
+        guard=module_from_spec(spec)
+        spec.loader.exec_module(guard)
+        make_engine,verify_sentinels=guard.make_engine,guard.verify_sentinels
         # A separate assessor verifies runtime before the production replay budget.
         sentinel=make_engine(SemanticAssessor,model_dir)
         runtime=verify_sentinels(sentinel,FIXTURES)
