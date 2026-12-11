@@ -22,6 +22,7 @@ on:
       - 'regional.py'
       - 'schedule_guard.py'
       - 'publish_guard.py'
+      - 'robots_cache.py'
       - 'schools.py'
       - 'institutional_*.py'
       - 'sources.json'
@@ -200,7 +201,7 @@ jobs:
       - name: Scansione regionale
         if: steps.scan-mode.outputs.mode == 'scan'
         run: |
-          arguments=(--source-memory --workers 16 --browser-pages "${BROWSER_PAGES:-0}")
+          arguments=(--source-memory --shared-robots --workers 16 --browser-pages "${BROWSER_PAGES:-0}")
           if [[ -n "${SEMANTIC_PATH:-}" ]]; then
             arguments+=(--semantic-model "$SEMANTIC_PATH")
           fi
@@ -209,7 +210,7 @@ jobs:
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18
         run: |
-          arguments=(--source-memory --institutions-only --workers 10)
+          arguments=(--source-memory --shared-robots --institutions-only --workers 10)
           if [[ -f "$RUNNER_TEMP/previous-sources.json" ]]; then
             arguments+=(--previous-sources "$RUNNER_TEMP/previous-sources.json")
           fi
