@@ -132,7 +132,7 @@ def main():
         card=page.locator('#psico-notice-a')
         card.locator('.heart').click()
         expect(card.locator('.heart')).to_have_attribute('aria-pressed','true')
-        card.locator('.notice-details > summary').click()
+        card.locator('.notice-actions > .notice-details > summary').click()
         expect(card.get_by_text('Dettagli e documenti',exact=True)).to_be_visible()
         expect(card.locator('.view-notice')).to_have_attribute('href','https://example.test/a.pdf')
         with page.expect_download() as download:card.locator('.calendar-button').click()
