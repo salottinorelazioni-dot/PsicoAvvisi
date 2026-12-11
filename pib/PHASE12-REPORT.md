@@ -36,3 +36,9 @@ Le condizioni professionali comprendono titoli, abilitazione, albo, specializzaz
 ## Riferimenti delle fasi precedenti
 
 [Ottimizzazione delle risorse](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48826425825) · [Restyling](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48828401269) · [Assistente candidature](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48830583817).
+
+## Ultimi passaggi verificati
+
+- [E5 con CPU virtuale fissa](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48870421829). Entrambi i job verdi, su host Intel Xeon 6975P-C e AMD EPYC 7763. Il profilo QEMU Haswell-v4, a pacchetto e binario verificati per SHA-256, ha riprodotto il digest dei vettori e tutti i margini delle sei sentinelle nelle tre inferenze per job. Due repliche locali su AMD hanno prodotto gli stessi risultati. La riproducibilità vale per questa prova sintetica nel profilo emulato. La variabilità del profilo nativo rimane documentata e l’equivalenza fra i profili non è stabilita.
+- [Replay dopo il consolidamento dell’adapter](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48869691269). Replay nativo del candidato verde. Entrambe le repliche seriali senza emulazione sono state bloccate dalle sentinelle. Il comparatore adesso rappresenta compensi massimi senza inventare un minimo, basi lorde distinte e titoli a punteggio. Suite locale 358 Python e 28 JavaScript superata.
+- Bozza privata dei campi. Tipologia annotata per 100 documenti. Nei 50 avvisi pertinenti, 48 scadenze determinabili, una assente e una ambigua. Compenso numerico documentato in 42 e assente in 8. Le annotazioni sono ancora da controllare e completare per requisiti, accesso e durata, inclusi profili multipli e atti collegati. Il preflight verifica il manifesto di classe e si ferma correttamente in assenza del file congelato dei campi. Nessuno scoring indipendente.
