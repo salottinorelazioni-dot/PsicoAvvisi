@@ -7,6 +7,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -49,7 +50,7 @@ def pin(root,version):
     if actual!=PINS[version]:
         raise ValueError("Wrong pinned checkout")
 
-def child(version,root,model_dir,cases):
+def child(version,root,model_dir,cases,profile='native'):
     validate_inputs(cases)
     pin(root,version)
     sys.path.insert(0,str(root))
@@ -59,7 +60,20 @@ def child(version,root,model_dir,cases):
         with (model_dir/name).open("rb") as f:
             if hashlib.file_digest(f,"sha256").hexdigest()!=expected:
                 raise ValueError("Model digest mismatch")
-    engine=SemanticAssessor(model_dir)
+    runtime={"profile":"native","verified":False}
+    if profile=="serial_deterministic":
+        from pib.phase8_runtime import make_engine,verify_sentinels
+        # A separate assessor verifies runtime before the production replay budget.
+        sentinel=make_engine(SemanticAssessor,model_dir)
+        runtime=verify_sentinels(sentinel,FIXTURES)
+        del sentinel
+        engine=make_engine(SemanticAssessor,model_dir)
+        if hashlib.sha256(engine.references.tobytes()).hexdigest()!=runtime["reference_sha256"]:
+            raise ValueError("Phase 8 replay engine reference mismatch")
+    elif profile=="native":
+        engine=SemanticAssessor(model_dir)
+    else:
+        raise ValueError("Unknown runtime profile")
     if version=="Hybrid-1":
         from hybrid import HybridAssessor,load_training
         from supervised_model import fit
@@ -71,7 +85,13 @@ def child(version,root,model_dir,cases):
         src={"id":"replay-"+c["id"],"name":"Replay fixture","province":"Napoli","sector":c["sector"],
              "url":base,"semantic_pilot":True}
         crawler=scanner.Crawler(10,semantic=engine)
-        fetched=[];unexpected=[]
+        fetched=[];unexpected=[];semantic_trace=[]
+        assess=engine.assess
+        def traced_assess(title,body,*args,**kwargs):
+            value=assess(title,body,*args,**kwargs)
+            semantic_trace.append({'input_sha256':sha([title,body]),'margin':value.get('margin') if value else None,
+                                   'hybrid':value.get('hybrid') if value else None})
+            return value
         def local_get(target,**kwargs):
             fetched.append(target)
             if target==base:
@@ -91,7 +111,8 @@ def child(version,root,model_dir,cases):
             def now(cls,tz=None):
                 return AS_OF.astimezone(tz) if tz else AS_OF.replace(tzinfo=None)
         try:
-            with patch.object(crawler,"get",side_effect=local_get), \
+            with patch.object(engine,"assess",side_effect=traced_assess), \
+                 patch.object(crawler,"get",side_effect=local_get), \
                  patch.object(crawler,"allowed",return_value=True), \
                  patch("scanner.datetime",FixedClock), \
                  patch("requests.sessions.Session.request",side_effect=AssertionError("External request prohibited")), \
@@ -106,10 +127,11 @@ def child(version,root,model_dir,cases):
             raise ValueError("Confirmed and review-only overlap")
         predictions.append({"id":c["id"],"confirmed":bool(rows),"review_only":bool(reviews),
             "detail_read":url in fetched,"native_row":rows[0] if rows else None,
-            "native_reviews":reviews,"diagnostics":{"status":diag["status"],"errors":diag.get("errors",[]),
+            "native_reviews":reviews,"native_amendments":diag.get("amendments",[]),
+            "input_url":url,"semantic_trace":semantic_trace,"diagnostics":{"status":diag["status"],"errors":diag.get("errors",[]),
             "fixture_reads":len(fetched)}})
     return {"version":version,"commit":PINS[version],"input_sha256":sha(cases),
-            "as_of":AS_OF.isoformat(),"predictions":predictions,
+            "as_of":AS_OF.isoformat(),"predictions":predictions,"runtime":runtime,
             "semantic_scored":engine.scored,"semantic_error":engine.error,
             "hybrid_summary":engine.summary() if version=="Hybrid-1" else None}
 
@@ -145,20 +167,26 @@ def main():
     p.add_argument("--checkout",type=Path)
     p.add_argument("--checkouts",type=Path)
     p.add_argument("--model-dir",type=Path,required=True)
+    p.add_argument("--profile",choices=("native","serial_deterministic"),default="native")
     a=p.parse_args()
     if a.child:
-        print(json.dumps(child(a.child,a.checkout.resolve(),a.model_dir.resolve(),json.load(sys.stdin)),ensure_ascii=False))
+        print(json.dumps(child(a.child,a.checkout.resolve(),a.model_dir.resolve(),json.load(sys.stdin),a.profile),ensure_ascii=False))
         return
     from semantic import prepare_model
     prepare_model(a.model_dir)
     inputs=[{k:v for k,v in c.items() if k in INPUT_KEYS} for c in FIXTURES]
     truth={c["id"]:c["expected"] for c in FIXTURES}
+    from pib.phase8_adapter import adapt
+    env=dict(os.environ)
+    if a.profile=="serial_deterministic":
+        from pib.phase8_runtime import THREAD_ENV
+        env.update(THREAD_ENV)
     results={}
     for version in PINS:
         folder=(a.checkouts/version).resolve()
         process=subprocess.run([sys.executable,str(Path(__file__).resolve()),"--child",version,
-             "--checkout",str(folder),"--model-dir",str(a.model_dir.resolve())],input=json.dumps(inputs),
-             capture_output=True,text=True,check=False,timeout=90,cwd=folder)
+             "--checkout",str(folder),"--model-dir",str(a.model_dir.resolve()),"--profile",a.profile],input=json.dumps(inputs),
+             capture_output=True,text=True,check=False,timeout=180,cwd=folder,env=env)
         if process.returncode:
             raise RuntimeError(f'Synthetic replay {version}: {process.stderr[-3000:]}')
         r=json.loads(process.stdout)
@@ -166,6 +194,9 @@ def main():
             raise ValueError("Replay integrity or model error")
         if r["hybrid_summary"] and (r["hybrid_summary"]["nb_errors"] or r["hybrid_summary"]["e5_errors"]):
             raise ValueError("Hybrid inference error")
+        if a.profile=="serial_deterministic" and not r["runtime"]["verified"]:
+            raise ValueError("Runtime was not verified")
+        r["normalized_predictions"]=[adapt(p) for p in r["predictions"]]
         r["metrics"]=classification(truth,r["predictions"])
         if r["metrics"]["missing_predictions"]:
             raise ValueError("Missing replay result")
@@ -174,12 +205,12 @@ def main():
              not r["predictions"][3]["confirmed"] and r["predictions"][4]["confirmed"]
              for r in results.values())
     report={"role":"phase8_synthetic_replay","input_sha256":sha(inputs),"as_of":AS_OF.isoformat(),
-            "fixture_count":len(inputs),"versions":results,"technical_gate":gate,
+            "fixture_count":len(inputs),"runtime_profile":a.profile,"versions":results,"technical_gate":gate,
             "independent_scoring":False,"catalog_written":False,
             "limitations":["Synthetic text replay only; original-byte extraction, portal discovery and linked procedures not measured.",
                            "Fixture URLs and source sectors are controlled, no live publication claims.",
                            "Review-only results are time-dependent and use the fixed reference date.",
-                           "Native field predictions preserved; semantic field normalization not yet complete."]}
+                           "Native and conservatively mapped fields preserved; unsupported fields remain missing."]}
     print(json.dumps(report,indent=2,ensure_ascii=False))
     if not gate:raise SystemExit(1)
 if __name__=="__main__":
