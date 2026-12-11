@@ -3,7 +3,7 @@ import sys
 
 STATIC_PATHS=frozenset({
     'site/index.html','site/app.js','site/feedback.js','site/filters.js',
-    'site/opportunities.js','site/style.css','site/sw.js','site/icon.svg',
+    'site/opportunities.js','site/applications.js','site/style.css','site/sw.js','site/icon.svg',
     'site/manifest.webmanifest','version.py',
 })
 
