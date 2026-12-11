@@ -1,0 +1,64 @@
+name: PIB 0.5 - phase 9 resource validation
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - '.github/workflows/pib-phase9.yml'
+      - 'pib/phase9_resources.py'
+      - 'tests/test_phase9_resources.py'
+      - 'robots_cache.py'
+      - 'publish_guard.py'
+      - 'acquisition.py'
+      - 'scanner.py'
+      - 'regional.py'
+      - 'enrich_compensation.py'
+      - '.github/workflows/scan.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pib-phase9
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6da29f780cff7fc7d2ea42478ad6943191891d77
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a012c088a8795259079ee0f6915ef8a62b580a6b
+          path: production
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: candidate
+        run: pip install -r requirements.txt lxml pyyaml
+      - name: Native dependencies and syntax
+        working-directory: candidate
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ita poppler-utils
+          python -m compileall -q .
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+          for p in Path('.github/workflows').glob('*.yml'):
+              yaml.safe_load(p.read_text())
+          PY
+      - name: Python and JavaScript regressions
+        working-directory: candidate
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - name: Native resource A/B and actual bounded robots check
+        working-directory: candidate
+        run: python -m pib.phase9_resources --archive ../production/site/data.json --baseline-acquisition ../baseline/acquisition.py --live
