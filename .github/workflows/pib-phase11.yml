@@ -1,7 +1,7 @@
 name: PIB 0.5 - phase 11 application validation
 on:
   push:
-    branches: [pib-0.5]
+    branches: [pib-0.5, phase12-integration]
     paths:
       - 'site/*.js'
       - 'site/index.html'
@@ -12,6 +12,8 @@ on:
       - 'pib/phase10_browser.py'
       - 'tests/applications.test.js'
       - '.github/workflows/pib-phase11.yml'
+      - 'regional.py'
+      - 'scanner.py'
 permissions:
   contents: read
 concurrency:
@@ -57,6 +59,13 @@ jobs:
           for f in site/*.js; do node --check "$f"; done
           python -m unittest discover -s tests -v
           node --test tests/*.test.js
+      - name: Verify integration preserves the production archive
+        if: github.ref_name == 'phase12-integration' && matrix.browser == 'chromium'
+        working-directory: candidate
+        run: |
+          for file in site/data.json site/schools.json portal_state.json supervised/reviews.json; do
+            cmp "$file" "../production/$file"
+          done
       - name: Preserve phase 10 browser and search parity
         working-directory: candidate
         run: python -m pib.phase10_browser --candidate site --baseline ../baseline/site --archive ../production/site/data.json --out "$RUNNER_TEMP/phase10" --browser "$TEST_BROWSER"

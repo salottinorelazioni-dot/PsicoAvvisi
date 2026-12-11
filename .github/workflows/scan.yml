@@ -68,8 +68,6 @@ on:
   schedule:
     - cron: '13 8 * * *'
       timezone: 'Europe/Rome'
-    - cron: '17 9 * * *'
-      timezone: 'Europe/Rome'
 permissions:
   actions: read
   contents: write

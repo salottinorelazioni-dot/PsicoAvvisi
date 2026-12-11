@@ -36,7 +36,7 @@ def make_engine(factory,folder):
 def verify_sentinels(engine,fixtures):
     reference=hashlib.sha256(engine.references.tobytes()).hexdigest()
     if reference!=REFERENCE_SHA:
-        raise ValueError("Phase 8 reference vectors differ from diagnostic")
+        raise ValueError(f"Phase 8 reference vectors differ from diagnostic: actual={reference}, expected={REFERENCE_SHA}")
     rows={}
     for c in fixtures:
         result=engine.assess(c["title"],c["body"])

@@ -64,7 +64,13 @@ def main():
   cache=page.evaluate("""async()=>{const c=await caches.open('psicoavvisi-v35');return (await c.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search)}""")
   assert '/applications.js?v=001' in cache and '/opportunities.js?v=071' in cache
   assert not any('/data.json' in x or '/telegram.json' in x for x in cache)
-  page.locator('nav [data-tab="profile"]').click()
+  navigation=page.get_by_role('navigation',name='Navigazione principale')
+  settings=navigation.get_by_role('button',name='Impostazioni')
+  settings.focus()
+  expect(settings).to_be_focused()
+  settings.press('Enter')
+  expect(settings).to_have_attribute('aria-pressed','true')
+  assert page.locator('#credential-degree').evaluate('(control) => [...control.labels].some(label => label.textContent.trim())')
   expect(page.locator('#credential-degree')).to_have_value('unknown')
   page.locator('#credential-degree').select_option('yes')
   page.locator('#credential-register').select_option('no')
@@ -179,6 +185,7 @@ def main():
   'profile_and_checklist_local':True,'per_position_isolation':True,'revision_invalidates_checks':True,'unknown_deadline_no_alarm':True,
   'draft_download':True,'calendar_alarm_download':True,'telegram_share_public_fields_only':True,'reminders_and_submission_state':True,
   'clear_preserves_favorites':True,'service_worker_shell_verified':True,'real_archive_320px_light_dark':True,
+  'keyboard_navigation_and_credential_label':True,
   'external_requests':external,'page_errors':errors,'post_requests':0,'catalog_written':False,
   'limitations':['Browser emulation; no physical phone, external calendar import or live Telegram delivery.',
                  'Documented evidence and self-declared profile are guidance, not an admission decision.',
