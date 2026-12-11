@@ -27,7 +27,7 @@ const noticeApplications=(()=>{
    if(k==='degree'&&/psicolog|lm\s*[- ]?51/.test(text))field='degree';
    if(k==='register'&&/psicolog/.test(text))field='register';
    if(k==='specialization'&&/psicoterap/.test(text))field='psychotherapy';
-   if(k==='vat_requirement')field='vat';
+   if(k==='vat_requirement'&&/partita\s+iva/.test(text))field='vat';
    let state='review';
    // User declaration matches a term, not the full legal requirement.
    if(field&&values[field]!=='unknown')state=values[field]==='yes'?'declared':'check';
@@ -40,7 +40,11 @@ const noticeApplications=(()=>{
   if(p===row&&validUrl(row.supervised_review?.source)){
    for(const [k,label] of Object.entries(reviewKeys)){
     for(const quote of row.supervised_review[k]||[]){
-     if(typeof quote==='string'&&quote.trim())result.push({label,quote,source:validUrl(row.supervised_review.source),state:'review',kind:k});
+     if(typeof quote!=='string'||!quote.trim())continue;
+     // Only show a declaration as contextual information, never as proof of meeting a clause.
+     const text=norm(quote);
+     const field=/polizza|assicurazione professionale/.test(text)?'insurance':/dipendente (?:pubblic|di altra|di una)/.test(text)?'employee':null;
+     result.push({label,quote,source:validUrl(row.supervised_review.source),state:field&&values[field]!=='unknown'?'check':'review',kind:k});
     }
    }
   }
@@ -54,9 +58,9 @@ const noticeApplications=(()=>{
  function revision(row,p,index){
   // Exact snapshot of relevant facts; no hash collisions or index-only identity.
   // Any changed or reordered position, source, deadline or evidence invalidates checks.
-  return JSON.stringify([index,row.title,row.status,row.replaced_by||null,row.primary_hashes||[],
+  return JSON.stringify([index,row.title,row.status,row.portal_status||null,row.replaced_by||null,row.amendment_history||[],row.primary_document_url||row.url,row.documents||[],row.primary_hashes||[],
    row.smart_validation||null,row.supervised_review||null,row.positions?.map(x=>[x.title,x.source,x.document_evidence,x.deadline,x.deadline_evidence])||null,
-   p.title,p.source||p.url,p.deadline,p.deadline_evidence,p.deadline_conflicts,p.document_evidence,p.notice_details]);
+   p.title,p.source||p.url,p.deadline,p.deadline_source,p.deadline_evidence,p.deadline_conflicts,p.document_evidence,p.notice_details,p.smart_validation||null]);
  }
  const identity=(row,index)=>safeId(row.id)&&Number.isInteger(index)&&index>=0&&index<500?row.id+':'+index:null;
  const cleanEntry=e=>e&&typeof e.revision==='string'&&e.revision.length<=120000?{
