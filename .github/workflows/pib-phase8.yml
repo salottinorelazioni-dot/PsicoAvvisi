@@ -4,6 +4,8 @@ on:
     branches: [pib-0.5]
     paths:
       - pib/phase8_replay.py
+      - pib/phase8_fields.py
+      - tests/test_phase8_fields.py
       - tests/test_phase8_replay.py
       - .github/workflows/pib-phase8.yml
 permissions:
@@ -38,7 +40,7 @@ jobs:
       - run: pip install -r harness/requirements.txt lxml -r harness/requirements-hybrid.txt
       - name: Test blindness and metrics
         working-directory: harness
-        run: python -m unittest discover -s tests -p test_phase8_replay.py -v
+        run: python -m unittest discover -s tests -p 'test_phase8_*.py' -v
       - name: Replay pinned scanners using identical synthetic input
         working-directory: harness
         run: python -m pib.phase8_replay --checkouts ../versions --model-dir "$RUNNER_TEMP/psico-e5"

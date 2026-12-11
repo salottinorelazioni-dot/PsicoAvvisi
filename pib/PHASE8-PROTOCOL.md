@@ -14,3 +14,6 @@ Tre checkout immutabili: 0.5.15, 0.6.0, Hybrid-1 (commit in hybrid-candidate.jso
 
 ## Blocco
 Il CLI attuale accetta solo fixture sintetiche S..., non ha opzione per manifest reale; nessun originale, etichetta privata, o annotazione viene letto dal workflow pubblico. Prima del confronto reale congelare corpus, campi, input privi di etichette, normalizzazione e protocollo, poi eseguire esclusivamente nell'ambiente privato autorizzato. Registrare risultati senza modificare candidato o ground truth a posteriori.
+
+## Comparatore dei campi (implementazione preliminare)
+phase8_fields.py confronta insiemi normalizzati per documento, profilo, unità e qualificatori. Orario assoluto 24:00 normalizzato al giorno dopo ore 00:00; le verità già validate devono usare la forma normalizzata, non 24:00. Numeri EUR decimali canonici, Unicode NFKC e casefold/spazi. Testi liberi confrontati esattamente dopo normalizzazione; non fingere equivalenza semantica. Valori aggiuntivi e mancanti contati; non confermati falliscono il campo presente; assenti/non applicabili e ambigui separati. Adapter nativo e vocabolario condiviso per profili/requisiti/regole relative restano da completare e congelare. Il comparatore non genera le predizioni e non legge dati privati.
