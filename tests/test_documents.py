@@ -95,7 +95,8 @@ class AttachmentTests(unittest.TestCase):
         title='Avviso selezione psicologo'
         key=notice_id('school',link)
         row={'id':key,'source_id':'school','url':link,'title':title,'document_etag':'"identico"',
-             'compensation_checked':True,'filter_version':FILTER_VERSION,'positions_version':1,'documents':[link]}
+             'compensation_checked':True,'filter_version':FILTER_VERSION,'positions_version':1,'documents':[link],
+             'smart_validator_version':__import__('smart_validator').VERSION}
         crawler=Crawler()
         self.addCleanup(crawler.session.close)
         with patch.object(crawler,'get',side_effect=[

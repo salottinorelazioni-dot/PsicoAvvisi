@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 
 from dedup import notice_id
 from institutional_portals import INPA_SITEMAP, inpa_metadata, pending_entries
-from scanner import Crawler, FILTER_VERSION
+from scanner import Crawler, FILTER_VERSION, SMART_VALIDATOR_VERSION
 from validity import set_status
 
 
@@ -22,7 +22,7 @@ class ActiveRevalidationTests(unittest.TestCase):
         self.id=notice_id(self.source['id'],self.pdf)
         self.row={'id':self.id,'source_id':'ente','url':self.pdf,'title':self.title,
                   'documents':[self.pdf],'primary_document_url':self.pdf,'primary_hashes':[self.sha],
-                  'validity_version':2,'filter_version':FILTER_VERSION,'positions_version':1,
+                  'validity_version':2,'filter_version':FILTER_VERSION,'positions_version':1,'smart_validator_version':SMART_VALIDATOR_VERSION,
                   'deadline':'2099-12-16','deadline_evidence':'Candidature entro 16 dicembre 2099',
                   'deadline_source':self.pdf}
 
@@ -111,3 +111,18 @@ class ActiveRevalidationTests(unittest.TestCase):
         self.assertEqual(diag['acquisition']['active_rechecked'],1)
         self.assertEqual(diag['acquisition']['pending'],0)
         self.assertEqual(set_status(rows[0],'2026-12-09','now')['status'],'sospeso')
+
+
+    def test_old_validator_version_forces_full_revalidation(self):
+        old={**self.row}
+        old.pop("smart_validator_version")
+        crawl=self.crawler()
+        calls=[]
+        def fetch(url,**options):
+            calls.append((url,options))
+            if url==self.base:return ("html","",[(self.title,self.pdf)],url)
+            return ("pdf","Presentare domanda entro il 16 dicembre 2099.",[],url)
+        with patch.object(crawl,"get",side_effect=fetch):
+            rows,_=crawl.scan(self.source,{self.id:old})
+        self.assertEqual(calls[-1],(self.pdf,{}))
+        self.assertEqual(rows[0]["smart_validator_version"],SMART_VALIDATOR_VERSION)

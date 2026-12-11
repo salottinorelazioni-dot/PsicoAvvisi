@@ -2,8 +2,8 @@
 import re
 from compensation import NUMBER,CURRENCY,amount_value,extract_hourly
 from validity import application_time
-TOTAL=r'\b(?:(?:compenso|corrispettivo|importo|onorario)\s+(?:complessiv[oa]|total[ei]|per\s+(?:l[’\x27])?incarico)|totale\s+massimo\s+corrisposto)\s*(?:(?:lord[oa]|omnicomprensivo)\s*)?(?:pari\s+a|di|:|=|\s)*'
-HOURS=r'\b(?:durata(?:\s+(?:complessiva|dell[’\x27]incarico))?|monte\s+ore(?:\s+complessivo)?|numero\s+(?:totale\s+)?di\s+ore|totale\s+(?:di\s+)?ore|totale\s+massimo\s+di|ore\s+previste)\s*(?:previst[oa]|pari\s+a|di|n\.?|:|=|\s)*(\d{1,4})\s*(?:ore\b|h\b)?'
+TOTAL=r'\b(?:(?:compenso|corrispettivo|importo|onorario)\s+(?:complessiv[oa]|total[ei]|per\s+(?:l[’\x27])?incarico)|totale\s+massimo\s+corrisposto|importo\s+complessivo\s+per\s+il\s+compenso\s+disponibile\s+in\s+bilancio)\s*(?:(?:lord[oa]|omnicomprensivo)\s*)?(?:[èe]\s+)?(?:pari\s+a|di|:|=|\s)*'
+HOURS=r'\b(?:durata(?:\s+(?:complessiva|dell[’\x27]incarico))?|monte\s+ore(?:\s+complessivo)?|numero\s+(?:totale\s+)?di\s+ore|totale\s+(?:di\s+)?ore|totale\s+massimo\s+di|ore\s+previste|massimo(?=\s+\d{1,4}\s+(?:ore|h)\b))\s*(?:previst[oa]|pari\s+a|di|n\.?|:|=|\s)*(\d{1,4})\s*(?:ore\b|h\b)?'
 ANNUAL=r'\b(?:compenso|corrispettivo|importo|onorario)\s+annu(?:o|ale)\s*(?:lord[oa]\s*)?(?:pari\s+a|di|:|=|\s)*'
 WEEKLY=r'\b(?:(?P<minimum>non inferiore alle|almeno)\s+)?(?P<hours>\d{1,2})\s+ore\s+settimanali\b'
 MONTH_DURATION=r'\bdurata(?:\s+(?:complessiva|minima|dell[’\x27]incarico))?\s+(?:di|pari a)\s+(?:(?:almeno|minima\s+di)\s+)?(\d{1,2})\s*(?:\([^()]{1,20}\)\s*)?mes[ei]\b'

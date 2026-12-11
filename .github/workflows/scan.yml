@@ -6,6 +6,11 @@ on:
       - '.github/workflows/scan.yml'
       - 'acquisition.py'
       - 'documents.py'
+      - 'multi_pdf.py'
+      - 'smart_discovery.py'
+      - 'adaptive_crawler.py'
+      - 'source_memory.py'
+      - 'smart_validator.py'
       - 'evidence.py'
       - 'positions.py'
       - 'render_public.py'
@@ -72,6 +77,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
+    # Never publish, send Telegram or write catalogue state from a test branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -89,6 +96,7 @@ jobs:
           mode=publish_only
           reverify=false
           reverify_schools=false
+          release_metadata_only=false
           if [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == scan ) ]]; then
             mode=scan
             if python3 schedule_guard.py site/data.json; then
@@ -121,6 +129,10 @@ jobs:
               git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
             fi
           fi
+          if [[ "$EVENT" == push && "$mode" == publish_only ]] && ! git diff --quiet "$BEFORE" HEAD -- version.py && [[ "$(python3 -c 'from version import VERSION; print(VERSION)')" == 0.6.0 ]]; then
+            release_metadata_only=true
+          fi
+          echo "release_metadata_only=$release_metadata_only" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "reverify=$reverify" >> "$GITHUB_OUTPUT"
           echo "reverify_schools=$reverify_schools" >> "$GITHUB_OUTPUT"
@@ -174,7 +186,7 @@ jobs:
       - name: Scansione regionale
         if: steps.scan-mode.outputs.mode == 'scan'
         run: |
-          arguments=(--workers 16 --browser-pages "${BROWSER_PAGES:-0}")
+          arguments=(--source-memory --workers 16 --browser-pages "${BROWSER_PAGES:-0}")
           if [[ -n "${SEMANTIC_PATH:-}" ]]; then
             arguments+=(--semantic-model "$SEMANTIC_PATH")
           fi
@@ -183,7 +195,7 @@ jobs:
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18
         run: |
-          arguments=(--institutions-only --workers 10)
+          arguments=(--source-memory --institutions-only --workers 10)
           if [[ -f "$RUNNER_TEMP/previous-sources.json" ]]; then
             arguments+=(--previous-sources "$RUNNER_TEMP/previous-sources.json")
           fi
@@ -201,8 +213,28 @@ jobs:
             git commit -m 'Aggiorna indice bandi'
             git push origin "HEAD:$GITHUB_REF"
           fi
+      - name: Aggiorna soltanto la versione del catalogo per il rilascio 0.6.0
+        if: steps.scan-mode.outputs.release_metadata_only == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from version import VERSION
+          path=Path("site/data.json")
+          data=json.loads(path.read_text(encoding="utf-8"))
+          if data.get("version")!=VERSION:
+              data["version"]=VERSION
+              path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Aggiorna versione catalogo a 0.6.0'
+            git push origin "HEAD:$GITHUB_REF"
+          fi
       - name: Rilettura degli avvisi già presenti
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.scan-mode.outputs.release_metadata_only != 'true'
         timeout-minutes: 18
         env:
           REVERIFY: ${{ steps.scan-mode.outputs.reverify }}

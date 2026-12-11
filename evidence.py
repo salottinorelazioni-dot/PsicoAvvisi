@@ -131,7 +131,7 @@ def apply_amendments(rows,diagnostics):
             row['amendment_history']=items
             # A revocation dominates when the order is unknown. A later notice still needs verification.
             if any(not item.get('publication') for item in items):
-                row['replaced_by']=next((item for item in reversed(items) if item['type']=='revoca'),items[-1])
+                row['replaced_by']=next((item for item in reversed(items) if item['type'] in ('revoca','annullamento')),items[-1])
             else:
                 row['replaced_by']=items[-1]
 
@@ -143,11 +143,14 @@ EXTERNAL_GROUP = r'(?:candidat[oi]|personale|espert[oi]|soggetti|professionist[e
 EXTERNAL_RULES = {
     'conditional': re.compile(
         r'\b(?:in (?:assenza|mancanza) di|in caso di (?:assenza|indisponibilit[àa]) di)\s+'
-        r'[^.;]{0,80}\bintern\w+\b[^.;]{0,110}'+EXTERNAL_GROUP+r'\b',re.I),
+        r'[^.;]{0,80}\bintern\w+\b[^.;]{0,110}'+EXTERNAL_GROUP+r'\b'
+        r'|\bprioritariamente\s+rivolt[oa]\s+al\s+personale\s+interno\s+e[,]?\s+in\s+subordine[,]?\s+al\s+personale\s+esterno\b'
+        r'|\b(?:solo\s+)?in\s+caso\s+di\s+assenza\s+di\s+candidatur\w*\s+intern\w*\b[^.;]{0,160}\b(?:lavoro\s+autonomo|prestazione\s+occasionale)\b',re.I),
     'restricted': re.compile(
         r'\b(?:(?:riservat[oaie]\s+(?:esclusivamente\s+)?(?:al|ai|a)\s+'
         r'(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|attualmente in servizio))'
-        r'|(?:non sono ammess[ie]|sono esclus[ie]|non possono partecipare)\s+(?:(?:il|i)\s+)?'+EXTERNAL_GROUP+r')\b',re.I),
+        r'|(?:non sono ammess[ie]|sono esclus[ie]|non possono partecipare)\s+(?:(?:il|i)\s+)?'+EXTERNAL_GROUP
+        +r'|selezion\w*\s+intern\w*\s+per\s+il\s+reclutamento[,]?\s+tra\s+il\s+personale\s+docente\s+in\s+servizio\s+con\s+contratto\s+a\s+tempo\s+indeterminato\s+presso)\b',re.I),
     'allowed': re.compile(
         r'\b(?:(?<!non )(?:sono ammess[oi]\s+(?:a partecipare\s+(?:alla (?:selezione|procedura)\s+)?)?|possono partecipare\s+|'
         r'rivolt[oa]\s+(?:anche\s+)?(?:al|ai|a)\s+|apert[oa]\s+(?:anche\s+)?(?:al|ai|a)\s+)'

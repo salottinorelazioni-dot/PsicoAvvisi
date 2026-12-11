@@ -81,3 +81,12 @@ test('keeps 24:00 on the application day and exports local midnight in calendars
  assert.equal(verifiedDeadline(midnight,midnight,'2026-12-10','00:00'),null);
  assert.match(calendar(midnight,midnight,0,today,clock,new Date(now)),/DTSTART;TZID=Europe\/Rome:20261210T000000/);
 });
+
+
+test('SmartValidator discordance never creates a confirmed reminder or false expiry',()=>{
+ const {isExpiredNotice}=require('../site/opportunities.js');
+ const row={...base,deadline:'2026-12-01',status:'scaduto',smart_validation:{deadline_review_required:true}};
+ assert.equal(isExpiredNotice(row,today,clock),false);
+ const active={...base,smart_validation:{deadline_review_required:true}};
+ assert.equal(verifiedDeadline(active,active,today,clock),null);
+});

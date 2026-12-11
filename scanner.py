@@ -14,9 +14,13 @@ from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
-from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf,
+from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
+from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
+from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
+from source_memory import MemoryDeferred
+from smart_validator import validate as smart_validate, validate_amendment, co_published_amendment, match_verified_cancellations, cancellation_fact, protocol_identity, CANCEL_ACT_TITLE, VERSION as SMART_VALIDATOR_VERSION
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
@@ -59,12 +63,19 @@ SERVICE_UPDATE=r'\b(?:riapertura|attivazione|avvio|ripresa|prosecuzione|sospensi
 PUBLIC_SERVICE=r'\b(?:sportell[oi]|servizi[oi]|sostegno|supporto)\b'
 RECRUITMENT_TERMS=r'\b(?:selezion\w*|reclut\w*|conferimento|incaric\w*|individuazione|candidatur\w*|scadenza|termini)\b'
 PROCEDURE_UPDATE=r'\b(?:nessuna banca dati|pubblicazione (?:della |delle )?banc[hae] dat[io]|istruzioni per la prova)\b'
+# A procedural act and admission to a training course are not new professional calls.
+ANNULMENT_TITLE=r"^\s*(?:(?:decret\w*|determin\w*|provvediment\w*|avvis\w*|comunicazion\w*)\s+(?:(?:di|del|dell['’])\s*)?)?annullament\w*\s+(?:in\s+autotutela\s+)?(?:del|della|dell['’]|di|procedur\w*|avvis\w*|band\w*)"
+COURSE_ADMISSION_TITLE=r"\b(?:ammissione|accesso|iscrizione)\s+(?:al|alla|ai|alle|ad\s+un|a)\s+(?:cors[oi]\s+(?:di\s+)?(?:perfezionamento|formazione|specializzazione|laurea)|master\b)"
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
+    # An explicit new call may mention the former revocation in a trailing
+    # context phrase; do not strip unrelated post-selection markers.
+    if re.match(r'^\s*nuov[oa]\s+(?:avviso|bando)\b',t):
+        t=re.sub(r'\s+(?:a seguito (?:di|della)|dopo(?: la)?)\s+(?:revoca|annullamento)(?:\s+del precedente (?:avviso|bando))?\s*$', '',t)
     service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
     sponsorship=bool(re.search(r'manifestazion\w*\s+d[’\x27]\s*interesse\s+a\s+supporto\s+del\s+progetto',t,re.I))
-    return sponsorship or service_only or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    return sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
 
 
@@ -112,6 +123,12 @@ def classify_detail(title, body=''):
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
     if not b or not hit(GENERIC,t): return None
     # Generic calls require specific professional evidence in the notice, not navigation or project buzzwords.
+    # Explicit numbered professional profiles in a collaborative research call.
+    if hit(r'\bcollaborazion\w*\s+scientific\w*',t) and hit(r'\b(?:selezion\w*|reclut\w*|avvis\w*)\b',t) and hit(r'(?:^|[.;]\s*|\s)[a-z0-9]{1,3}\)\s*(?:psicolog[oaie]|psicoterapeut[aei])\b',b):
+        return ('da verificare','Psicologia','Profilo professionale esplicito nell’elenco del documento')
+    # A branch with an explicit request for a psychologist is distinct from a generic health call.
+    if hit(r'\bspecialistica\s+ambulatoriale\b',t) and hit(r'\bbranca\s+(?:di\s+)?psicologia\b',b) and hit(r'\brichied\w*\s+(?:un[ao]?\s+)?psicolog[oaie]\b',b):
+        return ('da verificare','Psicologia','Branca Psicologia e richiesta professionale esplicita')
     if hit(REQUIREMENT,b) or hit(DEGREE_LIST,b): return ('da verificare','Psicologia','Requisito di psicologia rilevato nel documento')
     if hit(BODYROLE+r'(?:'+ROLE+'|'+ACTIVITY+')',b):
         return ('da verificare','Mentoring / counseling' if hit(ACTIVITY,b) else 'Psicologia','Profilo o attività associati a una selezione nel documento')
@@ -130,7 +147,7 @@ def thematic_attachment_candidate(title):
 
 def attachment_recruitment(title,body):
     """Only independent attachment text with application evidence can qualify."""
-    if not body or not deadline(body)[0] or not recruitment_signal('',body):
+    if not body or hit(ANNULMENT_TITLE,norm(title).replace('_',' ')) or hit(COURSE_ADMISSION_TITLE,norm(title).replace('_',' ')) or not deadline(body)[0] or not recruitment_signal('',body):
         return False
     if not hit(PROFESSIONAL_APPLICATION,body) and not hit(r'\b(?:far\s+pervenire|presentare|inviare)\b.{0,100}\bcandidatur\w*\b',body):
         return False
@@ -195,17 +212,27 @@ def strong_etag(value):
     return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180,browser_budget=None,semantic=None):
+    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None,smart_validator=True):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
+        self.adaptive=adaptive
+        self.source_memory=source_memory
+        self.smart_validator=smart_validator
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.unisa_entries={}
         self.school_attachments={}
         self.institutional_attachments={}
         self.principal_links={}
+        self.discovery_links={}
+        self.discovery_bases={}
+        self.discovery_failures={}
         self.content_link_count={}
         self.notice_page_primary={}
         self.document_text={}
+        self.pdf_quality={}
+        self.pdf_receipts={}
+        self.pdf_alternatives={}
+        self.pdf_alternative_chars=0
         self.document_layout={}
         self.extended_ocr_url=None
         self.document_etags={}
@@ -213,6 +240,25 @@ class Crawler:
         self.render_attempted=False
         self.semantic=semantic
         self.inpa_metadata={}
+    def remember_pdf_extraction(self,fingerprint,result):
+        # Ephemeral per-scan storage, never serialized into the public catalog.
+        report=result.metadata()
+        alternatives=[]
+        for view in result.alternatives():
+            size=len(view["text"])
+            if self.pdf_alternative_chars+size>2_000_000:
+                report["alternative_cache_truncated"]=True
+                continue
+            alternatives.append(view)
+            self.pdf_alternative_chars+=size
+        self.pdf_quality.setdefault(fingerprint,[]).append(report)
+        self.pdf_alternatives.setdefault(fingerprint,[]).append(alternatives)
+
+    def discover_attachments(self,root,initial,fetch,*,available):
+        return recover(root,initial,
+            lambda target:self.discovery_links.get(target,[]) if target==root or self.content_link_count.get(target,141)<=20 else [],
+            fetch,available=available)
+
     def allowed(self,url):
         if not public_http_url(url):
             return False
@@ -253,6 +299,8 @@ class Crawler:
         if not public_http_url(url):
             raise RuntimeError('Collegamento non pubblico')
         if url in self.cache: return self.cache[url]
+        if self.source_memory:
+            self.source_memory.before_request(url)
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
         if not self.allowed(url): raise RuntimeError(self.robots_errors.get(urlsplit(url).scheme+'://'+urlsplit(url).netloc) or 'robots.txt: accesso non consentito')
         if self.count>=self.max_requests: raise RuntimeError('limite richieste raggiunto')
@@ -260,6 +308,8 @@ class Crawler:
             raise RuntimeError('Crawl-delay superiore al tempo disponibile')
         headers={'If-None-Match':etag} if etag else None
         with self.session.get(url,headers=headers,timeout=(5,12),stream=True,allow_redirects=False) as r:
+            if self.source_memory:
+                self.source_memory.note_http(url,r.status_code,r.headers)
             if r.status_code==304 and etag:
                 return ('unchanged','',[],url)
             if r.is_redirect:
@@ -292,11 +342,24 @@ class Crawler:
                     self.ocr_count+=1
                     return ocr_pdf(pdf,pages=16) if extended else ocr_pdf(pdf)
 
+                def targeted_ocr_with_budget(pdf,page_numbers):
+                    if self.ocr_count>=2:
+                        return {}
+                    self.ocr_count+=1
+                    return ocr_pdf_pages(pdf,page_numbers,max_pages=16 if extended else 3)
+
                 document=self.document_text.get(fingerprint)
                 if document is None:
-                    document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended)
+                    document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended,
+                                              ocr_pages=targeted_ocr_with_budget,
+                                              pdf_result=lambda result:self.remember_pdf_extraction(fingerprint,result))
                 if document:
                     kind, body=document
+                    if kind=='pdf' and bytes(data).startswith(b'%PDF-'):
+                        reports=self.pdf_quality.get(fingerprint,[])
+                        report=reports[0] if reports else {}
+                        self.pdf_receipts[url]={'sha256':fingerprint,'bytes':len(data),
+                            'declared_pages':report.get('declared_pages'),'readable':bool(body.strip())}
                     if not body.strip():
                         raise RuntimeError(f'{kind.upper()} non leggibile o senza testo estraibile')
                     self.document_text[fingerprint]=document
@@ -304,6 +367,11 @@ class Crawler:
                         self.document_layout[url]=body
                     if kind=='pdf':
                         self.pdf_hashes[url]=fingerprint
+                        if self.source_memory:
+                            reports=self.pdf_quality.get(fingerprint,[])
+                            report=reports[0] if reports else {}
+                            complete=(bool(report.get('declared_pages')) and report.get('declared_pages')==report.get('processed_pages') and not report.get('flags') and all(not p.get('flags') for p in report.get('pages',[])))
+                            self.source_memory.remember_pdf(url,fingerprint,r.headers,complete=complete)
                     validator=r.headers.get('ETag','')
                     if kind in ('pdf','docx') and strong_etag(validator):
                         self.document_etags[url]=validator
@@ -312,6 +380,8 @@ class Crawler:
                     return obj
                 is_feed=bool(re.search(rb'<(?:rss|feed)\b',data[:1000],re.I))
                 soup=BeautifulSoup(bytes(data),'xml' if is_feed else 'html.parser')
+                if not is_feed and access_challenge(soup):
+                    raise RuntimeError('access challenge')
                 for el in soup(['script','style','noscript']): el.decompose()
                 links=[]
                 self.principal_links[url]={
@@ -362,6 +432,9 @@ class Crawler:
                             hosted[target]=None
                     if len(hosted)==1:
                         self.notice_page_primary[url]=next(iter(hosted))
+                resolution_base=document_base(soup,url,canonical)
+                self.discovery_bases[url]=resolution_base!=url
+                self.discovery_links[url]=scoped_links(content,url,canonical,resolution_base=resolution_base)
                 self.content_link_count[url]=len(content.select('a[href]')) if content else len(links)
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
@@ -371,10 +444,14 @@ class Crawler:
         archived_aliases={alias:row for row in previous.values()
                           if row.get('source_id')==src['id'] and row.get('status')=='scaduto'
                           for alias in row.get('alias_ids',[])}
+        cancellation_acts=[]; cancellation_originals=[]
         errors=[]; notices=[]; amendments=[]; queue=[(url,0) for url in [src['url'],*src.get('alternate_start_urls',[])]]; visited=set(); detail=set(); docs=set(); pages=0
         failed=set(); observed=set(); documents_read=set(); metrics=Counter()
         checkpoint=None
         deferred={}
+        adaptive_deferred={}
+        adaptive_queue=[]
+        profile=profile_for(src)
         semantic_reviews=[]
         today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
         def problem(stage,url,message):
@@ -392,6 +469,9 @@ class Crawler:
                 result=self.get(url,**request)
             except Exception as e:
                 failed.add(url)
+                category='source_memory_retry_after' if isinstance(e,MemoryDeferred) else failure_category(e)
+                self.discovery_failures[url]=category
+                metrics['acquisition_'+category]+=1
                 problem(stage,url,str(e)[:180])
                 return None
             if result[0] in ('pdf','docx','zip','gazette_pdf'):
@@ -474,8 +554,17 @@ class Crawler:
             if fields:
                 row['document_evidence']=fields
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
+            if self.smart_validator:
+                row['smart_validator_version']=SMART_VALIDATOR_VERSION
             if scope is not None:
                 apply_position_scope(row,scope)
+            elif self.smart_validator and not academic:
+                groups=self.pdf_alternatives.get(fingerprint,[]) if fingerprint else []
+                reports=self.pdf_quality.get(fingerprint,[]) if fingerprint else []
+                # Only a single unambiguous principal PDF; do not merge archive members.
+                views=groups[0] if len(groups)==1 and len(reports)==1 else []
+                quality=reports[0] if len(groups)==1 and len(reports)==1 else None
+                smart_validate(row,evidence_parts,original=resolved,views=views,report=quality)
             old=previous.get(ident) or archived_aliases.get(ident,{})
             if (row.get('deadline_document_read') is False and not row.get('deadline') and not row.get('deadline_conflicts')
                     and not amendment and not old.get('replaced_by') and not old.get('deadline_conflicts')
@@ -488,6 +577,14 @@ class Crawler:
                 row['notice_details']['deadline_time']=old.get('notice_details',{}).get('deadline_time')
             if not row.get('deadline_source'):
                 metrics['missing_deadline']+=1
+            if self.smart_validator and src['sector']=='Scuole' and resolved and fingerprint:
+                reports=self.pdf_quality.get(fingerprint,[])
+                passage=next((body for part_url,body in pay_parts if part_url==resolved),None)
+                if passage and len(reports)==1 and not reports[0].get('flags'):
+                    identity=protocol_identity(passage)
+                    if identity:
+                        row['smart_protocol_identity']=list(identity)
+                        cancellation_originals.append((url,passage))
             notices.append(row)
         def previous_pdf(title, link):
             if not src.get('revalidate_pdf'):
@@ -499,6 +596,8 @@ class Crawler:
                     and set(row.get('documents',[]))=={link}
                     and row.get('validity_version')==2 and row.get('filter_version')==FILTER_VERSION
                     and row.get('positions_version')==1 and not row.get('replaced_by')
+                    and (not self.smart_validator or row.get('smart_validator_version')==SMART_VALIDATOR_VERSION)
+                    and not row.get('smart_validation',{}).get('deadline_review_required')
                     and not row.get('deadline_conflicts') and row.get('deadline')
                     and row['deadline']>=today and row.get('deadline_evidence') and row.get('deadline_source')==link
                     and len(hashes)==1 and re.fullmatch(r'[0-9a-f]{64}',hashes[0])):
@@ -507,18 +606,33 @@ class Crawler:
 
         def scan_candidate(title,link,actual,metadata,update,is_gazzetta,is_specialty,exploratory=False):
             prior=previous.get(notice_id(src['id'],link),{})
+            if self.source_memory and (not self.smart_validator or prior.get('smart_validator_version')==SMART_VALIDATOR_VERSION) and self.source_memory.reusable(src,title,link,prior,today,FILTER_VERSION,update=update,exploratory=exploratory):
+                # The listing was read today; the archived original is not claimed re-read.
+                if self.count<self.max_requests and self.allowed(link):
+                    detail.add(link)
+                    metrics['source_memory_reused']+=1
+                    notices.append({**prior,'_source_memory_reused':True})
+                    return
             validator=prior.get('document_etag')
             if (not strong_etag(validator) or prior.get('source_id')!=src['id']
                     or prior.get('url')!=link or prior.get('title')!=title[:400]
                     or set(prior.get('documents',[]))!={link}
                     or not prior.get('compensation_checked') or prior.get('filter_version')!=FILTER_VERSION
-                    or prior.get('positions_version')!=1):
+                    or prior.get('positions_version')!=1
+                    or (self.smart_validator and prior.get('smart_validator_version')!=SMART_VALIDATOR_VERSION)
+                    or prior.get('smart_validation',{}).get('deadline_review_required')):
                 validator=None
             if self.extended_ocr_url is None and is_specialty(title,link):
                 self.extended_ocr_url=link
             fingerprint=previous_pdf(title,link) if not update else None
             detail.add(link); o=get(link,None if fingerprint else validator,stage='detail',expected_hash=fingerprint)
             text=''; attachments=[]; pay_parts=[]; official_article=None
+            transient_memory_errors={'source_memory_retry_after','http_429','http_503'}
+            if not o and self.source_memory and self.discovery_failures.get(link) in transient_memory_errors:
+                # Do not replace previous evidence on the first temporary refusal
+                # or while an explicit server-requested waiting period is active.
+                metrics['source_memory_temporary_detail']+=1
+                return
             if o and o[0]=='unchanged':
                 if self.extended_ocr_url==link:
                     self.extended_ocr_url=None
@@ -566,22 +680,64 @@ class Crawler:
                 if row_primary:
                     labelled.add(row_primary)
                 attachments_to_read=sorted(attachments_to_read,key=lambda target: target not in labelled)[:2]
-            for al in attachments_to_read:
+            def reserve_document(al):
                 if al==link or (al not in docs and len(docs)>=16):
-                    continue
+                    return False
                 docs.add(al)
-                doc=get(al,stage='document')
-                if doc and doc[0] in ('pdf','docx','zip'):
+                return True
+            if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140 and not exploratory:
+                recovered,extra=self.discover_attachments(final,attachments_to_read,
+                    lambda target:get(target,stage='document'),available=reserve_document)
+                metrics['smart_discovery_attempts']+=extra
+            else:
+                recovered=[]
+                for al in attachments_to_read:
+                    if reserve_document(al):
+                        doc=get(al,stage='document')
+                        if doc and doc[0] in ('pdf','docx','zip'):
+                            recovered.append((al,doc))
+            for al,doc in recovered:
+                if al not in attachments:
                     attachments.append(al)
                     text+=' '+doc[1]
                     if doc[0] in ('pdf','docx'):
                         pay_parts.append((doc[3],doc[1]))
-            amended=linked_amendment(title,link,sub,text) if update and o and typ=='html' else None
-            if amended:
+            metrics['smart_discovery_recovered']+=sum(al not in attachments_to_read for al,_ in recovered)
+            previous_primary=primary_document(prior) if prior else None
+            if (self.source_memory and not update and prior.get('deadline_document_read') is True
+                    and previous_primary and self.discovery_failures.get(previous_primary) in transient_memory_errors
+                    and previous_primary not in attachments):
+                # Keep the older evidence without marking the notice as newly read.
+                metrics['source_memory_temporary_document']+=1
+                return
+            if self.smart_validator and src['sector']=='Scuole' and CANCEL_ACT_TITLE.search(title[:150]):
+                for target,passage in pay_parts:
+                    fingerprint=self.pdf_hashes.get(target)
+                    reports=self.pdf_quality.get(fingerprint,[]) if fingerprint else []
+                    if len(reports)==1 and not reports[0].get('flags') and cancellation_fact(title,target,passage):
+                        cancellation_acts.append((title,target,passage))
+                # Never turn a cancellation into a new recruitment.
+                return
+            change=None
+            amended=(validate_amendment if self.smart_validator else linked_amendment)(title,link,sub,text) if update and o and typ=='html' else None
+            if amended and (not self.smart_validator or src['sector']!='Scuole' or amended['type'] not in ('revoca','annullamento')):
                 amendments.append(amended)
+            if self.smart_validator and o and typ=='html' and final not in visited:
+                change=co_published_amendment(title,final,sub,pay_parts)
+                if change and change['identity_verified'] and change['type'] in ('revoca','annullamento'):
+                    # Apply only to the uniquely linked original, not unrelated rows.
+                    amendments.append({**change,'url':change['source']})
+                    # Do not mark the listing/detail URL until the principal is identified.
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
             if row_primary in attachments:
                 named.add(row_primary)
+            if o and typ=='html' and not exploratory and not named:
+                # A nested original becomes primary only when exactly one PDF/DOCX
+                # was retrieved and its filename explicitly identifies a notice.
+                recovered_named={al for al,doc in recovered if doc[0] in ('pdf','docx') and
+                                 attachment_names_principal(urlsplit(doc[3]).path.rsplit('/',1)[-1])}
+                if len(recovered_named)==1:
+                    named.update(recovered_named)
             if exploratory:
                 named.update(target for label,target in linked
                              if target in attachments and attachment_names_principal(label))
@@ -595,6 +751,8 @@ class Crawler:
                     primary_url=linked_notice
                     if linked_notice not in attachments:
                         attachments.append(linked_notice)
+            if change and change['identity_verified'] and change['type'] in ('revoca','annullamento') and primary_url==change['original']:
+                amendments.append({**change,'original':link,'url':change['source']})
             if exploratory and thematic_attachment_candidate(title):
                 # Do not combine a tutor-only call, a communication and the
                 # actual professional notice into a single eligibility decision.
@@ -624,8 +782,12 @@ class Crawler:
         page_limit=10 if is_gazzetta else 7
         detail_limit=24 if is_gazzetta else 18
         reads_official_listing=False
-        while queue and pages<page_limit and self.count<self.max_requests:
-            url,depth=queue.pop(0)
+        while (queue or adaptive_queue) and pages<page_limit and self.count<self.max_requests:
+            if queue:
+                url,depth=queue.pop(0)
+            else:
+                url,depth=adaptive_queue.pop(0)
+                metrics['adaptive_navigation_attempts']+=1
             if url in visited: continue
             visited.add(url)
             issue=is_burc and checkpoint is not None and depth==1
@@ -761,6 +923,13 @@ class Crawler:
                     queue.append((link,depth+1))
                     continue
                 pagination=title=='Pagina successiva'
+                # Existing paths always retain priority. New same-origin routes
+                # are considered only after the legacy queue is exhausted.
+                if self.adaptive and depth<3 and not (is_gazzetta or is_burc or is_inpa or public_board) and len(adaptive_queue)<8:
+                    reason=navigation_reason(profile,title,actual,link)
+                    if reason and link not in visited and not any(q==link for q,_ in queue+adaptive_queue):
+                        adaptive_queue.append((link,depth+1))
+                        metrics['adaptive_'+reason+'_queued']+=1
                 school=src['sector']=='Scuole'
                 same_site=urlsplit(actual).hostname==urlsplit(link).hostname
                 school_archive=school and school_section(title,actual,link)
@@ -775,25 +944,34 @@ class Crawler:
                     queue.append((link,depth+1))
                 if is_gazzetta and link not in entries: continue
                 if title.startswith('Albo pretorio ') and portal_kind(link): continue
-                update=bool(ANNOUNCEMENT.search(title[:100]) and hit(NOTICE,title))
+                update=bool((ANNOUNCEMENT.search(title[:100]) or (self.smart_validator and school and CANCEL_ACT_TITLE.search(title[:150]))) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
                 if (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
                     same_host=urlsplit(link).hostname==urlsplit(actual).hostname
                     if same_host or link in self.institutional_attachments.get(actual,{}):
                         deferred.setdefault(link,(title,actual,entries.get(link)))
+                elif self.adaptive and route=='generic' and same_site and contextual_candidate(profile,title):
+                    # No change to title_route, rejection or document proof.
+                    adaptive_deferred.setdefault(link,(title,actual,entries.get(link)))
                 if route!='regular' or len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
         ordered=sorted(deferred.items(),key=lambda item: (
             not hit(GENERIC_CONTEXT,item[1][0]), not bool(self.institutional_attachments.get(item[1][1],{}).get(item[0])),
         ))
+        # Keep the original generic slots first; new contextual candidates
+        # fill only unused slots, never expand the per-source generic budget.
+        if self.adaptive:
+            ordered.extend((link,info) for link,info in adaptive_deferred.items() if link not in deferred)
         for link,(title,listing,metadata) in ordered[:GENERIC_LIMIT]:
             if self.count>=self.max_requests:
                 break
             if link in detail:
                 continue
             metrics['generic_read']+=1
+            if link in adaptive_deferred and link not in deferred:
+                metrics['adaptive_generic_read']+=1
             before=len(notices)
             scan_candidate(title,link,listing,metadata,False,is_gazzetta,is_specialty,exploratory=True)
             if len(notices)>before:
@@ -802,11 +980,18 @@ class Crawler:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
         if pages and not detail and not reads_official_listing and not errors:
             errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
-        if queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        if queue or adaptive_queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        if self.smart_validator and src['sector']=='Scuole':
+            verified_updates=match_verified_cancellations(cancellation_acts,cancellation_originals)
+            amendments.extend(verified_updates)
+            metrics['verified_cancellations']+=len(verified_updates)
         status='error' if pages==0 else 'partial' if errors or metrics['pending'] else 'ok'
         diagnostic={'id':src['id'],'name':src['name'],'url':src['url'],'status':status,'pages':pages,
                     'details':len(detail),'documents':len(docs),'matches':len(notices),'errors':errors[:20],
+                    'navigation_profile':profile.name if self.adaptive else 'baseline',
                     'amendments':amendments,'acquisition':{'links':len(observed),'documents_read':len(documents_read),**metrics}}
+        if self.source_memory:
+            diagnostic['source_memory_checkpoint']=self.source_memory.checkpoint(profile.name,status)
         if checkpoint is not None:
             diagnostic['portal_checkpoint']=checkpoint
         if semantic_reviews:

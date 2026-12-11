@@ -18,6 +18,7 @@ from schools import refresh, site_key
 from supervised_archive import apply_supervised_archive
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
+from source_memory import SourceMemory, STATE_KEY
 
 
 def host(url):
@@ -68,7 +69,7 @@ def build_sources(manual, directory):
     return sources + [group for group in groups if group['id'] not in used]
 
 
-def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None):
+def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False):
     rows = []
     diagnostics = []
     count = 0
@@ -78,7 +79,11 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
                     'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nelle anagrafi MIM e Indice PA'}]}
             requests = 0
         else:
-            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic)
+            memory=None
+            if source_memory_enabled:
+                stored=(progress or {}).get(STATE_KEY,{})
+                memory=SourceMemory(src,stored.get(src['id']) if isinstance(stored,dict) else None)
+            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic,source_memory=memory)
             try:
                 found, diag = crawler.scan(src,previous,(progress or {}).get(src['id']))
                 rows.extend(found)
@@ -87,6 +92,8 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
                         'documents':0,'matches':0,'errors':[{'url':src['url'],'error':str(exc)[:180]}]}
             finally:
                 requests = crawler.count
+                if memory is not None and 'source_memory_checkpoint' not in diag:
+                    diag['source_memory_checkpoint']=memory.checkpoint('unknown',diag['status'])
                 crawler.session.close()
         count += requests
         diag.update(province=src['province'], sector=src['sector'], requests=requests)
@@ -106,6 +113,7 @@ def main():
                         help='Aggiorna solo le fonti selezionate e l’anagrafe, senza scansione regionale.')
     parser.add_argument('--browser-pages', type=int, default=0, help='Numero massimo di albi JavaScript nel run.')
     parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
+    parser.add_argument('--source-memory', action='store_true', help='Memoria metadati sperimentale; riuso solo di PDF storici esplicitamente immutabili.')
     parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
     args = parser.parse_args()
     started = monotonic()
@@ -151,7 +159,7 @@ def main():
             semantic_error=str(exc)[:180]
             print('Modello semantico non disponibile:',semantic_error,flush=True)
     with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as executor:
-        futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress) for batch in groups.values()]
+        futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress,args.source_memory) for batch in groups.values()]
         for future in as_completed(futures):
             rows, diags, requests = future.result()
             count += requests
@@ -160,7 +168,10 @@ def main():
             diagnostics.extend(diags)
             for row in rows:
                 row['first_seen'] = old.get(row['id'],{}).get('first_seen',now)
-                row['last_seen'] = now
+                if row.pop('_source_memory_reused',False):
+                    row['last_seen'] = old.get(row['id'],{}).get('last_seen',row.get('last_seen',now))
+                else:
+                    row['last_seen'] = now
                 found[row['id']] = row
             if len(diagnostics)%50 < len(diags):
                 print('Fonti elaborate',len(diagnostics),'/',len(sources),'richieste',count,flush=True)
@@ -170,6 +181,11 @@ def main():
         for candidate in diag.pop('semantic_reviews',[]):
             candidate['observed_at']=now
             reviews.append(candidate)
+        memory_checkpoint=diag.pop('source_memory_checkpoint',None)
+        if memory_checkpoint is not None:
+            if not isinstance(progress.get(STATE_KEY),dict):
+                progress[STATE_KEY]={}
+            progress[STATE_KEY][diag['id']]=memory_checkpoint
         checkpoint = diag.pop('portal_checkpoint',None)
         if checkpoint is not None:
             progress[diag['id']] = checkpoint
@@ -216,7 +232,13 @@ def main():
         data['institutional_requests'] = count
     else:
         data['regional_elapsed_seconds'] = round(monotonic()-started,1)
-    state_path.write_text(json.dumps(progress,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+    # Retain unscanned registered sources during targeted institutional updates;
+    # remove obsolete source memory only on a full regional run.
+    if args.source_memory and not args.institutions_only and isinstance(progress.get(STATE_KEY),dict):
+        progress[STATE_KEY]={k:v for k,v in progress[STATE_KEY].items() if k in completed}
+    temporary_state=state_path.with_suffix('.json.tmp')
+    temporary_state.write_text(json.dumps(progress,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+    temporary_state.replace(state_path)
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     print('Esito fonti:',dict(Counter(d['status'] for d in diagnostics if d['id'] in completed)),flush=True)
 

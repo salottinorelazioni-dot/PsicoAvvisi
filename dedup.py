@@ -83,6 +83,8 @@ def deduplicate(rows):
         match=None
         for i in sorted(candidates):
             other=groups[i]
+            # A common URL is not sufficient when verified issuing protocols differ.
+            if row.get('smart_protocol_identity') and other.get('smart_protocol_identity') and row['smart_protocol_identity']!=other['smart_protocol_identity']: continue
             if row.get('deadline') and other.get('deadline') and row['deadline']!=other['deadline']: continue
             # A reopening/extension must not vanish behind a generic notice.
             if bool(re.search(r'\b(?:riapertura|proroga|rettifica)\b',row.get('title',''),re.I))!=bool(re.search(r'\b(?:riapertura|proroga|rettifica)\b',other.get('title',''),re.I)): continue

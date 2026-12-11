@@ -1,5 +1,5 @@
 """Public portal discovery and bounded local OCR. No paid services."""
-import re, subprocess, tempfile, shutil
+import re, subprocess, tempfile, shutil, time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit, urljoin
 from protego import Protego
@@ -212,3 +212,37 @@ def ocr_pdf(data, pages=3):
                 out.append(result.stdout.decode('utf-8',errors='replace'))
             return '\n\f\n'.join(out)
         except (subprocess.SubprocessError,OSError): return ''
+
+
+def ocr_pdf_pages(data, page_numbers, *, max_pages=3):
+    """Render only requested pages, with one shared time budget and no network."""
+    if not shutil.which('pdftoppm') or not shutil.which('tesseract'):
+        return {}
+    numbers=sorted(set(page_numbers))[:max_pages]
+    if any(type(n) is not int or n<1 or n>80 for n in numbers):
+        raise ValueError("Invalid OCR page")
+    deadline=time.monotonic()+(100 if max_pages>3 else 45)
+    out={}
+    with tempfile.TemporaryDirectory() as tmp:
+        folder=Path(tmp)
+        source=folder/'source.pdf'
+        source.write_bytes(data)
+        for n in numbers:
+            remaining=deadline-time.monotonic()
+            if remaining<=1:
+                break
+            prefix=folder/f'page-{n}'
+            try:
+                subprocess.run(['pdftoppm','-f',str(n),'-l',str(n),'-r','160','-gray',
+                                '-png','-singlefile',str(source),str(prefix)],
+                               check=True,timeout=min(18,remaining),
+                               stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                remaining=deadline-time.monotonic()
+                if remaining<=1:
+                    break
+                result=subprocess.run(['tesseract',str(prefix)+'.png','stdout','-l','ita','--psm','3'],
+                                      capture_output=True,timeout=min(14,remaining),check=True)
+                out[n]=result.stdout.decode('utf-8','replace')
+            except (subprocess.SubprocessError,OSError):
+                continue
+    return out

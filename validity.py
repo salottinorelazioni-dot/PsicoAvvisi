@@ -81,7 +81,7 @@ def deadline_candidates(body,official_burc=False):
         try:
             d=parsed_date(m)
             tail=m.string[m.end():]
-            hour=re.match(rf'(?:\s*,)?\s+(?:(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK}|(?:{CLOCK_HOUR}):{CLOCK_MINUTE})\b',tail,re.I)
+            hour=re.match(rf'(?:(?:\s*,)?\s+(?:(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK}|(?:{CLOCK_HOUR}):{CLOCK_MINUTE})|\s*[-–—]\s*(?:alle\s+(?:ore\s+)?|(?:ore|h)\s+){CLOCK})\b',tail,re.I)
             evidence=m[0]+(hour[0] if hour else '')
             if len(evidence)>280:
                 evidence=evidence[:85].rsplit(' ',1)[0]+' … '+evidence[-170:].split(' ',1)[-1]
@@ -320,8 +320,9 @@ def set_status(row,today,seen):
     d=row.get('deadline')
     positions=row.get('positions',[])
     position_dates=[p['deadline'] for p in positions if p.get('deadline') and p.get('deadline_evidence') and p.get('source')]
-    if row.get('replaced_by'): status='revocato' if row['replaced_by']['type']=='revoca' else 'da ricontrollare'
+    if row.get('replaced_by'): status={'revoca':'revocato','annullamento':'annullato'}.get(row['replaced_by']['type'],'da ricontrollare')
     elif row.get('portal_status') in ('chiuso','sospeso','revocato','annullato'): status=row['portal_status']
+    elif row.get('smart_validation',{}).get('deadline_review_required'): status='da ricontrollare'
     elif d and d<today: status='scaduto'
     elif row.get('deadline_conflicts'): status='scadenze in conflitto'
     elif row.get('manual_review',{}).get('manual_outcome')=='expired' and not d: status='scaduto'
