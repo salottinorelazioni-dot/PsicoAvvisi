@@ -1,0 +1,61 @@
+name: PIB 0.5 - phase 10 browser validation
+on:
+  push:
+    branches: [pib-0.5]
+    paths:
+      - 'site/index.html'
+      - 'site/style.css'
+      - 'site/app.js'
+      - 'site/icon.svg'
+      - 'site/sw.js'
+      - 'site/manifest.webmanifest'
+      - 'pib/phase10_browser.py'
+      - '.github/workflows/pib-phase10.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pib-phase10
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 613bd4a70b969a307ecf6ccc28a2fe28758aac5c
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a012c088a8795259079ee0f6915ef8a62b580a6b
+          path: production
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: candidate
+        run: |
+          pip install -r requirements.txt lxml playwright
+          python -m playwright install --with-deps chromium
+      - name: Syntax and existing regressions
+        working-directory: candidate
+        run: |
+          python -m compileall -q .
+          for f in site/*.js; do node --check "$f"; done
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - name: Compare original archive and exercise new browser interface
+        working-directory: candidate
+        run: python -m pib.phase10_browser --candidate site --baseline ../baseline/site --archive ../production/site/data.json --out "$RUNNER_TEMP/phase10"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PsicoAvvisi-restyling-preview
+          path: ${{ runner.temp }}/phase10
+          retention-days: 7
+          if-no-files-found: warn
