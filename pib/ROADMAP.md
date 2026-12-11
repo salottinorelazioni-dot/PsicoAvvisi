@@ -7,7 +7,7 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
 | 4 SourceMemory | completata: gate tecnico di sviluppo |
 | 5 SmartValidator | completata: gate autentico di sviluppo |
-| 6 Corpus indipendente | sospesa su richiesta: 82 candidati, 62 acquisizioni storiche, 0/100 ammessi |
+| 6 Corpus indipendente | in corso: 102 candidati, 80 acquisizioni storiche, 0/100 ammessi |
 | 7 IA ibrida | da avviare |
 | 8 Benchmark indipendente | da avviare |
 | 9 Risorse | da avviare |
@@ -76,3 +76,6 @@ Raccolta fase 6 sospesa su richiesta, non conclusa. Cinque componenti integrate 
 
 ## Rilascio pubblico intermedio autorizzato (11 dicembre 2026)
 Pubblicata 0.6.0: cinque componenti tecniche delle fasi 1–5, SourceMemory attiva dalla prossima scansione ordinaria. PR #1, commit codice dcdb97dda877f35264f70bb06506232b82ba3e6d, main a012c088a8795259079ee0f6915ef8a62b580a6b. Run candidato 48683012358 verde (280 Python, 19 JS, 9 controlli operativi), run produzione 48683165234 verde con deploy Pages confermato. Nessuna nuova scansione; catalogo version-only. Telegram non configurato secondo workflow. Non equiparare test di sviluppo a benchmark indipendente. Gate 6–12 ancora da completare; riferimento pubblico aggiornato, preservare main e dati automatici durante sperimentazione. Per fase 8 confrontare anche baseline storica 0.5.15. Nessun ulteriore rilascio automatico prima di validazione e approvazione prevista.
+
+## Ripresa fase 6 (11 dicembre 2026)
+Lotti 13–14: 20 nuovi candidati bilanciati, 18 acquisizioni riuscite; run 48686001755 e 48686396914 verdi. 102 candidati (51+51), 80 acquisizioni storiche (40+40), 21 quarantene, 22 fallimenti, nessun originale ammesso/congelato. Gate 6 non superato: archivio privato e revisione integrale/familiare, ulteriori acquisizioni. Nessuna fase successiva avviata. Audit cumulativo da verificare.
