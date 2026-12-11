@@ -17,7 +17,7 @@ Aggiornamento del 12 dicembre 2026. **Versione 1.0.0 non approvabile.** Tutte e 
 | 9 Risorse | Gate tecnico superato. Nessun risparmio dichiarato per l’intera regione. |
 | 10 Restyling | Regressioni su Chromium e WebKit superate. |
 | 11 Assistente candidature | Regressioni su Chromium e WebKit superate, inclusi profilo locale, cancellazione, tastiera e cache della shell. |
-| 12 Validazione e pubblicazione | Rilascio bloccato dai risultati. Produzione 0.6.0; ramo sperimentale di sviluppo per le correzioni successive. |
+| 12 Validazione e pubblicazione | Rilascio bloccato dai risultati. Produzione 0.6.0. Le correzioni successive proseguono nel ramo sperimentale. |
 
 ## Risultati verificati
 
@@ -79,7 +79,7 @@ Negli originali il candidato ha richiesto il dettaglio di 68 atti su 100 e resti
 
 ### Copertura, sviluppo e verifiche
 
-- Cinque gruppi scolastici prima privi di URL sono stati associati a siti istituzionali verificati, con quattro albi raggiunti e inseriti tra gli ingressi. Il confronto sulla stessa anagrafe e sugli stessi identificativi mantiene 2.864 sorgenti configurate e riduce i gruppi senza sito da 1.181 a 1.176. Questo è un confronto della configurazione, distinto dai 2.869 record di diagnostica della scansione pubblica. Il probe mirato sui sei URL candidati ha contato 24 richieste e 21,41 s. Il sesto URL era un percorso non valido per un istituto già corretto. I portali delegati per cui robots.txt non era verificabile o vietava l’accesso sono stati esclusi dal probe, senza rimuovere le fonti scolastiche. La pagina bandi del Dipartimento di Psicologia dell’Università Vanvitelli è stata identificata ma robots.txt non era disponibile al crawler; non è stata integrata come fonte verificata.
+- Cinque gruppi scolastici prima privi di URL sono stati associati a siti istituzionali verificati, con quattro albi raggiunti e inseriti tra gli ingressi. Il confronto sulla stessa anagrafe e sugli stessi identificativi mantiene 2.864 sorgenti configurate e riduce i gruppi senza sito da 1.181 a 1.176. Questo è un confronto della configurazione, distinto dai 2.869 record di diagnostica della scansione pubblica. Il probe mirato sui sei URL candidati ha contato 24 richieste e 21,41 s. Il sesto URL era un percorso non valido per un istituto già corretto. I portali delegati per cui robots.txt non era verificabile o vietava l’accesso sono stati esclusi dal probe, senza rimuovere le fonti scolastiche. La pagina bandi del Dipartimento di Psicologia dell’Università Vanvitelli è stata identificata ma robots.txt non era disponibile al crawler. La fonte resta da verificare.
 - La correzione dei siti è in `4895c69dc74d3f4aae3ea67abe5d9e5fc8e1a3ed`. Verificati 358 test Python, 28 JavaScript, parità con il catalogo esistente e Chromium/WebKit. [GitHub Actions](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48898752566).
 - Il successivo sviluppo `8abf5d561edc181d804be1fa7a1554c728cb5ae3` espone nella candidatura i titoli a punteggio documentati di SmartValidator, vincolati al profilo corrente. Il codice separa la clausola di esperienza con punteggio esplicito dall’esperienza generica. Verificate le regressioni locali e i cinque estratti storici di sviluppo. Dei quattro PDF originali di sviluppo controllati, due sono stati letti con esiti invariati nel confronto dei campi scelti e due erano esclusi da robots.txt. La correzione richiede una nuova validazione indipendente prima di trarne conclusioni di accuratezza. I primi cinque originali di riserva, disgiunti per hash e famiglia dal primo benchmark, sono registrati nel ramo privato per completare il nuovo campione.
 - La produzione effettiva risponde con 0.6.0, 99 avvisi e lo stesso SHA-256 già osservato sul catalogo pubblico. Nessun aggiornamento di main, rilascio, invio Telegram o scansione regionale avviata durante questa valutazione. Non ci sono prove su smartphone fisico o consegna di notifiche. Le verifiche browser sono avvenute in emulazione Chromium e WebKit.
@@ -96,7 +96,8 @@ Il raggruppamento usa le tipologie dei plessi nell’anagrafe MIM e riunisce gli
 ### Regressioni dopo la correzione dei titoli
 
 - [GitHub Actions 48899668210](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48899668210). Sul commit `8abf5d561edc181d804be1fa7a1554c728cb5ae3` 359 test Python e 29 JavaScript passati. Chromium e WebKit verdi con i titoli a punteggio, cache PWA v36, parità con il catalogo originale e nessuna richiesta esterna o POST osservati.
-- Quattro originali HTML ufficiali aggiunti alla riserva privata in due acquisizioni circoscritte, oltre ai cinque originali isolati dall’archivio precedente. I due PDF contattati sono rimasti indisponibili per timeout nella verifica di robots.txt. La riserva contiene nove candidati acquisiti, quattro pertinenti e cinque non pertinenti in via provvisoria, senza ammissioni o scoring per il nuovo campione.
+- [GitHub Actions 48901049234](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48901049234). Chromium e WebKit hanno verificato l’attivazione della cache v36, la rimozione della cache precedente v35 e la conservazione di un’altra cache del browser. Verifica eseguita con la cache precedente simulata. Registrate 359 regressioni Python e 29 JavaScript passate.
+- Cinque nuovi originali ufficiali, quattro HTML e un PDF, si aggiungono ai cinque originali isolati dall’archivio precedente. La nuova riserva contiene dieci candidati acquisiti, cinque pertinenti e cinque non pertinenti in via provvisoria, senza ammissioni o scoring. Tre documenti sono rimasti indisponibili durante i tentativi circoscritti.
 
 ### Riproducibilità E5
 
@@ -107,3 +108,8 @@ Il raggruppamento usa le tipologie dei plessi nell’anagrafe MIM e riunisce gli
 ### Diagnostica degli stati basata su scadenze assolute
 
 Prova separata, successiva al benchmark congelato. Per i 36 avvisi con una scadenza assoluta comune a tutti i candidati, alla data di riferimento 34 risultano scaduti e due aperti. Il candidato ha attribuito lo stato corretto a 20 scaduti e a un aperto. Quindici sono rimasti senza uno stato risolto, con zero scambi tra aperto e scaduto nel sottoinsieme. I risultati coincidono in tre repliche. Il controllo esegue la funzione di stato sul risultato del singolo avviso a partire dal documento originale, senza fusione con il catalogo o aggiornamenti procedurali provenienti da altri atti.
+
+### Replay portabile dei documenti originali
+
+Le ultime 12 repliche QEMU sono terminate, tre per configurazione. Su AMD EPYC 9V45 classificazione, campi esatti, letture e OCR hanno gli stessi conteggi del profilo nativo su tutte e quattro le configurazioni. In ciascuna configurazione il tracciato semantico differisce fra i profili per una sola unità. Le predizioni complete sono identiche tra le tre repliche virtuali sugli originali dello stesso host. Durata cumulata 1.183,2 s. I quattro gruppi di esecuzione hanno prodotto in tutto 48 replay dei 100 documenti. Le soglie restano mancate anche nel profilo virtuale. Il benchmark privato è stato eseguito nell’ambiente isolato e i risultati sono conservati nel repository privato. GitHub Actions pubbliche hanno eseguito solo i test sintetici e le regressioni autorizzate.
+
