@@ -189,7 +189,7 @@ footer span {display:block;margin-top:4px}
  nav svg {display:none}
  body[data-tab=home] .directory {grid-template-columns:minmax(0,1fr) 240px;gap:14px}
 }
-@media(max-width:760px) {
+@media(max-width:850px) {
  body {padding-bottom:calc(65px + env(safe-area-inset-bottom))}
  .header-inner {padding:11px 14px}
  .brand {font-size:21px;gap:8px}
