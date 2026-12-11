@@ -322,7 +322,8 @@ function downloadText(text,name){
 }
 function assistantPanel(row,position,index){
  const box=el('details',null,'application-assistant');
- const header=el('summary','Assistente candidatura');box.append(header);
+ const initial=noticeApplications.current(applications,row,position,index);
+ const header=el('summary','Assistente candidatura'+(initial.tracked?' · '+(initial.changed?'Da ricontrollare':initial.checked.length+'/6'):''));box.append(header);
  box.dataset.position=String(index);
  const body=el('div',null,'assistant-body');box.append(body);
  function refresh(){
@@ -361,7 +362,7 @@ function assistantPanel(row,position,index){
    const updated=noticeApplications.current(applications,row,position,index);
    if(parent){
     const progress=parent.querySelector('.application-progress');
-    if(progress)progress.textContent=(updated.stage==='submitted'?'Invio autodichiarato':'In preparazione')+' · '+updated.checked.length+'/6 controlli';
+    if(progress){progress.className='meta application-progress';progress.textContent=(updated.stage==='submitted'?'Invio autodichiarato':'In preparazione')+' · '+updated.checked.length+'/6 controlli';}
    }else if(tab==='saved')renderApplicationDashboard($('my-applications'));
    status.textContent='Salvato su questo dispositivo.';return true;
   }
@@ -371,7 +372,9 @@ function assistantPanel(row,position,index){
    input.onchange=()=>{
     const latest=noticeApplications.current(applications,row,position,index).checked;
     const next=input.checked?[...new Set([...latest,key])]:latest.filter(k=>k!==key);
-    if(update({checked:next})){checked=next;header.textContent='Assistente candidatura · '+checked.length+'/6';}
+    if(update({checked:next})){checked=next;header.textContent='Assistente candidatura · '+checked.length+'/6';
+     if(!entry.tracked||entry.changed){refresh();body.querySelector('[data-check="'+key+'"]').focus();}
+    }
     else input.checked=checked.includes(key);
    };
   }
@@ -383,14 +386,16 @@ function assistantPanel(row,position,index){
   const submitted=el('button',entry.stage==='submitted'?'Segna di nuovo in preparazione':'Segna come inviata');submitted.type='button';
   submitted.onclick=()=>{
    const latest=noticeApplications.current(applications,row,position,index);
-   if(update({checked:latest.checked,stage:latest.stage==='submitted'?'preparing':'submitted'}))refresh();
+   if(update({checked:latest.checked,stage:latest.stage==='submitted'?'preparing':'submitted'})){
+    if(tab==='notifications')renderApplicationDashboard($('application-reminders'),true);else refresh();
+   }
   };
   if(!entry.tracked||entry.changed)tools.append(track);else tools.append(submitted);
   if(entry.tracked&&!entry.changed)body.append(el('p',entry.stage==='submitted'?'Invio dichiarato da te (non verificato dal portale).':'Candidatura in preparazione.','meta'));
   const draft=el('button','Scarica bozza da adattare');draft.type='button';
   draft.onclick=()=>downloadText(noticeApplications.template(row,position),'psicoavvisi-bozza-candidatura.txt');
   tools.append(draft);
-  const reminder=calendarButton(row,position,index,true);if(reminder){tools.append(reminder);body.append(el('p','Il promemoria vale dopo l’importazione nel calendario: controlla l’avviso e aggiornalo se il termine cambia.','meta'));}
+  const reminder=entry.changed?null:calendarButton(row,position,index,true);if(reminder){tools.append(reminder);body.append(el('p','Il promemoria vale dopo l’importazione nel calendario: controlla l’avviso e aggiornalo se il termine cambia.','meta'));}
   const share=noticeApplications.share(row,position);
   if(share)tools.append(link('Condividi bando su Telegram',share));
   if(entry.tracked){
@@ -428,7 +433,7 @@ function renderApplicationDashboard(root,reminders=false){
    else item.append(el('p','Nessun termine utilizzabile per un promemoria.','meta'));
   }
   if(position){
-   const open=el('details',null,'application-dashboard-detail');open.append(el('summary','Apri candidatura'),assistantPanel(row,position,index));item.append(open);
+   item.append(assistantPanel(row,position,index));
   }
   const remove=el('button','Rimuovi','quiet-button');remove.type='button';remove.onclick=()=>{if(persistApplications(noticeApplications.remove(applications,id)))renderApplicationDashboard(root,reminders);else item.append(el('p','Rimozione non riuscita.','meta'));};
   item.append(remove);root.append(item);
