@@ -87,3 +87,6 @@ Audit lotti 15–16: run 48755285269 verde, 20/20 test mirati, 93 pending senza 
 
 ## Lotto 17 e revisione privata (11 dicembre 2026)
 10/10 nuove acquisizioni, 142 candidati, 113 storiche, 112 potenzialmente ripristinabili (56+56), 25 quarantene. Nuovo assistente offline di revisione e freeze privato; run 48757624683 verde, 29/29 test mirati, di cui 9 nuovi. Manifest reale non congelato; gate fase 6 aperto. Non avviare fase 7 prima della revisione integrale e ammissione 50+50.
+
+## PrivateFields (11 dicembre 2026)
+Ground truth per campi separata e vincolata al manifest congelato, verificata con 11 test sintetici (40/40 mirati totali, run 48758489037). Nessuna annotazione reale o scoring; 142 candidati/112 restore_pending, 0/100 ammessi. La prossima attività indispensabile è il ripristino effettivo sull'archivio privato autorizzato, non ulteriori modifiche del classificatore. Fase 6 aperta.

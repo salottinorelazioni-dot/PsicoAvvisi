@@ -90,3 +90,32 @@ python -m pib.private_review --corpus-dir "$corpus" --freeze
 python -m pib.independent --manifest "$corpus/manifest.json" --corpus-dir "$corpus"
 ```
 Il freeze richiede corrispondenza hash, evidenze e audit anti-leakage, e rifiuta sovrascrittura del manifest. Le verifiche automatiche non sostituiscono il giudizio umano, né provano l'indipendenza rispetto a materiale di sviluppo non indicizzato. Il digest restituito va conservato privatamente. Non abilitare --score prima del gate 7, configurazione e criteri predefiniti. Non inviare testo originale o decisioni nominative nei log. Nessun archivio reale è stato ancora ripristinato o congelato da questa sessione.
+
+## Ground truth indipendente per campi (PrivateFields, 11 dicembre 2026)
+
+Dopo ripristino, verifica integrale e congelamento del manifest di classificazione, preparare le annotazioni **prima di qualunque scoring**:
+```powershell
+python -m pib.private_fields --corpus-dir "$corpus" --prepare
+```
+Il programma verifica il manifest frozen 50+50 e tutti gli hash. Genera field-review.json soltanto nella cartella privata, senza sovrascrittura. Tutti i campi iniziano unreviewed, non sono precompilati da classificatori. Per ogni documento e campo scegliere present (valori verificati), absent (dato non riportato), not_applicable, ambiguous (conflitto/indeterminatezza esplicita). Indicare una motivazione; present richiede items con value, section, evidence. Ambiguous richiede items con value null, section ed evidenza. Absent/not_applicable devono avere items vuoto. Registrare data di revisione ISO e full_fields_reviewed true solo dopo verifica effettiva.
+
+Esempio puramente sintetico di items per una scadenza:
+```json
+{"state":"present","reason":"Termine esplicito nelle modalità di candidatura",
+ "items":[{"value":{"audience":"esterni","date":"2027-01-31","time":"12:30","relative_rule":null},
+ "section":"p. 3, art. 5","evidence":"TESTO ESATTO DEL DOCUMENTO"}]}
+```
+Usare il testo effettivo, non l'esempio. Le forme di value richieste da private_fields.py:
+- act: kind e original_reference (riferimento o null).
+- deadline: audience, date (ISO o null), time (HH:MM o null), relative_rule (regola o null); data o regola obbligatoria.
+- access: profile e category (external, internal_only, public_employee_mobility, reserved, internal_priority_external, other).
+- requirements: profile, obligation (mandatory/preferred), requirement.
+- compensation: profile, amount_eur (stringa decimale, ad es. "40.00"), maximum_eur (stringa o null), unit (hour/day/month/year/total/session/other), basis (gross/net/unspecified).
+- duration: profile e duration (testo).
+- act kind: recruitment, reopening, extension, correction, revocation, ranking, commission, award, service_activation, education, planning, other.
+
+Una volta completate tutte le annotazioni:
+```powershell
+python -m pib.private_fields --corpus-dir "$corpus" --freeze
+```
+Il programma controlla copertura, valori, hash e evidenze, genera fields-frozen.json senza sovrascriverlo e restituisce il digest. Non esegue scoring; non certifica la correttezza semantica dei valori. Per documenti multiprofilo con informazioni parziali, registrare solo valori sostenuti dalle evidenze e annotare le limitazioni nella motivazione. I criteri di valutazione e denominatori dei campi (compresi assenti/ambigui/non applicabili) devono essere stabiliti prima dell'uso dei risultati. Nessun originale, annotazione o manifest privato va pubblicato. Il run 48758489037 ha verificato 11 test del modulo e 40 controlli mirati complessivi, con fixture sintetiche, non con il corpus reale.
