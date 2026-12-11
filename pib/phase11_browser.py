@@ -25,6 +25,7 @@ def main():
  first['document_evidence'].update(degree={'value':'Laurea in Psicologia','evidence':'Laurea in Psicologia','source':first['url']},
       register={'value':'Albo degli Psicologi','evidence':'Iscrizione all’Albo degli Psicologi','source':first['url']})
  first['supervised_review']={'source':first['url'],'mandatory_requirements':['Almeno uno tra i titoli elencati nel documento'],'preferred_requirements':['Esperienza con minori'],'scored_requirements':['Master: 10 punti']}
+ first['smart_validation']={'scored_mentions':[{'value':'scored','evidence':'Specializzazione in psicoterapia: punti 2','source':first['url']}]}
  other=payload['notices'][1]
  other['positions']=[{'title':'Dirigente psicologo – sede A','source':other['url'],'deadline':other['deadline'],'deadline_evidence':other['deadline_evidence'],'notice_details':{},'document_evidence':{'register':{'value':'Albo degli Psicologi','evidence':'Albo degli Psicologi','source':other['url']}}},
                      {'title':'Dirigente psicologo – sede B','source':other['url'],'deadline':other['deadline'],'deadline_evidence':other['deadline_evidence'],'notice_details':{},'document_evidence':{'experience':{'value':'Esperienza clinica','evidence':'Esperienza clinica','source':other['url']}}}]
@@ -61,8 +62,8 @@ def main():
   page.evaluate("()=>navigator.serviceWorker.ready")
   page.reload(wait_until='networkidle')
   page.wait_for_function("()=>!!navigator.serviceWorker.controller")
-  cache=page.evaluate("""async()=>{const c=await caches.open('psicoavvisi-v35');return (await c.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search)}""")
-  assert '/applications.js?v=001' in cache and '/opportunities.js?v=071' in cache
+  cache=page.evaluate("""async()=>{const c=await caches.open('psicoavvisi-v36');return (await c.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search)}""")
+  assert '/applications.js?v=002' in cache and '/opportunities.js?v=071' in cache
   assert not any('/data.json' in x or '/telegram.json' in x for x in cache)
   navigation=page.get_by_role('navigation',name='Navigazione principale')
   settings=navigation.get_by_role('button',name='Impostazioni')
@@ -80,6 +81,7 @@ def main():
   card=page.locator('#psico-notice-a')
   panel=card.locator('.application-assistant')
   panel.locator(':scope > summary').click()
+  expect(panel.get_by_text('Specializzazione in psicoterapia: punti 2',exact=True)).to_be_visible()
   expect(panel.get_by_text('Qualifica autodichiarata',exact=True)).to_have_count(1)
   expect(panel.get_by_text('Da confrontare con il bando',exact=True)).to_have_count(1)
   expect(panel.get_by_text('Preferenziale',exact=True)).to_be_visible()

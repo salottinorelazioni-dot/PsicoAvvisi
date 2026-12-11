@@ -52,6 +52,11 @@ const noticeApplications=(()=>{
    if(validUrl(item.source)&&Number.isInteger(item.value?.minimum))
     result.push({label:'Requisiti alternativi',quote:'Almeno '+item.value.minimum+' elementi dell’elenco: controllare tutte le clausole originali.',source:validUrl(item.source),state:'review',kind:'documented'});
   }
+  for(const item of p.smart_validation?.scored_mentions||[]){
+   const source=validUrl(item?.source);
+   if(item?.value==='scored'&&source&&typeof item.evidence==='string'&&item.evidence.trim())
+    result.push({label:'Titolo a punteggio da verificare',quote:item.evidence,source,state:'review',kind:'scored_requirements'});
+  }
   return result;
  }
  const safeId=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(v);

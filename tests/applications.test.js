@@ -35,6 +35,15 @@ test('multi-position requirements do not inherit unrelated parent evidence',()=>
  const items=a.evidence(r,p,{degree:'yes',register:'yes'});
  assert.equal(items.length,1);assert.equal(items[0].label,'Esperienza');
 });
+test('extracted scored titles are sourced and scoped to the current position',()=>{
+ const title=fact('scored','Specializzazione in psicoterapia: punti 2');
+ const p={title:'Altro profilo',smart_validation:{scored_mentions:[title,{...title,source:'javascript:alert(1)'}]}};
+ const q={title:'Profilo senza titoli'};
+ const r={...row,positions:[p,q],smart_validation:{scored_mentions:[fact('scored','Voto laurea: punti 10')]}};
+ const items=a.evidence(r,p,{psychotherapy:'yes'});
+ assert.deepEqual(items.map(x=>[x.quote,x.state,x.kind]),[[title.evidence,'review','scored_requirements']]);
+ assert.deepEqual(a.evidence(r,q,{}),[]);
+});
 test('revision checks persist and changes invalidate prior completion and submitted status',()=>{
  const s=storage();const next=a.edit({},row,row,0,{checked:['read','cv','fake'],stage:'submitted'});
  assert.ok(a.save(s,next));const state=a.read(s);
