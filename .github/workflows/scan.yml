@@ -6,6 +6,11 @@ on:
       - '.github/workflows/scan.yml'
       - 'acquisition.py'
       - 'documents.py'
+      - 'multi_pdf.py'
+      - 'smart_discovery.py'
+      - 'adaptive_crawler.py'
+      - 'source_memory.py'
+      - 'smart_validator.py'
       - 'evidence.py'
       - 'positions.py'
       - 'render_public.py'
@@ -72,6 +77,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   scan:
+    # Never publish, send Telegram or write catalogue state from a test branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -174,7 +181,7 @@ jobs:
       - name: Scansione regionale
         if: steps.scan-mode.outputs.mode == 'scan'
         run: |
-          arguments=(--workers 16 --browser-pages "${BROWSER_PAGES:-0}")
+          arguments=(--source-memory --workers 16 --browser-pages "${BROWSER_PAGES:-0}")
           if [[ -n "${SEMANTIC_PATH:-}" ]]; then
             arguments+=(--semantic-model "$SEMANTIC_PATH")
           fi
@@ -183,7 +190,7 @@ jobs:
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18
         run: |
-          arguments=(--institutions-only --workers 10)
+          arguments=(--source-memory --institutions-only --workers 10)
           if [[ -f "$RUNNER_TEMP/previous-sources.json" ]]; then
             arguments+=(--previous-sources "$RUNNER_TEMP/previous-sources.json")
           fi
