@@ -1,6 +1,10 @@
 import copy
+import json
+from pathlib import Path
+import tempfile
 import unittest
-from pib.private_fields import template, validate_annotations, validate_value, FIELDS
+from pib.independent import digest
+from pib.private_fields import template, validate_annotations, validate_value, frozen_manifest, FIELDS
 
 class PrivateFieldsTests(unittest.TestCase):
     def setUp(self):
@@ -96,3 +100,69 @@ class PrivateFieldsTests(unittest.TestCase):
         self.row["fields"]["act"] = {"state":"absent","reason":"unknown","items":[]}
         with self.assertRaisesRegex(ValueError,"Act cannot be absent"):
             self.validate()
+
+
+class FieldManifestIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        base = Path(tmp.name)
+        self.root, self.corpus = base / "repo", base / "corpus"
+        self.root.mkdir()
+        self.corpus.mkdir()
+        self.cases = []
+        for i in range(100):
+            cid = f"H{i+300:03d}"
+            raw = f"synthetic original {i}".encode()
+            text = " ".join(f"unique{i}_{j}" for j in range(90))
+            doc, txt = cid + ".pdf", cid + ".txt"
+            (self.corpus / doc).write_bytes(raw)
+            (self.corpus / txt).write_bytes(text.encode())
+            self.cases.append({"id":cid,"family":f"family{i}","procedure":f"procedure{i}",
+                "source":f"https://example.test/{i}","kind":"synthetic","expected":i%2==0,
+                "document":doc,"document_sha256":digest(raw),"text":txt,"text_sha256":digest(text.encode()),
+                "title":f"Synthetic case {i}","evidence":text.split()[0],"reviewed_on":"2026-12-11",
+                "review_status":"verified_full_document","family_audit":"checked"})
+        self.manifest = {"schema_version":1,"role":"independent_holdout","status":"frozen",
+                         "target":{"positive":50,"negative":50},"cases":self.cases}
+        self.save_manifest()
+
+    def save_manifest(self):
+        (self.corpus / "manifest.json").write_text(json.dumps(self.manifest), encoding="utf-8")
+
+    def test_complete_private_ground_truth_integration(self):
+        sha, cases = frozen_manifest(self.root,self.corpus,known=[])
+        obj = template(sha,cases)
+        for row, case in zip(obj["cases"], cases):
+            row.update(reviewed_on="2026-12-11",full_fields_reviewed=True)
+            for f in FIELDS:
+                row["fields"][f] = {"state":"not_applicable","reason":"Synthetic fixture","items":[]}
+            row["fields"]["act"] = {"state":"present","reason":"Synthetic fixture","items":[
+                {"value":{"kind":"recruitment" if case["expected"] else "ranking","original_reference":None},
+                 "evidence":case["evidence"],"section":"p.1"}]}
+        result = validate_annotations(obj,sha,cases)
+        self.assertEqual(result["reviewed_cases"],100)
+        self.assertEqual(result["state_counts"]["act"],{"present":100})
+        self.assertFalse(result["scoring_executed"])
+        self.assertFalse((self.corpus / "fields-frozen.json").exists())
+        self.manifest["cases"][0]["reviewed_on"]="2026-12-10"
+        self.save_manifest()
+        new_sha, new_cases = frozen_manifest(self.root,self.corpus,known=[])
+        with self.assertRaisesRegex(ValueError,"Manifest digest"):
+            validate_annotations(obj,new_sha,new_cases)
+
+    def test_collecting_partial_and_tampered_manifest_refused(self):
+        self.manifest["status"]="collecting"
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError,"not ready"):
+            frozen_manifest(self.root,self.corpus,known=[])
+        self.manifest["status"]="frozen"
+        self.manifest["cases"]=self.cases[:-1]
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError,"not ready"):
+            frozen_manifest(self.root,self.corpus,known=[])
+        self.manifest["cases"]=self.cases
+        self.save_manifest()
+        (self.corpus/"H300.pdf").write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError,"hash mismatch"):
+            frozen_manifest(self.root,self.corpus,known=[])
