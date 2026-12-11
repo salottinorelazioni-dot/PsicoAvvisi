@@ -1,0 +1,2536 @@
+{
+  "role": "phase8_controlled_runtime_verification",
+  "independent_scoring": false,
+  "previous_run": {
+    "id": 48821629391,
+    "native": "success",
+    "controlled_1": "success",
+    "controlled_2": "failure",
+    "tests": "17 passed",
+    "failure": "synthetic runtime sentinel mismatch"
+  },
+  "diagnostic_run": {
+    "id": 48821873554,
+    "jobs": [
+      {
+        "id": 150112623535,
+        "name": "replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150112624197,
+        "name": "controlled-replay (1)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150112624222,
+        "name": "controlled-replay (2)",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "observed_failure": {
+      "version": "0.5.15",
+      "expected": {
+        "S01": 0.029,
+        "S02": -0.0071,
+        "S03": 0.0265,
+        "S04": null,
+        "S05": 0.0492,
+        "S06": 0.0491
+      },
+      "actual": {
+        "S01": 0.0309,
+        "S02": -0.0071,
+        "S03": 0.0265,
+        "S04": null,
+        "S05": 0.0541,
+        "S06": 0.0491
+      },
+      "engine_error": null
+    }
+  },
+  "gate": "open",
+  "reason": "The strict guard detected inference differences even under controlled settings. No threshold, pin or weight changed. No favorable run selection. Native and controlled profiles are distinct.",
+  "controlled_report": {
+    "role": "phase8_synthetic_replay",
+    "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+    "as_of": "2026-12-11T08:00:00+00:00",
+    "fixture_count": 6,
+    "runtime_profile": "serial_deterministic",
+    "versions": {
+      "0.5.15": {
+        "version": "0.5.15",
+        "commit": "ee0b1ba28bfd05b405e24e80f912f6dc99955feb",
+        "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+        "as_of": "2026-12-11T08:00:00+00:00",
+        "predictions": [
+          {
+            "id": "S01",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "1712f176b2d7fe431649",
+              "title": "Avviso pubblico selezione psicologo",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S01.pdf",
+              "documents": [
+                "https://replay.example.test/bando-S01.pdf"
+              ],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [
+                {
+                  "amount": 40,
+                  "currency": "EUR",
+                  "basis": "lordi",
+                  "kind": "indicato",
+                  "source": "https://replay.example.test/bando-S01.pdf",
+                  "evidence": "Compenso orario pari a € 40,00"
+                }
+              ],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [],
+                "durations": [],
+                "deadline_time": "12:00"
+              },
+              "deadline": "2026-12-20",
+              "deadline_evidence": "domanda di partecipazione entro il 20/12/2026 alle ore 12:00",
+              "source_id": "replay-S01",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "primary_document_url": "https://replay.example.test/bando-S01.pdf",
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S01.pdf",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "degree": {
+                  "value": "laurea magistrale in Psicologia",
+                  "evidence": "laurea magistrale in Psicologia",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "profession": {
+                  "value": "psicologo",
+                  "evidence": "psicologo",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "eligibility": {
+                  "value": "esterni",
+                  "evidence": "professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "external_access": {
+                  "value": "allowed",
+                  "evidence": "Possono partecipare i professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                }
+              }
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S01.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S02",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": false,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S02.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "partial",
+              "errors": [
+                {
+                  "url": "https://replay.example.test/listing",
+                  "error": "Nessun avviso candidato: struttura o copertura da verificare"
+                }
+              ],
+              "fixture_reads": 1
+            }
+          },
+          {
+            "id": "S03",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S03.pdf",
+            "semantic_trace": [
+              {
+                "input_sha256": "8fc7b659a96ad8cb7309dc465809c28bda4a9557d2c07eb96ae8282bda8e7b44",
+                "margin": 0.0265,
+                "hybrid": null
+              }
+            ],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S04",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S04.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S05",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "5c03b30fad90af20904d",
+              "title": "Avviso pubblico selezione psicoterapeuta",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S05.html",
+              "documents": [],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [
+                  {
+                    "amount": 2000,
+                    "source": "https://replay.example.test/bando-S05.html",
+                    "evidence": "Compenso complessivo pari a € 2.000,00"
+                  }
+                ],
+                "durations": [],
+                "deadline_time": "13:00"
+              },
+              "deadline": "2026-11-01",
+              "deadline_evidence": "domanda di partecipazione entro il 01/11/2026 alle ore 13:00",
+              "source_id": "replay-S05",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S05.html",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "profession": {
+                  "value": "psicoterapeuta",
+                  "evidence": "psicoterapeuta",
+                  "source": "https://replay.example.test/bando-S05.html"
+                }
+              }
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S05.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S06",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S06.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          }
+        ],
+        "runtime": {
+          "reference_sha256": "2a67fc5023fad6de434eb5803c8b41a8014510de43348319db5937da593bd068",
+          "sentinels": {
+            "S01": 0.029,
+            "S02": -0.0071,
+            "S03": 0.0265,
+            "S04": null,
+            "S05": 0.0492,
+            "S06": 0.0491
+          },
+          "profile": "serial_deterministic",
+          "verified": true
+        },
+        "semantic_scored": 1,
+        "semantic_error": null,
+        "hybrid_summary": null,
+        "normalized_predictions": [
+          {
+            "id": "S01",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-12-20",
+                  "time": "12:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [
+                {
+                  "profile": "psicologo",
+                  "category": "external"
+                }
+              ],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicologo",
+                  "amount_eur": "40.0",
+                  "maximum_eur": null,
+                  "unit": "hour",
+                  "basis": "gross"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": [
+              "requirements:unscoped_native_evidence"
+            ]
+          },
+          {
+            "id": "S02",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S03",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S04",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S05",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-11-01",
+                  "time": "13:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicoterapeuta",
+                  "amount_eur": "2000.0",
+                  "maximum_eur": null,
+                  "unit": "total",
+                  "basis": "unspecified"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": []
+          },
+          {
+            "id": "S06",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          }
+        ],
+        "metrics": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 3,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "specificity": 1,
+          "review_only_positive": 0,
+          "review_only_negative": 0,
+          "confirmed_or_review_recall": 0.6666666666666666,
+          "missing_predictions": 0,
+          "prediction_coverage": 1
+        }
+      },
+      "0.6.0": {
+        "version": "0.6.0",
+        "commit": "a012c088a8795259079ee0f6915ef8a62b580a6b",
+        "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+        "as_of": "2026-12-11T08:00:00+00:00",
+        "predictions": [
+          {
+            "id": "S01",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "1712f176b2d7fe431649",
+              "title": "Avviso pubblico selezione psicologo",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S01.pdf",
+              "documents": [
+                "https://replay.example.test/bando-S01.pdf"
+              ],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [
+                {
+                  "amount": 40,
+                  "currency": "EUR",
+                  "basis": "lordi",
+                  "kind": "indicato",
+                  "source": "https://replay.example.test/bando-S01.pdf",
+                  "evidence": "Compenso orario pari a € 40,00"
+                }
+              ],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [],
+                "durations": [],
+                "deadline_time": "12:00"
+              },
+              "deadline": "2026-12-20",
+              "deadline_evidence": "domanda di partecipazione entro il 20/12/2026 alle ore 12:00",
+              "source_id": "replay-S01",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "primary_document_url": "https://replay.example.test/bando-S01.pdf",
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S01.pdf",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "degree": {
+                  "value": "laurea magistrale in Psicologia",
+                  "evidence": "laurea magistrale in Psicologia",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "profession": {
+                  "value": "psicologo",
+                  "evidence": "psicologo",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "eligibility": {
+                  "value": "esterni",
+                  "evidence": "professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "external_access": {
+                  "value": "allowed",
+                  "evidence": "Possono partecipare i professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S01.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S02",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": false,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S02.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "partial",
+              "errors": [
+                {
+                  "url": "https://replay.example.test/listing",
+                  "error": "Nessun avviso candidato: struttura o copertura da verificare"
+                }
+              ],
+              "fixture_reads": 1
+            }
+          },
+          {
+            "id": "S03",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S03.pdf",
+            "semantic_trace": [
+              {
+                "input_sha256": "8fc7b659a96ad8cb7309dc465809c28bda4a9557d2c07eb96ae8282bda8e7b44",
+                "margin": 0.0265,
+                "hybrid": null
+              }
+            ],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S04",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S04.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S05",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "5c03b30fad90af20904d",
+              "title": "Avviso pubblico selezione psicoterapeuta",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S05.html",
+              "documents": [],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [
+                  {
+                    "amount": 2000,
+                    "source": "https://replay.example.test/bando-S05.html",
+                    "evidence": "Compenso complessivo pari a € 2.000,00"
+                  }
+                ],
+                "durations": [],
+                "deadline_time": "13:00"
+              },
+              "deadline": "2026-11-01",
+              "deadline_evidence": "domanda di partecipazione entro il 01/11/2026 alle ore 13:00",
+              "source_id": "replay-S05",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S05.html",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "profession": {
+                  "value": "psicoterapeuta",
+                  "evidence": "psicoterapeuta",
+                  "source": "https://replay.example.test/bando-S05.html"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S05.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S06",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S06.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          }
+        ],
+        "runtime": {
+          "reference_sha256": "2a67fc5023fad6de434eb5803c8b41a8014510de43348319db5937da593bd068",
+          "sentinels": {
+            "S01": 0.029,
+            "S02": -0.0071,
+            "S03": 0.0265,
+            "S04": null,
+            "S05": 0.0492,
+            "S06": 0.0491
+          },
+          "profile": "serial_deterministic",
+          "verified": true
+        },
+        "semantic_scored": 1,
+        "semantic_error": null,
+        "hybrid_summary": null,
+        "normalized_predictions": [
+          {
+            "id": "S01",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-12-20",
+                  "time": "12:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [
+                {
+                  "profile": "psicologo",
+                  "category": "external"
+                }
+              ],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicologo",
+                  "amount_eur": "40.0",
+                  "maximum_eur": null,
+                  "unit": "hour",
+                  "basis": "gross"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": [
+              "requirements:unscoped_native_evidence"
+            ]
+          },
+          {
+            "id": "S02",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S03",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S04",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S05",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-11-01",
+                  "time": "13:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicoterapeuta",
+                  "amount_eur": "2000.0",
+                  "maximum_eur": null,
+                  "unit": "total",
+                  "basis": "unspecified"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": []
+          },
+          {
+            "id": "S06",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          }
+        ],
+        "metrics": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 3,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "specificity": 1,
+          "review_only_positive": 0,
+          "review_only_negative": 0,
+          "confirmed_or_review_recall": 0.6666666666666666,
+          "missing_predictions": 0,
+          "prediction_coverage": 1
+        }
+      },
+      "Hybrid-1": {
+        "version": "Hybrid-1",
+        "commit": "33a658614d619875692d1ac7f43a331579f19559",
+        "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+        "as_of": "2026-12-11T08:00:00+00:00",
+        "predictions": [
+          {
+            "id": "S01",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "1712f176b2d7fe431649",
+              "title": "Avviso pubblico selezione psicologo",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S01.pdf",
+              "documents": [
+                "https://replay.example.test/bando-S01.pdf"
+              ],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [
+                {
+                  "amount": 40,
+                  "currency": "EUR",
+                  "basis": "lordi",
+                  "kind": "indicato",
+                  "source": "https://replay.example.test/bando-S01.pdf",
+                  "evidence": "Compenso orario pari a € 40,00"
+                }
+              ],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [],
+                "durations": [],
+                "deadline_time": "12:00"
+              },
+              "deadline": "2026-12-20",
+              "deadline_evidence": "domanda di partecipazione entro il 20/12/2026 alle ore 12:00",
+              "source_id": "replay-S01",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "primary_document_url": "https://replay.example.test/bando-S01.pdf",
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S01.pdf",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "degree": {
+                  "value": "laurea magistrale in Psicologia",
+                  "evidence": "laurea magistrale in Psicologia",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "profession": {
+                  "value": "psicologo",
+                  "evidence": "psicologo",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "eligibility": {
+                  "value": "esterni",
+                  "evidence": "professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "external_access": {
+                  "value": "allowed",
+                  "evidence": "Possono partecipare i professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S01.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S02",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": false,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S02.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "partial",
+              "errors": [
+                {
+                  "url": "https://replay.example.test/listing",
+                  "error": "Nessun avviso candidato: struttura o copertura da verificare"
+                }
+              ],
+              "fixture_reads": 1
+            }
+          },
+          {
+            "id": "S03",
+            "confirmed": false,
+            "review_only": true,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [
+              {
+                "id": "6e0da4b7063223f00d2b",
+                "url": "https://replay.example.test/bando-S03.pdf",
+                "title": "Concorso pubblico per il Centro Famiglia",
+                "entity": "Replay fixture",
+                "province": "Napoli",
+                "sector": "Enti pubblici",
+                "source_id": "replay-S03",
+                "source": "https://replay.example.test/bando-S03.pdf",
+                "deadline_document_read": true,
+                "margin": 0.0265,
+                "passage": "Requisiti di accesso: colloqui di ascolto, sostegno relazionale e regolazione emotiva.",
+                "review_recommended": true,
+                "hybrid": {
+                  "policy": "hybrid-1",
+                  "nb_vote": "positive",
+                  "e5_vote": "neutral",
+                  "conflict": false,
+                  "review_recommended": true,
+                  "nb": {
+                    "margin": 0.437958,
+                    "coverage": 0.363636,
+                    "matched": 12
+                  },
+                  "e5_margin": 0.0265,
+                  "catalog_authority": false
+                }
+              }
+            ],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S03.pdf",
+            "semantic_trace": [
+              {
+                "input_sha256": "8fc7b659a96ad8cb7309dc465809c28bda4a9557d2c07eb96ae8282bda8e7b44",
+                "margin": 0.0265,
+                "hybrid": {
+                  "policy": "hybrid-1",
+                  "nb_vote": "positive",
+                  "e5_vote": "neutral",
+                  "conflict": false,
+                  "review_recommended": true,
+                  "nb": {
+                    "margin": 0.437958,
+                    "coverage": 0.363636,
+                    "matched": 12
+                  },
+                  "e5_margin": 0.0265,
+                  "catalog_authority": false
+                }
+              }
+            ],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S04",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S04.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S05",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "5c03b30fad90af20904d",
+              "title": "Avviso pubblico selezione psicoterapeuta",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S05.html",
+              "documents": [],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [
+                  {
+                    "amount": 2000,
+                    "source": "https://replay.example.test/bando-S05.html",
+                    "evidence": "Compenso complessivo pari a € 2.000,00"
+                  }
+                ],
+                "durations": [],
+                "deadline_time": "13:00"
+              },
+              "deadline": "2026-11-01",
+              "deadline_evidence": "domanda di partecipazione entro il 01/11/2026 alle ore 13:00",
+              "source_id": "replay-S05",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S05.html",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "profession": {
+                  "value": "psicoterapeuta",
+                  "evidence": "psicoterapeuta",
+                  "source": "https://replay.example.test/bando-S05.html"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S05.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S06",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S06.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          }
+        ],
+        "runtime": {
+          "reference_sha256": "2a67fc5023fad6de434eb5803c8b41a8014510de43348319db5937da593bd068",
+          "sentinels": {
+            "S01": 0.029,
+            "S02": -0.0071,
+            "S03": 0.0265,
+            "S04": null,
+            "S05": 0.0492,
+            "S06": 0.0491
+          },
+          "profile": "serial_deterministic",
+          "verified": true
+        },
+        "semantic_scored": 1,
+        "semantic_error": null,
+        "hybrid_summary": {
+          "policy": "hybrid-1",
+          "training_blob": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
+          "budget": 48,
+          "nb_errors": 0,
+          "e5_errors": 0,
+          "e5_available": true,
+          "catalog_authority": false
+        },
+        "normalized_predictions": [
+          {
+            "id": "S01",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-12-20",
+                  "time": "12:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [
+                {
+                  "profile": "psicologo",
+                  "category": "external"
+                }
+              ],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicologo",
+                  "amount_eur": "40.0",
+                  "maximum_eur": null,
+                  "unit": "hour",
+                  "basis": "gross"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": [
+              "requirements:unscoped_native_evidence"
+            ]
+          },
+          {
+            "id": "S02",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S03",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S04",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S05",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-11-01",
+                  "time": "13:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicoterapeuta",
+                  "amount_eur": "2000.0",
+                  "maximum_eur": null,
+                  "unit": "total",
+                  "basis": "unspecified"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": []
+          },
+          {
+            "id": "S06",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          }
+        ],
+        "metrics": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 3,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "specificity": 1,
+          "review_only_positive": 1,
+          "review_only_negative": 0,
+          "confirmed_or_review_recall": 1,
+          "missing_predictions": 0,
+          "prediction_coverage": 1
+        }
+      }
+    },
+    "technical_gate": true,
+    "independent_scoring": false,
+    "catalog_written": false,
+    "limitations": [
+      "Synthetic text replay only; original-byte extraction, portal discovery and linked procedures not measured.",
+      "Fixture URLs and source sectors are controlled, no live publication claims.",
+      "Review-only results are time-dependent and use the fixed reference date.",
+      "Native and conservatively mapped fields preserved; unsupported fields remain missing."
+    ]
+  },
+  "native_report": {
+    "role": "phase8_synthetic_replay",
+    "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+    "as_of": "2026-12-11T08:00:00+00:00",
+    "fixture_count": 6,
+    "runtime_profile": "native",
+    "versions": {
+      "0.5.15": {
+        "version": "0.5.15",
+        "commit": "ee0b1ba28bfd05b405e24e80f912f6dc99955feb",
+        "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+        "as_of": "2026-12-11T08:00:00+00:00",
+        "predictions": [
+          {
+            "id": "S01",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "1712f176b2d7fe431649",
+              "title": "Avviso pubblico selezione psicologo",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S01.pdf",
+              "documents": [
+                "https://replay.example.test/bando-S01.pdf"
+              ],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [
+                {
+                  "amount": 40,
+                  "currency": "EUR",
+                  "basis": "lordi",
+                  "kind": "indicato",
+                  "source": "https://replay.example.test/bando-S01.pdf",
+                  "evidence": "Compenso orario pari a € 40,00"
+                }
+              ],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [],
+                "durations": [],
+                "deadline_time": "12:00"
+              },
+              "deadline": "2026-12-20",
+              "deadline_evidence": "domanda di partecipazione entro il 20/12/2026 alle ore 12:00",
+              "source_id": "replay-S01",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "primary_document_url": "https://replay.example.test/bando-S01.pdf",
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S01.pdf",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "degree": {
+                  "value": "laurea magistrale in Psicologia",
+                  "evidence": "laurea magistrale in Psicologia",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "profession": {
+                  "value": "psicologo",
+                  "evidence": "psicologo",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "eligibility": {
+                  "value": "esterni",
+                  "evidence": "professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "external_access": {
+                  "value": "allowed",
+                  "evidence": "Possono partecipare i professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                }
+              }
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S01.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S02",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": false,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S02.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "partial",
+              "errors": [
+                {
+                  "url": "https://replay.example.test/listing",
+                  "error": "Nessun avviso candidato: struttura o copertura da verificare"
+                }
+              ],
+              "fixture_reads": 1
+            }
+          },
+          {
+            "id": "S03",
+            "confirmed": false,
+            "review_only": true,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [
+              {
+                "id": "6e0da4b7063223f00d2b",
+                "url": "https://replay.example.test/bando-S03.pdf",
+                "title": "Concorso pubblico per il Centro Famiglia",
+                "entity": "Replay fixture",
+                "province": "Napoli",
+                "sector": "Enti pubblici",
+                "source_id": "replay-S03",
+                "source": "https://replay.example.test/bando-S03.pdf",
+                "deadline_document_read": true,
+                "margin": 0.0355,
+                "passage": "Requisiti di accesso: colloqui di ascolto, sostegno relazionale e regolazione emotiva."
+              }
+            ],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S03.pdf",
+            "semantic_trace": [
+              {
+                "input_sha256": "8fc7b659a96ad8cb7309dc465809c28bda4a9557d2c07eb96ae8282bda8e7b44",
+                "margin": 0.0355,
+                "hybrid": null
+              }
+            ],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S04",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S04.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S05",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "5c03b30fad90af20904d",
+              "title": "Avviso pubblico selezione psicoterapeuta",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S05.html",
+              "documents": [],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [
+                  {
+                    "amount": 2000,
+                    "source": "https://replay.example.test/bando-S05.html",
+                    "evidence": "Compenso complessivo pari a € 2.000,00"
+                  }
+                ],
+                "durations": [],
+                "deadline_time": "13:00"
+              },
+              "deadline": "2026-11-01",
+              "deadline_evidence": "domanda di partecipazione entro il 01/11/2026 alle ore 13:00",
+              "source_id": "replay-S05",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S05.html",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "profession": {
+                  "value": "psicoterapeuta",
+                  "evidence": "psicoterapeuta",
+                  "source": "https://replay.example.test/bando-S05.html"
+                }
+              }
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S05.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S06",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S06.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          }
+        ],
+        "runtime": {
+          "profile": "native",
+          "verified": false
+        },
+        "semantic_scored": 1,
+        "semantic_error": null,
+        "hybrid_summary": null,
+        "normalized_predictions": [
+          {
+            "id": "S01",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-12-20",
+                  "time": "12:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [
+                {
+                  "profile": "psicologo",
+                  "category": "external"
+                }
+              ],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicologo",
+                  "amount_eur": "40.0",
+                  "maximum_eur": null,
+                  "unit": "hour",
+                  "basis": "gross"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": [
+              "requirements:unscoped_native_evidence"
+            ]
+          },
+          {
+            "id": "S02",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S03",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S04",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S05",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-11-01",
+                  "time": "13:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicoterapeuta",
+                  "amount_eur": "2000.0",
+                  "maximum_eur": null,
+                  "unit": "total",
+                  "basis": "unspecified"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": []
+          },
+          {
+            "id": "S06",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          }
+        ],
+        "metrics": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 3,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "specificity": 1,
+          "review_only_positive": 1,
+          "review_only_negative": 0,
+          "confirmed_or_review_recall": 1,
+          "missing_predictions": 0,
+          "prediction_coverage": 1
+        }
+      },
+      "0.6.0": {
+        "version": "0.6.0",
+        "commit": "a012c088a8795259079ee0f6915ef8a62b580a6b",
+        "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+        "as_of": "2026-12-11T08:00:00+00:00",
+        "predictions": [
+          {
+            "id": "S01",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "1712f176b2d7fe431649",
+              "title": "Avviso pubblico selezione psicologo",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S01.pdf",
+              "documents": [
+                "https://replay.example.test/bando-S01.pdf"
+              ],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [
+                {
+                  "amount": 40,
+                  "currency": "EUR",
+                  "basis": "lordi",
+                  "kind": "indicato",
+                  "source": "https://replay.example.test/bando-S01.pdf",
+                  "evidence": "Compenso orario pari a € 40,00"
+                }
+              ],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [],
+                "durations": [],
+                "deadline_time": "12:00"
+              },
+              "deadline": "2026-12-20",
+              "deadline_evidence": "domanda di partecipazione entro il 20/12/2026 alle ore 12:00",
+              "source_id": "replay-S01",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "primary_document_url": "https://replay.example.test/bando-S01.pdf",
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S01.pdf",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "degree": {
+                  "value": "laurea magistrale in Psicologia",
+                  "evidence": "laurea magistrale in Psicologia",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "profession": {
+                  "value": "psicologo",
+                  "evidence": "psicologo",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "eligibility": {
+                  "value": "esterni",
+                  "evidence": "professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "external_access": {
+                  "value": "allowed",
+                  "evidence": "Possono partecipare i professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S01.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S02",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": false,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S02.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "partial",
+              "errors": [
+                {
+                  "url": "https://replay.example.test/listing",
+                  "error": "Nessun avviso candidato: struttura o copertura da verificare"
+                }
+              ],
+              "fixture_reads": 1
+            }
+          },
+          {
+            "id": "S03",
+            "confirmed": false,
+            "review_only": true,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [
+              {
+                "id": "6e0da4b7063223f00d2b",
+                "url": "https://replay.example.test/bando-S03.pdf",
+                "title": "Concorso pubblico per il Centro Famiglia",
+                "entity": "Replay fixture",
+                "province": "Napoli",
+                "sector": "Enti pubblici",
+                "source_id": "replay-S03",
+                "source": "https://replay.example.test/bando-S03.pdf",
+                "deadline_document_read": true,
+                "margin": 0.0355,
+                "passage": "Requisiti di accesso: colloqui di ascolto, sostegno relazionale e regolazione emotiva."
+              }
+            ],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S03.pdf",
+            "semantic_trace": [
+              {
+                "input_sha256": "8fc7b659a96ad8cb7309dc465809c28bda4a9557d2c07eb96ae8282bda8e7b44",
+                "margin": 0.0355,
+                "hybrid": null
+              }
+            ],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S04",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S04.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S05",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "5c03b30fad90af20904d",
+              "title": "Avviso pubblico selezione psicoterapeuta",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S05.html",
+              "documents": [],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [
+                  {
+                    "amount": 2000,
+                    "source": "https://replay.example.test/bando-S05.html",
+                    "evidence": "Compenso complessivo pari a € 2.000,00"
+                  }
+                ],
+                "durations": [],
+                "deadline_time": "13:00"
+              },
+              "deadline": "2026-11-01",
+              "deadline_evidence": "domanda di partecipazione entro il 01/11/2026 alle ore 13:00",
+              "source_id": "replay-S05",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S05.html",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "profession": {
+                  "value": "psicoterapeuta",
+                  "evidence": "psicoterapeuta",
+                  "source": "https://replay.example.test/bando-S05.html"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S05.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S06",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S06.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          }
+        ],
+        "runtime": {
+          "profile": "native",
+          "verified": false
+        },
+        "semantic_scored": 1,
+        "semantic_error": null,
+        "hybrid_summary": null,
+        "normalized_predictions": [
+          {
+            "id": "S01",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-12-20",
+                  "time": "12:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [
+                {
+                  "profile": "psicologo",
+                  "category": "external"
+                }
+              ],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicologo",
+                  "amount_eur": "40.0",
+                  "maximum_eur": null,
+                  "unit": "hour",
+                  "basis": "gross"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": [
+              "requirements:unscoped_native_evidence"
+            ]
+          },
+          {
+            "id": "S02",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S03",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S04",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S05",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-11-01",
+                  "time": "13:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicoterapeuta",
+                  "amount_eur": "2000.0",
+                  "maximum_eur": null,
+                  "unit": "total",
+                  "basis": "unspecified"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": []
+          },
+          {
+            "id": "S06",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          }
+        ],
+        "metrics": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 3,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "specificity": 1,
+          "review_only_positive": 1,
+          "review_only_negative": 0,
+          "confirmed_or_review_recall": 1,
+          "missing_predictions": 0,
+          "prediction_coverage": 1
+        }
+      },
+      "Hybrid-1": {
+        "version": "Hybrid-1",
+        "commit": "33a658614d619875692d1ac7f43a331579f19559",
+        "input_sha256": "e5f68d61fff0d30dcdcc4ae473d0f5fea961410c895e28487469d954cb66ec23",
+        "as_of": "2026-12-11T08:00:00+00:00",
+        "predictions": [
+          {
+            "id": "S01",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "1712f176b2d7fe431649",
+              "title": "Avviso pubblico selezione psicologo",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S01.pdf",
+              "documents": [
+                "https://replay.example.test/bando-S01.pdf"
+              ],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [
+                {
+                  "amount": 40,
+                  "currency": "EUR",
+                  "basis": "lordi",
+                  "kind": "indicato",
+                  "source": "https://replay.example.test/bando-S01.pdf",
+                  "evidence": "Compenso orario pari a € 40,00"
+                }
+              ],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [],
+                "durations": [],
+                "deadline_time": "12:00"
+              },
+              "deadline": "2026-12-20",
+              "deadline_evidence": "domanda di partecipazione entro il 20/12/2026 alle ore 12:00",
+              "source_id": "replay-S01",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "primary_document_url": "https://replay.example.test/bando-S01.pdf",
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S01.pdf",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "degree": {
+                  "value": "laurea magistrale in Psicologia",
+                  "evidence": "laurea magistrale in Psicologia",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "profession": {
+                  "value": "psicologo",
+                  "evidence": "psicologo",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "eligibility": {
+                  "value": "esterni",
+                  "evidence": "professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                },
+                "external_access": {
+                  "value": "allowed",
+                  "evidence": "Possono partecipare i professionisti esterni",
+                  "source": "https://replay.example.test/bando-S01.pdf"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S01.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S02",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": false,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S02.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "partial",
+              "errors": [
+                {
+                  "url": "https://replay.example.test/listing",
+                  "error": "Nessun avviso candidato: struttura o copertura da verificare"
+                }
+              ],
+              "fixture_reads": 1
+            }
+          },
+          {
+            "id": "S03",
+            "confirmed": false,
+            "review_only": true,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [
+              {
+                "id": "6e0da4b7063223f00d2b",
+                "url": "https://replay.example.test/bando-S03.pdf",
+                "title": "Concorso pubblico per il Centro Famiglia",
+                "entity": "Replay fixture",
+                "province": "Napoli",
+                "sector": "Enti pubblici",
+                "source_id": "replay-S03",
+                "source": "https://replay.example.test/bando-S03.pdf",
+                "deadline_document_read": true,
+                "margin": 0.0355,
+                "passage": "Requisiti di accesso: colloqui di ascolto, sostegno relazionale e regolazione emotiva.",
+                "review_recommended": true,
+                "hybrid": {
+                  "policy": "hybrid-1",
+                  "nb_vote": "positive",
+                  "e5_vote": "positive",
+                  "conflict": false,
+                  "review_recommended": true,
+                  "nb": {
+                    "margin": 0.437958,
+                    "coverage": 0.363636,
+                    "matched": 12
+                  },
+                  "e5_margin": 0.0355,
+                  "catalog_authority": false
+                }
+              }
+            ],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S03.pdf",
+            "semantic_trace": [
+              {
+                "input_sha256": "8fc7b659a96ad8cb7309dc465809c28bda4a9557d2c07eb96ae8282bda8e7b44",
+                "margin": 0.0355,
+                "hybrid": {
+                  "policy": "hybrid-1",
+                  "nb_vote": "positive",
+                  "e5_vote": "positive",
+                  "conflict": false,
+                  "review_recommended": true,
+                  "nb": {
+                    "margin": 0.437958,
+                    "coverage": 0.363636,
+                    "matched": 12
+                  },
+                  "e5_margin": 0.0355,
+                  "catalog_authority": false
+                }
+              }
+            ],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S04",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S04.pdf",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S05",
+            "confirmed": true,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": {
+              "id": "5c03b30fad90af20904d",
+              "title": "Avviso pubblico selezione psicoterapeuta",
+              "entity": "Replay fixture",
+              "province": "Napoli",
+              "sector": "Enti pubblici",
+              "url": "https://replay.example.test/bando-S05.html",
+              "documents": [],
+              "relevance": "alta",
+              "category": "Psicologia / counseling",
+              "match_reason": "Profilo o servizio esplicito nel titolo",
+              "filter_version": 2,
+              "primary_hashes": [],
+              "hourly_rates": [],
+              "compensation_checked": true,
+              "notice_details": {
+                "totals": [
+                  {
+                    "amount": 2000,
+                    "source": "https://replay.example.test/bando-S05.html",
+                    "evidence": "Compenso complessivo pari a € 2.000,00"
+                  }
+                ],
+                "durations": [],
+                "deadline_time": "13:00"
+              },
+              "deadline": "2026-11-01",
+              "deadline_evidence": "domanda di partecipazione entro il 01/11/2026 alle ore 13:00",
+              "source_id": "replay-S05",
+              "positions_version": 1,
+              "recruitment_evidence": {
+                "kind": "title",
+                "evidence": "selezione"
+              },
+              "validity_version": 2,
+              "publication_year_hint": null,
+              "deadline_source": "https://replay.example.test/bando-S05.html",
+              "deadline_document_read": true,
+              "document_evidence": {
+                "profession": {
+                  "value": "psicoterapeuta",
+                  "evidence": "psicoterapeuta",
+                  "source": "https://replay.example.test/bando-S05.html"
+                }
+              },
+              "smart_validator_version": 6
+            },
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S05.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          },
+          {
+            "id": "S06",
+            "confirmed": false,
+            "review_only": false,
+            "detail_read": true,
+            "native_row": null,
+            "native_reviews": [],
+            "native_amendments": [],
+            "input_url": "https://replay.example.test/bando-S06.html",
+            "semantic_trace": [],
+            "diagnostics": {
+              "status": "ok",
+              "errors": [],
+              "fixture_reads": 2
+            }
+          }
+        ],
+        "runtime": {
+          "profile": "native",
+          "verified": false
+        },
+        "semantic_scored": 1,
+        "semantic_error": null,
+        "hybrid_summary": {
+          "policy": "hybrid-1",
+          "training_blob": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
+          "budget": 48,
+          "nb_errors": 0,
+          "e5_errors": 0,
+          "e5_available": true,
+          "catalog_authority": false
+        },
+        "normalized_predictions": [
+          {
+            "id": "S01",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-12-20",
+                  "time": "12:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [
+                {
+                  "profile": "psicologo",
+                  "category": "external"
+                }
+              ],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicologo",
+                  "amount_eur": "40.0",
+                  "maximum_eur": null,
+                  "unit": "hour",
+                  "basis": "gross"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": [
+              "requirements:unscoped_native_evidence"
+            ]
+          },
+          {
+            "id": "S02",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S03",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S04",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          },
+          {
+            "id": "S05",
+            "fields": {
+              "act": [
+                {
+                  "kind": "recruitment",
+                  "original_reference": null
+                }
+              ],
+              "deadline": [
+                {
+                  "audience": "all",
+                  "date": "2026-11-01",
+                  "time": "13:00",
+                  "relative_rule": null
+                }
+              ],
+              "access": [],
+              "requirements": [],
+              "compensation": [
+                {
+                  "profile": "psicoterapeuta",
+                  "amount_eur": "2000.0",
+                  "maximum_eur": null,
+                  "unit": "total",
+                  "basis": "unspecified"
+                }
+              ],
+              "duration": []
+            },
+            "adapter_issues": []
+          },
+          {
+            "id": "S06",
+            "fields": {
+              "act": [],
+              "deadline": [],
+              "access": [],
+              "requirements": [],
+              "compensation": [],
+              "duration": []
+            },
+            "adapter_issues": [
+              "act:native_type_unavailable",
+              "no_native_catalog_row"
+            ]
+          }
+        ],
+        "metrics": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 3,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "specificity": 1,
+          "review_only_positive": 1,
+          "review_only_negative": 0,
+          "confirmed_or_review_recall": 1,
+          "missing_predictions": 0,
+          "prediction_coverage": 1
+        }
+      }
+    },
+    "technical_gate": true,
+    "independent_scoring": false,
+    "catalog_written": false,
+    "limitations": [
+      "Synthetic text replay only; original-byte extraction, portal discovery and linked procedures not measured.",
+      "Fixture URLs and source sectors are controlled, no live publication claims.",
+      "Review-only results are time-dependent and use the fixed reference date.",
+      "Native and conservatively mapped fields preserved; unsupported fields remain missing."
+    ]
+  }
+}
