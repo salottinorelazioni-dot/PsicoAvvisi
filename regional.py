@@ -21,6 +21,7 @@ from supervised_archive import apply_supervised_archive
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
 from source_memory import SourceMemory, STATE_KEY
+from robots_cache import RobotsCache
 
 
 def host(url):
@@ -71,11 +72,13 @@ def build_sources(manual, directory):
     return sources + [group for group in groups if group['id'] not in used]
 
 
-def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False):
+def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False,robots_cache=None):
     rows = []
     diagnostics = []
     count = 0
     for src in sources:
+        resources={'robots_requests':0,'robots_avoided_requests':0,'payload_bytes':0,
+                   'document_extraction_seconds':0.0,'ocr_calls':0}
         if not src.get('url'):
             diag = {'id':src['id'],'name':src['name'],'url':'','status':'unavailable','pages':0,'details':0,
                     'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nelle anagrafi MIM e Indice PA'}]}
@@ -85,7 +88,7 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
             if source_memory_enabled:
                 stored=(progress or {}).get(STATE_KEY,{})
                 memory=SourceMemory(src,stored.get(src['id']) if isinstance(stored,dict) else None)
-            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic,source_memory=memory)
+            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic,source_memory=memory,robots_cache=robots_cache)
             try:
                 found, diag = crawler.scan(src,previous,(progress or {}).get(src['id']))
                 rows.extend(found)
@@ -94,11 +97,16 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
                         'documents':0,'matches':0,'errors':[{'url':src['url'],'error':str(exc)[:180]}]}
             finally:
                 requests = crawler.count
+                resources.update(robots_requests=crawler.robots_http_requests,
+                    robots_avoided_requests=crawler.robots_avoided_requests,
+                    payload_bytes=crawler.payload_bytes,
+                    document_extraction_seconds=round(crawler.extraction_seconds,3),
+                    ocr_calls=crawler.ocr_count)
                 if memory is not None and 'source_memory_checkpoint' not in diag:
                     diag['source_memory_checkpoint']=memory.checkpoint('unknown',diag['status'])
                 crawler.session.close()
         count += requests
-        diag.update(province=src['province'], sector=src['sector'], requests=requests)
+        diag.update(province=src['province'], sector=src['sector'], requests=requests,resources=resources)
         if src.get('pilot'):
             diag['pilot'] = True
         if src.get('school_registry_id'):
@@ -117,6 +125,7 @@ def main():
     parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
     parser.add_argument('--hybrid-review', action='store_true', help='PIB sperimentale: NB + E5 solo revisione, nessuna autorità sul catalogo.')
     parser.add_argument('--source-memory', action='store_true', help='Memoria metadati sperimentale; riuso solo di PDF storici esplicitamente immutabili.')
+    parser.add_argument('--shared-robots', action='store_true', help='Cache robots temporanea, limitata al singolo run.')
     parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
     args = parser.parse_args()
     started = monotonic()
@@ -167,8 +176,9 @@ def main():
         except Exception as exc:
             semantic_error="Hybrid unavailable: "+str(exc)[:140]
             print(semantic_error,flush=True)
+    robots_cache=RobotsCache() if args.shared_robots else None
     with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as executor:
-        futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress,args.source_memory) for batch in groups.values()]
+        futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress,args.source_memory,robots_cache) for batch in groups.values()]
         for future in as_completed(futures):
             rows, diags, requests = future.result()
             count += requests
@@ -237,13 +247,22 @@ def main():
         data['semantic']={'error':semantic_error}
     elif args.institutions_only and 'semantic' in previous:
         data['semantic']=previous['semantic']
+    resources={k:round(sum(d.get('resources',{}).get(k,0) for d in diagnostics if d['id'] in completed),3)
+               for k in ('robots_requests','robots_avoided_requests','payload_bytes','document_extraction_seconds','ocr_calls')}
+    resources.update(source_requests=count,shared_robots=args.shared_robots,
+                     source_count=len(completed),elapsed_seconds=round(monotonic()-started,1))
+    # Payload is decoded response bytes, not compressed wire size or billing.
     if args.institutions_only:
+        if 'regional_resources' in previous:
+            data['regional_resources']=previous['regional_resources']
+        data['institutional_resources']=resources
         if 'regional_elapsed_seconds' in previous:
             data['regional_elapsed_seconds'] = previous['regional_elapsed_seconds']
         data['institutional_elapsed_seconds'] = round(monotonic()-started,1)
         data['last_institutional_scan'] = now
         data['institutional_requests'] = count
     else:
+        data['regional_resources']=resources
         data['regional_elapsed_seconds'] = round(monotonic()-started,1)
     # Retain unscanned registered sources during targeted institutional updates;
     # remove obsolete source memory only on a full regional run.
