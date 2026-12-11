@@ -4,6 +4,7 @@ on:
     branches: [pib-0.5]
     paths:
       - pib/phase8_replay.py
+      - pib/phase8_e5_probe.py
       - pib/phase8_fields.py
       - tests/test_phase8_fields.py
       - tests/test_phase8_replay.py
@@ -44,3 +45,27 @@ jobs:
       - name: Replay pinned scanners using identical synthetic input
         working-directory: harness
         run: python -m pib.phase8_replay --checkouts ../versions --model-dir "$RUNNER_TEMP/psico-e5"
+  cpu-diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: harness
+      - uses: actions/checkout@v4
+        with:
+          ref: 33a658614d619875692d1ac7f43a331579f19559
+          path: versions/Hybrid-1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r harness/requirements.txt lxml -r harness/requirements-hybrid.txt
+      - name: CPU and runtime diagnosis
+        working-directory: harness
+        run: python -m pib.phase8_e5_probe --checkout ../versions/Hybrid-1 --model-dir "$RUNNER_TEMP/psico-e5"
