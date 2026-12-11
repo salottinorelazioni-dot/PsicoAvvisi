@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "role": "holdout_candidate_register",
+  "status": "collecting",
+  "target": {
+    "positive": 50,
+    "negative": 50
+  },
+  "cases": [
+    {
+      "id": "H153",
+      "expected_provisional": false,
+      "kind": "school_service_activation",
+      "family": "russell_milano_134_2026",
+      "procedure": "russell-134-2026",
+      "title": "IIS Russell Milano — attivazione sportello",
+      "source": "https://iis-russell.edu.it/circolare/attivazione-dello-sportello-di-ascolto-psicologico-distituto/",
+      "evidence": "sarà attivo lo sportello di ascolto psicologico",
+      "section": "circolare 134",
+      "reason": "Corpo comunicazione autonomo, servizio assegnato, consenso utenti; verificare integrità snapshot.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H154",
+      "expected_provisional": false,
+      "kind": "school_service_activation",
+      "family": "capizzi_bronte_268_2026",
+      "procedure": "capizzi-268-2026",
+      "title": "IS Capizzi Bronte — servizio di supporto",
+      "source": "https://www.iscapizzi.edu.it/circolare/268-incontri-informativi-e-attivazione-sportello-di-ascolto-e-servizio-di-supporto-psicologico/",
+      "evidence": "la scuola ha attivato il servizio di ascolto e supporto psicologico",
+      "section": "circolare 268",
+      "reason": "Incontri e supporto con professionista già identificato; moduli consenso accessori.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H155",
+      "expected_provisional": false,
+      "kind": "school_service_activation",
+      "family": "chiodi_roma_52_2026",
+      "procedure": "chiodi-52-2026",
+      "title": "IC Chiodi Roma — attivazione sportello",
+      "source": "https://www.icchiodi.edu.it/wp-content/uploads/2026/10/Circ52AttivazioneSportellodiAscoltopsicologico.pdf",
+      "evidence": "OGGETTO : Attivazione Sportello di Ascolto psicologico",
+      "section": "p.1",
+      "reason": "Circolare 52 del 05/10/2026, unica pagina verificata visivamente, accesso utenti.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H156",
+      "expected_provisional": false,
+      "kind": "school_service_activation",
+      "family": "fermi_catanzaro_45_2026",
+      "procedure": "fermi-17205-2026",
+      "title": "IIS Fermi Catanzaro — adesione sportello",
+      "source": "https://www.iisfermi.edu.it/wp-content/uploads/2026/10/timbro_Circolare-n.-45-Avvio-sportello-di-ascolto-psicologico-signed.pdf",
+      "evidence": "Il progetto prevede l’attivazione di uno sportello di ascolto",
+      "section": "p.1",
+      "reason": "Prot.17205 del 26/10/2026, entrambe le pagine verificate; adesione studenti/famiglie, non reclutamento.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H157",
+      "expected_provisional": false,
+      "kind": "university_award",
+      "family": "unica_moebius2_97_2026",
+      "procedure": "unica-97-2026-avv3",
+      "title": "Università Cagliari — approvazione atti MoEBIUS 2",
+      "source": "https://web.unica.it/unica/protected/530189/0/def/ref/DOC525042/",
+      "evidence": "Sono approvati gli atti della selezione pubblica",
+      "section": "p.1 art.1",
+      "reason": "Disposizione 97 del 03/03/2026, entrambe pagine verificate, CUP distinto; audit famiglia Proben.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H158",
+      "expected_provisional": false,
+      "kind": "commission_appointment",
+      "family": "viggianello_dsg500_2026",
+      "procedure": "viggianello-dsg500-2026",
+      "title": "Comune Viggianello — nomina commissione",
+      "source": "https://www.inpa.gov.it/comunicazioni/dettaglio-comunicazione/?comunicazione_id=2287f8bc3d704b9cb634531a6d8b6c3a",
+      "evidence": "NOMINA DELLA COMMISSIONE ESAMINATRICE",
+      "section": "descrizione",
+      "reason": "DSG 500/2026, comunicazione istituzionale autonoma; allegato e procedura collegata non equivalgono a nuova selezione.",
+      "format": "html",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H159",
+      "expected_provisional": true,
+      "kind": "municipal_professional_contract",
+      "family": "sondrio_tutela_2025",
+      "procedure": "sondrio-20251010-tutela",
+      "title": "Comune Sondrio — psicologia/psicoterapia tutela minori",
+      "source": "https://comune.sondrio.it/wp-content/uploads/sites/152/2025/10/avviso-pubblico.pdf",
+      "evidence": "31 ottobre 2025",
+      "section": "p.1",
+      "reason": "Avviso 10/10/2025, entrambe pagine verificate, scadenza ore 12; schema contratto separato, non inferire compenso/durata.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    },
+    {
+      "id": "H160",
+      "expected_provisional": true,
+      "kind": "social_services_contract",
+      "family": "solidalia_minori_2026",
+      "procedure": "solidalia-minori-2026",
+      "title": "ASC Solidalia — area minori e famiglia",
+      "source": "https://calcio-api.municipiumapp.it/s3/1073/allegati/avviso-pubblico-lp-psicologo_signed.pdf",
+      "evidence": "PER IL CONFERIMENTO DI INCARICHI LIBERO PROFESSIONALI DI PSICOLOGO",
+      "section": "p.1",
+      "reason": "Nove pagine, prima pagina verificata. Verificare integralmente termini e indipendenza da atti collegati.",
+      "format": "pdf",
+      "review_status": "source_reviewed_capture_pending",
+      "family_audit": "pending",
+      "reviewed_on": "2026-12-11"
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "Q026",
+      "title": "ASP Ragusa — revoca concorso sei dirigenti",
+      "source": "https://portale.inpa.gov.it/api/media/6d1f9834-bed2-4632-8f47-cc1f7899d545",
+      "reason": "Originale raster di una pagina, dispositivo verificato visivamente, testo assente. Pagina InPA contraddittoria rispetto al dispositivo: non acquisire come bando positivo. OCR separato necessario."
+    }
+  ],
+  "notes": [
+    "Riserva limitata per deficit di capienza dopo esclusioni e famiglie, 2 positivi e 6 negativi. Nessun nuovo modello o scoring; nessuna ammissione automatica."
+  ]
+}
