@@ -75,6 +75,8 @@ def main():
     p.add_argument('--baseline',type=Path,required=True)
     p.add_argument('--archive',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--browser',choices=('chromium','webkit'),default='chromium')
+    p.add_argument('--executable',type=Path)
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     servers=[ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(folder.resolve()))) for folder in (a.candidate,a.baseline)]
@@ -83,7 +85,8 @@ def main():
     archive=json.loads(a.archive.read_text())
     errors=[];blocked=[];comparisons=[];layouts=[]
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(headless=True)
+        launch={'executable_path':str(a.executable)} if a.executable else {}
+        browser=getattr(pw,a.browser).launch(headless=True,**launch)
         def page_for(payload,width=1280,height=900,scheme='light'):
             ctx=browser.new_context(viewport={'width':width,'height':height},color_scheme=scheme,service_workers='block',timezone_id='Europe/Rome',accept_downloads=True)
             ctx.route('**/*',lambda route:route.fulfill(json=payload) if route.request.url.endswith('/data.json') else
@@ -161,10 +164,10 @@ def main():
     for server in servers:server.shutdown()
     assert not errors,errors
     assert not blocked,blocked
-    report=dict(role='phase10_browser_rehearsal',archive_version=archive['version'],archive_notices=len(archive['notices']),
+    report=dict(role='phase10_browser_rehearsal',browser=a.browser,archive_version=archive['version'],archive_notices=len(archive['notices']),
                 comparisons=comparisons,layouts=layouts,fixture_interactions='passed',calendar_download=True,
                 errors=errors,external_requests=blocked,catalog_written=False,technical_gate=True,
-                limitations=['Chromium only; no physical iOS/Android device test.',
+                limitations=['Browser emulation; no physical iOS/Android device test.',
                              'Screenshots from local rehearsal; no live deployment.',
                              'Contrast checks selected palette token pairs, not complete accessibility audit.'])
     (a.out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')

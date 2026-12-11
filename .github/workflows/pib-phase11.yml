@@ -21,6 +21,12 @@ jobs:
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      TEST_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,8 +48,9 @@ jobs:
       - working-directory: candidate
         run: |
           pip install -r requirements.txt lxml playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps "$TEST_BROWSER"
       - name: Syntax and full regressions
+        if: matrix.browser == 'chromium'
         working-directory: candidate
         run: |
           python -m compileall -q .
@@ -52,14 +59,16 @@ jobs:
           node --test tests/*.test.js
       - name: Preserve phase 10 browser and search parity
         working-directory: candidate
-        run: python -m pib.phase10_browser --candidate site --baseline ../baseline/site --archive ../production/site/data.json --out "$RUNNER_TEMP/phase10"
+        run: python -m pib.phase10_browser --candidate site --baseline ../baseline/site --archive ../production/site/data.json --out "$RUNNER_TEMP/phase10" --browser "$TEST_BROWSER"
       - name: Application workflow and privacy browser gate
         working-directory: candidate
-        run: python -m pib.phase11_browser --site site --archive ../production/site/data.json --out "$RUNNER_TEMP/phase11"
+        run: python -m pib.phase11_browser --site site --archive ../production/site/data.json --out "$RUNNER_TEMP/phase11" --browser "$TEST_BROWSER"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: PsicoAvvisi-application-validation
-          path: ${{ runner.temp }}/phase11
+          name: PsicoAvvisi-application-validation-${{ matrix.browser }}
+          path: |
+            ${{ runner.temp }}/phase10
+            ${{ runner.temp }}/phase11
           retention-days: 7
           if-no-files-found: warn

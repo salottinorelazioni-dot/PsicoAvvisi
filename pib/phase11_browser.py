@@ -15,6 +15,8 @@ def main():
  p.add_argument('--site',type=Path,required=True)
  p.add_argument('--archive',type=Path,required=True)
  p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--browser',choices=('chromium','webkit'),default='chromium')
+ p.add_argument('--executable',type=Path)
  a=p.parse_args()
  a.out.mkdir(parents=True,exist_ok=True)
  archive=json.loads(a.archive.read_text())
@@ -46,7 +48,8 @@ def main():
  def inspect_overflow(page):
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
  with sync_playwright() as pw:
-  browser=pw.chromium.launch(headless=True)
+  launch={'executable_path':str(a.executable)} if a.executable else {}
+  browser=getattr(pw,a.browser).launch(headless=True,**launch)
   def make_page(scheme='light',width=390):
    ctx=browser.new_context(viewport={'width':width,'height':844},color_scheme=scheme,timezone_id='Europe/Rome',accept_downloads=True)
    ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else (external.append(route.request.url),route.abort()))
@@ -172,12 +175,12 @@ def main():
  assert not external,external
  assert all(method=='GET' for method,_ in hits),hits
  assert all('credential' not in path and 'application-state' not in path for _,path in hits)
- report={'role':'phase11_application_browser','technical_gate':True,'public_archive_notices':len(archive['notices']),
+ report={'role':'phase11_application_browser','browser':a.browser,'technical_gate':True,'public_archive_notices':len(archive['notices']),
   'profile_and_checklist_local':True,'per_position_isolation':True,'revision_invalidates_checks':True,'unknown_deadline_no_alarm':True,
   'draft_download':True,'calendar_alarm_download':True,'telegram_share_public_fields_only':True,'reminders_and_submission_state':True,
   'clear_preserves_favorites':True,'service_worker_shell_verified':True,'real_archive_320px_light_dark':True,
   'external_requests':external,'page_errors':errors,'post_requests':0,'catalog_written':False,
-  'limitations':['Chromium emulation; no physical phone, external calendar import or live Telegram delivery.',
+  'limitations':['Browser emulation; no physical phone, external calendar import or live Telegram delivery.',
                  'Documented evidence and self-declared profile are guidance, not an admission decision.',
                  'Checklist and credentials local only, no account sync; in-app reminders are not push notifications.']}
  (a.out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
