@@ -1,0 +1,35 @@
+{
+  "role": "phase11_application_browser",
+  "technical_gate": true,
+  "public_archive_notices": 99,
+  "profile_and_checklist_local": true,
+  "per_position_isolation": true,
+  "revision_invalidates_checks": true,
+  "unknown_deadline_no_alarm": true,
+  "draft_download": true,
+  "calendar_alarm_download": true,
+  "telegram_share_public_fields_only": true,
+  "reminders_and_submission_state": true,
+  "clear_preserves_favorites": true,
+  "service_worker_shell_verified": true,
+  "real_archive_320px_light_dark": true,
+  "external_requests": [],
+  "page_errors": [],
+  "post_requests": 0,
+  "catalog_written": false,
+  "limitations": [
+    "Chromium emulation; no physical phone, external calendar import or live Telegram delivery.",
+    "Documented evidence and self-declared profile are guidance, not an admission decision.",
+    "Checklist and credentials local only, no account sync; in-app reminders are not push notifications."
+  ],
+  "verification": {
+    "run_id": 48830583817,
+    "job_id": 150143592908,
+    "commit": "8570b371390481ad6b7d1ba445c5b6e30c82ca67",
+    "python_tests": 356,
+    "js_tests": 28,
+    "phase10_search_parity": "success",
+    "artifact_id": 16546378428,
+    "production_unchanged": true
+  }
+}
