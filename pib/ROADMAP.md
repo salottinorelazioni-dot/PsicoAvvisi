@@ -9,8 +9,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 5 SmartValidator | completata: gate autentico di sviluppo |
 | 6 Corpus indipendente | infrastruttura e archivio completati; gate revisione integrale 50+50 trasferito all'ingresso fase 8 per autorizzazione esplicita |
 | 7 IA ibrida | completata: gate tecnico Hybrid-1 congelato, miglioramento non ancora dimostrato |
-| 8 Benchmark indipendente | preparazione in corso; gate corpus 50+50, riproducibilità E5, mapping campi e protocollo ancora aperti |
-| 9 Risorse | da avviare |
+| 8 Benchmark indipendente | infrastruttura tecnica pronta; gate integrale rinviato alla fase 12 per autorizzazione esplicita, non superato |
+| 9 Risorse | in corso |
 | 10 Restyling | da avviare |
 | 11 Assistente candidature | da avviare |
 | 12 Validazione e pubblicazione | da avviare |
@@ -131,3 +131,7 @@ L'utente autorizza esplicitamente lo spostamento del gate di validazione complet
 - Refactor phase8_replay.py: core riutilizzabile con schema input cieco, CLI pubblico ancora esclusivamente sintetico; nessuna modifica a scanner, pesi, soglie, training o pin. Run 48822820569: 3/3 job verdi (nativo + due controllati), 17/17 test mirati in ciascun job. Non annulla fallimenti precedenti, variabilità E5 nativa/controllata non definitivamente risolta.
 - Driver nel repository privato autorizzato: preflight 50+50 manifest frozen e campi frozen, hash, audit anti-overlap, titoli/settori autentici, vincoli familiari e pin harness. Confronto testuale nativo appaiato proposto: tre repliche intercalate su un runner, processi separati e stessi input ciechi, minimi metriche, instabilità catalogo/review, nessuna selezione del run favorevole. Protocollo da congelare. Il driver è implementato ma non è stato eseguito sui documenti autentici, non misura acquisizione/byte originali/collegamenti. Preflight reale privato 48823095050 verde: rifiuto corretto per manifest mancante. Il gate resta aperto, nessuna equivalenza dimostrata con ambiente controllato.
 - Corpus privato: due ulteriori PDF positivi integralmente letti, 10 pagine fonte ufficiale verificate visivamente, testo archiviato confrontato, identità binaria web non attestata; audit 48823250461 verde. 51 note, 36 preselezioni (11+25), zero overlap rilevati, 124 originali invariati, 0 definitivi. Restano 39 positivi e 25 negativi da preselezionare, poi ground truth e freeze. Nessun uso holdout per tuning. Fase 8 non chiusa, fase 9 non avviata. Nessuna produzione o nuova scansione; quota Actions privata non verificabile.
+
+
+## Sequenza autorizzata — fase 9
+L'utente ha risposto «Procedi» alla proposta esplicita di trasferire il gate integrale della fase 8 alla fase 12. Chiusura esclusivamente tecnica/organizzativa della fase 8; non è una validazione positiva. Restano obbligatori 50+50, annotazioni e protocollo congelati, audit, riproducibilità e benchmark autentico con soglie invariate prima di pubblicare. Nessuna predizione privata per sviluppo, nessun rilascio anticipato. Fase 9 autorizzata.
