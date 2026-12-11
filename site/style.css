@@ -231,3 +231,36 @@ footer span {display:block;margin-top:4px}
 @media(prefers-reduced-motion:no-preference) {
  button,.view-notice {transition:background-color .15s,border-color .15s}
 }
+
+/* Phase 11: local application workspace, shared palette, no external assets. */
+.credentials-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+#credentials-message:empty {display:none}
+.application-dashboard {margin:0 0 16px}
+.application-dashboard h3,#application-reminders h3 {margin:0 0 6px}
+.application-item {border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.application-item p {margin:5px 0}
+.application-dashboard-detail {margin:6px 0}
+.application-dashboard-detail>summary {min-height:44px;padding:10px 0}
+.application-assistant {border:1px solid var(--line);border-radius:11px;background:var(--card);min-width:0;overflow-wrap:anywhere}
+.application-assistant>summary {color:var(--brand);font-weight:680;min-height:44px;padding:11px 12px;cursor:pointer}
+.application-assistant[open]>summary {border-bottom:1px solid var(--line)}
+.assistant-body {padding:12px;min-width:0}
+.assistant-body h4 {margin:15px 0 6px;font-size:15px}
+.assistant-body p {margin:6px 0}
+.application-warning {border-left:3px solid var(--alert);background:var(--alert-bg);color:var(--alert);padding:8px 10px;border-radius:4px;font-size:13px}
+.application-term {font-weight:670;color:var(--text)}
+.requirement-list {display:grid;gap:8px}
+.requirement-item {border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}
+.requirement-item strong {display:block;font-size:13px;margin:0 0 5px}
+.requirement-item a {display:inline-flex;align-items:center;min-height:44px}
+.application-checklist {display:grid;gap:6px}
+.application-check {display:flex;flex-direction:row;align-items:center;gap:10px;min-height:44px;font-size:13px;font-weight:500;color:var(--text);padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--field)}
+.application-check input {width:20px;height:20px;min-height:20px;flex:none;accent-color:var(--brand)}
+.application-tools {display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:12px 0 0}
+.application-tools button,.application-tools a {white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.application-tools a {display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:9px;padding:8px;text-decoration:none}
+.application-tools .calendar-button {margin:0}
+@media(max-width:360px) {
+ .credentials-fields {grid-template-columns:minmax(0,1fr)}
+ .assistant-body {padding:9px}
+}
