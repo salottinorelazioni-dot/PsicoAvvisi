@@ -71,7 +71,7 @@ main {max-width:1220px;padding:24px 28px 30px;margin:auto;min-height:70vh}
 .search-refine {padding:16px 20px 12px;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;background:var(--card)}
 .primary-filters {display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:12px;margin-bottom:12px}
 label {display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
-input,select {width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--text);font-size:16px}
+input,select {font-weight:500;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--text);font-size:16px}
 .filter-toolbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .quick-filters {display:flex;flex-wrap:wrap;gap:7px;min-width:0}
 .quick-filters button {border-radius:24px;font-size:13px;font-weight:650;padding:7px 14px;background:var(--field)}
@@ -200,10 +200,11 @@ footer span {display:block;margin-top:4px}
  nav {position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--card);border-top:1px solid var(--line);padding:5px max(5px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
  nav button {min-height:52px;padding:4px 0;gap:3px;flex-direction:column;font-size:clamp(10px,2.7vw,12px);border-radius:11px}
  nav svg {display:block;width:21px;height:21px}
- .search-controls {padding:19px 16px 17px;border-radius:17px 17px 0 0}
- .search-controls h1 {font-size:clamp(27px,7vw,37px)}
- .search-intro {font-size:13px;margin-bottom:14px}
- .search-hint {font-size:11px}
+ .search-controls {padding:15px 16px 14px;border-radius:17px 17px 0 0}
+ .search-controls .territory {display:none}
+ .search-controls h1 {font-size:clamp(22px,6.1vw,32px);margin-bottom:6px}
+ .search-intro {font-size:13px;margin-bottom:10px}
+ .search-hint {display:none}
  .search-refine {padding:12px 12px 10px;border-radius:0 0 17px 17px}
  .primary-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .quick-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
