@@ -7,7 +7,7 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
 | 4 SourceMemory | completata: gate tecnico di sviluppo |
 | 5 SmartValidator | completata: gate autentico di sviluppo |
-| 6 Corpus indipendente | in corso: 132 candidati, 103 acquisizioni storiche (102 potenzialmente ripristinabili), 0/100 ammessi |
+| 6 Corpus indipendente | in corso: 142 candidati, 113 acquisizioni storiche (112 potenzialmente ripristinabili), 0/100 ammessi |
 | 7 IA ibrida | da avviare |
 | 8 Benchmark indipendente | da avviare |
 | 9 Risorse | da avviare |
@@ -84,3 +84,6 @@ Lotti 13–14: 20 nuovi candidati bilanciati, 18 acquisizioni riuscite; run 4868
 30 nuovi candidati bilanciati, 23 acquisizioni con hash (una collisione nota H129 da escludere); 132 candidati complessivi, 103 acquisizioni storiche, 102 potenzialmente ripristinabili. Run 48754255871 e 48754961480 verdi. Gate 6 non superato: archivio privato e revisione integrale/familiare obbligatori; audit cumulativo da verificare. Nessuna fase successiva avviata.
 
 Audit lotti 15–16: run 48755285269 verde, 20/20 test mirati, 93 pending senza flag metadata; 102 restore_pending (51+51), 30 not_eligible, H129 escluso per collisione URL. 0/100 ammessi. Gate 6 aperto.
+
+## Lotto 17 e revisione privata (11 dicembre 2026)
+10/10 nuove acquisizioni, 142 candidati, 113 storiche, 112 potenzialmente ripristinabili (56+56), 25 quarantene. Nuovo assistente offline di revisione e freeze privato; run 48757624683 verde, 29/29 test mirati, di cui 9 nuovi. Manifest reale non congelato; gate fase 6 aperto. Non avviare fase 7 prima della revisione integrale e ammissione 50+50.

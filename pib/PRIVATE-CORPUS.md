@@ -68,3 +68,25 @@ Il piano cumulativo read-only ora include 80 restore_pending e 22 not_eligible (
 Report consolidati. 103 acquisizioni storiche con hash, di cui H129 known_overlap da escludere; 102 potenzialmente ripristinabili. Audit cumulativo da verificare. Usare il comando cumulativo documentato sopra esclusivamente su PC privato autorizzato; non è stato eseguito il ripristino effettivo.
 
 Audit 48755285269 completato: 102 restore_pending, 30 not_eligible (incluso H129), piano senza rete e senza scrittura. Il minimo teorico di 50+50 non certifica l'indipendenza. Nessun ripristino reale o ammissione effettuati.
+
+## Revisione privata guidata e congelamento (PIB 0.5, 11 dicembre 2026)
+
+Lotto 17 consolidato: 112 casi ripristinabili, 30 non eleggibili. Il nuovo modulo `pib.private_review` è stato verificato su fixture sintetiche (run 48757624683), non sul corpus reale. Non eseguirlo in CI. Il percorso deve essere esterno al repository, su disco privato protetto e cifrato, con ACL appropriate. Non caricare originali, testo, decisioni o manifest privato in GitHub pubblico.
+
+1. Aggiornare il clone sul ramo pib-0.5, senza sovrascrivere modifiche locali. Con Python, dipendenze e Poppler disponibili, effettuare prima il piano e poi il ripristino con `pib.restore_private` come descritto sopra. Non sovrascrivere divergenze hash; per HTML dinamici può essere necessaria una nuova acquisizione documentata e revisione, mai sostituire automaticamente gli hash.
+2. Ispezionare l'archivio ripristinato (senza rete, senza scoring):
+```powershell
+$corpus = Join-Path $env:USERPROFILE "PsicoAvvisi-holdout-private"
+python -m pib.private_review --corpus-dir "$corpus"
+```
+3. Generare una sola volta il file privato di revisione (rifiuta sovrascrittura):
+```powershell
+python -m pib.private_review --corpus-dir "$corpus" --prepare-template
+```
+4. Aprire gli originali e i testi locali e revisionare ogni caso. Editare `review-decisions.json` nella cartella privata, senza alterare gli hash. Ogni ammissione richiede `decision: "admit"`, `expected: true` o `false` secondo la natura della procedura (non stato temporale), una breve evidenza presente nel testo archiviato, motivazione, data ISO, `full_document_verified: true` e `family_verified: true` soltanto dopo le verifiche effettive. I campi iniziano vuoti/falsi. Escludere o differire casi dubbi, copie incomplete o famiglie duplicate. Non ammettere H022/H023/H028 al corpus combinato. Per le date e i requisiti/compensi serve successivamente una ground truth per campo separata, non prodotta da questo strumento. Non modificare la ground truth sulla base di risultati modello.
+5. Congelare solo dopo 50 positivi e 50 negativi verificati:
+```powershell
+python -m pib.private_review --corpus-dir "$corpus" --freeze
+python -m pib.independent --manifest "$corpus/manifest.json" --corpus-dir "$corpus"
+```
+Il freeze richiede corrispondenza hash, evidenze e audit anti-leakage, e rifiuta sovrascrittura del manifest. Le verifiche automatiche non sostituiscono il giudizio umano, né provano l'indipendenza rispetto a materiale di sviluppo non indicizzato. Il digest restituito va conservato privatamente. Non abilitare --score prima del gate 7, configurazione e criteri predefiniti. Non inviare testo originale o decisioni nominative nei log. Nessun archivio reale è stato ancora ripristinato o congelato da questa sessione.
