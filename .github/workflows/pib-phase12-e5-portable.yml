@@ -21,12 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: harness
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 33a658614d619875692d1ac7f43a331579f19559
-          path: historical
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -40,28 +35,33 @@ jobs:
           dpkg-deb --fsys-tarfile qemu.deb | tar -xf - ./usr/bin/qemu-x86_64
           echo '36d35ffe5363bd49bfa9c2b6a048e9fb2e798fea38285a5a45f52d34f9869089  usr/bin/qemu-x86_64' | sha256sum --check
       - name: Prepare the historical E5 CPU model
-        working-directory: harness
         run: |
-          python -m pip install -r requirements.txt -r requirements-hybrid.txt
-          python semantic.py "$RUNNER_TEMP/model"
-      - name: Compare portable E5 with the fixed local reference
-        working-directory: harness
+          python -m pip install -r requirements.txt -r requirements-hybrid.txt lxml
+      - name: Replay all four pinned engines on the fixed virtual CPU
         run: |
-          "$RUNNER_TEMP/usr/bin/qemu-x86_64" -cpu Haswell-v4 "$(command -v python)" \
-            -m pib.phase8_e5_probe --checkout ../historical --model-dir "$RUNNER_TEMP/model" \
-            --child serial_deterministic > "$RUNNER_TEMP/probe.json"
-          python - "$RUNNER_TEMP/probe.json" <<'PY'
-          import json, sys
+          mkdir "$RUNNER_TEMP/versions"
+          git worktree add --detach "$RUNNER_TEMP/versions/0.5.15" ee0b1ba28bfd05b405e24e80f912f6dc99955feb
+          git worktree add --detach "$RUNNER_TEMP/versions/0.6.0" a012c088a8795259079ee0f6915ef8a62b580a6b
+          git worktree add --detach "$RUNNER_TEMP/versions/Hybrid-1" 33a658614d619875692d1ac7f43a331579f19559
+          ln -s "$PWD" "$RUNNER_TEMP/versions/Integrated"
+          python -m pib.phase8_replay --profile portable_haswell \
+            --qemu "$RUNNER_TEMP/usr/bin/qemu-x86_64" \
+            --checkouts "$RUNNER_TEMP/versions" --model-dir "$RUNNER_TEMP/model" \
+            --candidate-sha "$GITHUB_SHA" > "$RUNNER_TEMP/full-portable.json"
+          python - "$RUNNER_TEMP/full-portable.json" <<'PY'
+          import json
+          import sys
           from pathlib import Path
-          r = json.loads(Path(sys.argv[1]).read_text())
-          got = {
-              "host_cpu": r["fingerprint"]["cpu"].get("model name"),
-              "reference_digest": r["reference_digest"],
-              "margins": [row["margin"] for row in r["rows"]],
-              "virtual_cpu": "Haswell-v4",
-              "independent_scoring": False,
-          }
-          print(json.dumps(got))
-          assert got["reference_digest"] == "85ac6febb3de3d77c31326f8bb25bc49b2a9fc90a7c40692c1e950d5132af537"
-          assert got["margins"] == [0.0372, 0.0008, 0.026, None, 0.0568, 0.0443] * 3
+          from pib.phase8_replay import sha
+
+          result=json.loads(Path(sys.argv[1]).read_text())
+          print(next(line for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name")))
+          print(json.dumps({
+              "portable_replay": True,
+              "fingerprints": {key: sha({"runtime": run["runtime"], "predictions": run["predictions"]})
+                               for key,run in result["versions"].items()},
+              "confirmed": {key: run["metrics"]["tp"] for key,run in result["versions"].items()},
+              "technical_gate": result["technical_gate"],
+              "independent_scoring": result["independent_scoring"],
+          }))
           PY

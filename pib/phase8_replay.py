@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
@@ -23,6 +24,23 @@ PINS={"0.5.15":"ee0b1ba28bfd05b405e24e80f912f6dc99955feb",
       "0.6.0":"a012c088a8795259079ee0f6915ef8a62b580a6b",
       "Hybrid-1":"33a658614d619875692d1ac7f43a331579f19559"}
 CANDIDATE="Integrated"
+RUNTIME_PROFILES=("native","serial_deterministic","portable_haswell")
+
+
+class FixtureClock:
+    """Advance crawler pacing without sleeping during an offline read."""
+
+    def __init__(self):
+        self.elapsed=0.0
+
+    def sleep(self,seconds):
+        self.elapsed+=seconds
+
+    def monotonic(self):
+        return time.monotonic()+self.elapsed
+
+    def __getattr__(self,name):
+        return getattr(time,name)
 
 
 def version_pins(candidate_sha=None):
@@ -100,7 +118,7 @@ def replay_cases(version,root,model_dir,cases,profile="native",candidate_sha=Non
             if hashlib.file_digest(f,"sha256").hexdigest()!=expected:
                 raise ValueError("Model digest mismatch")
     runtime={"profile":"native","verified":False}
-    if profile=="serial_deterministic":
+    if profile in ("serial_deterministic","portable_haswell"):
         from importlib.util import spec_from_file_location,module_from_spec
         spec=spec_from_file_location('phase8_runtime_guard',Path(__file__).with_name('phase8_runtime.py'))
         guard=module_from_spec(spec)
@@ -108,7 +126,7 @@ def replay_cases(version,root,model_dir,cases,profile="native",candidate_sha=Non
         make_engine,verify_sentinels=guard.make_engine,guard.verify_sentinels
         # A separate assessor verifies runtime before the production replay budget.
         sentinel=make_engine(SemanticAssessor,model_dir)
-        runtime=verify_sentinels(sentinel,FIXTURES)
+        runtime=verify_sentinels(sentinel,FIXTURES,profile)
         del sentinel
         engine=make_engine(SemanticAssessor,model_dir)
         if hashlib.sha256(engine.references.tobytes()).hexdigest()!=runtime["reference_sha256"]:
@@ -190,6 +208,7 @@ def replay_cases(version,root,model_dir,cases,profile="native",candidate_sha=Non
                     stack.enter_context(patch.object(crawler,"allowed",return_value=True))
                     request=patch("requests.sessions.Session.request",side_effect=AssertionError("External request prohibited"))
                 else:
+                    stack.enter_context(patch.object(scanner,"time",FixtureClock()))
                     request=patch("requests.sessions.Session.request",side_effect=replay_request)
                 stack.enter_context(request)
                 rows,diag=crawler.scan(src)
@@ -254,7 +273,8 @@ def main():
     p.add_argument("--checkouts",type=Path)
     p.add_argument("--candidate-sha")
     p.add_argument("--model-dir",type=Path,required=True)
-    p.add_argument("--profile",choices=("native","serial_deterministic"),default="native")
+    p.add_argument("--profile",choices=RUNTIME_PROFILES,default="native")
+    p.add_argument("--qemu",type=Path)
     a=p.parse_args()
     pins=version_pins(a.candidate_sha)
     if a.child:
@@ -267,13 +287,21 @@ def main():
     truth={c["id"]:c["expected"] for c in FIXTURES}
     from pib.phase8_adapter import adapt
     env=dict(os.environ)
-    if a.profile=="serial_deterministic":
+    prefix=[]
+    if a.profile!="native":
         from pib.phase8_runtime import THREAD_ENV
         env.update(THREAD_ENV)
+    if a.profile=="portable_haswell":
+        from pib.phase8_runtime import portable_command
+        if not a.qemu:
+            p.error("--qemu is required for portable_haswell")
+        prefix=portable_command(a.qemu)
+    elif a.qemu:
+        p.error("--qemu requires portable_haswell")
     results={}
     for version,commit in pins.items():
         folder=(a.checkouts/version).resolve()
-        command=[sys.executable,str(Path(__file__).resolve()),"--child",version,
+        command=[*prefix,sys.executable,str(Path(__file__).resolve()),"--child",version,
                  "--checkout",str(folder),"--model-dir",str(a.model_dir.resolve()),"--profile",a.profile]
         if a.candidate_sha:
             command.extend(("--candidate-sha",a.candidate_sha))
@@ -286,7 +314,7 @@ def main():
             raise ValueError("Replay integrity or model error")
         if r["hybrid_summary"] and (r["hybrid_summary"]["nb_errors"] or r["hybrid_summary"]["e5_errors"]):
             raise ValueError("Hybrid inference error")
-        if a.profile=="serial_deterministic" and not r["runtime"]["verified"]:
+        if a.profile!="native" and not r["runtime"]["verified"]:
             raise ValueError("Runtime was not verified")
         r["normalized_predictions"]=[adapt(p) for p in r["predictions"]]
         r["metrics"]=classification(truth,r["predictions"])
