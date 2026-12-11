@@ -1,0 +1,184 @@
+"""Synthetic-only Phase 8 scanner replay. Real holdout scoring deliberately disabled.
+
+The parent passes no labels to the child. Each child imports only its own
+pinned checkout. No scanner network, catalog or regional scan is allowed.
+"""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+from unittest.mock import patch
+
+PINS={"0.5.15":"ee0b1ba28bfd05b405e24e80f912f6dc99955feb",
+      "0.6.0":"a012c088a8795259079ee0f6915ef8a62b580a6b",
+      "Hybrid-1":"33a658614d619875692d1ac7f43a331579f19559"}
+AS_OF=datetime(2026,12,11,8,tzinfo=timezone.utc)
+ROOT=Path(__file__).resolve().parents[1]
+INPUT_KEYS={"id","title","body","sector","format"}
+FIXTURES=(
+ {"id":"S01","title":"Avviso pubblico selezione psicologo","body":"È indetta una selezione per psicologo. Possono partecipare i professionisti esterni. Requisiti: laurea magistrale in Psicologia (LM-51). Presentare la domanda di partecipazione entro il 20/12/2026 alle ore 12:00. Compenso orario pari a € 40,00 lordi.","sector":"Enti pubblici","format":"pdf","expected":True},
+ {"id":"S02","title":"Graduatoria definitiva selezione psicologo","body":"È approvata la graduatoria definitiva della selezione per psicologo. Non sono previste nuove candidature.","sector":"Enti pubblici","format":"html","expected":False},
+ {"id":"S03","title":"Concorso pubblico per il Centro Famiglia","body":"Requisiti di accesso: colloqui di ascolto, sostegno relazionale e regolazione emotiva.","sector":"Enti pubblici","format":"pdf","expected":True},
+ {"id":"S04","title":"Avviso selezione esperto psicologo","body":"Sono ammessi a partecipare solo i docenti interni. Presentare la domanda di partecipazione entro il 28/12/2026.","sector":"Scuole","format":"pdf","expected":False},
+ {"id":"S05","title":"Avviso pubblico selezione psicoterapeuta","body":"È indetta una selezione per psicoterapeuta. Presentare la domanda di partecipazione entro il 01/11/2026 alle ore 13:00. Compenso complessivo pari a € 2.000,00.","sector":"Enti pubblici","format":"html","expected":True},
+ {"id":"S06","title":"Attivazione sportello di ascolto psicologico","body":"Si comunica che è attivo lo sportello di ascolto. Gli studenti potranno prenotare i colloqui. Il professionista è già incaricato.","sector":"Scuole","format":"html","expected":False},
+)
+
+def canonical_json(obj):
+    return json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()
+
+def sha(obj):
+    return hashlib.sha256(canonical_json(obj)).hexdigest()
+
+def validate_inputs(cases):
+    if not isinstance(cases,list) or not cases:
+        raise ValueError("Empty input")
+    seen=set()
+    for c in cases:
+        if set(c)!=INPUT_KEYS or not all(isinstance(v,str) and v.strip() for v in c.values()):
+            raise ValueError("Invalid input or label leakage")
+        if c["id"] in seen or not c["id"].startswith("S") or c["format"] not in ("html","pdf"):
+            raise ValueError("Synthetic-only input; duplicate or invalid ID")
+        seen.add(c["id"])
+
+def pin(root,version):
+    actual=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
+    if actual!=PINS[version]:
+        raise ValueError("Wrong pinned checkout")
+
+def child(version,root,model_dir,cases):
+    validate_inputs(cases)
+    pin(root,version)
+    sys.path.insert(0,str(root))
+    import scanner
+    from semantic import SemanticAssessor,MODEL_FILES
+    for name,(_,expected,_) in MODEL_FILES.items():
+        with (model_dir/name).open("rb") as f:
+            if hashlib.file_digest(f,"sha256").hexdigest()!=expected:
+                raise ValueError("Model digest mismatch")
+    engine=SemanticAssessor(model_dir)
+    if version=="Hybrid-1":
+        from hybrid import HybridAssessor,load_training
+        from supervised_model import fit
+        engine=HybridAssessor(fit(load_training()),engine)
+    predictions=[]
+    for c in cases:
+        base="https://replay.example.test/listing"
+        url="https://replay.example.test/bando-"+c["id"]+(".pdf" if c["format"]=="pdf" else ".html")
+        src={"id":"replay-"+c["id"],"name":"Replay fixture","province":"Napoli","sector":c["sector"],
+             "url":base,"semantic_pilot":True}
+        crawler=scanner.Crawler(10,semantic=engine)
+        fetched=[];unexpected=[]
+        def local_get(target,**kwargs):
+            fetched.append(target)
+            if target==base:
+                value=("html","",[(c["title"],url)],base)
+            elif target==url:
+                value=(c["format"],c["body"],[],url)
+                if c["format"]=="pdf":
+                    crawler.document_layout[url]=c["body"]
+                    # No fabricated original hash, quality report or alternate extraction.
+            else:
+                unexpected.append(target)
+                raise AssertionError("Unexpected replay request")
+            crawler.cache[target]=value
+            return value
+        class FixedClock(datetime):
+            @classmethod
+            def now(cls,tz=None):
+                return AS_OF.astimezone(tz) if tz else AS_OF.replace(tzinfo=None)
+        try:
+            with patch.object(crawler,"get",side_effect=local_get), \
+                 patch.object(crawler,"allowed",return_value=True), \
+                 patch("scanner.datetime",FixedClock), \
+                 patch("requests.sessions.Session.request",side_effect=AssertionError("External request prohibited")), \
+                 patch("socket.socket.connect",side_effect=AssertionError("Socket prohibited")):
+                rows,diag=crawler.scan(src)
+        finally:
+            crawler.session.close()
+        if unexpected or len(rows)>1 or any(row["url"]!=url for row in rows):
+            raise ValueError("Invalid replay result")
+        reviews=diag.get("semantic_reviews",[])
+        if rows and reviews:
+            raise ValueError("Confirmed and review-only overlap")
+        predictions.append({"id":c["id"],"confirmed":bool(rows),"review_only":bool(reviews),
+            "detail_read":url in fetched,"native_row":rows[0] if rows else None,
+            "native_reviews":reviews,"diagnostics":{"status":diag["status"],"errors":diag.get("errors",[]),
+            "fixture_reads":len(fetched)}})
+    return {"version":version,"commit":PINS[version],"input_sha256":sha(cases),
+            "as_of":AS_OF.isoformat(),"predictions":predictions,
+            "semantic_scored":engine.scored,"semantic_error":engine.error,
+            "hybrid_summary":engine.summary() if version=="Hybrid-1" else None}
+
+def classification(truth,predictions):
+    if any(type(y) is not bool for y in truth.values()):
+        raise ValueError("Invalid labels")
+    by={}
+    for p in predictions:
+        if p["id"] in by or p["id"] not in truth:
+            raise ValueError("Unexpected or duplicate prediction")
+        if type(p["confirmed"]) is not bool or type(p["review_only"]) is not bool or (p["confirmed"] and p["review_only"]):
+            raise ValueError("Invalid prediction")
+        by[p["id"]]=p
+    tp=fp=tn=fn=rp=rn=missing=0
+    for cid,y in truth.items():
+        p=by.get(cid)
+        confirmed=bool(p and p["confirmed"])
+        review=bool(p and p["review_only"])
+        missing+=int(p is None)
+        tp+=int(y and confirmed);fp+=int(not y and confirmed)
+        tn+=int(not y and not confirmed);fn+=int(y and not confirmed)
+        rp+=int(y and review);rn+=int(not y and review)
+    ratio=lambda n,d:n/d if d else None
+    return {"tp":tp,"fp":fp,"tn":tn,"fn":fn,"precision":ratio(tp,tp+fp),
+            "recall":ratio(tp,tp+fn),"specificity":ratio(tn,tn+fp),
+            "review_only_positive":rp,"review_only_negative":rn,
+            "confirmed_or_review_recall":ratio(tp+rp,tp+fn),
+            "missing_predictions":missing,"prediction_coverage":ratio(len(by),len(truth))}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--child",choices=PINS)
+    p.add_argument("--checkout",type=Path)
+    p.add_argument("--checkouts",type=Path)
+    p.add_argument("--model-dir",type=Path,required=True)
+    a=p.parse_args()
+    if a.child:
+        print(json.dumps(child(a.child,a.checkout.resolve(),a.model_dir.resolve(),json.load(sys.stdin)),ensure_ascii=False))
+        return
+    from semantic import prepare_model
+    prepare_model(a.model_dir)
+    inputs=[{k:v for k,v in c.items() if k in INPUT_KEYS} for c in FIXTURES]
+    truth={c["id"]:c["expected"] for c in FIXTURES}
+    results={}
+    for version in PINS:
+        folder=a.checkouts/version
+        process=subprocess.run([sys.executable,str(Path(__file__).resolve()),"--child",version,
+             "--checkout",str(folder),"--model-dir",str(a.model_dir)],input=json.dumps(inputs),
+             capture_output=True,text=True,check=True,timeout=90,cwd=folder)
+        r=json.loads(process.stdout)
+        if r["input_sha256"]!=sha(inputs) or r["commit"]!=PINS[version] or r["semantic_error"]:
+            raise ValueError("Replay integrity or model error")
+        if r["hybrid_summary"] and (r["hybrid_summary"]["nb_errors"] or r["hybrid_summary"]["e5_errors"]):
+            raise ValueError("Hybrid inference error")
+        r["metrics"]=classification(truth,r["predictions"])
+        if r["metrics"]["missing_predictions"]:
+            raise ValueError("Missing replay result")
+        results[version]=r
+    gate=all(r["predictions"][0]["confirmed"] and not r["predictions"][1]["confirmed"] and
+             not r["predictions"][3]["confirmed"] and r["predictions"][4]["confirmed"]
+             for r in results.values())
+    report={"role":"phase8_synthetic_replay","input_sha256":sha(inputs),"as_of":AS_OF.isoformat(),
+            "fixture_count":len(inputs),"versions":results,"technical_gate":gate,
+            "independent_scoring":False,"catalog_written":False,
+            "limitations":["Synthetic text replay only; original-byte extraction, portal discovery and linked procedures not measured.",
+                           "Fixture URLs and source sectors are controlled, no live publication claims.",
+                           "Review-only results are time-dependent and use the fixed reference date.",
+                           "Native field predictions preserved; semantic field normalization not yet complete."]}
+    print(json.dumps(report,indent=2,ensure_ascii=False))
+    if not gate:raise SystemExit(1)
+if __name__=="__main__":
+    main()
