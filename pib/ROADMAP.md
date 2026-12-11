@@ -7,7 +7,7 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 3 AdaptiveCrawler | completata: gate autentico di sviluppo |
 | 4 SourceMemory | completata: gate tecnico di sviluppo |
 | 5 SmartValidator | completata: gate autentico di sviluppo |
-| 6 Corpus indipendente | in corso: 142 candidati, 107 originali archiviati privatamente, 0/100 ammessi |
+| 6 Corpus indipendente | in corso: 152 candidati, 116 originali archiviati, 9 pre-selezionati, 0/100 ammessi definitivamente |
 | 7 IA ibrida | da avviare |
 | 8 Benchmark indipendente | da avviare |
 | 9 Risorse | da avviare |
@@ -93,3 +93,6 @@ Ground truth per campi separata e vincolata al manifest congelato, verificata co
 
 ## Archivio cloud autorizzato (11 dicembre 2026)
 107 originali con testi persistiti in repository privato separato (52+55 provvisori; 84 identici binariamente, 23 snapshot HTML a testo identico). Sette workflow privati verdi. Quattro coppie incompatibili, massimo teorico 49+54 dopo sole esclusioni coppie, necessarie nuove riserve positive e revisione. PC non più necessario. Nessuna ammissione o scoring: gate 6 aperto.
+
+## Lotto 18 e revisione (11 dicembre 2026)
+9 nuovi originali nel repository privato, 116 totali. 28 note private e 9 selezioni provvisorie (2+7), due audit privati verdi, 40/40 test pubblici mirati. Nessun manifest congelato, nessuna ammissione finale o scoring. Gate 6 aperto.
