@@ -56,6 +56,24 @@ class InstitutionalRegistryTests(TestCase):
         self.assertEqual(sources[0]['school_registry_id'], 'school-a')
         self.assertEqual(sources[0]['alternate_start_urls'], [hosted['url']])
 
+    def test_verified_school_migration_preserves_source_id_and_new_registry(self):
+        stale = dict(id='school-a', name='Siani', sector='Scuole', province='Caserta',
+                     url='https://www.liceosianiaversa.gov.it/',
+                     schools=[{'institution_code':'CEPS14000X'}])
+        correct, = build_sources([], {'groups':[stale]})
+        self.assertEqual(correct['id'], stale['id'])
+        self.assertEqual(correct['url'], 'https://www.liceosianiaversa.edu.it/')
+        self.assertEqual(correct['alternate_start_urls'], ['https://www.liceosianiaversa.edu.it/servizio/albo-online/'])
+        refreshed = {**stale, 'url':'https://siani.example.edu.it/'}
+        current, = build_sources([], {'groups':[refreshed]})
+        self.assertEqual(current['url'], refreshed['url'])
+        self.assertNotIn('alternate_start_urls',current)
+        existing = {**stale, 'id':'school-b', 'url':correct['url']}
+        primary, = build_sources([], {'groups':[stale,existing]})
+        self.assertEqual(primary['id'],'school-b')
+        self.assertEqual([s['id'] for s in primary['shared_school_sources']],['school-a'])
+        self.assertEqual(primary['alternate_start_urls'],correct['alternate_start_urls'])
+
 
 class InstitutionalPortalTests(TestCase):
     def test_gazzetta_latest_issues_first_and_only_official_links(self):

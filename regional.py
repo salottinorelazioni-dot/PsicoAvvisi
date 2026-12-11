@@ -23,6 +23,34 @@ from version import VERSION
 from source_memory import SourceMemory, STATE_KEY
 from robots_cache import RobotsCache
 
+# Keyed by the MIM parent code. Bound each correction to the obsolete
+# host (or to a missing URL) so a newer registry entry takes precedence.
+SCHOOL_SITE_CORRECTIONS = {
+    'AVIC86800C': ('icmontella.gov.it', 'https://icpalatuccimontella.edu.it/'),
+    'AVIS028006': ('agrariogeometra.gov.it', 'https://agrariogeometra.edu.it/'),
+    'BNIC85700T': ('icsangiorgiodelsannio.gov.it', 'https://www.icsangiorgiodelsannio.edu.it/'),
+    'BNIS01600Q': ('iisgalileivetrone.gov.it', 'https://www.iisgalileivetrone.edu.it/'),
+    'CEPS14000X': ('liceosianiaversa.gov.it', 'https://www.liceosianiaversa.edu.it/'),
+    'NAIC8DZ00T': ('icpaoloditarso.gov.it', 'https://www.icpaoloditarso.edu.it/'),
+    'NAIC8EE005': ('icdigiacomo-denicola.gov.it', 'https://www.icdigiacomo-denicola.edu.it/'),
+    'NAIC8FK008': ('ictassosorrento.gov.it', 'https://www.ictassosorrento.edu.it/'),
+    'NAIC8GF006': ('istitutocomprensivotrecase.gov.it', 'https://www.istitutocomprensivotrecase.edu.it/'),
+    'SAIC8A800L': ('icvicinanza.gov.it', 'https://www.icvicinanza.edu.it/'),
+    'SAPS08000T': ('liceomangino.gov.it', 'https://www.liceomangino.edu.it/'),
+    'SAIC8CJ003': ('', 'https://www.iisancelkeys.edu.it/'),
+}
+
+SCHOOL_OFFICIAL_ALBI = {
+    'BNIC85700T': 'https://www.icsangiorgiodelsannio.edu.it/albo-online/',
+    'BNIS01600Q': 'https://www.iisgalileivetrone.edu.it/albo-pretorio-online/',
+    'CEPS14000X': 'https://www.liceosianiaversa.edu.it/servizio/albo-online/',
+    'NAIC8DZ00T': 'https://www.icpaoloditarso.edu.it/albo-online/',
+    'NAIC8EE005': 'https://www.icdigiacomo-denicola.edu.it/albo-online/',
+    'NAIC8FK008': 'https://www.ictassosorrento.edu.it/albo-pretorio/',
+    'SAPS08000T': 'https://www.liceomangino.edu.it/albo-online/',
+    'SAIC8CJ003': 'https://www.iisancelkeys.edu.it/albo-online/',
+}
+
 
 def host(url):
     return (urlsplit(url).hostname or '').removeprefix('www.')
@@ -31,13 +59,19 @@ def host(url):
 def build_sources(manual, directory):
     # Corrections confirmed against institutional documents and school codes.
     # Preserve registry IDs so existing archive and diagnostics remain traceable.
-    verified_domains={'NAIC8GF006':'https://www.istitutocomprensivotrecase.edu.it/'}
     groups=[]
+    corrected=set()
     for group in directory['groups']:
         item={k:v for k,v in group.items() if k!='schools'}
         codes={s.get('institution_code') for s in group.get('schools',[])}
-        if len(codes)==1 and next(iter(codes)) in verified_domains:
-            item['url']=verified_domains[next(iter(codes))]
+        code=next(iter(codes)) if len(codes)==1 else None
+        correction=SCHOOL_SITE_CORRECTIONS.get(code)
+        if correction and host(item['url'])==correction[0]:
+            item['url']=correction[1]
+            corrected.add(item['id'])
+        albo=SCHOOL_OFFICIAL_ALBI.get(code)
+        if albo and host(albo)==host(item['url']):
+            item['alternate_start_urls']=list(dict.fromkeys([*item.get('alternate_start_urls',[]),albo]))
         groups.append(item)
     schools_by_host = defaultdict(list)
     for group in groups:
@@ -66,10 +100,25 @@ def build_sources(manual, directory):
             if matching:
                 used.add(matching['id'])
                 source['school_registry_id'] = matching['id']
-                if site_key(matching['url']) != site_key(source['url']):
-                    source['alternate_start_urls'] = [*source.get('alternate_start_urls', []), matching['url']]
+                starts=[matching['url'],*matching.get('alternate_start_urls',[])]
+                extra=[url for url in starts if site_key(url)!=site_key(source['url'])]
+                if extra:
+                    source['alternate_start_urls']=list(dict.fromkeys([*source.get('alternate_start_urls',[]),*extra]))
         sources.append(source)
-    return sources + [group for group in groups if group['id'] not in used]
+    sources.extend(group for group in groups if group['id'] not in used)
+    primary_by_site={(s['province'],site_key(s['url'])):s for s in sources
+                     if s['url'] and s['id'] not in corrected}
+    scan_sources=[]
+    for source in sources:
+        primary=primary_by_site.get((source['province'],site_key(source['url'])))
+        if source['id'] in corrected and primary:
+            primary.setdefault('shared_school_sources',[]).append(source)
+            starts=primary.get('alternate_start_urls',[])+source.get('alternate_start_urls',[])
+            if starts:
+                primary['alternate_start_urls']=list(dict.fromkeys(starts))
+            continue
+        scan_sources.append(source)
+    return scan_sources
 
 
 def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False,robots_cache=None):
@@ -112,6 +161,14 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
         if src.get('school_registry_id'):
             diag['school_registry_id'] = src['school_registry_id']
         diagnostics.append(diag)
+        for alias in src.get('shared_school_sources',[]):
+            diagnostics.append({
+                'id':alias['id'],'name':alias['name'],'url':alias['url'],
+                'province':alias['province'],'sector':alias['sector'],
+                'status':diag['status'],'errors':diag.get('errors',[]),
+                'pages':0,'details':0,'documents':0,'matches':0,'requests':0,
+                'shared_with':src['id'],
+            })
     return rows, diagnostics, count
 
 

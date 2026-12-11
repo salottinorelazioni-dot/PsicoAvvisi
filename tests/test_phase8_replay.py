@@ -1,5 +1,5 @@
 import unittest
-from pib.phase8_replay import classification,validate_inputs,INPUT_KEYS,FIXTURES
+from pib.phase8_replay import CANDIDATE,FIXTURES,INPUT_KEYS,PINS,classification,validate_inputs,version_pins
 
 class ReplayTests(unittest.TestCase):
     def inputs(self):
@@ -20,6 +20,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual((r["tp"],r["fp"],r["tn"],r["fn"]),(0,1,1,2))
         self.assertEqual(r["confirmed_or_review_recall"],.5)
         self.assertEqual(r["missing_predictions"],1)
+        self.assertEqual(r["f1"],0)
     def test_duplicate_unknown_and_double_prediction(self):
         a={"id":"a","confirmed":True,"review_only":False}
         for rows in ([a,a],[{**a,"id":"b"}],[{**a,"review_only":True}]):
@@ -28,3 +29,9 @@ class ReplayTests(unittest.TestCase):
         r=classification({"a":False},[])
         self.assertIsNone(r["precision"])
         self.assertIsNone(r["recall"])
+        self.assertIsNone(r["f1"])
+    def test_candidate_pin_is_explicit_and_distinct(self):
+        self.assertEqual(version_pins(),PINS)
+        self.assertEqual(version_pins("a"*40)[CANDIDATE],"a"*40)
+        for invalid in ("main","a"*39,PINS["Hybrid-1"]):
+            with self.assertRaises(ValueError):version_pins(invalid)

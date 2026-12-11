@@ -4,21 +4,37 @@ The parent passes no labels to the child. Each child imports only its own
 pinned checkout. No scanner network, catalog or regional scan is allowed.
 """
 import argparse
+from contextlib import ExitStack
 from datetime import datetime, timezone
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from unittest.mock import patch
+from urllib.parse import urlsplit
+
+from requests import Response
 
 PINS={"0.5.15":"ee0b1ba28bfd05b405e24e80f912f6dc99955feb",
       "0.6.0":"a012c088a8795259079ee0f6915ef8a62b580a6b",
       "Hybrid-1":"33a658614d619875692d1ac7f43a331579f19559"}
+CANDIDATE="Integrated"
+
+
+def version_pins(candidate_sha=None):
+    if candidate_sha is None:
+        return PINS.copy()
+    if not re.fullmatch(r"[a-f0-9]{40}",candidate_sha) or candidate_sha in PINS.values():
+        raise ValueError("Candidate must have its own full commit SHA")
+    return {**PINS,CANDIDATE:candidate_sha}
 AS_OF=datetime(2026,12,11,8,tzinfo=timezone.utc)
 ROOT=Path(__file__).resolve().parents[1]
 INPUT_KEYS={"id","title","body","sector","format"}
+ORIGINAL_KEYS=INPUT_KEYS-{"body"}
 FIXTURES=(
  {"id":"S01","title":"Avviso pubblico selezione psicologo","body":"È indetta una selezione per psicologo. Possono partecipare i professionisti esterni. Requisiti: laurea magistrale in Psicologia (LM-51). Presentare la domanda di partecipazione entro il 20/12/2026 alle ore 12:00. Compenso orario pari a € 40,00 lordi.","sector":"Enti pubblici","format":"pdf","expected":True},
  {"id":"S02","title":"Graduatoria definitiva selezione psicologo","body":"È approvata la graduatoria definitiva della selezione per psicologo. Non sono previste nuove candidature.","sector":"Enti pubblici","format":"html","expected":False},
@@ -45,16 +61,21 @@ def validate_inputs(cases):
             raise ValueError("Synthetic-only input; duplicate or invalid ID")
         seen.add(c["id"])
 
-def pin(root,version):
+def pin(root,version,candidate_sha=None):
     actual=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
-    if actual!=PINS[version]:
+    if actual!=version_pins(candidate_sha)[version]:
         raise ValueError("Wrong pinned checkout")
+    tracked_changes=subprocess.check_output(
+        ["git","-C",str(root),"status","--porcelain","--untracked-files=no"],text=True)
+    if tracked_changes:
+        raise ValueError("Pinned checkout has tracked modifications")
+    return actual
 
-def child(version,root,model_dir,cases,profile='native'):
+def child(version,root,model_dir,cases,profile='native',candidate_sha=None):
     validate_inputs(cases)
-    return replay_cases(version,root,model_dir,cases,profile)
+    return replay_cases(version,root,model_dir,cases,profile,candidate_sha)
 
-def replay_cases(version,root,model_dir,cases,profile="native"):
+def replay_cases(version,root,model_dir,cases,profile="native",candidate_sha=None,*,originals=None):
     """Internal label-free scanner replay; public CLI remains synthetic-only.
 
     Private callers must validate the frozen manifests and isolate the inputs
@@ -62,11 +83,15 @@ def replay_cases(version,root,model_dir,cases,profile="native"):
     """
     if not cases or len({c["id"] for c in cases})!=len(cases):
         raise ValueError("Missing or duplicate replay inputs")
-    if any(set(c)!=INPUT_KEYS or not all(isinstance(v,str) and v.strip() for v in c.values())
+    keys=INPUT_KEYS if originals is None else ORIGINAL_KEYS
+    if any(set(c)!=keys or not all(isinstance(v,str) and v.strip() for v in c.values())
            or c["format"] not in ("html","pdf") or not c["id"].isascii()
            or not c["id"].isalnum() for c in cases):
         raise ValueError("Invalid blind input schema")
-    pin(root,version)
+    if originals is not None and (set(originals)!={c["id"] for c in cases}
+                                  or any(type(raw) is not bytes or not raw for raw in originals.values())):
+        raise ValueError("Missing or invalid original bytes")
+    commit=pin(root,version,candidate_sha)
     sys.path.insert(0,str(root))
     import scanner
     from semantic import SemanticAssessor,MODEL_FILES
@@ -92,7 +117,7 @@ def replay_cases(version,root,model_dir,cases,profile="native"):
         engine=SemanticAssessor(model_dir)
     else:
         raise ValueError("Unknown runtime profile")
-    if version=="Hybrid-1":
+    if version in ("Hybrid-1",CANDIDATE):
         from hybrid import HybridAssessor,load_training
         from supervised_model import fit
         engine=HybridAssessor(fit(load_training()),engine)
@@ -124,34 +149,77 @@ def replay_cases(version,root,model_dir,cases,profile="native"):
                 raise AssertionError("Unexpected replay request")
             crawler.cache[target]=value
             return value
+
+        def replay_request(method,target,**kwargs):
+            fetched.append(target)
+            response=Response()
+            response.url=target
+            response.status_code=200
+            path=urlsplit(target).path
+            if target=="https://replay.example.test/robots.txt":
+                content=b"User-agent: *\nDisallow:\n"
+                content_type="text/plain"
+            elif target==base and method=="GET":
+                content=(f'<html><main><a href="{url}">{html.escape(c["title"])}</a>'
+                         '</main></html>').encode()
+                content_type="text/html; charset=utf-8"
+            elif target==url and method=="GET":
+                content=originals[c["id"]]
+                content_type="application/pdf" if c["format"]=="pdf" else "text/html"
+            else:
+                # Main-document mode cannot invent the bytes for related links.
+                unexpected.append(path)
+                response.status_code=404
+                content=b""
+                content_type="text/plain"
+            response.headers["Content-Type"]=content_type
+            response._content=content
+            response._content_consumed=True
+            return response
         class FixedClock(datetime):
             @classmethod
             def now(cls,tz=None):
                 return AS_OF.astimezone(tz) if tz else AS_OF.replace(tzinfo=None)
         try:
-            with patch.object(engine,"assess",side_effect=traced_assess), \
-                 patch.object(crawler,"get",side_effect=local_get), \
-                 patch.object(crawler,"allowed",return_value=True), \
-                 patch("scanner.datetime",FixedClock), \
-                 patch("requests.sessions.Session.request",side_effect=AssertionError("External request prohibited")), \
-                 patch("socket.socket.connect",side_effect=AssertionError("Socket prohibited")):
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(engine,"assess",side_effect=traced_assess))
+                stack.enter_context(patch("scanner.datetime",FixedClock))
+                stack.enter_context(patch("socket.socket.connect",side_effect=AssertionError("Socket prohibited")))
+                if originals is None:
+                    stack.enter_context(patch.object(crawler,"get",side_effect=local_get))
+                    stack.enter_context(patch.object(crawler,"allowed",return_value=True))
+                    request=patch("requests.sessions.Session.request",side_effect=AssertionError("External request prohibited"))
+                else:
+                    request=patch("requests.sessions.Session.request",side_effect=replay_request)
+                stack.enter_context(request)
                 rows,diag=crawler.scan(src)
         finally:
             crawler.session.close()
-        if unexpected or len(rows)>1 or any(row["url"]!=url for row in rows):
+        if (originals is None and unexpected) or len(rows)>1 or any(row["url"]!=url for row in rows):
             raise ValueError("Invalid replay result")
         reviews=diag.get("semantic_reviews",[])
         if rows and reviews:
             raise ValueError("Confirmed and review-only overlap")
+        parsed=crawler.cache.get(url)
+        extraction=None if originals is None else {
+            "readable":bool(parsed and parsed[1].strip()),"format":parsed[0] if parsed else None,
+            "body_sha256":sha(parsed[1]) if parsed and parsed[1].strip() else None,
+            "body_chars":len(parsed[1]) if parsed else 0,"ocr_calls":crawler.ocr_count,
+            "unarchived_requests":len(unexpected),
+        }
         predictions.append({"id":c["id"],"confirmed":bool(rows),"review_only":bool(reviews),
             "detail_read":url in fetched,"native_row":rows[0] if rows else None,
             "native_reviews":reviews,"native_amendments":diag.get("amendments",[]),
-            "input_url":url,"semantic_trace":semantic_trace,"diagnostics":{"status":diag["status"],"errors":diag.get("errors",[]),
+            "input_url":url,"semantic_trace":semantic_trace,"extraction":extraction,
+            "diagnostics":{"status":diag["status"],"errors":diag.get("errors",[]),
             "fixture_reads":len(fetched)}})
-    return {"version":version,"commit":PINS[version],"input_sha256":sha(cases),
+    input_hash=sha(cases) if originals is None else sha(
+        [{**c,"original_sha256":hashlib.sha256(originals[c["id"]]).hexdigest()} for c in cases])
+    return {"version":version,"commit":commit,"input_sha256":input_hash,
+            "mode":"common_text" if originals is None else "archived_main_document",
             "as_of":AS_OF.isoformat(),"predictions":predictions,"runtime":runtime,
             "semantic_scored":engine.scored,"semantic_error":engine.error,
-            "hybrid_summary":engine.summary() if version=="Hybrid-1" else None}
+            "hybrid_summary":engine.summary() if version in ("Hybrid-1",CANDIDATE) else None}
 
 def classification(truth,predictions):
     if any(type(y) is not bool for y in truth.values()):
@@ -174,21 +242,24 @@ def classification(truth,predictions):
         rp+=int(y and review);rn+=int(not y and review)
     ratio=lambda n,d:n/d if d else None
     return {"tp":tp,"fp":fp,"tn":tn,"fn":fn,"precision":ratio(tp,tp+fp),
-            "recall":ratio(tp,tp+fn),"specificity":ratio(tn,tn+fp),
+            "recall":ratio(tp,tp+fn),"f1":ratio(2*tp,2*tp+fp+fn),"specificity":ratio(tn,tn+fp),
             "review_only_positive":rp,"review_only_negative":rn,
             "confirmed_or_review_recall":ratio(tp+rp,tp+fn),
             "missing_predictions":missing,"prediction_coverage":ratio(len(by),len(truth))}
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--child",choices=PINS)
+    p.add_argument("--child",choices=(*PINS,CANDIDATE))
     p.add_argument("--checkout",type=Path)
     p.add_argument("--checkouts",type=Path)
+    p.add_argument("--candidate-sha")
     p.add_argument("--model-dir",type=Path,required=True)
     p.add_argument("--profile",choices=("native","serial_deterministic"),default="native")
     a=p.parse_args()
+    pins=version_pins(a.candidate_sha)
     if a.child:
-        print(json.dumps(child(a.child,a.checkout.resolve(),a.model_dir.resolve(),json.load(sys.stdin),a.profile),ensure_ascii=False))
+        print(json.dumps(child(a.child,a.checkout.resolve(),a.model_dir.resolve(),json.load(sys.stdin),
+                               a.profile,a.candidate_sha),ensure_ascii=False))
         return
     from semantic import prepare_model
     prepare_model(a.model_dir)
@@ -200,15 +271,18 @@ def main():
         from pib.phase8_runtime import THREAD_ENV
         env.update(THREAD_ENV)
     results={}
-    for version in PINS:
+    for version,commit in pins.items():
         folder=(a.checkouts/version).resolve()
-        process=subprocess.run([sys.executable,str(Path(__file__).resolve()),"--child",version,
-             "--checkout",str(folder),"--model-dir",str(a.model_dir.resolve()),"--profile",a.profile],input=json.dumps(inputs),
+        command=[sys.executable,str(Path(__file__).resolve()),"--child",version,
+                 "--checkout",str(folder),"--model-dir",str(a.model_dir.resolve()),"--profile",a.profile]
+        if a.candidate_sha:
+            command.extend(("--candidate-sha",a.candidate_sha))
+        process=subprocess.run(command,input=json.dumps(inputs),
              capture_output=True,text=True,check=False,timeout=180,cwd=folder,env=env)
         if process.returncode:
             raise RuntimeError(f'Synthetic replay {version}: {process.stderr[-3000:]}')
         r=json.loads(process.stdout)
-        if r["input_sha256"]!=sha(inputs) or r["commit"]!=PINS[version] or r["semantic_error"]:
+        if r["input_sha256"]!=sha(inputs) or r["commit"]!=commit or r["semantic_error"]:
             raise ValueError("Replay integrity or model error")
         if r["hybrid_summary"] and (r["hybrid_summary"]["nb_errors"] or r["hybrid_summary"]["e5_errors"]):
             raise ValueError("Hybrid inference error")
