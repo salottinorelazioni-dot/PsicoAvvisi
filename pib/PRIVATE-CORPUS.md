@@ -60,3 +60,6 @@ python -m pib.restore_private --corpus-dir "$corpus" --execute
 ```
 
 Il ripristino verifica le impronte già registrate, evita copie differenti e non ritenta candidati senza acquisizione precedente. I report di ripristino rimangono nella cartella privata. Non inviare originali o ricevute contenenti dati personali al repository pubblico. Il risultato del ripristino non equivale ad ammissione nel manifest; eseguire poi revisione integrale e audit famiglie. Se un lotto è ancora in acquisizione e manca il report, attendere il suo consolidamento prima di usare il comando. Nessuna esecuzione reale sulla macchina privata è stata verificata da questa sessione.
+
+## Aggiornamento lotti 13–14 (11 dicembre 2026)
+Il piano cumulativo read-only ora include 80 restore_pending e 22 not_eligible (run 48686600593). I due nuovi report sono consolidati. Il comando cumulativo sopra rimane invariato; non è stato eseguito in modalità --execute. H097 richiede revisione pagina, H088 e H099 non riprovare senza motivo documentato. Non è un corpus congelato: 0/100 ammessi.
