@@ -7,7 +7,7 @@
 <title>PsicoAvvisi · Opportunità professionali</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=070">
+<link rel="stylesheet" href="style.css?v=071">
 </head>
 <body data-tab="home">
 <a class="skip-link" href="#main">Vai ai contenuti</a>
@@ -79,6 +79,7 @@
 <section id="directory" class="directory">
  <div class="results-column">
   <div class="results-heading"><div><h2 id="results-title" tabindex="-1">Bandi aperti</h2><p id="result-count" class="meta" role="status"></p></div><label class="sort-field" id="sort-field">Ordina per<select id="sort-order"><option value="relevance">Rilevanza</option><option value="deadline">Scadenza</option><option value="newest">Più recenti</option></select></label></div>
+  <section id="my-applications" class="profile-panel application-dashboard" aria-label="Le mie candidature" hidden></section>
   <section id="saved-updates" class="updates" aria-label="Aggiornamenti dei salvati" aria-live="polite" hidden></section>
   <div id="results"></div>
  </div>
@@ -91,7 +92,7 @@
 <section id="notifications" class="view-panel" hidden>
  <h1>Notifiche</h1>
  <section class="profile-panel telegram-panel" aria-labelledby="telegram-title">
-  <div><h2 id="telegram-title">Telegram</h2><p>Ricevi un riepilogo dei nuovi bandi, delle modifiche documentate e delle scadenze imminenti.</p></div>
+  <div><h2 id="telegram-title">Telegram</h2><p>Ricevi un riepilogo generale dei nuovi bandi, delle modifiche documentate e delle scadenze imminenti. Il bot configurato dal gestore non riceve il tuo profilo o la checklist locale.</p></div>
   <p id="telegram-status" class="meta" role="status">Verifica della configurazione…</p>
   <a id="telegram-bot" class="view-notice" target="_blank" rel="noopener noreferrer" hidden>Apri il bot</a>
   <details id="telegram-how">
@@ -102,6 +103,7 @@
    <a href="https://github.com/salottinorelazioni-dot/PsicoAvvisi#notifiche-telegram" target="_blank" rel="noopener noreferrer">Guida al collegamento</a>
   </details>
  </section>
+ <section id="application-reminders" class="profile-panel" aria-label="Promemoria candidature"></section>
  <div id="notification-saved" class="updates" aria-live="polite"></div>
  <div id="profile-updates" class="updates" aria-live="polite"></div>
 </section>
@@ -119,6 +121,13 @@
 <label class="inline-option"><input id="profile-alerts" type="checkbox">Mostra nelle notifiche i nuovi bandi compatibili con il profilo</label>
 
 </section>
+ <section class="profile-panel" id="credentials-panel">
+ <h3>Requisiti personali</h3>
+ <p>Indica solo le qualifiche che possiedi. Sono autodichiarazioni orientative, non una verifica di ammissione. Restano nel browser di questo dispositivo.</p>
+ <div id="credentials-fields" class="credentials-fields"></div>
+ <div class="profile-actions"><button type="button" id="save-credentials">Salva requisiti</button><button type="button" id="clear-credentials">Cancella requisiti e candidature</button></div>
+ <p id="credentials-message" class="meta" role="status"></p>
+ </section>
  <section class="profile-panel settings-panel"><h3>Fonti e diagnostica</h3>
   <a href="#notifications" data-tab="notifications">Notifiche e bot Telegram</a>
   <button type="button" data-tab="schools">Scuole per provincia</button>
@@ -136,6 +145,7 @@
 <script src="feedback.js?v=056" defer></script>
 <script src="filters.js?v=056" defer></script>
 <script src="opportunities.js?v=059" defer></script>
-<script src="app.js?v=070" defer></script>
+<script src="applications.js?v=001" defer></script>
+<script src="app.js?v=071" defer></script>
 </body>
 </html>
