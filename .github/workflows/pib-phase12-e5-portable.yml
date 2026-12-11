@@ -1,0 +1,67 @@
+name: PsicoAvvisi - E5 portable CPU diagnostic
+on:
+  push:
+    branches: [phase12-integration]
+    paths: ['.github/workflows/pib-phase12-e5-portable.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 33a658614d619875692d1ac7f43a331579f19559
+          path: historical
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Fetch and verify the fixed virtual CPU runtime
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --max-time 100 \
+            'https://snapshot.debian.org/archive/debian/20261207T160000Z/pool/main/q/qemu/qemu-user_10.0.13%2bds-0%2bdeb13u1_amd64.deb' -o qemu.deb
+          echo 'ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336  qemu.deb' | sha256sum --check
+          dpkg-deb --fsys-tarfile qemu.deb | tar -xf - ./usr/bin/qemu-x86_64
+          echo '36d35ffe5363bd49bfa9c2b6a048e9fb2e798fea38285a5a45f52d34f9869089  usr/bin/qemu-x86_64' | sha256sum --check
+      - name: Prepare the historical E5 CPU model
+        working-directory: harness
+        run: |
+          python -m pip install -r requirements.txt -r requirements-hybrid.txt
+          python semantic.py "$RUNNER_TEMP/model"
+      - name: Compare portable E5 with the fixed local reference
+        working-directory: harness
+        run: |
+          "$RUNNER_TEMP/usr/bin/qemu-x86_64" -cpu Haswell-v4 "$(command -v python)" \
+            -m pib.phase8_e5_probe --checkout ../historical --model-dir "$RUNNER_TEMP/model" \
+            --child serial_deterministic > "$RUNNER_TEMP/probe.json"
+          python - "$RUNNER_TEMP/probe.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          r = json.loads(Path(sys.argv[1]).read_text())
+          got = {
+              "host_cpu": r["fingerprint"]["cpu"].get("model name"),
+              "reference_digest": r["reference_digest"],
+              "margins": [row["margin"] for row in r["rows"]],
+              "virtual_cpu": "Haswell-v4",
+              "independent_scoring": False,
+          }
+          print(json.dumps(got))
+          assert got["reference_digest"] == "85ac6febb3de3d77c31326f8bb25bc49b2a9fc90a7c40692c1e950d5132af537"
+          assert got["margins"] == [0.0372, 0.0008, 0.026, None, 0.0568, 0.0443] * 3
+          PY
