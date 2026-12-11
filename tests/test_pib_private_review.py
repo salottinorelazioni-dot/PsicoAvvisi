@@ -20,7 +20,7 @@ class PrivateReviewTests(unittest.TestCase):
             cid = f"H{i+200:03d}"
             raw = f"synthetic original {i}".encode()
             text = " ".join(f"term{i}_{j}" for j in range(90))
-            if duplicate and i == 1:
+            if duplicate and i == (20 if n > 20 else 1):
                 text = " ".join(f"term0_{j}" for j in range(90))
             evidence = text.split()[0]
             c = {"id": cid, "title": f"Case {i}", "family": f"family{i}",
@@ -75,7 +75,7 @@ class PrivateReviewTests(unittest.TestCase):
 
     def test_redirect_known_overlap_blocks(self):
         self.fixture()
-        known = [{"id": "dev", "urls": {canonical("https://example.test/final0")}}]
+        known = [{"id": "dev", "urls": {canonical("https://example.test/final0")}, "shingles": set()}]
         report, records = inspect_private(self.root, self.corpus, known)
         self.assertTrue(report["rows"][0]["blocked"])
         self.assertEqual([x["id"] for x in review_template(records)["cases"]], ["H201"])
