@@ -1,0 +1,222 @@
+{
+  "role": "phase9_resource_development",
+  "archive": {
+    "version": "0.6.0",
+    "last_scan": "2026-12-11T00:00:05.183344+00:00",
+    "requests": 9891,
+    "elapsed_seconds": 867.3,
+    "sources": 2869,
+    "notices": 99,
+    "status": {
+      "unavailable": 1182,
+      "partial": 764,
+      "error": 904,
+      "ok": 19
+    },
+    "repeated_robots_refusals": [
+      {
+        "origin": "https://www.portaleargo.it",
+        "sources": 121
+      },
+      {
+        "origin": "https://www.albipretorionline.com",
+        "sources": 101
+      },
+      {
+        "origin": "https://trasparenza-pa.net",
+        "sources": 73
+      },
+      {
+        "origin": "https://web.spaggiari.eu",
+        "sources": 37
+      },
+      {
+        "origin": "http://trasparenza-pa.net",
+        "sources": 7
+      },
+      {
+        "origin": "https://www.trasparenza-pa.net",
+        "sources": 5
+      },
+      {
+        "origin": "https://cspace.spaggiari.eu",
+        "sources": 4
+      },
+      {
+        "origin": "https://www.icgricignanodiaversa.gov.it",
+        "sources": 3
+      },
+      {
+        "origin": "https://www.iissrinaldodaquino.it",
+        "sources": 2
+      },
+      {
+        "origin": "https://ilmondodeibambini.spazioweb.it",
+        "sources": 2
+      }
+    ],
+    "normal_push_backfill_candidates": 1,
+    "static_push_backfill_candidates": 0,
+    "static_guard": true,
+    "mixed_push_guard": false
+  },
+  "parser": {
+    "fixture_rows": 500,
+    "links": 501,
+    "identical": true,
+    "seconds": {
+      "baseline": 3.187982,
+      "optimized": 0.116355
+    },
+    "all_seconds": {
+      "baseline": [
+        3.262915,
+        3.187982,
+        3.00111
+      ],
+      "optimized": [
+        0.116454,
+        0.116355,
+        0.115907
+      ]
+    }
+  },
+  "live_robots": {
+    "baseline": {
+      "requests": 6,
+      "avoided": 0,
+      "seconds": 2.472,
+      "rows": [
+        {
+          "origin": "https://www.portaleargo.it",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://www.portaleargo.it",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://web.spaggiari.eu",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://web.spaggiari.eu",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://nuvola.madisoft.it",
+          "allowed": true,
+          "error": "",
+          "crawl_delay": 4,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://nuvola.madisoft.it",
+          "allowed": true,
+          "error": "",
+          "crawl_delay": 4,
+          "requests": 1,
+          "avoided": 0
+        }
+      ]
+    },
+    "optimized": {
+      "requests": 3,
+      "avoided": 3,
+      "seconds": 0.831,
+      "rows": [
+        {
+          "origin": "https://www.portaleargo.it",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://www.portaleargo.it",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 0,
+          "avoided": 1
+        },
+        {
+          "origin": "https://web.spaggiari.eu",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://web.spaggiari.eu",
+          "allowed": false,
+          "error": "robots.txt HTTP 403",
+          "crawl_delay": null,
+          "requests": 0,
+          "avoided": 1
+        },
+        {
+          "origin": "https://nuvola.madisoft.it",
+          "allowed": true,
+          "error": "",
+          "crawl_delay": 4,
+          "requests": 1,
+          "avoided": 0
+        },
+        {
+          "origin": "https://nuvola.madisoft.it",
+          "allowed": true,
+          "error": "",
+          "crawl_delay": 4,
+          "requests": 0,
+          "avoided": 1
+        }
+      ]
+    },
+    "targets": 6,
+    "same_policies": true,
+    "page_downloads": 0,
+    "regional_scan": false
+  },
+  "technical_gate": true,
+  "full_regional_ab": false,
+  "holdout_read": false,
+  "catalog_written": false,
+  "limitations": [
+    "Archive is measured prior regional scan, not a new scan.",
+    "Live check only robots policies for six existing portal references; no opportunity pages acquired.",
+    "Large-table parser benchmark uses synthetic HTML, identical input and native parser.",
+    "Cache may postpone rechecking an explicit temporary refusal by up to 30 seconds; no persistent denial.",
+    "Decoded payload bytes are not billing or wire bytes; no extrapolated regional savings."
+  ],
+  "verification": {
+    "run_id": 48826425825,
+    "job_id": 150128764942,
+    "commit": "3d34f08a99f3527513192ab81788392bcfe9654c",
+    "python_tests": 356,
+    "js_tests": 19,
+    "conclusion": "success",
+    "previous_checkout_failure_run": 48826101641,
+    "baseline_commit": "0a3999d602b4aa61a024de7fea1f99d703051a92",
+    "production_pin": "a012c088a8795259079ee0f6915ef8a62b580a6b"
+  }
+}
