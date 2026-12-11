@@ -1,0 +1,1582 @@
+{
+  "run_id": 48820070430,
+  "tested_commit": "8b380b577fc70dca534c275e8f343dbd1a2419ae",
+  "reports": [
+    {
+      "job_id": 150106191374,
+      "report": {
+        "role": "synthetic_cpu_diagnostic",
+        "candidate": "33a658614d619875692d1ac7f43a331579f19559",
+        "independent_scoring": false,
+        "runs": [
+          {
+            "profile": "native",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1020-azure",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "207",
+                "model name": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "stepping": "2",
+                "microcode": "0xffffffff",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 vnmi avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk ibt amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": null,
+                "OPENBLAS_NUM_THREADS": null,
+                "MKL_NUM_THREADS": null,
+                "TOKENIZERS_PARALLELISM": null
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 2,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+              "deterministic": false
+            },
+            "reference_digest": "e9a8b155c508f186b158ed72f8fef32cd9c2422525aa4644b993e439cc3154f6",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              }
+            ]
+          },
+          {
+            "profile": "native",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1020-azure",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "207",
+                "model name": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "stepping": "2",
+                "microcode": "0xffffffff",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 vnmi avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk ibt amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": null,
+                "OPENBLAS_NUM_THREADS": null,
+                "MKL_NUM_THREADS": null,
+                "TOKENIZERS_PARALLELISM": null
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 2,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+              "deterministic": false
+            },
+            "reference_digest": "e9a8b155c508f186b158ed72f8fef32cd9c2422525aa4644b993e439cc3154f6",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              }
+            ]
+          },
+          {
+            "profile": "serial_deterministic",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1020-azure",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "207",
+                "model name": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "stepping": "2",
+                "microcode": "0xffffffff",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 vnmi avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk ibt amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "TOKENIZERS_PARALLELISM": "false"
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 1,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_DISABLE_ALL",
+              "deterministic": true
+            },
+            "reference_digest": "2a67fc5023fad6de434eb5803c8b41a8014510de43348319db5937da593bd068",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              }
+            ]
+          },
+          {
+            "profile": "serial_deterministic",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1020-azure",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "207",
+                "model name": "INTEL(R) XEON(R) PLATINUM 8573C",
+                "stepping": "2",
+                "microcode": "0xffffffff",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 vnmi avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk ibt amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "TOKENIZERS_PARALLELISM": "false"
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 1,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_DISABLE_ALL",
+              "deterministic": true
+            },
+            "reference_digest": "2a67fc5023fad6de434eb5803c8b41a8014510de43348319db5937da593bd068",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "native": {
+            "S01": {
+              "margins": [
+                0.0339
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S02": {
+              "margins": [
+                -0.0044
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S03": {
+              "margins": [
+                0.0355
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S04": {
+              "margins": [],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 6
+            },
+            "S05": {
+              "margins": [
+                0.0549
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S06": {
+              "margins": [
+                0.0522
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            }
+          },
+          "serial_deterministic": {
+            "S01": {
+              "margins": [
+                0.029
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S02": {
+              "margins": [
+                -0.0071
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S03": {
+              "margins": [
+                0.0265
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S04": {
+              "margins": [],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 6
+            },
+            "S05": {
+              "margins": [
+                0.0492
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S06": {
+              "margins": [
+                0.0491
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "job_id": 150106191545,
+      "report": {
+        "role": "synthetic_cpu_diagnostic",
+        "candidate": "33a658614d619875692d1ac7f43a331579f19559",
+        "independent_scoring": false,
+        "runs": [
+          {
+            "profile": "native",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1018-aws",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "173",
+                "model name": "Intel(R) Xeon(R) 6975P-C",
+                "stepping": "1",
+                "microcode": "0x1000434",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": null,
+                "OPENBLAS_NUM_THREADS": null,
+                "MKL_NUM_THREADS": null,
+                "TOKENIZERS_PARALLELISM": null
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 2,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+              "deterministic": false
+            },
+            "reference_digest": "e9a8b155c508f186b158ed72f8fef32cd9c2422525aa4644b993e439cc3154f6",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              }
+            ]
+          },
+          {
+            "profile": "native",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1018-aws",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "173",
+                "model name": "Intel(R) Xeon(R) 6975P-C",
+                "stepping": "1",
+                "microcode": "0x1000434",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": null,
+                "OPENBLAS_NUM_THREADS": null,
+                "MKL_NUM_THREADS": null,
+                "TOKENIZERS_PARALLELISM": null
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 2,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+              "deterministic": false
+            },
+            "reference_digest": "e9a8b155c508f186b158ed72f8fef32cd9c2422525aa4644b993e439cc3154f6",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.0339,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0044,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0355,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0549,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0522,
+                "review": true
+              }
+            ]
+          },
+          {
+            "profile": "serial_deterministic",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1018-aws",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "173",
+                "model name": "Intel(R) Xeon(R) 6975P-C",
+                "stepping": "1",
+                "microcode": "0x1000434",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "TOKENIZERS_PARALLELISM": "false"
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 1,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_DISABLE_ALL",
+              "deterministic": true
+            },
+            "reference_digest": "2a67fc5023fad6de434eb5803c8b41a8014510de43348319db5937da593bd068",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              }
+            ]
+          },
+          {
+            "profile": "serial_deterministic",
+            "fingerprint": {
+              "machine": "x86_64",
+              "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+              "kernel": "7.0.0-1018-aws",
+              "cpu": {
+                "vendor_id": "GenuineIntel",
+                "cpu family": "6",
+                "model": "173",
+                "model name": "Intel(R) Xeon(R) 6975P-C",
+                "stepping": "1",
+                "microcode": "0x1000434",
+                "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities"
+              },
+              "ort": "1.22.1",
+              "ort_build": "ORT Build Info: git-branch=HEAD, git-commit-id=89746dc19a, build type=Release, cmake cxx flags: -DNDEBUG -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -DCPUINFO_SUPPORTED",
+              "providers": [
+                "AzureExecutionProvider",
+                "CPUExecutionProvider"
+              ],
+              "runner_image": "20261129.29.1",
+              "threads": {
+                "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "TOKENIZERS_PARALLELISM": "false"
+              },
+              "numpy": "2.2.6",
+              "tokenizers": "0.21.4"
+            },
+            "session": {
+              "intra": 1,
+              "inter": 1,
+              "optimization": "GraphOptimizationLevel.ORT_DISABLE_ALL",
+              "deterministic": true
+            },
+            "reference_digest": "2a67fc5023fad6de434eb5803c8b41a8014510de43348319db5937da593bd068",
+            "rows": [
+              {
+                "repeat": 0,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 0,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 0,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 1,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 1,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S01",
+                "token_digest": "bd8846b0a5b5d20d42430bcc160f9768da995f827ca356efd8d53636bd6b6193",
+                "margin": 0.029,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S02",
+                "token_digest": "b1b1e13d8489c2129b313a75193db27bbb8f3aa13dd0097746c8c5a39106665a",
+                "margin": -0.0071,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S03",
+                "token_digest": "1985e372159abfc3c9600fd84b6d9fd306ee7a870d3f8f7094902caaa4512a03",
+                "margin": 0.0265,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S04",
+                "token_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "margin": null,
+                "review": false
+              },
+              {
+                "repeat": 2,
+                "id": "S05",
+                "token_digest": "91e3d5614cfb1886e4e40896b767a9789dffd96bfb6d0ffd91faf7c248d528a1",
+                "margin": 0.0492,
+                "review": true
+              },
+              {
+                "repeat": 2,
+                "id": "S06",
+                "token_digest": "79bc1f623a963b9f55a3e0c957796c29edd17c0be7559ea3aa4e72cae16a9b51",
+                "margin": 0.0491,
+                "review": true
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "native": {
+            "S01": {
+              "margins": [
+                0.0339
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S02": {
+              "margins": [
+                -0.0044
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S03": {
+              "margins": [
+                0.0355
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S04": {
+              "margins": [],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 6
+            },
+            "S05": {
+              "margins": [
+                0.0549
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S06": {
+              "margins": [
+                0.0522
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            }
+          },
+          "serial_deterministic": {
+            "S01": {
+              "margins": [
+                0.029
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S02": {
+              "margins": [
+                -0.0071
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S03": {
+              "margins": [
+                0.0265
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S04": {
+              "margins": [],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 6
+            },
+            "S05": {
+              "margins": [
+                0.0492
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            },
+            "S06": {
+              "margins": [
+                0.0491
+              ],
+              "review_stable": true,
+              "token_stable": true,
+              "observations": 6,
+              "missing": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}
