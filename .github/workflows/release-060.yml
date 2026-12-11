@@ -1,0 +1,41 @@
+name: PsicoAvvisi 0.6.0 - Release candidate
+on:
+  push:
+    branches: [release-0.6.0]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml pillow reportlab
+      - name: Native PDF prerequisites
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null || ! command -v tesseract >/dev/null || ! tesseract --list-langs 2>/dev/null | grep -qx ita; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita fonts-dejavu-core
+          fi
+      - name: Verify release configuration
+        run: |
+          python -c "from version import VERSION; assert VERSION=='0.6.0'"
+          python -m compileall -q .
+          node --check site/app.js
+          node --check site/opportunities.js
+          node --check site/sw.js
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - name: Combined operational rehearsal
+        run: python -m pib.operational_rehearsal
+      - name: Synthetic native benchmarks
+        run: |
+          python -m pib.multiextractor_benchmark
+          python -m pib.smartdiscovery_benchmark
+          python -m pib.adaptive_benchmark
+          python -m pib.sourcememory_benchmark
+      - name: Verify catalogue preservation
+        run: git diff --exit-code -- site/data.json site/schools.json portal_state.json sources.json supervised/reviews.json
