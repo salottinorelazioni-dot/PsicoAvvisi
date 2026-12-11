@@ -10,8 +10,8 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 6 Corpus indipendente | infrastruttura e archivio completati; gate revisione integrale 50+50 trasferito all'ingresso fase 8 per autorizzazione esplicita |
 | 7 IA ibrida | completata: gate tecnico Hybrid-1 congelato, miglioramento non ancora dimostrato |
 | 8 Benchmark indipendente | infrastruttura tecnica pronta; gate integrale rinviato alla fase 12 per autorizzazione esplicita, non superato |
-| 9 Risorse | in corso |
-| 10 Restyling | da avviare |
+| 9 Risorse | completata: gate tecnico circoscritto verificato |
+| 10 Restyling | prossima |
 | 11 Assistente candidature | da avviare |
 | 12 Validazione e pubblicazione | da avviare |
 
@@ -135,3 +135,7 @@ L'utente autorizza esplicitamente lo spostamento del gate di validazione complet
 
 ## Sequenza autorizzata — fase 9
 L'utente ha risposto «Procedi» alla proposta esplicita di trasferire il gate integrale della fase 8 alla fase 12. Chiusura esclusivamente tecnica/organizzativa della fase 8; non è una validazione positiva. Restano obbligatori 50+50, annotazioni e protocollo congelati, audit, riproducibilità e benchmark autentico con soglie invariate prima di pubblicare. Nessuna predizione privata per sviluppo, nessun rilascio anticipato. Fase 9 autorizzata.
+
+
+## Fase 9 — gate tecnico superato (11 dicembre 2026)
+Run 48826425825, job 150128764942, commit 3d34f08a99f3527513192ab81788392bcfe9654c: 356/356 Python, 19/19 JS, sintassi e workflow YAML verdi. Primo run 48826101641 fallito solo al checkout di pin storico non disponibile; corretto con baseline 0a3999d602b4aa61a024de7fea1f99d703051a92 verificata prima degli interventi. Report pib/result-phase9-resources-2026-12-11.json. Archivio reale produzione 0.6.0: 9891 richieste crawler, 867.3 s, 2869 fonti, 99 avvisi; 1182 senza sito, 904 errori, 764 parziali e 19 ok. Prova circoscritta su tre portali, sei riferimenti esistenti: robots HTTP 6 -> 3 (-50%), 2.472 -> 0.831 s, stesse sei decisioni e crawl-delay; Argo e Spaggiari restano negati, Nuvola consentita, nessuna pagina scaricata. Cache per run, TTL 300 s positivo/30 s 403 o HTML anomalo; nessun errore transitorio condiviso, nessuna sessione autenticata/cookie condivisa; il breve riuso di un rifiuto può ritardarne la nuova verifica. Parser nativo su tabella sintetica 500 righe, mediana 3.187982 -> 0.116355 s, 501 link e associazioni identici. Push solo UI/versione: selezione backfill su archivio reale 1 -> 0, push misti conservano percorso originario e suite. Telemetria aggregata byte decodificati (non rete/billing), OCR, tempo estrazione, robots e conteggi. Pacchetti nativi installati solo se mancanti. Gate fase 9 tecnico soddisfatto tramite benchmark circoscritto e regressioni; non è A/B regionale e non misura copertura né risparmio mensile effettivo. Non stimare il miglioramento totale senza prima misurare il prossimo run ordinario dopo rilascio autorizzato; non avviare una seconda scansione regionale. Nessun uso holdout, training, modifica main o pubblicazione. Gate fase 8 resta integralmente obbligatorio nella fase 12. Prossima fase 10: restyling.
