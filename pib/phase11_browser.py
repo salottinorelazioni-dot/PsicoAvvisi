@@ -160,7 +160,7 @@ def main():
    page.locator('#filter-panel summary').click()
    page.locator('#status').select_option('all')
    expect(page.locator('#result-count')).to_have_text(f"{len(archive['notices'])} risultati")
-   panel=page.locator('#results .notice-actions > .application-assistant').first
+   panel=page.locator('#results .notice-actions > .application-assistant:visible').first
    panel.locator(':scope > summary').click()
    expect(panel).to_contain_text('Checklist personale')
    inspect_overflow(page)
