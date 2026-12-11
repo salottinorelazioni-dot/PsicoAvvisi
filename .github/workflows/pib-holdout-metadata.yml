@@ -5,6 +5,8 @@ on:
     paths:
       - 'pib/development_exclusions.py'
       - 'pib/restore_private.py'
+      - 'pib/private_review.py'
+      - 'tests/test_pib_private_review.py'
       - 'tests/test_pib_restore_private.py'
       - 'pib/result-candidate-capture-*.json'
       - 'pib/independent.py'
@@ -28,6 +30,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_pib_development_exclusions.py' -v
           python -m unittest discover -s tests -p 'test_pib_private_corpus.py' -v
           python -m unittest discover -s tests -p 'test_pib_restore_private.py' -v
+          python -m unittest discover -s tests -p 'test_pib_private_review.py' -v
       - name: Offline metadata audit, no model invocation
         run: |
           python -m pib.holdout_metadata_audit
