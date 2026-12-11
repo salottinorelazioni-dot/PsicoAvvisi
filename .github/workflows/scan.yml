@@ -21,6 +21,7 @@ on:
       - 'scanner.py'
       - 'regional.py'
       - 'schedule_guard.py'
+      - 'publish_guard.py'
       - 'schools.py'
       - 'institutional_*.py'
       - 'sources.json'
@@ -96,6 +97,7 @@ jobs:
           mode=publish_only
           reverify=false
           reverify_schools=false
+          static_only=false
           if [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == scan ) ]]; then
             mode=scan
             if python3 schedule_guard.py site/data.json; then
@@ -117,6 +119,9 @@ jobs:
             if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
               git fetch --depth=1 origin "$BEFORE"
             fi
+            if git diff --name-only -z "$BEFORE" HEAD | python3 publish_guard.py; then
+              static_only=true
+            fi
             if ! git diff --quiet "$BEFORE" HEAD -- documents.py; then
               reverify=true
             fi
@@ -131,6 +136,7 @@ jobs:
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "reverify=$reverify" >> "$GITHUB_OUTPUT"
           echo "reverify_schools=$reverify_schools" >> "$GITHUB_OUTPUT"
+          echo "static_only=$static_only" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.scan-mode.outputs.mode != 'skip'
         with:
@@ -139,7 +145,20 @@ jobs:
         run: pip install -r requirements.txt lxml
       - name: OCR locale gratuito
         if: steps.scan-mode.outputs.mode != 'skip'
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ita poppler-utils
+        run: |
+          packages=()
+          for package in tesseract-ocr tesseract-ocr-ita poppler-utils; do
+            if [[ "$(dpkg-query -W -f='${Status}' "$package" 2>/dev/null || true)" != "install ok installed" ]]; then
+              packages+=("$package")
+            fi
+          done
+          if (( ${#packages[@]} )); then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          fi
+          command -v pdftotext
+          command -v pdftoppm
+          tesseract --list-langs | grep -Fx ita
       - name: Verifica sintassi di tutti i moduli
         if: steps.scan-mode.outputs.mode != 'skip'
         run: |
@@ -208,8 +227,28 @@ jobs:
             git commit -m 'Aggiorna indice bandi'
             git push origin "HEAD:$GITHUB_REF"
           fi
+      - name: Aggiorna versione senza rilettura documentale per modifiche statiche
+        if: github.event_name == 'push' && steps.scan-mode.outputs.static_only == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from version import VERSION
+          path=Path('site/data.json')
+          data=json.loads(path.read_text())
+          if data.get('version') != VERSION:
+              data['version']=VERSION
+              path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Aggiorna versione del catalogo senza nuova acquisizione'
+            git push origin "HEAD:$GITHUB_REF"
+          fi
       - name: Rilettura degli avvisi già presenti
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.scan-mode.outputs.static_only != 'true'
         timeout-minutes: 18
         env:
           REVERIFY: ${{ steps.scan-mode.outputs.reverify }}
