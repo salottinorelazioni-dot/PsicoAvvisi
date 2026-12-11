@@ -36,7 +36,12 @@ def main():
   def do_GET(self):
    path=urlsplit(self.path).path
    hits.append(('GET',self.path))
-   if path in ('/data.json','/telegram.json','/schools.json'):
+   if path=='/legacy-shell-fixture':
+    self.send_response(200)
+    self.send_header('Content-Type','text/html; charset=utf-8')
+    self.end_headers()
+    self.wfile.write(b'<!doctype html><title>Previous shell fixture</title>')
+   elif path in ('/data.json','/telegram.json','/schools.json'):
     data={'/data.json':active['data'],'/telegram.json':{'status':'missing'},'/schools.json':{'groups':[]}}[path]
     raw=json.dumps(data).encode()
     self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
@@ -58,6 +63,8 @@ def main():
    page.on('pageerror',lambda e:errors.append(str(e)))
    return page
   page=make_page()
+  page.goto(origin+'/legacy-shell-fixture')
+  assert page.evaluate("""async()=>{await caches.open('psicoavvisi-v35');await caches.open('unrelated-cache');return await caches.has('psicoavvisi-v35')}""")
   ready(page,origin+'/')
   page.evaluate("()=>navigator.serviceWorker.ready")
   page.reload(wait_until='networkidle')
@@ -65,6 +72,8 @@ def main():
   cache=page.evaluate("""async()=>{const c=await caches.open('psicoavvisi-v36');return (await c.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search)}""")
   assert '/applications.js?v=002' in cache and '/opportunities.js?v=071' in cache
   assert not any('/data.json' in x or '/telegram.json' in x for x in cache)
+  cache_names=page.evaluate("()=>caches.keys()")
+  assert 'psicoavvisi-v35' not in cache_names and 'unrelated-cache' in cache_names
   navigation=page.get_by_role('navigation',name='Navigazione principale')
   settings=navigation.get_by_role('button',name='Impostazioni')
   settings.focus()
