@@ -131,3 +131,5 @@ Aggiornamento: 124 originali archiviati e 28 preselezioni (6+22), nessun congela
 
 ## Sequenza autorizzata aggiornata
 La fase 6 tecnica è chiusa; il gate di corpus integrale 50+50 e campi frozen è bloccante all'ingresso della fase 8. Hybrid-1 è congelato sul codice testato 33a658614d619875692d1ac7f43a331579f19559. Non utilizzare il corpus privato per addestramento, tuning o scelta del modello. Prima di ogni scoring, completare la revisione e le annotazioni, congelare manifest/digest e protocollo; il confronto fra tre versioni richiede ancora adapter dedicato.
+
+Fase 8: 47 note e 32 preselezioni (7+25); congelamento non avvenuto. Replay pubblico solo sintetico. Nessuno scoring reale prima di corpus, campi, riproducibilità e protocollo verificati.
