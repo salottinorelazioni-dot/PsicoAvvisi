@@ -1,0 +1,177 @@
+{
+  "role": "operational_rehearsal_synthetic_development_only",
+  "checks": {
+    "catalog_correct_and_equal": true,
+    "adaptive_navigation": true,
+    "nested_attachment_recovery": true,
+    "native_pdf_extraction": true,
+    "smart_validator_connected": true,
+    "memory_saves_one_request": true,
+    "active_and_listing_always_read": true,
+    "negative_not_promoted": true,
+    "no_unknown_requests": true
+  },
+  "without_memory": [
+    {
+      "day": 1,
+      "requests": 7,
+      "catalog_matches": 3,
+      "correct_catalog": true,
+      "unknown_requests": 0,
+      "adaptive_section_read": true,
+      "nested_pdf_read": true,
+      "discovery_recovered": 1,
+      "pdf_quality_reports": 3,
+      "smart_validated": 3,
+      "memory_reused": 0,
+      "archive_requested": true,
+      "active_requested": true,
+      "listing_requested": true,
+      "negative_in_catalog": false,
+      "source_status": "ok",
+      "catalog": [
+        [
+          "/active.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "/archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ],
+        [
+          "/hidden",
+          "2026-12-29",
+          "scadenza rilevata"
+        ]
+      ]
+    },
+    {
+      "day": 2,
+      "requests": 7,
+      "catalog_matches": 3,
+      "correct_catalog": true,
+      "unknown_requests": 0,
+      "adaptive_section_read": true,
+      "nested_pdf_read": true,
+      "discovery_recovered": 1,
+      "pdf_quality_reports": 3,
+      "smart_validated": 3,
+      "memory_reused": 0,
+      "archive_requested": true,
+      "active_requested": true,
+      "listing_requested": true,
+      "negative_in_catalog": false,
+      "source_status": "ok",
+      "catalog": [
+        [
+          "/active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "/archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ],
+        [
+          "/hidden",
+          "2026-12-29",
+          "scadenza rilevata"
+        ]
+      ]
+    }
+  ],
+  "with_memory": [
+    {
+      "day": 1,
+      "requests": 7,
+      "catalog_matches": 3,
+      "correct_catalog": true,
+      "unknown_requests": 0,
+      "adaptive_section_read": true,
+      "nested_pdf_read": true,
+      "discovery_recovered": 1,
+      "pdf_quality_reports": 3,
+      "smart_validated": 3,
+      "memory_reused": 0,
+      "archive_requested": true,
+      "active_requested": true,
+      "listing_requested": true,
+      "negative_in_catalog": false,
+      "source_status": "ok",
+      "catalog": [
+        [
+          "/active.pdf",
+          "2026-12-20",
+          "scadenza rilevata"
+        ],
+        [
+          "/archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ],
+        [
+          "/hidden",
+          "2026-12-29",
+          "scadenza rilevata"
+        ]
+      ]
+    },
+    {
+      "day": 2,
+      "requests": 6,
+      "catalog_matches": 3,
+      "correct_catalog": true,
+      "unknown_requests": 0,
+      "adaptive_section_read": true,
+      "nested_pdf_read": true,
+      "discovery_recovered": 1,
+      "pdf_quality_reports": 2,
+      "smart_validated": 3,
+      "memory_reused": 1,
+      "archive_requested": false,
+      "active_requested": true,
+      "listing_requested": true,
+      "negative_in_catalog": false,
+      "source_status": "ok",
+      "catalog": [
+        [
+          "/active.pdf",
+          "2026-12-27",
+          "scadenza rilevata"
+        ],
+        [
+          "/archive.pdf",
+          "2026-12-01",
+          "scaduto"
+        ],
+        [
+          "/hidden",
+          "2026-12-29",
+          "scadenza rilevata"
+        ]
+      ]
+    }
+  ],
+  "gate_passed": true,
+  "holdout_read": false,
+  "regional_scan": false,
+  "production_enabled": false,
+  "external_requests": 0,
+  "limitations": [
+    "Synthetic HTTP fixtures, not real coverage or independent accuracy.",
+    "Actual regional.run_group and catalogue transformation, not regional.main orchestration."
+  ],
+  "run_id": 48682255034,
+  "job_id": 149635854262,
+  "commit": "b9d9e4f75f7aa8db50552eadc49f045e2bb8debd",
+  "regression": {
+    "python_tests": 304,
+    "javascript_tests": 19,
+    "javascript_pass": 19,
+    "javascript_fail": 0,
+    "workflow_success": true
+  }
+}
