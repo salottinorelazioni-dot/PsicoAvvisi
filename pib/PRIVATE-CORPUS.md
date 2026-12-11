@@ -66,3 +66,5 @@ Il piano cumulativo read-only ora include 80 restore_pending e 22 not_eligible (
 
 ## Lotti 15–16 (11 dicembre 2026)
 Report consolidati. 103 acquisizioni storiche con hash, di cui H129 known_overlap da escludere; 102 potenzialmente ripristinabili. Audit cumulativo da verificare. Usare il comando cumulativo documentato sopra esclusivamente su PC privato autorizzato; non è stato eseguito il ripristino effettivo.
+
+Audit 48755285269 completato: 102 restore_pending, 30 not_eligible (incluso H129), piano senza rete e senza scrittura. Il minimo teorico di 50+50 non certifica l'indipendenza. Nessun ripristino reale o ammissione effettuati.

@@ -82,3 +82,5 @@ Lotti 13–14: 20 nuovi candidati bilanciati, 18 acquisizioni riuscite; run 4868
 
 ## Ripresa lotti 15–16 (11 dicembre 2026)
 30 nuovi candidati bilanciati, 23 acquisizioni con hash (una collisione nota H129 da escludere); 132 candidati complessivi, 103 acquisizioni storiche, 102 potenzialmente ripristinabili. Run 48754255871 e 48754961480 verdi. Gate 6 non superato: archivio privato e revisione integrale/familiare obbligatori; audit cumulativo da verificare. Nessuna fase successiva avviata.
+
+Audit lotti 15–16: run 48755285269 verde, 20/20 test mirati, 93 pending senza flag metadata; 102 restore_pending (51+51), 30 not_eligible, H129 escluso per collisione URL. 0/100 ammessi. Gate 6 aperto.

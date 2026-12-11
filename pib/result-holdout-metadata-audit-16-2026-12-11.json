@@ -1,0 +1,79 @@
+{
+  "role": "holdout_metadata_audit_only",
+  "candidates": 132,
+  "positive_provisional": 66,
+  "negative_provisional": 66,
+  "status_counts": {
+    "capture_failed": 29,
+    "captured_pending_family_audit": 98,
+    "evidence_missing": 3,
+    "page_review_required": 1,
+    "known_overlap": 1
+  },
+  "historically_acquired_with_hashes": 103,
+  "quarantine": 21,
+  "development_exclusion_sources": 43,
+  "development_exclusion_urls": 78,
+  "development_exclusion_hashes": 37,
+  "known_overlap_flags": [
+    {
+      "id": "H129",
+      "matches": {
+        "url": [
+          "post04-dev-0095"
+        ]
+      }
+    }
+  ],
+  "cross_candidate_flags": [
+    {
+      "a": "H001",
+      "b": "H002",
+      "reasons": [
+        "same_declared_family"
+      ]
+    },
+    {
+      "a": "H004",
+      "b": "H005",
+      "reasons": [
+        "same_declared_family"
+      ]
+    },
+    {
+      "a": "H011",
+      "b": "H012",
+      "reasons": [
+        "same_declared_family"
+      ]
+    },
+    {
+      "a": "H022",
+      "b": "H024",
+      "reasons": [
+        "same_declared_family"
+      ]
+    }
+  ],
+  "pending_family_audit_without_metadata_flag": 93,
+  "admitted_manifest_count": 0,
+  "scoring_executed": false,
+  "training_executed": false,
+  "network_requests": 0,
+  "limitations": [
+    "Metadata only; no full-text or template audit performed.",
+    "Historical acquisition and absence of exact match do not imply admission.",
+    "Development hashes only cover recorded original SHA-256 values. Manual family review remains mandatory."
+  ],
+  "run_id": 48755285269,
+  "job_id": 149881030665,
+  "commit": "f8e5b1028c001c282d1f96de389202a90b75689b",
+  "synthetic_tests_passed": 20,
+  "private_restore_plan": {
+    "execute": false,
+    "states": {
+      "not_eligible": 30,
+      "restore_pending": 102
+    }
+  }
+}
