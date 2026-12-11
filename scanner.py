@@ -212,11 +212,16 @@ def strong_etag(value):
     return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None,smart_validator=True):
+    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None,smart_validator=True,robots_cache=None):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.adaptive=adaptive
         self.source_memory=source_memory
         self.smart_validator=smart_validator
+        self.robots_cache=robots_cache
+        self.robots_http_requests=0
+        self.robots_avoided_requests=0
+        self.payload_bytes=0
+        self.extraction_seconds=0.0
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.unisa_entries={}
@@ -264,7 +269,16 @@ class Crawler:
             return False
         u=urlsplit(url); host=f'{u.scheme}://{u.netloc}'
         if host not in self.robots:
-            rp,n,err=load_robots(self.session,host+'/robots.txt')
+            loader=lambda:load_robots(self.session,host+'/robots.txt')
+            # Only anonymous requests are eligible for shared robots policies.
+            if (self.robots_cache is not None and not self.session.cookies
+                    and not self.session.auth and not any(k in self.session.headers
+                    for k in ('Authorization','Cookie'))):
+                rp,n,err,saved=self.robots_cache.resolve(host,UA,loader)
+                self.robots_avoided_requests+=saved
+            else:
+                rp,n,err=loader()
+            self.robots_http_requests+=n
             self.count+=n; self.robots[host]=rp; self.robots_errors[host]=err
         return self.robots[host].can_fetch(url,UA)
     def wait_for_host(self,url,deadline=None):
@@ -324,6 +338,7 @@ class Crawler:
             r.raise_for_status(); data=bytearray()
             size_limit=MAX_BURC_BYTES if burc_pdf(url) else MAX_BYTES
             for chunk in r.iter_content(65536):
+                self.payload_bytes+=len(chunk)
                 data.extend(chunk)
                 if len(data)>size_limit: raise RuntimeError(f'documento oltre {size_limit // 1024**2} MB')
             if data[:5]==b'%PDF-' and burc_pdf(url):
@@ -350,9 +365,13 @@ class Crawler:
 
                 document=self.document_text.get(fingerprint)
                 if document is None:
-                    document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended,
-                                              ocr_pages=targeted_ocr_with_budget,
-                                              pdf_result=lambda result:self.remember_pdf_extraction(fingerprint,result))
+                    started=time.monotonic()
+                    try:
+                        document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended,
+                                                  ocr_pages=targeted_ocr_with_budget,
+                                                  pdf_result=lambda result:self.remember_pdf_extraction(fingerprint,result))
+                    finally:
+                        self.extraction_seconds+=time.monotonic()-started
                 if document:
                     kind, body=document
                     if kind=='pdf' and bytes(data).startswith(b'%PDF-'):
