@@ -14,6 +14,7 @@ from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
+from school_navigation import school_priority, school_cards
 from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
@@ -292,6 +293,7 @@ class Crawler:
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.unisa_entries={}
+        self.card_links=set()
         self.school_attachments={}
         self.institutional_attachments={}
         self.principal_links={}
@@ -487,6 +489,10 @@ class Crawler:
                     links=list(dict.fromkeys([*listing,*links]))
                     self.school_attachments[url]=attachments
                 else:
+                    if getattr(self,'school_mode',False) and self.adaptive:
+                        for card in school_cards(soup,url,canonical):
+                            self.card_links.add(card)
+                            links.append(card)
                     listing, row_files=institutional_listing(soup,url,canonical)
                     links=list(dict.fromkeys([*listing,*links]))
                     if row_files:
@@ -526,6 +532,7 @@ class Crawler:
                 obj=('html',text,links,url)
             self.cache[url]=obj; return obj
     def scan(self,src,previous=None,progress=None):
+        self.school_mode=src.get("sector")=="Scuole"
         previous=previous or {}
         archived_aliases={alias:row for row in previous.values()
                           if row.get('source_id')==src['id'] and row.get('status')=='scaduto'
@@ -538,6 +545,7 @@ class Crawler:
         adaptive_deferred={}
         fallback_deferred={}
         adaptive_queue=[]
+        school_ranks={}
         profile=profile_for(src)
         semantic_reviews=[]
         today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
@@ -870,6 +878,18 @@ class Crawler:
                     if label:
                         add(label,attachment,passage,[attachment],[(target,passage)],metadata,primary_url=attachment)
                 return
+            if (title,link) in self.card_links:
+                # The card heading is only a lead. Require the named original
+                # or its own detail page to prove the professional application.
+                target=primary_url or link
+                resolved=self.cache[target][3] if self.cache.get(target) else target
+                passage=next((body for key,body in pay_parts if key==resolved),None)
+                if (not passage or not attachment_recruitment(title,passage)
+                        or OPAQUE_OUTCOME.search(norm(passage[:900])) or application_form_only(passage)):
+                    metrics['card_unconfirmed']+=1
+                    return
+                add(title,link,passage,attachments,[(resolved,passage)],metadata,primary_url=primary_url)
+                return
             if opaque_notice_title(title):
                 # Never assemble proof from unrelated attachments or a listing.
                 resolved=self.cache[primary_url][3] if primary_url and self.cache.get(primary_url) else primary_url
@@ -1049,7 +1069,10 @@ class Crawler:
                         metrics['adaptive_'+reason+'_queued']+=1
                 school=src['sector']=='Scuole'
                 same_site=urlsplit(actual).hostname==urlsplit(link).hostname
-                school_archive=school and school_section(title,actual,link)
+                rank=school_priority(title,actual,link) if school and self.adaptive else 4
+                school_archive=school and (school_section(title,actual,link) or rank in (2,3))
+                if rank<4:
+                    school_ranks[link]=min(rank,school_ranks.get(link,4))
                 if depth<3 and pagination and (public_board or (school and depth>0 and same_site)):
                     if link not in visited and len(queue)<24 and not any(queued==link for queued,_ in queue):
                         queue.append((link,depth+1))
@@ -1084,6 +1107,9 @@ class Crawler:
                 if route!='regular' or len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
+            if school_ranks:
+                # Keep explicitly configured seeds first and preserve ties.
+                queue.sort(key=lambda q: -1 if q[1]==0 else school_ranks.get(q[0],4))
         ordered=sorted(deferred.items(),key=lambda item: (
             not hit(GENERIC_CONTEXT,item[1][0]), not bool(self.institutional_attachments.get(item[1][1],{}).get(item[0])),
         ))
