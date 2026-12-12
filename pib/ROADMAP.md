@@ -174,3 +174,8 @@ Le modifiche restano sperimentali fino al superamento delle verifiche obbligator
 ### Stato dopo le ulteriori correzioni del 12 dicembre
 
 Candidato funzionale `c34a9754d9da4315ccf0f1771a2f60650da6c618`, [Actions 48958455106](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48958455106): 382 Python e 29 JS verdi, Chromium e WebKit verdi. Recupero bounded dei wrapper dei titoli generici; miglioramento compensi complessivi, requisiti scolastici espliciti con ancoraggi, separazione della pubblicazione inPA dalle altre date e guard dei moduli autonomi. Prove autentiche isolate di sviluppo, non benchmark indipendente. Terzo holdout ancora in quarantena (26 candidati, 0 ammessi). Gate di accettazione fase 12 non superato. Conservare tutti i pin e le soglie; nessuna promozione prima di terza validazione completa e approvazione esplicita.
+
+
+### Fase 12 — copertura, ultimo aggiornamento
+
+Candidato funzionale `fcdad20e001639cfce07bc0f2d43ac1d83d5179b`. [Regressione 48962139815](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48962139815): 384 Python, 29 JS, Chromium e WebKit verdi. [Replay autentico di sviluppo 48961930857](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48961930857): 4/4 originali hash-verificati, 0→2 avvisi nel catalogo simulato con titolo generico. inPA slice 48→96 con arresto prudenziale; fixture 100 schede 52→4 pendenti, nessuna scansione reale. Terzo holdout ancora 0/100 ammessi. Gate 12 non superato, nessuna promozione. Vedere CHECKPOINT.md e result-phase12-coverage-2026-12-12.json.

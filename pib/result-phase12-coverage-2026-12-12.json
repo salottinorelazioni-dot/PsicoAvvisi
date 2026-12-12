@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-12",
+  "role": "development_only",
+  "baseline": "ed0993eda0be5b38df80dab882c1ed7cdbbdd8fb",
+  "production": "e57883453e8b19f3102f22db91f4b17adf57feb5",
+  "production_catalog": {
+    "last_scan": "2026-12-12T00:25:45.018782+00:00",
+    "notices": 99,
+    "deadline_not_before_reference": 2,
+    "status_counts": {
+      "scaduto": 55,
+      "scadenza rilevata": 1,
+      "scadenza da verificare": 29,
+      "storico da verificare": 3,
+      "scadenze in conflitto": 2,
+      "documento da acquisire": 8,
+      "da ricontrollare": 1
+    },
+    "source_counts": {
+      "ok": 18,
+      "partial": 765,
+      "error": 904,
+      "unavailable": 1182
+    },
+    "regional_requests": 9955,
+    "inpa": {
+      "links": 1634,
+      "details_read": 48,
+      "pending": 1444,
+      "matches": 0,
+      "requests": 50
+    }
+  },
+  "opaque": {
+    "commits": [
+      "4e8878c036e2015930e79bf1f8d1e3917a5f6bee",
+      "890bf26be1fc5ba9f9356f270c542c6a4fe70c6e"
+    ],
+    "regression_run": 48961719958,
+    "python": 383,
+    "javascript": 29,
+    "chromium": "success",
+    "webkit": "success",
+    "replay_commit": "d737f10726dc20cfb254f39b2bd757d2b401ea97",
+    "replay_run": 48961930857,
+    "originals_verified": 4,
+    "official_pages_reached": 4,
+    "attachments_linked": 4,
+    "readable": 4,
+    "requests": 11,
+    "before": {
+      "listing": 4,
+      "detail": 0,
+      "read": 0,
+      "classified": 0,
+      "catalog": 0
+    },
+    "after": {
+      "listing": 4,
+      "detail": 4,
+      "read": 4,
+      "classified": 2,
+      "catalog": 2
+    },
+    "limitation": "Authentic public development PDFs verified by historical hashes, reconstructed board labels; no live regional coverage or field accuracy estimate."
+  },
+  "inpa": {
+    "commit": "fcdad20e001639cfce07bc0f2d43ac1d83d5179b",
+    "regression_run": 48962139815,
+    "python": 384,
+    "javascript": 29,
+    "chromium": "success",
+    "webkit": "success",
+    "baseline_limit": 48,
+    "candidate_limit": 96,
+    "request_ceiling": 110,
+    "fixture_entries": 100,
+    "fixture_pending_before": 52,
+    "fixture_pending_after": 4,
+    "fixture_refusal_at": 4,
+    "fixture_pending_after_refusal": 97,
+    "limitation": "Offline synthetic fixture; actual coverage, runtime and server rate effects not measured; no extra regional scan."
+  },
+  "independent": {
+    "private_head": "6b2708f091650c16f2eb7631ee5ce25be9fefdc4",
+    "third_quarantined": 26,
+    "admitted": 0,
+    "minimum_additional_originals": 74,
+    "scoring": false
+  },
+  "main_modified": false,
+  "regional_scan": false,
+  "notification": false,
+  "promotion": false
+}
