@@ -4,6 +4,9 @@ import re
 RELATIVE = re.compile(
     r'disattivata alle ore (\d{1,2})[.:](\d{2}) del (15|30)[°º] giorno '
     r'successivo alla data di pubblicazione del presente bando su inpa\b', re.I)
+HOLIDAY_EXTENSION = re.compile(
+    r'\.\s*Qualora detto giorno sia festivo,\s*il termine [èe] prorogato al primo giorno '
+    r'successivo non festivo\.',re.I)
 DEGREES = re.compile(
     r'Diploma di Laurea in Psicologia [^;]{1,160};'
     r'(?: (?:• ovvero |[b-d]\. )(?:Laurea |titolo equiparato )[^;]{1,185}?(?:;|(?<!\bD\.M)(?<!\bn)\.(?= [a-z]\.|$| [a-z]+ )))'
@@ -41,8 +44,12 @@ def enrich(row,url,layout):
             if pattern is RELATIVE:
                 if int(match[1])>23 or int(match[2])>59:
                     continue
+                extension=HOLIDAY_EXTENSION.match(page[match.end():])
                 fact.update(days=int(match[3]),anchor='InPA',review_required=True,
                             time=f'{int(match[1]):02}:{match[2]}')
+                if extension:
+                    fact['evidence']+=extension[0]
+                    fact['holiday_extension']=True
             elif pattern is DEGREES:
                 prefix=page[max(0,match.start()-150):match.start()]
                 if not re.search(r'(?:titoli di studio|uno dei seguenti titoli): (?:• |a\. )$',prefix,re.I):

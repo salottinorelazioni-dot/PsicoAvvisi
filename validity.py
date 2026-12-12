@@ -65,6 +65,15 @@ def protocol_evidence(body):
     return next(iter(matches.items())) if len(matches)==1 else (None,None)
 
 INPA_CLOSE=re.compile(r'^data chiusura candidature:\s*'+DATE+r'(?:\s+\d{1,2}:\d{2})?$',re.I)
+INPA_PLATFORM=r'(?:inpa|portale unico del reclutamento(?:\s+inpa)?)'
+INPA_PUBLICATION=re.compile(
+    r'\b(?:data\s+di\s+pubblicazione|pubblicat[oa])\s+(?:su[l]?\s+|nel\s+)'+INPA_PLATFORM+
+    r'\s*(?:in\s+data|il|del|:)?\s*'+DATE,re.I)
+INPA_SUFFIX=re.compile(
+    r'^\s*(?:(?:del|della)\s+(?:presente\s+)?(?:bando|avviso|procedura)\s+)?'
+    r'(?:su[l]?\s+|nel\s+)'+INPA_PLATFORM+r'\b',re.I)
+
+
 def deadline_candidates(body,official_burc=False):
     text=re.sub(r'\s+',' ',body or '').strip().lower()
     dates={}
@@ -91,6 +100,10 @@ def deadline_candidates(body,official_burc=False):
     if not dates:
         pub=re.compile(r'\b(?:pubblicat[oa]|data\s+di\s+pubblicazione|pubblicazione\s+in\s+data)\s*(?:il|in\s+data|del|:)?\s*'+DATE,re.I)
         publications=set()
+        inpa_publications=set()
+        for m in INPA_PUBLICATION.finditer(text):
+            try: inpa_publications.add(parsed_date(m))
+            except ValueError: pass
         for m in pub.finditer(text):
             try: publications.add(date(int(m['year']),int(m['month']) if m['month'] else MONTHS[m['word']],int(m['day'])))
             except ValueError: pass
@@ -100,20 +113,20 @@ def deadline_candidates(body,official_burc=False):
         holiday=re.search(r'\b(?:festiv[oa]|non lavorativo)\b.{0,100}\b(?:prorogat\w*|differit\w*|slitta\w*)',text)
         def other_event(m):
             return re.match(r'\s+(?:de(?:l|lla|lle|gli)\s+)?(?:graduatori\w*|esit\w*|risultat\w*|elenc\w*)\b',text[m.end():])
-        if len(publications)==1 and not holiday:
-            for m in ordinal_rel.finditer(text):
-                if other_event(m): continue
-                value=m['ordinal']
-                days=ORDINALS.get(value) if value.isalpha() else int(re.match(r'\d+',value)[0])
-                if 1<=days<=90:
-                    d=next(iter(publications))
-                    dates[(d+timedelta(days=days)).isoformat()]=m[0]+'; pubblicazione esplicita: '+d.isoformat()
-            for m in rel.finditer(text):
-                if other_event(m): continue
-                days=int(m[1]) if m[1].isdigit() else {'quindici':15,'trenta':30}[m[1]]
-                if 1<=days<=90 and not re.search(r'giorni\s+lavorativi',m[0]):
-                    d=next(iter(publications))
-                    dates[(d+timedelta(days=days)).isoformat()]=m[0]+'; pubblicazione esplicita: '+d.isoformat()
+        if not holiday:
+            for pattern in (ordinal_rel,rel):
+                for m in pattern.finditer(text):
+                    if other_event(m): continue
+                    suffix=INPA_SUFFIX.match(text[m.end():])
+                    anchors=inpa_publications if suffix else publications
+                    if len(anchors)!=1: continue
+                    value=m['ordinal'] if pattern is ordinal_rel else m[1]
+                    days=ORDINALS.get(value) if value.isalpha() and pattern is ordinal_rel else (
+                        {'quindici':15,'trenta':30}.get(value) if value.isalpha() else int(re.match(r'\d+',value)[0]))
+                    if days and 1<=days<=90 and not re.search(r'giorni\s+lavorativi',m[0]):
+                        d=next(iter(anchors))
+                        proof=m[0]+(suffix[0] if suffix else '')
+                        dates[(d+timedelta(days=days)).isoformat()]=proof+'; pubblicazione esplicita: '+d.isoformat()
     if official_burc:
         publications={}
         for match in BURC_PUBLICATION.finditer(text):
@@ -229,7 +242,7 @@ HOSPITAL_REL=re.compile(r'\b(?:entro(?:\s+le\s+ore\s+\d{1,2}[:.]\d{2}(?:\s+e\s+5
 def hospital_deadlines(parts):
     """Only trusted parts of the same hospital notice. Explicit dates prevail
     over computed estimates when a non-working-day extension is mentioned."""
-    explicit={}; pubs={}; relative=[]
+    explicit={}; pubs={}; inpa_pubs={}; relative=[]
     for url,body in parts:
         text=' '.join((body or '').split())
         for pattern in (HOSPITAL_PORTAL,HOSPITAL_HEADER,RELATA_CLOSE):
@@ -241,13 +254,18 @@ def hospital_deadlines(parts):
         for m in HOSPITAL_PUB.finditer(text):
             try: pubs[parsed_date(m)]=m[0]
             except ValueError: pass
+        for m in INPA_PUBLICATION.finditer(text):
+            try: inpa_pubs[parsed_date(m)]=m[0]
+            except ValueError: pass
         for m in HOSPITAL_REL.finditer(text):
             relative.append((url,m,text))
     if explicit: return explicit
-    if len(pubs)!=1: return {}
-    published,pubtext=next(iter(pubs.items()))
     computed={}
     for url,m,body in relative:
+        suffix=INPA_SUFFIX.match(body[m.end():])
+        anchors=inpa_pubs if suffix else pubs
+        if len(anchors)!=1: continue
+        published,pubtext=next(iter(anchors.items()))
         value=m['count'].strip().lower()
         n=ORDINALS.get(value) if value.isalpha() else int(re.match(r'\d+',value)[0])
         if not n or not 1<=n<=90: continue
@@ -256,7 +274,7 @@ def hospital_deadlines(parts):
         # are not asserted as verified when the clause may affect the date.
         if re.search(r'(?:festiv[oa]|non lavorativo).{0,100}prorogat',body,re.I):
             continue
-        computed[closing.isoformat()]=(m[0]+'; '+pubtext,url)
+        computed[closing.isoformat()]=(m[0]+(suffix[0] if suffix else '')+'; '+pubtext,url)
     return computed
 
 def health_category(row):

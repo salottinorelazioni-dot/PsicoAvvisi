@@ -80,3 +80,19 @@ class SchoolMandatory(unittest.TestCase):
                                  (self.role.replace('PSICOLOGO','EDUCATORE'),self.section,self.end),
                                  (self.role,self.section,'')]:
             self.assertFalse(scoped_requirements('doc',role+'\f'+section+'\f'+self.clauses+end))
+
+
+class RelativeProjection(unittest.TestCase):
+    def test_rule_without_absolute_date(self):
+        from page_evidence import enrich
+        row={}
+        rule='disattivata alle ore 23.59 del 30° giorno successivo alla data di pubblicazione del presente bando su InPA. Qualora detto giorno sia festivo, il termine è prorogato al primo giorno successivo non festivo.'
+        enrich(row,'doc','Intro\f'+rule)
+        result=adapt(dict(id='demo',native_row=row))
+        self.assertEqual(len(result['fields']['deadline']),1)
+        value=result['fields']['deadline'][0]
+        self.assertIsNone(value['date'])
+        self.assertEqual(value['time'],'23:59')
+        self.assertIn('giorno successivo non festivo',value['relative_rule'])
+        row['page_evidence'][0]['days']=15
+        self.assertFalse(adapt(dict(id='demo',native_row=row))['fields']['deadline'])

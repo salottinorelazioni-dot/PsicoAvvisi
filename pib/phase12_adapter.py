@@ -2,7 +2,8 @@
 from pib.phase8_adapter import adapt as legacy, explicit
 from pib.phase8_fields import normalize, canonical_text
 from page_evidence import (SINGLE_POSITION, SINGLE_REQUIRED, DEGREES,
-                           SCHOOL_PROFILE, SCHOOL_REQUIRED, SCHOOL_CLAUSE)
+                           SCHOOL_PROFILE, SCHOOL_REQUIRED, SCHOOL_CLAUSE,
+                           RELATIVE, HOLIDAY_EXTENSION)
 
 
 def adapt(prediction):
@@ -46,5 +47,31 @@ def adapt(prediction):
             continue
         if normalize('requirements',value) not in [normalize('requirements',x) for x in fields['requirements']]:
             fields['requirements'].append(value)
+    # A relative rule is a documented fact even without a verified publication
+    # date. Never transform it into an absolute deadline or a closed status.
+    if not fields['deadline'] and not row.get('deadline_conflicts') and not row.get('positions'):
+        relative=[]
+        for item in row.get('page_evidence',[]):
+            if (not explicit(item) or item.get('kind')!='relative_deadline'
+                    or type(item.get('page')) is not int or item['page']<1
+                    or item.get('anchor')!='InPA' or not isinstance(item['evidence'],str)):
+                continue
+            match=RELATIVE.match(item['evidence'])
+            if not match or int(match[1])>23 or int(match[2])>59:
+                continue
+            tail=item['evidence'][match.end():]
+            if tail and not HOLIDAY_EXTENSION.fullmatch(tail):
+                continue
+            if (item.get('days')!=int(match[3]) or item.get('time')!=f'{int(match[1]):02}:{match[2]}'
+                    or bool(item.get('holiday_extension'))!=bool(tail)):
+                continue
+            value={'audience':'all','date':None,'time':item['time'],'relative_rule':item['evidence']}
+            if normalize('deadline',value) not in [normalize('deadline',x) for x in relative]:
+                relative.append(value)
+        if len(relative)==1:
+            fields['deadline'].append(relative[0])
+            issues.add('deadline:relative_anchor_unverified')
+        elif len(relative)>1:
+            issues.add('deadline:conflicting_relative_rules')
     result['adapter_issues']=sorted(issues)
     return result

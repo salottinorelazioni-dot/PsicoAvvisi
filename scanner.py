@@ -521,7 +521,7 @@ class Crawler:
             scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality')) if resolved in self.document_layout and not academic else None
             listing=self.cache.get(url)
             authority={url,resolved,official_article,listing[3] if listing else None}
-            checked={'url':url,'documents':attachments}
+            checked={'url':url,'documents':attachments,'sector':src['sector']}
             if primary_url:
                 checked['primary_document_url']=primary_url
             parts=list(pay_parts)

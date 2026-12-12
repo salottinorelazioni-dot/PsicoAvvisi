@@ -18,6 +18,8 @@ on:
       - 'pib/phase12_adapter.py'
       - 'tests/test_phase12_adapter.py'
       - 'notice_details.py'
+      - 'validity.py'
+      - 'tests/test_validity_v3.py'
       - 'tests/test_notice_details.py'
       - 'tests/test_generic_reserve.py'
 permissions:
