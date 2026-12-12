@@ -89,3 +89,39 @@ class GenericReserve(unittest.TestCase):
         self.assertIsNone(classify_detail(title,form))
         self.assertIsNotNone(classify_detail(title,notice+form))
         self.assertIsNotNone(classify_detail('Allegato A) Concorso pubblico per psicologo',notice))
+
+
+    def test_opaque_board_row_requires_single_principal_call(self):
+        root='https://ente.example/'
+        page=root+'scheda'
+        pdf=root+'bando.pdf'
+        call=('È indetto avviso pubblico per la selezione di uno psicologo. '
+              'Requisito laurea in Psicologia. Domanda di partecipazione entro il 20/12/2026.')
+        def run(body, adaptive=True, associated=True):
+            c=Crawler(40,adaptive=adaptive)
+            def get(url,**kwargs):
+                c.count+=1
+                if url==root:
+                    result=('html','Elenco',[('Bando',page)],url)
+                    if associated:
+                        c.institutional_attachments[root]={page:(pdf,[pdf])}
+                elif url==page:
+                    result=('html','Scheda',[],url)
+                elif url==pdf:
+                    result=('pdf',body,[],url)
+                else:
+                    self.fail(url)
+                c.cache[url]=result
+                return result
+            c.get=get
+            return c.scan(dict(id='dev',url=root,name='Ente',sector='Sanità',province='NA'))
+        self.assertFalse(run(call,adaptive=False)[0])
+        self.assertFalse(run(call,associated=False)[0])
+        rows,diag=run(call)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['primary_document_url'],pdf)
+        self.assertEqual(diag['acquisition']['opaque_candidates'],1)
+        self.assertEqual(diag['acquisition']['generic_queued'],1)
+        self.assertFalse(run('Laurea in Psicologia. Graduatoria finale della selezione.')[0])
+        self.assertFalse(run('È indetto concorso per infermieri. Domanda di partecipazione.')[0])
+        self.assertFalse(run('È indetto avviso di selezione di uno psicologo. Requisito laurea in Psicologia.')[0])

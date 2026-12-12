@@ -132,6 +132,11 @@ def retain_recruitment(row):
     return (not needs_recruitment_proof(row['title'])
             or row.get('recruitment_evidence',{}).get('kind')=='document')
 
+def opaque_notice_title(title):
+    """A singular generic notice label, not a listing or a procedural outcome."""
+    return bool(re.fullmatch(r'(?:avviso|bando)(?:\s+pubblico)?',norm(title)))
+
+
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
     if rejected(t) or application_form_only(b) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
@@ -139,6 +144,13 @@ def classify_detail(title, body=''):
     if (hit(SERVICE_TOPIC,t) or hit(SERVICE_COMMUNICATION,b)) and not recruitment_signal(t,b): return None
     if hit(ROLE,t): return ('alta','Dirigente psicologo' if re.search(r'\bdirigent[ei]\s+(?:sanitar[ioae]+\s+)?psicolog[oaie]\b',t,re.I) else 'Psicologia / counseling','Profilo o servizio esplicito nel titolo')
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
+    if opaque_notice_title(t):
+        # A generic label alone proves nothing. Require an actual issued call,
+        # professional application and psychology-specific evidence in one text.
+        if (ISSUED_CALL.search(b) and hit(PROFESSIONAL_APPLICATION,b)
+                and (hit(REQUIREMENT,b) or hit(BODYROLE+r'(?:'+ROLE+')',b))):
+            return ('da verificare','Psicologia','Indizione, candidatura e profilo nel documento principale')
+        return None
     if not b or not hit(GENERIC,t): return None
     # Generic calls require specific professional evidence in the notice, not navigation or project buzzwords.
     # Explicit numbered professional profiles in a collaborative research call.
@@ -833,6 +845,15 @@ class Crawler:
                     if label:
                         add(label,attachment,passage,[attachment],[(target,passage)],metadata,primary_url=attachment)
                 return
+            if opaque_notice_title(title):
+                # Never assemble proof from unrelated attachments or a listing.
+                resolved=self.cache[primary_url][3] if primary_url and self.cache.get(primary_url) else primary_url
+                passage=next((body for target,body in pay_parts if target==resolved),None)
+                if not passage:
+                    metrics['opaque_missing_principal']+=1
+                    return
+                add(title,link,passage,attachments,[(resolved,passage)],metadata,primary_url=primary_url,exploratory=True)
+                return
             add(title,link,text,attachments,pay_parts,metadata,official_article,primary_url,amended,exploratory=exploratory)
         specialty=r'avviso (?:di )?pubblicazione incarichi specialistica ambulatoriale'
         def is_specialty(title,link):
@@ -1010,7 +1031,15 @@ class Crawler:
                 update=bool((ANNOUNCEMENT.search(title[:100]) or (self.smart_validator and school and CANCEL_ACT_TITLE.search(title[:150]))) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
-                if (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
+                row_primary,row_files=self.institutional_attachments.get(actual,{}).get(link,(None,[]))
+                school_files=self.school_attachments.get(actual,{}).get(link,[])
+                explicit_principal=bool(row_primary or any(attachment_names_principal(urlsplit(target).path.rsplit('/',1)[-1]) for target in school_files))
+                if self.adaptive and opaque_notice_title(title) and explicit_principal and route!='regular':
+                    # Use only an attachment associated with the actual board row;
+                    # retain the existing three generic slots and robot checks.
+                    deferred.setdefault(link,(title,actual,entries.get(link)))
+                    metrics['opaque_candidates']+=1
+                elif (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
                     same_host=urlsplit(link).hostname==urlsplit(actual).hostname
                     if same_host or link in self.institutional_attachments.get(actual,{}):
                         deferred.setdefault(link,(title,actual,entries.get(link)))
@@ -1031,6 +1060,8 @@ class Crawler:
             ordered.extend((link,info) for link,info in adaptive_deferred.items() if link not in deferred)
             ordered.extend((link,info) for link,info in fallback_deferred.items()
                            if link not in deferred and link not in adaptive_deferred)
+        metrics['generic_queued']=len(ordered)
+        metrics['generic_deferred_budget']=max(0,len(ordered)-GENERIC_LIMIT)
         for link,(title,listing,metadata) in ordered[:GENERIC_LIMIT]:
             if self.count>=self.max_requests:
                 break
