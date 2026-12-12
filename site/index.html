@@ -7,7 +7,7 @@
 <title>PsicoAvvisi · Opportunità professionali</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=038">
+<link rel="stylesheet" href="style.css?v=039">
 </head>
 <body data-tab="home">
 <a class="skip-link" href="#main">Vai ai contenuti</a>
@@ -61,8 +61,9 @@
  </div>
  <div class="scan-bar">
   <div class="scan-time"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Ultimo aggiornamento <span id="updated" role="status">Caricamento…</span></span></div>
-  <a id="manual-scan" class="scan-link" href="https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/workflows/scan.yml" target="_blank" rel="noopener noreferrer" aria-describedby="scan-help"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Nuova ricerca</a>
-  <p id="scan-help">Gestore: su GitHub scegli Run workflow → force_scan (main).</p>
+  <button id="manual-scan" class="scan-link" type="button" aria-describedby="scan-help"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Nuova ricerca</button>
+  <p id="scan-help" role="status" aria-live="polite"></p>
+  <button id="scan-reload" type="button" class="quiet-button" hidden>Aggiorna risultati</button>
  </div>
 </section>
 <section id="directory" class="directory">
@@ -113,6 +114,8 @@
  <p id="credentials-message" class="meta" role="status"></p>
  </details>
  <section class="profile-panel settings-panel"><h3>Altre funzioni</h3>
+  <button type="button" id="scan-auth-settings">Autorizzazione ricerca manuale</button>
+  <button type="button" id="scan-disconnect" hidden>Scollega GitHub da questa scheda</button>
   <a href="#notifications" data-tab="notifications">Notifiche e bot Telegram</a>
   <button type="button" data-tab="schools" class="coverage-shortcut"><span>Scuole e copertura BURC <small id="home-coverage-count">Anagrafe e fonti ufficiali</small></span></button>
   <button type="button" data-tab="monitor">Diagnostica delle fonti</button>
@@ -125,11 +128,24 @@
 </section>
 <section id="schools" class="view-panel" hidden></section>
 </main>
+<dialog id="scan-auth-dialog" aria-labelledby="scan-auth-title">
+ <form id="scan-auth-form">
+  <h2 id="scan-auth-title">Autorizza la ricerca</h2>
+  <p>Solo il gestore può avviare una scansione. Inserisci un token GitHub fine-grained limitato a PsicoAvvisi, con permesso Actions: Read and write. Scegli una scadenza breve.</p>
+  <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Crea il token su GitHub</a></p>
+  <label for="scan-token">Token personale GitHub</label>
+  <input id="scan-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="scan-privacy">
+  <p id="scan-privacy">Rimane soltanto nella memoria di questa pagina: non viene salvato, pubblicato o inviato a servizi diversi dalle API GitHub. Dopo la chiusura o ricarica occorre autorizzare di nuovo.</p>
+  <p id="scan-auth-error" role="status"></p>
+  <div class="scan-dialog-actions"><button type="button" id="scan-auth-cancel">Annulla</button><button type="submit" id="scan-auth-submit">Autorizza e avvia</button></div>
+ </form>
+</dialog>
 <footer>PsicoAvvisi · Campania <span>Consulta sempre il documento ufficiale prima di candidarti.</span></footer>
 <script src="feedback.js?v=056" defer></script>
 <script src="filters.js?v=056" defer></script>
 <script src="opportunities.js?v=071" defer></script>
 <script src="applications.js?v=002" defer></script>
-<script src="app.js?v=038" defer></script>
+<script src="app.js?v=039" defer></script>
+<script src="manual-scan.js?v=001" defer></script>
 </body>
 </html>

@@ -463,7 +463,7 @@ loadPublicJson('coverage.json').then(value=>{
  if($('home-coverage-count'))$('home-coverage-count').textContent=value.linked_references+'/'+value.reference_count+' riferimenti BURC';
  if(tab==='monitor'||tab==='schools')render();
 }).catch(()=>{});
-loadPublicJson('data.json').then(archive=>{
+function refreshArchive(){return loadPublicJson('data.json').then(archive=>{
  data=archive;
  $('release').textContent=data.version?'Campania · '+data.version:'Campania';
  const latest=[data.last_scan,data.last_institutional_scan].filter(Boolean).sort().at(-1);
@@ -476,7 +476,9 @@ loadPublicJson('data.json').then(archive=>{
  $('valid').textContent=data.notices.filter(verified).length;
  $('sources').textContent=data.sources.filter(s=>s.status==='ok').length+' / '+data.sources.length;
  render();
-}).catch(()=>{
+ return archive;
+});}
+refreshArchive().catch(()=>{
  $('updated').textContent='Caricamento dei dati non riuscito.';
  $('results').replaceChildren(el('p','Archivio momentaneamente non disponibile.','empty'));
 });
