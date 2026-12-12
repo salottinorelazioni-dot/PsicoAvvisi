@@ -1,0 +1,54 @@
+name: PsicoAvvisi - interfaccia essenziale e avvio manuale
+on:
+  push:
+    branches: [ui-simple-062]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 43041001e6e9e0504eec24015de3e5e23b018e42
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: candidate
+        run: |
+          pip install -r requirements.txt lxml playwright
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Regression and immutable archive
+        if: matrix.browser == 'chromium'
+        working-directory: candidate
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+          for file in site/data.json site/schools.json portal_state.json supervised/reviews.json; do cmp "$file" "../baseline/$file"; done
+      - name: Browser parity and local application features
+        working-directory: candidate
+        run: |
+          python school_coverage.py
+          python -m pib.phase10_browser --candidate site --baseline ../baseline/site --archive ../baseline/site/data.json --out "$RUNNER_TEMP/phase10" --browser "${{ matrix.browser }}"
+          python -m pib.phase11_browser --site site --archive ../baseline/site/data.json --out "$RUNNER_TEMP/phase11" --browser "${{ matrix.browser }}"
+          python -m pib.release_coverage_browser --browser "${{ matrix.browser }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-simple-${{ matrix.browser }}
+          path: |
+            ${{ runner.temp }}/phase10/*.png
+            ${{ runner.temp }}/phase10/report.json
+            ${{ runner.temp }}/phase11/report.json
+          retention-days: 2

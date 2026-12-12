@@ -19,6 +19,7 @@ def main():
             page=browser.new_page(viewport={'width':width,'height':850},color_scheme=scheme,service_workers='block')
             page.goto(origin)
             expect(page.locator('#home-coverage-count')).to_have_text(f"{data['linked_references']}/{data['reference_count']} riferimenti BURC")
+            page.locator('nav [data-tab="profile"]').click()
             page.locator('.coverage-shortcut').click()
             expect(page.locator('#schools .coverage-panel')).to_be_visible()
             expect(page.locator('#schools .coverage-stat').first).to_contain_text(str(data['configured_sources']))
