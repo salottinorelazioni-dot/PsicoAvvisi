@@ -532,3 +532,35 @@ Main da 5594e93 a 806c0bf679bbd6d637168cd14453b203a16a2365. [Deploy 48982220579]
 - Controllo locale sui due PDF originali già forniti dall'utente (review-042 e review-054), estratti con Poppler layout; confronto del sottosistema scolastico copiato dal codice: 0→5 e 4→4 clausole. Verificate le cinque clausole aggiunte contro la pagina 3 del primo PDF. Nessun PDF/testo utente caricato sul repository. Il confronto integrato è quello del run precedente.
 - [Run 48992646253](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48992646253): Chromium e WebKit conclusi success, regressioni PWA e candidature, archivio preservato. Main `43041001e6e9e0504eec24015de3e5e23b018e42` invariato. Nessuna scansione regionale, pubblicazione o notifica. Nessun utilizzo del corpus indipendente.
 - Fase 12 chiusa con accettazione negativa già registrata; correzione post-validazione. Terzo holdout ancora in quarantena, soglie invariate. Restano da estendere profili e alternative complesse, copertura degli albi e validazione 50+50 prima dell'eventuale accettazione 1.0.0.
+
+
+## 12 dicembre — SmartDiscovery: priorità dei percorsi scolastici
+- Baseline `0bfb3c22ae321ab0911c0d8044675e9442f96352`, candidato `7bf7bf3250f90bc08102c360c4c5b0f80521d389`. Nuove priorità per sezioni di reclutamento esplicitamente pubblicate; recupero dei link di paginazione in avanti dello stesso archivio; coda di 24 elementi con sostituzione di percorsi a priorità inferiore senza eliminare seed configurati. Limiti di 7 pagine, richieste e robots invariati. Nessun criterio di classificazione rilassato.
+- Primo [run 48993456363](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48993456363) fallito per errore di sintassi durante l'integrazione, corretto nel candidato indicato. [Run 48993558682](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48993558682): regressioni Python/JS superate; test sintetico 7→7 pagine, 0→1 dettagli. Confronto mirato concluso con stato success. Estratto aggregato dei log:
+```
+  "role": "bounded_public_school_development",
+  "eligible": 247,
+  "sample": 10,
+  "before": {
+    "pages": 70,
+    "details": 5,
+    "documents": 2,
+    "classified": 0,
+    "catalog": 0,
+    "reached": 10,
+    "with_details": 1,
+    "exhausted": 0
+  "after": {
+    "pages": 70,
+    "details": 5,
+    "documents": 2,
+    "classified": 0,
+    "catalog": 0,
+    "reached": 10,
+    "with_details": 1,
+    "exhausted": 0
+  "requests": 122,
+  "limitation": "Paired routing priority comparison with shared cache and explicit next links in both arms. Not independent; no regional scan; not proof of open opportunities."
+```
+- [Run 48993558687](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48993558687): 418 Python e 29 JS superati, Chromium e WebKit conclusi success, catalogo di riferimento e candidature preservati. Main `43041001e6e9e0504eec24015de3e5e23b018e42` invariato. Nessun nuovo scan regionale, notifica, pubblicazione o utilizzo del corpus indipendente.
+- Il confronto mirato usa cache e budget condivisi in ordine baseline/candidato e include i nuovi link espliciti in entrambi i bracci; misura il ranking/coda, non l'intera modifica. Non equivale a verifica della copertura regionale o della disponibilità di avvisi aperti. Fase 12: accettazione negativa già registrata; miglioramento successivo sperimentale, soglie immutate.
