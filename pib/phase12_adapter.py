@@ -1,7 +1,7 @@
 """Experimental native adapter. Keep historic adapter, comparator and pins intact."""
 from pib.phase8_adapter import adapt as legacy, explicit
 from pib.phase8_fields import normalize, canonical_text
-from page_evidence import (SINGLE_POSITION, SINGLE_REQUIRED, DEGREES,
+from page_evidence import (mobility_requirements, SINGLE_POSITION, SINGLE_REQUIRED, DEGREES,
                            SCHOOL_PROFILE, SCHOOL_REQUIRED, SCHOOL_CLAUSE,
                            RELATIVE, HOLIDAY_EXTENSION)
 
@@ -20,7 +20,12 @@ def adapt(prediction):
             issues.add('requirements:invalid_value')
             continue
         evidence=canonical_text(item['evidence'])
-        if item.get('scope')=='single_position':
+        if item.get('scope')=='mobility':
+            supported=(not row.get('positions')
+                       and any(proof['evidence']==item['evidence']
+                               and all(proof[k]==v for k,v in value.items())
+                               for proof in mobility_requirements(item['source'],[item['evidence']])))
+        elif item.get('scope')=='single_position':
             proof=item.get('profile_evidence')
             role=SINGLE_POSITION.fullmatch(proof) if isinstance(proof,str) else None
             raw=item['evidence']

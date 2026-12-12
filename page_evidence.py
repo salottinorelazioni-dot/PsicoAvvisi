@@ -86,7 +86,7 @@ def scoped_requirements(url,layout):
             if registration:
                 items.append(dict(common,requirement=registration[1],evidence=scope[0]+match[0]+registration[0]))
     pages=[' '.join(p.split()) for p in layout.split('\f')]
-    return items or single_position_requirements(url,pages) or school_requirements(url,pages)
+    return items or single_position_requirements(url,pages) or school_requirements(url,pages) or mobility_requirements(url,pages)
 
 
 SINGLE_POSITION = re.compile(
@@ -183,3 +183,29 @@ def school_requirements(url,pages):
                           profile_page=1,profile_evidence=role[0],
                           section_page=section_page,section_evidence=heading[0]))
     return items
+
+
+MOBILITY_SECTION = re.compile(
+    r'è richiesto il possesso dei seguenti requisiti di ammissione: '
+    r'(?P<list>a\) essere dipendenti [^;]{1,310}nel profilo di (?P<role>Dirigente Psicologo)'
+    r'[^;]{0,90}; (?:[b-z]\) [^;]{1,450}; ){1,15})'
+    r'(?P<boundary>[a-z]\) (?:preventivo )?nulla osta\b|Requisiti preferenziali\b)', re.I)
+
+
+def mobility_requirements(url,pages):
+    """Stop before transfer consent. Only project complete, contiguous clauses."""
+    sections=[(n,m) for n,page in enumerate(pages,1) for m in MOBILITY_SECTION.finditer(page)]
+    if len(sections)!=1:
+        return []
+    number,match=sections[0]
+    clauses=match['list'].rstrip('; ').split('; ')
+    if any(not clause.lower().startswith(chr(97+i)+') ') for i,clause in enumerate(clauses)):
+        return []
+    if re.search(r'\b(?:salvo|deroga|facoltativ\w*|preferenzi\w*|nulla osta|in alternativa|oppure)\b',
+                 match['list'],re.I):
+        return []
+    return [dict(source=url,page=number,profile=match['role'],obligation='mandatory',
+                 requirement=clause[3:],scope='mobility',evidence=match[0])
+            for clause in clauses if re.match(
+                r'(?:essere (?:dipendenti|in possesso|iscritt[oaie])|aver superato|non aver(?:e)?|avere la piena)\b',
+                clause[3:],re.I)]

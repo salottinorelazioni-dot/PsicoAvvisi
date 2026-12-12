@@ -96,3 +96,26 @@ class RelativeProjection(unittest.TestCase):
         self.assertIn('giorno successivo non festivo',value['relative_rule'])
         row['page_evidence'][0]['days']=15
         self.assertFalse(adapt(dict(id='demo',native_row=row))['fields']['deadline'])
+
+
+class Mobility(unittest.TestCase):
+    section=("È richiesto il possesso dei seguenti requisiti di ammissione: "
+             "a) essere dipendenti in servizio nel profilo di Dirigente Psicologo; "
+             "b) aver superato il periodo di prova; "
+             "c) essere iscritto all’Albo; d) preventivo nulla osta al trasferimento; "
+             "è possibile partecipare anche senza assenso. Requisiti preferenziali: esperienza.")
+
+    def test_application_separate_from_transfer(self):
+        items=scoped_requirements('doc','Intro\f'+self.section)
+        self.assertEqual(len(items),3)
+        self.assertTrue(all(i['page']==2 for i in items))
+        self.assertFalse(any('nulla osta' in i['requirement'] for i in items))
+        native={'scoped_requirements':items+[dict(items[0],requirement='nulla osta')]}
+        projected=adapt(dict(id='dev',native_row=native))
+        self.assertEqual(len(projected['fields']['requirements']),3)
+        self.assertIn('requirements:incomplete_support',projected['adapter_issues'])
+
+    def test_ambiguous_lists(self):
+        for text in [self.section.replace('b)','e)'),self.section.replace('b)','b) in alternativa'),
+                     self.section.replace('Psicologo','Medico'),self.section+'\f'+self.section]:
+            self.assertFalse(scoped_requirements('doc',text))
