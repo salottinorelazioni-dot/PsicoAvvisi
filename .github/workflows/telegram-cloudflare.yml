@@ -1,5 +1,9 @@
 name: PsicoAvvisi - attiva Telegram in tempo reale
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telegram-cloudflare.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -28,18 +32,18 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt lxml
       - uses: actions/setup-node@v4
-        if: inputs.mode == 'activate'
+        if: inputs.mode != 'rollback'
         with:
           node-version: '22'
       - name: Verifica locale senza credenziali
         run: |
           python -m unittest discover -s tests -p 'test_telegram*.py' -v
+          python -m unittest discover -s tests -p 'test_cloudflare_setup.py' -v
           node --test cloudflare/telegram/worker.test.mjs
       - name: Deploy e attivazione dopo verifica del Worker
         if: inputs.mode == 'activate'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
           PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
           PSICO_GITHUB_ACTIONS_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
