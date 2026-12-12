@@ -134,7 +134,7 @@ def retain_recruitment(row):
 
 def opaque_notice_title(title):
     """A singular generic notice label, not a listing or a procedural outcome."""
-    return bool(re.fullmatch(r'(?:avviso|bando)(?:\s+pubblico)?',norm(title)))
+    return bool(re.fullmatch(r'(?:avviso|bando)',norm(title)))
 
 
 def classify_detail(title, body=''):
