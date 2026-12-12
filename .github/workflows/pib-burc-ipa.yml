@@ -1,0 +1,23 @@
+name: PIB 12 - reconcile BURC school codes with IPA
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - 'pib/burc_ipa_reconcile.py'
+      - '.github/workflows/pib-burc-ipa.yml'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Fetch official exact-code website directory once
+        run: python -m pib.burc_ipa_reconcile
