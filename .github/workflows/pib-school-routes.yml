@@ -1,0 +1,20 @@
+name: PIB - paired school route probe
+on:
+  push:
+    branches: [phase12-integration]
+    paths: ['.github/workflows/pib-school-routes.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - run: python -m pib.school_route_probe

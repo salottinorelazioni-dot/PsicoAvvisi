@@ -14,6 +14,7 @@ from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
+from school_navigation import school_priority
 from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
@@ -548,6 +549,7 @@ class Crawler:
         adaptive_deferred={}
         fallback_deferred={}
         adaptive_queue=[]
+        school_ranks={}
         profile=profile_for(src)
         semantic_reviews=[]
         today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
@@ -1060,7 +1062,10 @@ class Crawler:
                         metrics['adaptive_'+reason+'_queued']+=1
                 school=src['sector']=='Scuole'
                 same_site=urlsplit(actual).hostname==urlsplit(link).hostname
-                school_archive=school and school_section(title,actual,link)
+                rank=school_priority(title,actual,link) if school and self.adaptive else 4
+                school_archive=school and (school_section(title,actual,link) or rank in (2,3))
+                if rank<4:
+                    school_ranks[link]=min(rank,school_ranks.get(link,4))
                 if depth<3 and pagination and (public_board or (school and depth>0 and same_site)):
                     if link not in visited and len(queue)<24 and not any(queued==link for queued,_ in queue):
                         queue.append((link,depth+1))
@@ -1095,6 +1100,9 @@ class Crawler:
                 if route!='regular' or len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
+            if school_ranks:
+                # Keep explicitly configured seeds first and preserve ties.
+                queue.sort(key=lambda q: -1 if q[1]==0 else school_ranks.get(q[0],4))
         ordered=sorted(deferred.items(),key=lambda item: (
             not hit(GENERIC_CONTEXT,item[1][0]), not bool(self.institutional_attachments.get(item[1][1],{}).get(item[0])),
         ))
