@@ -305,3 +305,57 @@ class BurcReferenceTests(TestCase):
         self.assertTrue(all(r['name'] for r in refs['references']))
         self.assertEqual(len(refs['verified_sites']),8)
         self.assertEqual(refs['aliases']['NAI14300X']['current_codes'],['NAIS14300X'])
+
+
+class BurcIpaResolutionTests(TestCase):
+    def group(self, id, url, code='NAIC000001', school_code=None):
+        return dict(id=id,name=id,province='Napoli',sector='Scuole',url=url,
+                    schools=[dict(code=school_code or code,institution_code=code,kind='statali',name='Istituto')])
+    def refs(self, url):
+        return dict(references=[dict(code='NAIC000001')],aliases={},verified_sites=[],
+                    ipa_registry=dict(dataset='https://indicepa.gov.it/example',sites={'NAIC000001':url}))
+    def test_exact_ipa_url_resolves_multiple_mim_groups_without_new_source(self):
+        directory={'groups':[self.group('a','https://old.gov.it/'),
+                             self.group('b','https://new.edu.it/',school_code='NAMM000001')]}
+        found=build_sources([],directory,self.refs('https://www.new.edu.it/'))
+        self.assertEqual(len(found),2)
+        self.assertEqual(next(s for s in found if s['id']=='b')['burc_ipa_reference_codes'],['NAIC000001'])
+        self.assertNotIn('burc_reference_codes',next(s for s in found if s['id']=='a'))
+    def test_new_official_url_requires_current_parent_and_no_host_conflict(self):
+        directory={'groups':[self.group('a','https://old.gov.it/'),
+                             self.group('b','https://old.it/',school_code='NAMM000001')]}
+        refs=self.refs('https://new.edu.it/')
+        found=build_sources([],directory,refs)
+        self.assertEqual(len(found),3)
+        self.assertEqual(next(s for s in found if s['id'].startswith('burc-ipa-'))['burc_reference_codes'],['NAIC000001'])
+        directory['groups'].append(self.group('other','https://new.edu.it/other',code='NAIC000002'))
+        found=build_sources([],directory,refs)
+        self.assertEqual(len(found),3)
+        self.assertFalse(any(s.get('burc_ipa_reference_codes') for s in found))
+        directory['groups'].pop()
+        found=build_sources([],directory,self.refs('https://new.edu.it/news/'))
+        self.assertEqual(len(found),2)
+        self.assertFalse(any(s.get('burc_ipa_reference_codes') for s in found))
+    def test_fresh_ipa_supersedes_snapshot_and_campus_does_not_create_source(self):
+        directory={'groups':[self.group('a','https://old.gov.it/'),
+                             self.group('b','https://old.it/',school_code='NAMM000001')],
+                   'ipa':{'sites':{'NAIC000001':'https://current.edu.it/'}}}
+        found=build_sources([],directory,self.refs('https://obsolete.edu.it/'))
+        self.assertEqual(next(s for s in found if s['id'].startswith('burc-ipa-'))['url'],'https://current.edu.it/')
+        directory['groups'][0]['schools'][0]['institution_code']='NAIC000002'
+        found=build_sources([],directory,self.refs('https://obsolete.edu.it/'))
+        self.assertEqual(len(found),2)
+        self.assertFalse(any(s.get('burc_ipa_reference_codes') for s in found))
+    def test_new_url_fills_missing_source_preserving_id(self):
+        directory={'groups':[self.group('a','')]}
+        found=build_sources([],directory,self.refs('https://new.edu.it/'))
+        self.assertEqual(len(found),1)
+        self.assertEqual(found[0]['id'],'a')
+        self.assertEqual(found[0]['url'],'https://new.edu.it/')
+    def test_unrelated_or_obsolete_domains_are_not_added(self):
+        directory={'groups':[self.group('a','https://old.gov.it/'),
+                             self.group('b','https://old.it/',school_code='NAMM000001')]}
+        for url in ('https://new.gov.it/','http://new.edu.it/','https://user@new.edu.it/'):
+            found=build_sources([],directory,self.refs(url))
+            self.assertEqual(len(found),2)
+            self.assertFalse(any(s.get('burc_ipa_reference_codes') for s in found))

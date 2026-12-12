@@ -173,7 +173,8 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
             diag['pilot'] = True
         if src.get('school_registry_id'):
             diag['school_registry_id'] = src['school_registry_id']
-        for key in ('burc_reference_codes','burc_verified_school_code','burc_site_evidence'):
+        for key in ('burc_reference_codes','burc_verified_school_code','burc_site_evidence',
+                    'burc_ipa_school_codes','burc_ipa_reference_codes','burc_ipa_evidence','burc_ipa_added_url'):
             if key in src:
                 diag[key]=src[key]
         diagnostics.append(diag)

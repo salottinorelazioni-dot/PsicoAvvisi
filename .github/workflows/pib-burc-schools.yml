@@ -7,12 +7,13 @@ on:
       - 'school_burc_references.json'
       - '.github/workflows/pib-burc-schools.yml'
       - 'pib/burc_school_probe.py'
+      - 'pib/burc_ipa_probe.py'
 permissions:
   contents: read
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,8 +43,8 @@ jobs:
           assert len({site_key(s['url']) for s in new})==len(new)
           assert not any(site_key(s['url']) in old_urls for s in new)
           print(json.dumps(dict(**audit(after,directory,refs),sources_before=len(before),sources_after=len(after),
-              new_sources=[dict(code=s['burc_verified_school_code'],name=s['name'],url=s['url']) for s in new],
+              new_sources=[dict(code=s.get('burc_verified_school_code') or s.get('burc_ipa_school_codes'),name=s['name'],url=s['url']) for s in new],
               regional_scan=False,production=False),indent=2))
           PY
-      - name: Bounded home and board verification
-        run: python -m pib.burc_school_probe
+      - name: Verify IPA-added home and board access (bounded, no scan)
+        run: python -m pib.burc_ipa_probe
