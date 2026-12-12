@@ -66,6 +66,24 @@ PROCEDURE_UPDATE=r'\b(?:nessuna banca dati|pubblicazione (?:della |delle )?banc[
 # A procedural act and admission to a training course are not new professional calls.
 ANNULMENT_TITLE=r"^\s*(?:(?:decret\w*|determin\w*|provvediment\w*|avvis\w*|comunicazion\w*)\s+(?:(?:di|del|dell['’])\s*)?)?annullament\w*\s+(?:in\s+autotutela\s+)?(?:del|della|dell['’]|di|procedur\w*|avvis\w*|band\w*)"
 COURSE_ADMISSION_TITLE=r"\b(?:ammissione|accesso|iscrizione)\s+(?:al|alla|ai|alle|ad\s+un|a)\s+(?:cors[oi]\s+(?:di\s+)?(?:perfezionamento|formazione|specializzazione|laurea)|master\b)"
+FORM_LABEL=r'(?:fac[\s-]*simile\s+(?:di\s+)?domanda|(?:modello|schema)\s+(?:di\s+)?domanda|domanda\s+di\s+partecipazione|dichiarazione\s+sostitutiva\s+di\s+certificazione)'
+FORM_TITLE=re.compile(r'^\s*(?:allegato\s+[a-z0-9]+\s*[\s).:–-]*)?'+FORM_LABEL+r'\b',re.I)
+FORM_HEADER=re.compile(r'\b(?:fac[\s-]*simile\s+(?:di\s+)?domanda|(?:modello|schema)\s+(?:di\s+)?domanda|dichiarazione\s+sostitutiva\s+di\s+certificazione)\b',re.I)
+ISSUED_CALL=re.compile(r'\b(?:[èe]\s+indett[oa]|si\s+indice|indice\s+(?:il|la|un)|emana\s+(?:il|l[’\x27]|un)|rende\s+noto\s+che|avviso pubblico per l[’\x27]individuazione)\b',re.I)
+
+
+def application_form_only(body):
+    """First-page applicant template, not an entire call with appended forms."""
+    text=norm(body)
+    heading=FORM_HEADER.search(text[:900])
+    if not heading or ISSUED_CALL.search(text[:heading.start()]):
+        return False
+    passage=text[heading.end():heading.end()+2200]
+    return bool(re.search(r'\b(?:il/la sottoscritto/a|il sottoscritto|la sottoscritta|io sottoscritto)\b',passage,re.I)
+                and re.search(r'_{4,}|[.…]{5,}',passage)
+                and re.search(r'\b(?:chiede|dichiara)\b',passage,re.I)
+                and not ISSUED_CALL.search(passage))
+
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
@@ -75,7 +93,7 @@ def rejected(title):
         t=re.sub(r'\s+(?:a seguito (?:di|della)|dopo(?: la)?)\s+(?:revoca|annullamento)(?:\s+del precedente (?:avviso|bando))?\s*$', '',t)
     service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
     sponsorship=bool(re.search(r'manifestazion\w*\s+d[’\x27]\s*interesse\s+a\s+supporto\s+del\s+progetto',t,re.I))
-    return sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    return bool(FORM_TITLE.match(t)) or sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
 
 
@@ -116,7 +134,7 @@ def retain_recruitment(row):
 
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
-    if rejected(t) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
+    if rejected(t) or application_form_only(b) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
     if b and (hit(EXCLUSIVE_INTERNAL,b) or MANDATORY_INTERNAL.search(b)): return None
     if (hit(SERVICE_TOPIC,t) or hit(SERVICE_COMMUNICATION,b)) and not recruitment_signal(t,b): return None
     if hit(ROLE,t): return ('alta','Dirigente psicologo' if re.search(r'\bdirigent[ei]\s+(?:sanitar[ioae]+\s+)?psicolog[oaie]\b',t,re.I) else 'Psicologia / counseling','Profilo o servizio esplicito nel titolo')

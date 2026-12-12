@@ -76,3 +76,16 @@ class GenericReserve(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]['primary_document_url'],pdf)
         self.assertEqual(diag['acquisition']['smart_discovery_attempts'],2)
+
+
+    def test_application_forms_are_not_new_calls(self):
+        from scanner import classify_detail
+        title='Avviso pubblico per la selezione di uno psicologo'
+        form=('ALLEGATO 1 FAC SIMILE DI DOMANDA DI PARTECIPAZIONE '
+              'Avviso pubblico per selezione psicologo. Il/La sottoscritto/a ______________ CHIEDE '
+              'di essere ammesso alla selezione. DICHIARA di possedere la laurea in Psicologia.')
+        notice='È indetto avviso pubblico per selezione psicologo. Le domande devono pervenire entro il 20/12/2026. '
+        self.assertIsNone(classify_detail('Allegato A - Modello di domanda per avviso pubblico psicologo',form))
+        self.assertIsNone(classify_detail(title,form))
+        self.assertIsNotNone(classify_detail(title,notice+form))
+        self.assertIsNotNone(classify_detail('Allegato A) Concorso pubblico per psicologo',notice))
