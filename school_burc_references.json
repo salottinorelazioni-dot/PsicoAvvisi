@@ -1969,6 +1969,13 @@
         "NAIC8B5009"
       ],
       "evidence": "https://www.uat-napoli.it/wp-content/uploads/2025/01/m_pi.AOOUSPNA.REGISTRO-UFFICIALEU.0001381.29-01-2025.pdf"
+    },
+    "NAI14300X": {
+      "current_codes": [
+        "NAIS14300X"
+      ],
+      "evidence": "https://www.isdellaportaporziocolosimo.edu.it/",
+      "kind": "documented_typographical_correction"
     }
   },
   "verified_sites": [
@@ -2013,6 +2020,20 @@
       "province": "Salerno",
       "url": "https://www.santacaterina-amendola.it/",
       "evidence": "https://www.santacaterina-amendola.it/perfezionamento-iscrizioni-classi-prime-2026-2027/"
+    },
+    {
+      "code": "NAIC8H5001",
+      "name": "IC Cante – San Rocco, Giugliano in Campania",
+      "province": "Napoli",
+      "url": "https://www.iccantesrocco.edu.it/",
+      "evidence": "https://www.iccantesrocco.edu.it/"
+    },
+    {
+      "code": "NAIS14300X",
+      "name": "IS Della Porta – Porzio – Colosimo, Napoli",
+      "province": "Napoli",
+      "url": "https://www.isdellaportaporziocolosimo.edu.it/",
+      "evidence": "https://www.isdellaportaporziocolosimo.edu.it/"
     }
   ]
 }

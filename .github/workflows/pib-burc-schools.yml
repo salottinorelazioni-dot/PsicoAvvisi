@@ -6,6 +6,7 @@ on:
       - 'school_burc.py'
       - 'school_burc_references.json'
       - '.github/workflows/pib-burc-schools.yml'
+      - 'pib/burc_school_probe.py'
 permissions:
   contents: read
 jobs:
@@ -44,3 +45,5 @@ jobs:
               new_sources=[dict(code=s['burc_verified_school_code'],name=s['name'],url=s['url']) for s in new],
               regional_scan=False,production=False),indent=2))
           PY
+      - name: Bounded home and board verification
+        run: python -m pib.burc_school_probe

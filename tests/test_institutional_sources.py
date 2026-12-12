@@ -303,4 +303,5 @@ class BurcReferenceTests(TestCase):
         self.assertEqual(len(refs['references']),453)
         self.assertEqual(len({r['code'] for r in refs['references']}),453)
         self.assertTrue(all(r['name'] for r in refs['references']))
-        self.assertEqual(len(refs['verified_sites']),6)
+        self.assertEqual(len(refs['verified_sites']),8)
+        self.assertEqual(refs['aliases']['NAI14300X']['current_codes'],['NAIS14300X'])
