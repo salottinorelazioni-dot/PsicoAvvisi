@@ -271,10 +271,10 @@ class Crawler:
         self.pdf_quality.setdefault(fingerprint,[]).append(report)
         self.pdf_alternatives.setdefault(fingerprint,[]).append(alternatives)
 
-    def discover_attachments(self,root,initial,fetch,*,available):
+    def discover_attachments(self,root,initial,fetch,*,available,max_extra=6):
         return recover(root,initial,
             lambda target:self.discovery_links.get(target,[]) if target==root or self.content_link_count.get(target,141)<=20 else [],
-            fetch,available=available)
+            fetch,available=available,max_extra=max_extra)
 
     def allowed(self,url):
         if not public_http_url(url):
@@ -724,9 +724,12 @@ class Crawler:
                     return False
                 docs.add(al)
                 return True
-            if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140 and not exploratory:
+            if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140:
+                # The residual generic queue can also contain an explicit public viewer
+                # or download wrapper. Keep its extra budget lower than the regular path.
                 recovered,extra=self.discover_attachments(final,attachments_to_read,
-                    lambda target:get(target,stage='document'),available=reserve_document)
+                    lambda target:get(target,stage='document'),available=reserve_document,
+                    max_extra=2 if exploratory else 6)
                 metrics['smart_discovery_attempts']+=extra
             else:
                 recovered=[]
@@ -770,7 +773,7 @@ class Crawler:
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
             if row_primary in attachments:
                 named.add(row_primary)
-            if o and typ=='html' and not exploratory and not named:
+            if o and typ=='html' and not named:
                 # A nested original becomes primary only when exactly one PDF/DOCX
                 # was retrieved and its filename explicitly identifies a notice.
                 recovered_named={al for al,doc in recovered if doc[0] in ('pdf','docx') and
@@ -780,6 +783,9 @@ class Crawler:
             if exploratory:
                 named.update(target for label,target in linked
                              if target in attachments and attachment_names_principal(label))
+                # An explicit scoped principal link can use an opaque download URL.
+                named.update(target for rank,label,target in self.discovery_links.get(final if o else link,[])
+                             if rank==0 and target in attachments and attachment_names_principal(label))
             if src['id']=='sele-inclusione':
                 named.update(target for label,target in linked if target in attachments and hit(r'\bbando\b',label)
                              and not hit(r'domanda|determina',label))

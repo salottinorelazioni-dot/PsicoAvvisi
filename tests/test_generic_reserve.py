@@ -42,3 +42,37 @@ class GenericReserve(unittest.TestCase):
         self.assertTrue(generic_fallback('school','Selezione per titoli per supporto alle famiglie'))
         self.assertFalse(generic_fallback('school','Concorso pubblico per esami'))
         self.assertFalse(generic_fallback('health','Graduatoria avviso di mobilità volontaria'))
+
+
+    def test_generic_public_download_wrapper(self):
+        root='https://ente.example/'
+        page=root+'scheda'
+        wrapper=root+'download'
+        pdf=root+'bando.pdf'
+        c=Crawler(40)
+        requests=[]
+        def get(url,**kwargs):
+            requests.append(url)
+            c.count+=1
+            if url==root:
+                result=('html','Elenco',[('Avviso di mobilità in ambito nazionale',page)],url)
+            elif url==page:
+                result=('html','Scheda',[],url)
+                c.discovery_links[url]=[(0,'Bando integrale',wrapper)]
+                c.content_link_count[url]=1
+            elif url==wrapper:
+                result=('html','Scarica',[],url)
+                c.discovery_links[url]=[(0,'Bando integrale',pdf)]
+                c.content_link_count[url]=1
+            elif url==pdf:
+                result=('pdf','Avviso pubblico per la copertura di posti di dirigente sanitario psicologo. Requisito laurea in psicologia.',[],url)
+            else:
+                self.fail(url)
+            c.cache[url]=result
+            return result
+        c.get=get
+        rows,diag=c.scan(dict(id='dev',url=root,name='Ente',sector='Sanità',province='NA'))
+        self.assertEqual(requests,[root,page,wrapper,pdf])
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['primary_document_url'],pdf)
+        self.assertEqual(diag['acquisition']['smart_discovery_attempts'],2)

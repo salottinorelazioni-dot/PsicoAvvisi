@@ -17,6 +17,9 @@ on:
       - 'page_evidence.py'
       - 'pib/phase12_adapter.py'
       - 'tests/test_phase12_adapter.py'
+      - 'notice_details.py'
+      - 'tests/test_notice_details.py'
+      - 'tests/test_generic_reserve.py'
 permissions:
   contents: read
 concurrency:
