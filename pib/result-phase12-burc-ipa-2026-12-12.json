@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-12",
+  "role": "school_reference_expansion",
+  "baseline": "aec23ba1a1b615ec48620318d40881d2cea92f56",
+  "candidate": "2869a90c3f863309833f62506f6543643da97bed",
+  "production": "e57883453e8b19f3102f22db91f4b17adf57feb5",
+  "ipa": {
+    "audit_run": 48971597435,
+    "current_target_codes": 200,
+    "exact_https": 185,
+    "registry_url_matches": 142,
+    "new_against_registry": 41,
+    "cross_group_conflicts": 2,
+    "integrated_exact_codes": 182,
+    "linked_raw_references": 183,
+    "added_urls": 38,
+    "probe_run": 48971914981,
+    "probe": {
+      "configured": 38,
+      "homes": 30,
+      "board_links": 30,
+      "boards_reached": 18,
+      "requests": 97,
+      "failures": {
+        "robots_unavailable": 16,
+        "robots_denied": 4
+      }
+    }
+  },
+  "manual_followup": {
+    "commit": "241cbfba5737f390a8272d1153c315f37ab27d1f",
+    "raw_references_reconciled": 12,
+    "additional_aliases": 10,
+    "verified_site_entries": 12,
+    "new_sources": 6,
+    "probe_run": 48972352122,
+    "probe": {
+      "configured": 12,
+      "homes": 11,
+      "board_links": 11,
+      "boards_reached": 8,
+      "requests": 34,
+      "failures": {
+        "robots_unavailable": 2,
+        "robots_denied": 1,
+        "http_403": 1
+      }
+    }
+  },
+  "final": {
+    "references": 453,
+    "linked_before": 238,
+    "linked_after_ipa": 420,
+    "linked_after": 432,
+    "linked_with_configured_url": 428,
+    "unlinked": 21,
+    "documented_alias_references": 35,
+    "configured_sources_before_turn": 2872,
+    "configured_sources_after": 2916,
+    "pre_pdf_sources": 2864,
+    "net_new_this_turn": 44,
+    "net_new_since_pdf": 52,
+    "unresolved_codes": [
+      "AVIC864005",
+      "CEIC87900Q",
+      "CEIS044001",
+      "NAEE191007",
+      "NAIC8A500P",
+      "NAIC8B900L",
+      "NAIC8CC008",
+      "NAIC8DU00P",
+      "NAIC8E200N",
+      "NAIC8FN00Q",
+      "NAIS12800T",
+      "NAIS141008",
+      "NAIS142004",
+      "NAIS14400Q",
+      "NASL010002",
+      "SAEE010004",
+      "SAIC88800V",
+      "SAIC8A900C",
+      "SAIC8B000L",
+      "SAIS00600E",
+      "SAMM29100D"
+    ]
+  },
+  "regression": {
+    "run": 48972261663,
+    "python": 395,
+    "javascript": 29,
+    "chromium": "success",
+    "webkit": "success",
+    "previous_run": 48971914953,
+    "previous_python": 394,
+    "previous_js": 29
+  },
+  "limitations": "Configured sources and code reconciliation do not establish active notices or live coverage. 26 accessible boards in 50 targeted source probes, including existing sites. Four linked references have no configured URL; 21 unresolved. Blocked sites not bypassed. IPA snapshot superseded by future successful scheduled registry refresh. No regional scan, no production changes, no independent benchmark."
+}
