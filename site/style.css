@@ -264,3 +264,20 @@ footer span {display:block;margin-top:4px}
  .credentials-fields {grid-template-columns:minmax(0,1fr)}
  .assistant-body {padding:9px}
 }
+
+/* 0.6.1: transparent coverage, mobile-first institutional directory. */
+.coverage-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0 20px;min-width:0;box-shadow:var(--shadow)}
+.coverage-panel h2{margin:0 0 8px;font-size:20px}.coverage-panel p{margin:6px 0 12px}
+.coverage-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.coverage-stat{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.coverage-stat strong{font-size:clamp(22px,4vw,32px);line-height:1.2;color:var(--brand);display:block;font-variant-numeric:tabular-nums}
+.coverage-stat span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.coverage-panel progress{width:100%;height:12px;accent-color:var(--brand)}
+.coverage-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:15px 0}
+.coverage-filters>*{width:100%;min-width:0;min-height:44px;background:var(--field);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px}
+.coverage-directory{display:grid;gap:8px;margin-bottom:12px}
+.coverage-entry{border:1px solid var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere}
+.coverage-entry h3{margin:0 0 5px;font-size:15px}.coverage-entry p{margin:4px 0}.coverage-entry a{display:inline-block;padding:6px 0}
+.coverage-shortcut{display:flex;align-items:center;justify-content:space-between;text-align:left;color:var(--text);width:100%;gap:8px}
+.coverage-shortcut strong,.coverage-shortcut small{display:block}.coverage-shortcut small{color:var(--muted);margin-top:4px}.coverage-shortcut svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+@media(max-width:600px){.coverage-panel{padding:12px}.coverage-filters{grid-template-columns:1fr 1fr}.coverage-filters input{grid-column:1/-1}.coverage-stat{padding:9px}}

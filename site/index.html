@@ -7,7 +7,7 @@
 <title>PsicoAvvisi · Opportunità professionali</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=071">
+<link rel="stylesheet" href="style.css?v=072">
 </head>
 <body data-tab="home">
 <a class="skip-link" href="#main">Vai ai contenuti</a>
@@ -86,6 +86,7 @@
  <aside id="home-aside" aria-label="Prossime scadenze e aggiornamento">
   <section class="summary-panel"><h2>Prossime scadenze</h2><div id="next-deadlines"></div></section>
   <section class="summary-panel home-update"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><h2>Ultimo aggiornamento</h2><p id="updated" class="meta" role="status">Caricamento…</p></div></section>
+  <button type="button" data-tab="schools" class="summary-panel coverage-shortcut"><span><strong>Copertura scolastica</strong><small id="home-coverage-count">Anagrafe e fonti ufficiali</small></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
   <button type="button" id="open-saved" class="summary-panel saved-shortcut"><svg aria-hidden="true"><use href="#i-save"/></svg> <span>Opportunità salvate</span><strong id="saved-count">0</strong><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
  </aside>
 </section>
@@ -130,7 +131,7 @@
  </section>
  <section class="profile-panel settings-panel"><h3>Fonti e diagnostica</h3>
   <a href="#notifications" data-tab="notifications">Notifiche e bot Telegram</a>
-  <button type="button" data-tab="schools">Scuole per provincia</button>
+  <button type="button" data-tab="schools">Scuole e copertura BURC</button>
   <button type="button" data-tab="monitor">Diagnostica delle fonti</button>
  </section>
 </section>
@@ -146,6 +147,6 @@
 <script src="filters.js?v=056" defer></script>
 <script src="opportunities.js?v=071" defer></script>
 <script src="applications.js?v=002" defer></script>
-<script src="app.js?v=071" defer></script>
+<script src="app.js?v=072" defer></script>
 </body>
 </html>

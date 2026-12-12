@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id); let data={notices:[],sources:[],last_scan:null},tab='home', registry={groups:[]};
+const $=id=>document.getElementById(id); let data={notices:[],sources:[],last_scan:null},tab='home', registry={groups:[]}, coverage=null;
 let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('psicoavvisi-saved')||'[]'))}catch{}
 let feedback=noticeFeedback.read({getItem:key=>localStorage.getItem(key)});
 let applications=noticeApplications.read(browserStorage());
@@ -54,6 +54,7 @@ function render(){
  if(tab==='schools'){schoolRoot.replaceChildren();renderSchools(schoolRoot);return;}
  if(tab==='monitor'){
   monitor.replaceChildren();
+  renderSchoolCoverage(monitor,false);
  if(data.semantic?.documents>0)monitor.append(el('p','Analisi semantica sperimentale · '+data.semantic.documents+' documenti esaminati · '+data.semantic.to_review+' segnali da valutare.','meta'));
  if(data.semantic?.generic_reads)monitor.append(el('p',`Titoli generici analizzati: ${data.semantic.generic_reads} · Avvisi riconosciuti dalle regole: ${data.semantic.generic_matches}.`,'meta'));
  if(data.semantic?.error)monitor.append(el('p','Analisi semantica: '+data.semantic.error,'meta'));
@@ -143,6 +144,7 @@ function render(){
  for(const row of reviews){
   const card=el('article',null,'notice');
   card.append(el('span','Segnalazione AI da verificare','status-chip unknown'),el('h3',row.title),el('p',`${row.entity} · ${row.province}`,'entity-name'),
+   el('p',row.hybrid?'Revisione locale NB/E5: non costituisce conferma del bando.':'Segnale semantico: verifica documentale necessaria.','meta'),
    el('blockquote',row.passage,'notice-summary'),link('Passaggio nella fonte ufficiale',row.source));
   if(row.url!==row.source)card.append(link('Vedi avviso',row.url));
   root.append(card);
@@ -496,6 +498,11 @@ function loadPublicJson(path){
   return response.json();
  });
 }
+loadPublicJson('coverage.json').then(value=>{
+ coverage=value;
+ if($('home-coverage-count'))$('home-coverage-count').textContent=value.linked_references+'/'+value.reference_count+' riferimenti BURC';
+ if(tab==='monitor'||tab==='schools')render();
+}).catch(()=>{});
 loadPublicJson('data.json').then(archive=>{
  data=archive;
  $('release').textContent=data.version?'Campania · '+data.version:'Campania';
@@ -527,8 +534,55 @@ loadPublicJson('telegram.json').then(config=>{
 }).catch(()=>{$('telegram-status').textContent='Stato del collegamento non disponibile.';});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
+function renderSchoolCoverage(root,withDirectory){
+ if(!coverage)return;
+ const panel=el('section',null,'coverage-panel');
+ panel.append(el('h2','Copertura scolastica'),el('p','Anagrafe MIM, Indice PA e riferimenti BURC · configurazione delle fonti, non numero di bandi aperti.','meta'));
+ const stats=el('div',null,'coverage-stats');
+ for(const [number,label] of [[coverage.configured_sources,'Fonti complessive configurate'],
+    [coverage.linked_references+'/'+coverage.reference_count,'Riferimenti BURC associati'],
+    [coverage.linked_with_configured_url,'Riferimenti con URL'],[coverage.not_linked,'Da riconciliare']]){
+    const cell=el('div',null,'coverage-stat');cell.append(el('strong',String(number)),el('span',label));stats.append(cell);
+ }
+ panel.append(stats);
+ const meter=el('progress');meter.max=coverage.reference_count||1;meter.value=coverage.linked_references||0;meter.setAttribute('aria-label','Riferimenti BURC associati');panel.append(meter);
+ panel.append(el('p',coverage.review_policy+'. '+coverage.validation_status+'.','meta'));
+ panel.append(el('p','Le fonti nuove o con indirizzo cambiato non sono conteggiate come già scansionate. I siti bloccati non vengono forzati.','meta'));
+ if(withDirectory){
+   const filters=el('div',null,'coverage-filters'),query=el('input'),province=el('select'),state=el('select');
+   query.type='search';query.placeholder='Nome istituto o codice';query.setAttribute('aria-label','Cerca istituto BURC');
+   province.setAttribute('aria-label','Provincia istituto');state.setAttribute('aria-label','Stato riferimento');
+   for(const [v,label] of [['','Tutte le province'],...Object.keys(coverage.provinces||{}).map(p=>[p,p])]){const opt=el('option',label);opt.value=v;province.append(opt)}
+   for(const [v,label] of [['','Tutti i riferimenti'],['linked','Associati'],['unlinked','Da riconciliare'],['missing','Senza URL']]){const opt=el('option',label);opt.value=v;state.append(opt)}
+   filters.append(query,province,state);
+   const count=el('p',null,'meta'),list=el('div',null,'coverage-directory'),more=el('button','Mostra altri risultati','quiet-button');more.type='button';
+   let limit=30;
+   function draw(){
+     const q=query.value.trim().toLocaleLowerCase('it-IT');
+     const rows=(coverage.references||[]).filter(r=>(!q||(r.name+' '+r.code+' '+(r.sources||[]).map(s=>s.name).join(' ')).toLocaleLowerCase('it-IT').includes(q))
+       &&(!province.value||r.province===province.value)&&(!state.value||(state.value==='linked'?r.linked:state.value==='unlinked'?!r.linked:!r.configured)));
+     count.textContent=rows.length+' riferimenti · '+Math.min(rows.length,limit)+' visualizzati';
+     list.replaceChildren();
+     for(const r of rows.slice(0,limit)){
+       const item=el('article',null,'coverage-entry');item.append(el('h3',r.name),el('p',r.code+' · '+r.province,'meta'));
+       if(!r.linked)item.append(el('p','Da riconciliare','meta'));
+       for(const source of r.sources||[]){
+         item.append(el('p',source.name+' · '+({ok:'Ultima scansione senza errori',partial:'Ultima scansione parziale',error:'Ultima scansione non consultabile',unavailable:'Sito non disponibile',not_scanned:'URL configurato, da scansionare',missing_url:'URL mancante'}[source.status]||'Da verificare'),'meta'));
+         if(source.url)item.append(link('Sito istituzionale',source.url));
+       }
+       list.append(item);
+     }
+     more.hidden=rows.length<=limit;
+   }
+   for(const control of [query,province,state])control.addEventListener(control===query?'input':'change',()=>{limit=30;draw()});
+   more.onclick=()=>{limit+=30;draw()};
+   panel.append(filters,count,list,more);draw();
+ }
+ root.append(panel);
+}
 function renderSchools(root){
  const reg=data.school_registry||{};root.append(el('h2','Anagrafe scuole della Campania'));
+ renderSchoolCoverage(root,true);
  root.append(el('p',reg.fetched_at?'Fonte: MIM · '+(reg.datasets||[]).map(d=>d.kind+' '+d.year).join(' · ')+' · '+(reg.plessi||0)+' plessi censiti · '+(reg.groups||0)+' gruppi di pubblicazione':'Importazione anagrafe non ancora confermata.','meta'));
  if(reg.error||registry.error)root.append(el('p','Errore di aggiornamento dell’anagrafe: '+(reg.error||registry.error),'empty'));
  if(reg.ipa?.recovered_groups)root.append(el('p','Siti recuperati tramite Indice PA: '+reg.ipa.recovered_groups+' gruppi scolastici.','meta'));

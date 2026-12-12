@@ -69,9 +69,9 @@ def main():
   page.evaluate("()=>navigator.serviceWorker.ready")
   page.reload(wait_until='networkidle')
   page.wait_for_function("()=>!!navigator.serviceWorker.controller")
-  cache=page.evaluate("""async()=>{const c=await caches.open('psicoavvisi-v36');return (await c.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search)}""")
+  cache=page.evaluate("""async()=>{const c=await caches.open('psicoavvisi-v37');return (await c.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search)}""")
   assert '/applications.js?v=002' in cache and '/opportunities.js?v=071' in cache
-  assert not any('/data.json' in x or '/telegram.json' in x for x in cache)
+  assert not any('/data.json' in x or '/telegram.json' in x or '/coverage.json' in x for x in cache)
   cache_names=page.evaluate("()=>caches.keys()")
   assert 'psicoavvisi-v35' not in cache_names and 'unrelated-cache' in cache_names
   navigation=page.get_by_role('navigation',name='Navigazione principale')
