@@ -862,6 +862,13 @@ class Crawler:
             if src['id']=='sele-inclusione':
                 named.update(target for label,target in linked if target in attachments and hit(r'\bbando\b',label)
                              and not hit(r'domanda|determina',label))
+            if opaque_notice_title(title) and len(named)>1:
+                # Board labels sometimes mark both the call and a form or outcome
+                # as the main document. Discard only independently identified acts.
+                ancillary={al for al,doc in recovered if al in named and doc[0] in ('pdf','docx')
+                           and (application_form_only(doc[1]) or OPAQUE_OUTCOME.search(norm(doc[1][:900])))}
+                if len(named-ancillary)==1:
+                    named.difference_update(ancillary)
             primary_url=link if o and typ in ('pdf','docx') else next(iter(named)) if len(named)==1 else None
             if o and typ=='html' and text:
                 linked_notice=self.notice_page_primary.get(final)

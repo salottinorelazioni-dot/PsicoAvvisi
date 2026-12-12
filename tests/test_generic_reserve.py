@@ -143,3 +143,38 @@ class GenericReserve(unittest.TestCase):
         self.assertIsNone(classify_detail('Avviso',health.replace('dirigente psicologo','dirigente infermiere')))
         self.assertIsNone(classify_detail('Avviso',health.replace('deve essere inviata','è stata inviata')))
         self.assertIsNone(classify_detail('Avviso','Esito della selezione. '+health))
+
+    def test_opaque_board_with_two_main_labels_requires_one_unambiguous_call(self):
+        root='https://ente.example/'
+        page=root+'scheda'
+        original=root+'31.pdf'
+        supplement=root+'44.pdf'
+        call=('È indetto avviso pubblico per la selezione di uno psicologo. '
+              'Requisito laurea in Psicologia. Domanda di partecipazione entro il 20/12/2026.')
+        form=('Fac simile di domanda di partecipazione. Il sottoscritto __________ '
+              'chiede di essere ammesso alla selezione.')
+        for sibling in (form,'Graduatoria definitiva della selezione.',call,''):
+            with self.subTest(sibling=sibling):
+                crawler=Crawler(12)
+                self.addCleanup(crawler.session.close)
+                crawler.institutional_attachments[root]={page:(original,[original,supplement])}
+                responses={root:('html','Elenco',[('Bando',page)],root),
+                           page:('html','Scheda',[('Bando integrale',supplement)],page),
+                           original:('pdf',call,[],original),
+                           supplement:('pdf',sibling,[],supplement)}
+
+                def get(url,**kwargs):
+                    crawler.count+=1
+                    crawler.cache[url]=responses[url]
+                    return responses[url]
+
+                crawler.get=get
+                rows,stats=crawler.scan(dict(id='dev',url=root,name='Ente',sector='Scuole',province='NA'))
+                self.assertEqual(stats['acquisition']['documents_read'],2)
+                self.assertEqual(crawler.count,4)
+                if sibling in (form,'Graduatoria definitiva della selezione.'):
+                    self.assertEqual(len(rows),1)
+                    self.assertEqual(rows[0]['primary_document_url'],original)
+                    self.assertEqual(rows[0]['deadline_source'],original)
+                else:
+                    self.assertFalse(rows)
