@@ -74,7 +74,7 @@ async function answer(text,storage,env,fetcher,now,messageDate){
  if(['/bandi','/nuovi','/scuole','/sanita','/napoli','/scadenze'].includes(cmd))return {text:listing(await archive(fetcher),cmd,now),keyboard:MENU};
  if(cmd==='/stato'){
   const [d,rr]=await Promise.all([archive(fetcher),runs(fetcher,env)]);
-  const last=new Date(d.last_scan);const stamp=Number.isFinite(last.getTime())?local(last):null;
+  const last=new Date(d.last_scan||'invalid');const stamp=Number.isFinite(last.getTime())?local(last):null;
   return {text:(rr.some(r=>r.status!=='completed')?'Scansione o pubblicazione in corso.':'Nessuna scansione o pubblicazione in corso.')+'\nUltima scansione pubblicata: '+(stamp?stamp.day+' '+stamp.time:'non disponibile'),keyboard:MENU};
  }
  if(cmd==='/cerca'){
@@ -113,7 +113,7 @@ export class TelegramState {
    }
    if(path==='/admin/import'&&req.method==='POST'){
     const p=await req.json();if(!validPrefs(p))return json({error:'invalid'},400);
-    await s.transaction(async tx=>{if(!validPrefs(await tx.get('prefs')))await tx.put('prefs',p);});
+    await s.put('prefs',p);
     return json({ready:true});
    }
    if(path==='/admin/health'&&req.method==='GET'){

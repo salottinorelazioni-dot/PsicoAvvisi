@@ -226,9 +226,10 @@ def main():
     rows=json.loads(args.archive.read_text())['notices']
     reminders=True
     if enabled:
-        from telegram_preferences import load, matches, ConfigurationError
+        from telegram_preferences import matches, ConfigurationError
+        from telegram_webhook import preferences as load_preferences
         try:
-            preferences=load(os.environ.get('PSICO_GITHUB_TOKEN',''),token,chat)
+            preferences=load_preferences(os.environ.get('PSICO_GITHUB_TOKEN',''),token,chat)
         except ConfigurationError:
             print('::warning::Impostazioni Telegram non verificabili; invio sospeso per rispettare le preferenze.')
             return

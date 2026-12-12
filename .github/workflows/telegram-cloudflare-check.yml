@@ -1,0 +1,31 @@
+name: PsicoAvvisi - collaudo webhook Cloudflare
+on:
+  push:
+    branches: [telegram-cloudflare]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt lxml
+      - name: Regressioni e prova indice reale senza invii
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js cloudflare/telegram/worker.test.mjs
+          python telegram_index.py site/data.json "$RUNNER_TEMP/telegram-index.json"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); print("Indice compatto:",len(d["rows"]),"avvisi con evidenza di scadenza")' "$RUNNER_TEMP/telegram-index.json"
+      - name: Compila Worker senza deploy
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.173.1 deploy --dry-run --config cloudflare/telegram/wrangler.toml --outdir "$RUNNER_TEMP/worker-build"

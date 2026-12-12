@@ -173,6 +173,13 @@ def main():
         print('Telegram: configurazione privata mancante o non valida.');return
     try:
         archive=json.loads(Path('site/data.json').read_text())
+        # A registered webhook and getUpdates are mutually exclusive.
+        webhook=telegram_read(bot,'getWebhookInfo')
+        if not isinstance(webhook,dict) or not isinstance(webhook.get('url'),str):
+            raise ConfigurationError('Stato webhook non verificabile')
+        if webhook['url']:
+            print('Telegram: webhook attivo; polling non eseguito.')
+            return
         count=process(bot,chat,gh,archive,datetime.now(timezone.utc),args.setup)
         print(f'Telegram: {count} comandi autorizzati elaborati.')
     except (ConfigurationError,OSError,ValueError):

@@ -1,0 +1,61 @@
+name: PsicoAvvisi - attiva Telegram in tempo reale
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'activate = webhook Cloudflare; rollback = ritorno al polling'
+        type: choice
+        options: [activate, rollback]
+        default: activate
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: psicoavvisi-telegram-bot
+  cancel-in-progress: false
+jobs:
+  webhook:
+    if: github.ref == 'refs/heads/main' && github.repository == 'salottinorelazioni-dot/PsicoAvvisi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - uses: actions/setup-node@v4
+        if: inputs.mode == 'activate'
+        with:
+          node-version: '22'
+      - name: Verifica locale senza credenziali
+        run: |
+          python -m unittest discover -s tests -p 'test_telegram*.py' -v
+          node --test cloudflare/telegram/worker.test.mjs
+      - name: Deploy e attivazione dopo verifica del Worker
+        if: inputs.mode == 'activate'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
+          PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
+          PSICO_GITHUB_ACTIONS_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
+          PSICO_GITHUB_TOKEN: ${{ github.token }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          secrets_file="$RUNNER_TEMP/psico-worker-secrets.json"
+          trap 'rm -f "$secrets_file"' EXIT
+          python telegram_webhook.py prepare --secrets-file "$secrets_file"
+          npx --yes wrangler@4.173.1 deploy --config cloudflare/telegram/wrangler.toml --secrets-file "$secrets_file"
+          python telegram_webhook.py activate
+      - name: Ripristina ricezione via GitHub
+        if: inputs.mode == 'rollback'
+        env:
+          PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
+          PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
+          PSICO_GITHUB_TOKEN: ${{ github.token }}
+        run: python telegram_webhook.py rollback

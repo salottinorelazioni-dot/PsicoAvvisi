@@ -304,6 +304,9 @@ jobs:
       - name: Genera copertura scolastica aggiornata senza scansione
         if: steps.scan-mode.outputs.mode != 'skip'
         run: python school_coverage.py
+      - name: Genera indice compatto per Telegram
+        if: steps.scan-mode.outputs.mode != 'skip'
+        run: python telegram_index.py site/data.json site/telegram-index.json
       - uses: actions/configure-pages@v5
         if: steps.scan-mode.outputs.mode != 'skip'
       - uses: actions/upload-pages-artifact@v3
