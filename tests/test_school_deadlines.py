@@ -91,6 +91,6 @@ class PeremptorySubmissionTests(unittest.TestCase):
             self.assertEqual(extract_details([],evidence)['deadline_time'],'12:30')
 
     def test_no_invented_application_deadline(self):
-        for start in ('Le richieste di chiarimenti','I ricorsi','La domanda è chiusa. Le osservazioni'):
+        for start in ('Le domande di chiarimento','Le richieste di chiarimenti','I ricorsi','La domanda è chiusa. Le osservazioni'):
             text=start+' dovranno pervenire entro il termine perentorio delle ore 12:00 del 18 dicembre 2026'
             self.assertIsNone(deadline(text)[0])

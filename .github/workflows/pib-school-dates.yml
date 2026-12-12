@@ -58,8 +58,8 @@ jobs:
                   counts['regression']+=1
               # Only fixed vocabulary and masked numeric date shapes in public logs.
               for m in re.finditer(r'\b(?:entro|termine|pervenire|scadenza|scade)\b.{0,140}?(?:\d{1,2}[./-]\d{1,2}[./-]20\d\d|\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) 20\d\d)',body,re.I):
-                  text=m[0].lower()
-                  words=re.findall(r'\b(?:entro|ore|termine|pervenire|scadenza|scade|del|giorno|non|oltre|le|alle|il|perentorio|e|la|data|delle|di|alle|domande|a|presentazione|candidatura|dovranno|essere|pena|esclusione)\b|\d+(?:[.:/-]\d+)*',text)
+                  text=body[max(0,m.start()-250):m.end()+80].lower()
+                  words=re.findall(r'\b(?:entro|ore|termine|pervenire|scadenza|scade|del|giorno|non|oltre|le|alle|il|perentorio|e|la|data|delle|di|alle|domande|a|presentazione|candidatura|dovranno|dovrà|devono|deve|dovra|essere|domanda|istanza|istanze|partecipazione|candidature|interessati|candidati|aspiranti|far|presentare|inviare|trasmettere|pervenire|modulo|posta|elettronica|pec|esclusivamente|mezzo|mediante|presso|indirizzo|seguente|compilata|corredata|redatta|consegna|mano|allegato|avviso|selezione|procedura|graduatoria|reclamo|pena|esclusione)\b|\d+(?:[.:/-]\d+)*',text)
                   formats[re.sub(r'\d','N',' '.join(words))]+=1
           print('DATE_AUDIT',dict(counts),formats.most_common(16),c.count)
           c.session.close()

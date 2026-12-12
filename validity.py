@@ -36,7 +36,9 @@ APPLICANT_SUBMISSION=re.compile(
 # Only an explicit submission obligation. Do not match the end of publication,
 # requests for clarifications, appeal deadlines or a contract expiry.
 PEREMPTORY_SUBMISSION=re.compile(
-    rf'\b{APPLICATION}\b[^.;!?]{{0,150}}?\b(?:deve|devono|dovrà|dovranno)\s+(?:far\s+)?'
+    rf'\b{APPLICATION}\b(?:(?!\b(?:chiariment\w*|ricors\w*|reclam\w*|osservazion\w*|istanze di accesso|'
+    rf'accesso agli atti|integrazion\w*|opposizion\w*|articolo|art)\b)[^;!?.]){{0,420}}?'
+    rf'\b(?:deve|devono|dovrà|dovranno|dovra|far)\s+(?:far\s+)?'
     rf'pervenire\s+entro\s+il\s+termine\s+perentorio\s+delle\s+ore\s+{CLOCK}'
     rf'\s+del\s+(?:giorno\s+)?{DATE}',re.I)
 AVAILABILITY_CLOSE=re.compile(r'\bdevono presentare,?\s+perentoriamente,?\s+dal\s+\d{1,2}(?:\s+[a-zà]+(?:\s+20\d{2})?)?\s+al\s+'+DATE+r'\s+inclus[oi]\s+comunicazione di disponibilit[àa]',re.I)
