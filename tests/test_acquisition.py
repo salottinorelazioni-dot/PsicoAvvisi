@@ -133,3 +133,48 @@ class NuvolaOriginalTests(unittest.TestCase):
   self.assertFalse(replay(original,False)[0])
   self.assertFalse(replay(original,ambiguous=True)[0])
   self.assertFalse(replay('Graduatoria definitiva. '+original)[0])
+
+
+class NuvolaPriorityTests(unittest.TestCase):
+ def test_priority_does_not_change_title_classification(self):
+  from scanner import nuvola_candidate_priority,title_route
+  cases=[('Avviso selezione esperto psicologo',0),
+         ('Avviso selezione esperti educazione affettiva',1),
+         ('Avviso selezione esperti mentoring',2),
+         ('Avviso selezione esperti PNRR',3)]
+  self.assertEqual([nuvola_candidate_priority(t) for t,_ in cases],[p for _,p in cases])
+  self.assertTrue(all(title_route(t)=='regular' for t,_ in cases))
+  self.assertIsNone(title_route('Graduatoria definitiva psicologo'))
+ def test_later_board_direct_notice_gets_first_document_slot(self):
+  from scanner import Crawler
+  base=NuvolaOriginalTests.base
+  detail=NuvolaOriginalTests.detail
+  file=NuvolaOriginalTests.file
+  target=base.replace('/aaa/','/bbb/')
+  direct='AVVISO PER LA SELEZIONE DI ESPERTO PSICOLOGO'
+  generic=[('Avviso selezione esperti PNRR '+str(i),detail.rsplit('/',1)[0]+'/'+str(100+i)) for i in range(18)]
+  c=Crawler(60)
+  self.addCleanup(c.session.close)
+  c.school_attachments[base]={url:[] for _,url in generic}
+  c.school_attachments[target]={detail:[]}
+  c.principal_links[detail]={file}
+  c.pdf_hashes[file]='a'*64
+  passage='AVVISO PUBBLICO PER LA SELEZIONE DI UNO PSICOLOGO. Gli aspiranti dovranno far pervenire la propria candidatura entro le ore 12 del giorno 12 giugno 2026. Requisiti: laurea in psicologia e iscrizione all albo.'
+  seen=[]
+  def fetch(url,**kwargs):
+   seen.append(url);c.count+=1
+   if url==base:data=('html','',generic+[('Sezione albo: Bandi di concorso',target)],url)
+   elif url==target:data=('html','',[(direct,detail)],url)
+   elif url==detail:data=('html','',[('Avviso di selezione.pdf',file)],url)
+   elif url==file:data=('pdf',passage,[],url)
+   else:data=('html','',[],url)
+   c.cache[url]=data
+   return data
+  c.get=fetch
+  rows,diag=c.scan(dict(id='sc',name='Scuola',province='NA',sector='Scuole',url=base))
+  self.assertEqual(seen[:4],[base,target,detail,file])
+  self.assertEqual(len(rows),1)
+  self.assertEqual(diag['details'],18)
+  self.assertEqual(diag['acquisition']['nuvola_confirmed_rank_0'],1)
+  self.assertEqual(diag['acquisition']['nuvola_deferred_rank_3'],1)
+  self.assertEqual(diag['acquisition']['nuvola_reject_principal_missing'],17)

@@ -246,6 +246,17 @@ def title_route(title):
     return None
 
 
+
+def nuvola_candidate_priority(title):
+    """Reading priority only; no change to eligibility."""
+    if hit(r'\b(?:psicolog[oaie]|psicoterapeut[aei]|lm\s*[-– ]?\s*51)\b',title):
+        return 0
+    if hit(DIRECT+'|'+THEMATIC_DISCOVERY,title):
+        return 1
+    if hit(INDIRECT,title):
+        return 2
+    return 3
+
 def review_allowed(title,body):
     return bool(title_route(title) and body and recruitment_signal(title,body) and not hit(EXCLUSIVE_INTERNAL,body) and not MANDATORY_INTERNAL.search(body)
                 and not hit(r'\briservat[oaie] (?:al|ai|a) (?:sol[oi]|titolari|personale[^.;]{0,135}in servizio)\b',body))
@@ -565,6 +576,7 @@ class Crawler:
         fallback_deferred={}
         adaptive_queue=[]
         school_ranks={}
+        nuvola_pending={}
         profile=profile_for(src)
         semantic_reviews=[]
         today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
@@ -886,26 +898,49 @@ class Crawler:
                     if linked_notice not in attachments:
                         attachments.append(linked_notice)
             if self.adaptive and nuvola_detail_school(link) and not update:
-                # The row and preview are leads, not proof. Only a unique
-                # actual principal PDF/DOCX may supply classification and fields.
-                if not o or typ!='html' or nuvola_detail_school(final)!=nuvola_detail_school(link):
+                # Aggregate diagnostic reasons only; never export document text.
+                def unconfirmed(reason):
                     metrics['nuvola_unconfirmed']+=1
+                    metrics['nuvola_reject_'+reason]+=1
+                if not o:
+                    unconfirmed('detail_unavailable')
+                    return
+                if typ!='html' or nuvola_detail_school(final)!=nuvola_detail_school(link):
+                    unconfirmed('detail_identity')
                     return
                 actual_files={al:doc for al,doc in recovered if doc[0] in ('pdf','docx')}
                 if not primary_url and len(actual_files)==1 and len(attachments_to_read)==1:
                     primary_url=next(iter(actual_files))
                 original=actual_files.get(primary_url)
-                if not original or not original[1] or not self.pdf_hashes.get(original[3]) and original[0]=='pdf':
-                    metrics['nuvola_unconfirmed']+=1
+                if not primary_url:
+                    unconfirmed('principal_ambiguous' if len(named)>1 or len(actual_files)>1 else 'principal_missing')
+                    return
+                if not original:
+                    unconfirmed('original_unavailable')
+                    return
+                if not original[1] or (original[0]=='pdf' and not self.pdf_hashes.get(original[3])):
+                    unconfirmed('original_unreadable')
                     return
                 passage=original[1]
-                if (application_form_only(passage) or OPAQUE_OUTCOME.search(norm(passage[:900]))
-                        or not recruitment_signal(title,passage)):
-                    metrics['nuvola_unconfirmed']+=1
+                if application_form_only(passage):
+                    unconfirmed('application_form')
+                    return
+                if OPAQUE_OUTCOME.search(norm(passage[:900])):
+                    unconfirmed('outcome')
+                    return
+                if not recruitment_signal('',passage):
+                    unconfirmed('recruitment_not_proven')
+                    return
+                if hit(EXCLUSIVE_INTERNAL,passage) or MANDATORY_INTERNAL.search(norm(passage)):
+                    unconfirmed('internal_only')
                     return
                 before=len(notices)
                 add(title,link,passage,attachments,[(original[3],passage)],metadata,primary_url=primary_url,exploratory=exploratory)
-                metrics['nuvola_original_confirmed']+=len(notices)-before
+                if len(notices)>before:
+                    metrics['nuvola_original_confirmed']+=1
+                    metrics['nuvola_confirmed_rank_'+str(nuvola_candidate_priority(title))]+=1
+                else:
+                    unconfirmed('not_classified')
                 return
             if change and change['identity_verified'] and change['type'] in ('revoca','annullamento') and primary_url==change['original']:
                 amendments.append({**change,'original':link,'url':change['source']})
@@ -1167,12 +1202,32 @@ class Crawler:
                     adaptive_deferred.setdefault(link,(title,actual,entries.get(link)))
                 elif self.adaptive and same_site and route in (None,'generic') and generic_fallback(profile.name,title):
                     fallback_deferred.setdefault(link,(title,actual,entries.get(link)))
-                if route!='regular' or len(detail)>=detail_limit:
+                if route!='regular':
+                    continue
+                if self.adaptive and school and nuvola_detail_school(link) and not update and not previous_pdf(title,link):
+                    # Reserve detail/document slots across the entire board, not
+                    # just for whichever category happens to be visited first.
+                    priority=nuvola_candidate_priority(title)
+                    candidate=(priority,title,actual,entries.get(link))
+                    old_candidate=nuvola_pending.get(link)
+                    if old_candidate is None or priority<old_candidate[0]:
+                        nuvola_pending[link]=candidate
+                    continue
+                if len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
             if school_ranks:
                 # Keep explicitly configured seeds first and preserve ties.
                 queue.sort(key=lambda q: -1 if q[1]==0 else school_ranks.get(q[0],4))
+        for link,(priority,title,listing,metadata) in sorted(nuvola_pending.items(),key=lambda item:item[1][0]):
+            metrics['nuvola_queued_rank_'+str(priority)]+=1
+            if link in detail:
+                continue
+            if len(detail)>=detail_limit or self.count>=self.max_requests or len(docs)>=16:
+                metrics['nuvola_deferred_rank_'+str(priority)]+=1
+                continue
+            metrics['nuvola_attempted_rank_'+str(priority)]+=1
+            scan_candidate(title,link,listing,metadata,False,is_gazzetta,is_specialty)
         ordered=sorted(deferred.items(),key=lambda item: (
             not hit(GENERIC_CONTEXT,item[1][0]), not bool(self.institutional_attachments.get(item[1][1],{}).get(item[0])),
         ))
@@ -1202,7 +1257,7 @@ class Crawler:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
         if pages and not detail and not reads_official_listing and not errors:
             errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
-        if queue or adaptive_queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
+        if any(metrics.get('nuvola_deferred_rank_'+str(rank)) for rank in range(4)) or queue or adaptive_queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
         if self.smart_validator and src['sector']=='Scuole':
             verified_updates=match_verified_cancellations(cancellation_acts,cancellation_originals)
             amendments.extend(verified_updates)
