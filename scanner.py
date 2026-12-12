@@ -56,7 +56,7 @@ INTERNAL=r"""\b(?:riservat[oaie]\s+(?:al|ai|a)\s+(?:personale|docenti|espert\w*)
 EXTERNAL=r"""\b(?:estern[oaie]|liber[oa]\s.profession\w*|apert[oa]\s+a\s+tutti)\b"""
 REQUIREMENT=r"""(?:\b(?:laurea|titolo\s+di\s+studio|requisit\w*|classe\s+di\s+laurea|iscrizion\w*\s+all['’ ]*albo)\b.{0,100}\b(?:psicologia|psicolog[oaie]|lm\s*[-– ]?\s*51|58\s*/\s*s)\b|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b)"""
 BODYROLE=r"""\b(?:incaric\w*|espert\w*|professionist\w*|selezion\w*|reclut\w*|individuazion\w*|conferimento|profil[oi]|figur[ae])\b.{0,95}"""
-GENERIC=r"""\b(?:concors\w*|bors[ae] di (?:studio|ricerca)|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
+GENERIC=r"""\b(?:avviso di mobilit[aà]|concors\w*|bors[ae] di (?:studio|ricerca)|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
 DEGREE_LIST=r"\b(?:laure[ae]|titol[oi] di studio|classi di laurea)\s+(?:magistral\w*\s+)?(?:ammess\w*|richiest\w*)\s*[:–-]?\s*[^.;]{0,100}\b(?:psicologia|l\s*[-– ]?\s*24)\b"
 EXCLUSIVE_INTERNAL=r"\b(?:riservat[oaie] esclusivamente (?:a[lil]{0,2} )?|(?:esclusivamente|solo) (?:per )?)(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|in servizio presso (?:questo|questa|la presente|il presente))"
 SERVICE_UPDATE=r'\b(?:riapertura|attivazione|avvio|ripresa|prosecuzione|sospensione|chiusura)\b'
@@ -154,6 +154,18 @@ def attachment_recruitment(title,body):
     return bool(hit(ROLE,body) or hit(REQUIREMENT,body)) and not hit(EXCLUSIVE_INTERNAL,body) and not MANDATORY_INTERNAL.search(norm(body))
 
 GENERIC_CONTEXT=r'centro.{0,6}famigli|psicoeduc|genitorial|socio.educativ|scienze umane|\bm[- /]edf\b|\bm[- /]psi\b|\bmentoring\b|inclusione sociale'
+
+
+def generic_fallback(profile,title):
+    """Last priority only. A matching title authorizes reading, never admission."""
+    patterns={
+        'health':r'avviso (?:pubblico )?di mobilit[aà](?: in ambito nazionale| volontaria)?',
+        'local':r'selezione per esami per l[’\x27]assunzione\b.{0,60}',
+        'university':r'concorso pubblico per (?:titoli ed )?esami',
+        'school':r'selezione per titoli per (?:il )?supporto (?:agli studenti|alle famiglie)',
+    }
+    return (profile in patterns and not rejected(title)
+            and bool(re.fullmatch(patterns[profile],norm(title),re.I)))
 
 
 def title_route(title):
@@ -469,6 +481,7 @@ class Crawler:
         checkpoint=None
         deferred={}
         adaptive_deferred={}
+        fallback_deferred={}
         adaptive_queue=[]
         profile=profile_for(src)
         semantic_reviews=[]
@@ -973,6 +986,8 @@ class Crawler:
                 elif self.adaptive and route=='generic' and same_site and contextual_candidate(profile,title):
                     # No change to title_route, rejection or document proof.
                     adaptive_deferred.setdefault(link,(title,actual,entries.get(link)))
+                elif self.adaptive and same_site and route in (None,'generic') and generic_fallback(profile.name,title):
+                    fallback_deferred.setdefault(link,(title,actual,entries.get(link)))
                 if route!='regular' or len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
@@ -983,6 +998,8 @@ class Crawler:
         # fill only unused slots, never expand the per-source generic budget.
         if self.adaptive:
             ordered.extend((link,info) for link,info in adaptive_deferred.items() if link not in deferred)
+            ordered.extend((link,info) for link,info in fallback_deferred.items()
+                           if link not in deferred and link not in adaptive_deferred)
         for link,(title,listing,metadata) in ordered[:GENERIC_LIMIT]:
             if self.count>=self.max_requests:
                 break
@@ -1036,3 +1053,4 @@ def main():
     data={'version':VERSION,'last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n'); print('Richieste',c.count,'risultati',len(found))
 if __name__=='__main__': main()
+
