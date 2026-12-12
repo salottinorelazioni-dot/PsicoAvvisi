@@ -1,0 +1,40 @@
+name: PIB 12 - school recruitment route priority
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - 'school_navigation.py'
+      - 'scanner.py'
+      - 'tests/test_school_navigation.py'
+      - 'pib/school_priority_replay.py'
+      - '.github/workflows/pib-school-priority.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0bfb3c22ae321ab0911c0d8044675e9442f96352
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r candidate/requirements.txt lxml
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
+      - name: Python and JavaScript regressions
+        working-directory: candidate
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - name: Bounded paired school priority comparison
+        run: python candidate/pib/school_priority_replay.py baseline

@@ -1,7 +1,9 @@
 """Prioritize published recruitment routes under the existing school page cap."""
 import re
 from urllib.parse import urlsplit
-from acquisition import portal_kind
+from acquisition import portal_kind, public_attachment
+from adaptive_crawler import forward_archive
+from smart_discovery import same_origin
 
 ARCHIVE = re.compile(
     r'(?:tutt[ie] (?:gli |le )?|archivio (?:degli |delle )?)?'
@@ -15,8 +17,18 @@ def school_priority(label, current, target):
         return 0
     if urlsplit(current).hostname != urlsplit(target).hostname:
         return 4
+    if not same_origin(current,target) or public_attachment(target):
+        return 4
+    if re.fullmatch(r'(?:bandi (?:di |e )?concorsi|bandi e gare|avvisi di selezione|concorsi attivi|'
+                    r'incarichi e consulenze|consulenti e collaboratori|pubblicit[àa] legale|'
+                    r'albo (?:web|istituzionale|legale))',label,re.I):
+        return 1
     if label=='Notizie recenti RSS':
         return 1
+    if re.fullmatch(r'amministrazione trasparente',label,re.I):
+        return 2
+    if label=='Pagina successiva' and forward_archive(current,target):
+        return 3
     if ARCHIVE.fullmatch(label):
         return 2 if re.search('avvisi|bandi',label,re.I) else 3
     return 4
@@ -45,3 +57,30 @@ def school_cards(soup,base,canonical):
         if all(MORE.fullmatch(' '.join(a.stripped_strings)) or
                not (a.get_text(strip=True) or a.get('title') or a.get('aria-label')) for a in links):
             yield title,url
+
+
+def bounded_school_enqueue(queue,link,depth,ranks,limit=24):
+    """Keep configured seeds and use scarce slots for better published routes."""
+    if any(url==link for url,_ in queue):
+        return False
+    if len(queue)<limit:
+        queue.append((link,depth))
+        return True
+    rank=ranks.get(link,4)
+    if rank>=4:
+        return False
+    victims=[(ranks.get(url,4),i) for i,(url,d) in enumerate(queue)
+             if d>0 and ranks.get(url,4)>rank]
+    if not victims:
+        return False
+    _,index=max(victims)
+    queue[index]=(link,depth)
+    return True
+
+
+def school_next_links(soup,base,canonical):
+    """Only real forward archive URLs, not next-post navigation or guessed pages."""
+    for tag in soup.select('link[rel=next][href], a.next.page-numbers[href], a[rel=next][href]'):
+        target=canonical(base,tag['href'])
+        if target and target!=base and same_origin(base,target) and forward_archive(base,target):
+            yield 'Pagina successiva',target

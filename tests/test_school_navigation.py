@@ -66,3 +66,51 @@ class SchoolNavigation(unittest.TestCase):
         call='Selezione esperto psicologo. Gli aspiranti dovranno far pervenire la propria candidatura entro le ore 12 del giorno 12 giugno 2026.'
         self.assertEqual(len(check(call)),1)
         self.assertFalse(check('Graduatoria definitiva. '+call))
+
+
+    def test_saturated_queue_keeps_published_recruitment(self):
+        from school_navigation import bounded_school_enqueue
+        root='https://example.edu.it/'
+        queue=[(root+'seed',0)]+[(root+'project'+str(i),1) for i in range(23)]
+        target=root+'bandi'
+        ranks={target:1}
+        self.assertTrue(bounded_school_enqueue(queue,target,1,ranks))
+        self.assertEqual(len(queue),24)
+        self.assertIn((root+'seed',0),queue)
+        self.assertIn((target,1),queue)
+        self.assertFalse(bounded_school_enqueue(queue,root+'other',1,ranks))
+        self.assertFalse(bounded_school_enqueue(queue,target,1,ranks))
+
+    def test_published_recruitment_and_forward_archive(self):
+        from school_navigation import school_next_links
+        from scanner import canonical
+        from bs4 import BeautifulSoup
+        base='https://example.edu.it/avvisi/'
+        self.assertEqual(school_priority('Bandi e concorsi',base,base+'bandi'),1)
+        self.assertEqual(school_priority('Amministrazione trasparente',base,base+'trasparenza'),2)
+        self.assertEqual(school_priority('Bandi e concorsi',base,'https://other.it/bandi'),4)
+        self.assertEqual(school_priority('Bandi e concorsi',base,base+'bando.pdf'),4)
+        soup=BeautifulSoup('<head><link rel="next" href="/avvisi/page/2/"></head>'
+            '<a class="next page-numbers" href="/avvisi/page/3/">→</a>'
+            '<a rel="next" href="/articolo/altro">Next</a>'
+            '<a rel="next" href="https://other.it/avvisi/page/2/">Next</a>','html.parser')
+        self.assertEqual(set(school_next_links(soup,base,canonical)),{
+            ('Pagina successiva',base+'page/2/'),('Pagina successiva',base+'page/3/')})
+    def test_recruitment_route_survives_queue_limit(self):
+        base='https://example.edu.it/'
+        links=[('Progetti europei',base+'project'+str(i)) for i in range(28)]
+        links.append(('Bandi e concorsi',base+'bandi'))
+        def replay(adaptive):
+            c=Crawler(60,adaptive=adaptive)
+            def get(url,**kwargs):
+                c.count+=1
+                targets=links if url==base else [('Avviso di selezione psicologo',base+'bando')] if url==base+'bandi' else []
+                body='Gli aspiranti dovranno far pervenire la propria candidatura per il profilo di psicologo entro le ore 12 del giorno 12 giugno 2026.' if url==base+'bando' else ''
+                data=('html',body,targets,url)
+                c.cache[url]=data
+                return data
+            c.get=get
+            return c.scan(dict(id='sc',sector='Scuole',name='Scuola',province='NA',url=base))[1]
+        old,new=replay(False),replay(True)
+        self.assertEqual((old['pages'],new['pages']),(7,7))
+        self.assertEqual((old['details'],new['details']),(0,1))
