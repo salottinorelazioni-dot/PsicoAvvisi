@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-12",
+  "role": "incremental_public_release_not_phase12_acceptance",
+  "version": "0.6.1",
+  "ui_revision": "v37",
+  "experimental_reference": "8b95153ee79c9cc0dbc9751c00cf8aeed1f44109",
+  "previous_main": "e57883453e8b19f3102f22db91f4b17adf57feb5",
+  "release_candidate": "d2b5dbf7590a13570c628670707daa95eeba3638",
+  "main_after_version_metadata": "5594e93b6163fea689a538a60b1ae364bb98a5cb",
+  "release_gate": {
+    "run": 48973871507,
+    "python": 325,
+    "javascript": 29,
+    "chromium": "success",
+    "webkit": "success",
+    "archive_parity": true,
+    "coverage_browser_check": true,
+    "first_attempt": {
+      "run": 48973712872,
+      "error": "generic school notices did not enter the advisory review queue",
+      "fixed": true
+    }
+  },
+  "deploy": {
+    "run": 48974055546,
+    "conclusion": "success",
+    "pages_confirmation": true,
+    "regional_scan": false,
+    "document_reread": false,
+    "notice_count": 99,
+    "scan_timestamp": "2026-12-12T00:25:45.018782+00:00",
+    "independent_live_web_fetch": "not accessible from web tool"
+  },
+  "school_coverage": {
+    "configured_sources": 2916,
+    "configured_with_url": 1742,
+    "references": 453,
+    "linked": 432,
+    "with_url": 428,
+    "unresolved": 21,
+    "aliases": 35,
+    "supplemental_sources": 52
+  },
+  "ai": {
+    "mode": "NB/E5 advisory",
+    "weights_retrained": false,
+    "training_archive_changed": false,
+    "catalog_authority": false,
+    "local_e5_runtime_this_release": "not exercised in deployment; prior technical validation only",
+    "daily_scan": "08:13 Europe/Rome",
+    "additional_scan": false
+  },
+  "phase12_gate": "open",
+  "limitations": "Release is incremental, not independent recall or precision certification. New sources will be scanned on the next regular daily scan; access constraints remain. No holdout scoring, external paid API, or additional Telegram send requested."
+}
