@@ -35,6 +35,8 @@ SCHOOL_SITE_CORRECTIONS = {
     'NAIC8EE005': ('icdigiacomo-denicola.gov.it', 'https://www.icdigiacomo-denicola.edu.it/'),
     'NAIC8FK008': ('ictassosorrento.gov.it', 'https://www.ictassosorrento.edu.it/'),
     'NAIC8GF006': ('istitutocomprensivotrecase.gov.it', 'https://www.istitutocomprensivotrecase.edu.it/'),
+    'NAIC8JA00B': ('', 'https://www.ic1capoluogodonmilani.edu.it/'),
+    'NAIC8HZ008': ('', 'https://www.scuolapoerioriviera.edu.it/'),
     'NAIC8HT009': ('', 'https://www.icischia1porto.edu.it/'),
     'NAIC8HU005': ('', 'https://www.24icdantealighieri.edu.it/'),
     'NAIC8HV001': ('', 'https://www.sianiilluminatocirino.edu.it/'),

@@ -21,7 +21,7 @@ CASES=[
 
 def replay(checkout):
     sys.path.insert(0,str(checkout.resolve()))
-    from scanner import Crawler, retain_notice
+    from scanner import (Crawler, retain_notice, classify_detail, norm, hit, ISSUED_CALL, PROFESSIONAL_APPLICATION, REQUIREMENT, BODYROLE, ROLE, EXCLUSIVE_INTERNAL, MANDATORY_INTERNAL, application_form_only, recruitment_signal)
     from dedup import deduplicate
     result=[]
     for item in json.load(sys.stdin):
@@ -45,7 +45,12 @@ def replay(checkout):
         c.get=get
         try:
             rows,diag=c.scan(dict(id="dev",url=root,name="Ente",sector=item["sector"],province="NA"))
-            result.append(dict(listing=diag["pages"],detail=diag["details"],read=diag["acquisition"].get("documents_read",0),
+            b=norm(item["text"])
+            flags=dict(indiction=bool(ISSUED_CALL.search(b)), application=hit(PROFESSIONAL_APPLICATION,b),
+                       profile=hit(REQUIREMENT,b) or hit(BODYROLE+r'(?:'+ROLE+')',b),
+                       internal=hit(EXCLUSIVE_INTERNAL,b) or bool(MANDATORY_INTERNAL.search(b)),
+                       form=application_form_only(b), recruitment=bool(recruitment_signal("Bando",b)))
+            result.append(dict(flags=flags,listing=diag["pages"],detail=diag["details"],read=diag["acquisition"].get("documents_read",0),
                                classified=len(rows),catalog=len(deduplicate(row for row in rows if retain_notice(row)))))
         finally:
             c.session.close()
@@ -112,7 +117,10 @@ def main():
     assert len(old)==len(new)==len(inputs)
     def totals(rows):
         return {key:sum(row[key] for row in rows) for key in ("listing","detail","read","classified","catalog")}
+    missed=[row for row in new if not row["classified"]]
+    flag_counts={key:sum(row["flags"][key] for row in missed) for key in ("indiction","application","profile","internal","form","recruitment")}
     print(json.dumps(dict(role="known_development_only",baseline=BASELINE,
+        missed_count=len(missed),missed_evidence_counts=flag_counts,
         acquisition=stages,network_failures=failures,requests=requests,
         before=totals(old),after=totals(new),
         no_catalog_loss=all(a["catalog"]>=b["catalog"] for a,b in zip(new,old)),
