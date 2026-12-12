@@ -1,6 +1,8 @@
 # PsicoAvvisi, validazione di fase 12
 
-Aggiornamento del 12 dicembre 2026. **Versione 1.0.0 non approvabile.** Tutte e quattro le configurazioni mancano le soglie del benchmark documentale. La produzione pubblica verificata è 0.6.0; i 99 avvisi, le 2.869 fonti diagnosticate e il file pubblicato sono quelli di `a012c088a8795259079ee0f6915ef8a62b580a6b`. Il ramo `phase12-integration` deriva da quel commit e da `7b6a89fb8dd6726e2391919a7d06a00bc37bb1c5`. Non è stata inviata alcuna notifica Telegram e non è stata avviata una scansione regionale.
+Aggiornamento del 12 dicembre 2026. **Accettazione 1.0.0 ancora aperta.** Nella seconda validazione il richiamo è stato del 96% e la precisione dell’85,71%. Scadenze esatte 24/49, compensi esatti 8/44 e requisiti esatti al massimo 1/48. La produzione verificata via HTTP è la 0.6.1 con 98 avvisi, di cui 75 scolastici. Il [checkpoint](CHECKPOINT.md#12-dicembre--allegati-principali-ambigui-e-terza-raccolta-indipendente) riporta i risultati del replay e le verifiche ancora necessarie prima dello scoring del nuovo campione.
+
+Le sezioni sulla prima validazione usano come riferimento storico la 0.6.0 al commit `a012c088a8795259079ee0f6915ef8a62b580a6b`, con 99 avvisi e 2.869 fonti diagnosticate. Il ramo `phase12-integration` deriva da quel commit e da `7b6a89fb8dd6726e2391919a7d06a00bc37bb1c5`.
 
 ## Stato delle fasi
 
