@@ -58,3 +58,24 @@ def enrich(row,url,layout):
             break
     if facts:
         row['page_evidence']=facts[:10]
+
+
+def scoped_requirements(url,layout):
+    """Emit only explicit role-specific alternatives and adjacent registration."""
+    items=[]
+    for number,raw in enumerate(layout.split('\f'),1):
+        page=' '.join(raw.split())
+        for match in DEGREES.finditer(page):
+            prefix=page[max(0,match.start()-220):match.start()]
+            scope=re.search(r'\b[A-Z]\) (?P<role>(?:funzionario |dirigente )?psicolog[oa]) '
+                            r'è richiesto il possesso di uno dei seguenti titoli di studio: a\. $',prefix,re.I)
+            if not scope or not match[0].endswith('.') or ' b. ' not in match[0]:
+                continue
+            common=dict(source=url,page=number,profile=scope['role'],obligation='mandatory')
+            items.append(dict(common,requirement='uno dei seguenti titoli di studio: a. '+match[0],
+                              evidence=scope[0]+match[0]))
+            registration=re.match(r" e\. È inoltre richiesta (l['’]iscrizione all['’]Albo "
+                                  r"professionale degli Psicologi, sezione [AB])\.",page[match.end():],re.I)
+            if registration:
+                items.append(dict(common,requirement=registration[1],evidence=scope[0]+match[0]+registration[0]))
+    return items
