@@ -146,7 +146,8 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
             if source_memory_enabled:
                 stored=(progress or {}).get(STATE_KEY,{})
                 memory=SourceMemory(src,stored.get(src['id']) if isinstance(stored,dict) else None)
-            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic,source_memory=memory,robots_cache=robots_cache)
+            request_limit=110 if src['id']=='inpa' else 70 if src['id']=='gazzetta' else 60
+            crawler = Crawler(request_limit,browser_budget,semantic,source_memory=memory,robots_cache=robots_cache)
             try:
                 found, diag = crawler.scan(src,previous,(progress or {}).get(src['id']))
                 rows.extend(found)

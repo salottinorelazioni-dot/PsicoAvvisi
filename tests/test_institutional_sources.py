@@ -136,6 +136,43 @@ class InstitutionalPortalTests(TestCase):
         self.assertEqual(notices[0][:2], (1, 'AVVISO PUBBLICO DI SELEZIONE per psicologo.'))
         self.assertNotEqual(notice_id('burc', url+'#page=1'), notice_id('burc', url+'#page=2'))
 
+    def test_inpa_backlog_slice_and_server_backpressure(self):
+        import requests
+        source=dict(id='inpa',name='inPA',province='Campania',sector='Enti pubblici',
+                    url='https://www.inpa.gov.it/bandi-e-avvisi/')
+        root='https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id='
+        links={root+f'{i:032d}':'2026-12-09' for i in range(100)}
+        def run(adaptive=True, refusal=None):
+            crawler=Crawler(110,adaptive=adaptive)
+            attempted=[]
+            def get(url,**kwargs):
+                crawler.count+=1
+                if url==INPA_SITEMAP:
+                    return ('inpa_sitemap','',links,INPA_SITEMAP)
+                attempted.append(url)
+                if refusal is not None and len(attempted)==refusal:
+                    response=requests.Response()
+                    response.status_code=429
+                    raise requests.HTTPError('429',response=response)
+                crawler.inpa_metadata[url]={'campania':False}
+                return ('html','',[],url)
+            crawler.get=get
+            try:
+                rows,diag=crawler.scan(source)
+                self.assertFalse(rows)
+                return diag,len(attempted),crawler.count
+            finally:
+                crawler.session.close()
+        old,n_old,_=run(False)
+        new,n_new,requests_used=run()
+        self.assertEqual((n_old,n_new),(48,96))
+        self.assertEqual((old['acquisition']['pending'],new['acquisition']['pending']),(52,4))
+        self.assertLessEqual(requests_used,110)
+        limited,n_limited,_=run(refusal=4)
+        self.assertEqual(n_limited,4)
+        self.assertEqual(limited['acquisition']['inpa_backpressure'],1)
+        self.assertEqual(limited['acquisition']['pending'],97)
+
     def test_inpa_sitemap_restricts_official_urls_and_orders_by_lastmod(self):
         older='0000111122223333'
         newer='4444555566667777'

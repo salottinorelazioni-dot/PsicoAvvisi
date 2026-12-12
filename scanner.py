@@ -170,6 +170,7 @@ PRIMARY_CANDIDATE=r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* speci
 GENERIC_DISCOVERY=r'conferimento.*incaric|bors[ae] (?:di )?(?:studio|ricerca)|incaric\w*.*(?:collaborazione|consulenza)|centro.{0,6}famigli|concors\w* pubblic|procedur\w* comparativ|selezion\w* (?:per titoli|personale)'
 THEMATIC_DISCOVERY=r'\b(?:educazione\s+affettiva|gestione\s+delle\s+emozioni|intelligenza\s+emotiva|psicologia\s+scolastica|sportell[oi].{0,30}ascolto|benessere\s+psicologico)\b'
 GENERIC_LIMIT=3
+INPA_BACKLOG_LIMIT=96
 
 def thematic_attachment_candidate(title):
     """Read a bounded set of thematic pages, not an automatic job match."""
@@ -922,7 +923,12 @@ class Crawler:
                         active.append(url)
                 refresh_limit=max(0,min(6,src.get('active_recheck_limit',0)))
                 priority=sorted(active,key=lambda url: previous[notice_id(src['id'],url)]['deadline'])[:refresh_limit]
-                batch,checkpoint,pending=pending_entries(links,progress or {},INPA_DETAIL_LIMIT,priority=priority)
+                # inPA is the sole national sitemap source; a larger bounded daily
+                # slice reduces starvation without a second scan or extra workers.
+                limit=min(INPA_BACKLOG_LIMIT if self.adaptive else INPA_DETAIL_LIMIT,
+                          max(0,self.max_requests-self.count))
+                metrics['inpa_detail_limit']=limit
+                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=priority)
                 metrics['reused']+=len(links)-pending
                 for link in batch:
                     if self.count>=self.max_requests:
@@ -938,6 +944,9 @@ class Crawler:
                         pending+=int(not needs_read)
                         if item:
                             problem('detail',link,'Scheda inPA senza area geografica riconoscibile')
+                        if self.discovery_failures.get(link) in ('http_429','http_503','source_memory_retry_after','budget'):
+                            metrics['inpa_backpressure']+=1
+                            break
                         continue
                     pending-=int(needs_read)
                     _, passage, _, final=item
