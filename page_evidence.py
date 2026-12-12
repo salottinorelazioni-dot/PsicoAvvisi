@@ -78,4 +78,35 @@ def scoped_requirements(url,layout):
                                   r"professionale degli Psicologi, sezione [AB])\.",page[match.end():],re.I)
             if registration:
                 items.append(dict(common,requirement=registration[1],evidence=scope[0]+match[0]+registration[0]))
-    return items
+    return items or single_position_requirements(url, [' '.join(p.split()) for p in layout.split('\f')])
+
+
+SINGLE_POSITION = re.compile(
+    r'\bArt\.\s*1\s+Indizione\s+(?:È|E[’\x27]?) indett[oa] il concorso pubblico,? '
+    r'per (?:titoli ed esami|esami|titoli),? per n\.\s*1\s+(?:unità di personale|posto) '
+    r'(?:nell[’\x27]|nella\s+|di\s+)(?P<profile>[^.;]{8,180}?)\s+per le esigenze\b', re.I)
+SINGLE_REQUIRED = re.compile(
+    r'\bRequisiti specifici per l[’\x27]ammissione\s+[^:]{1,250}?'
+    r'\brichiesto(?:,\s*a pena di esclusione,)?\s+il possesso dei seguenti requisiti specifici:\s*'
+    r'(?:1\)\s*)?Titoli di studio:\s*•\s*$', re.I)
+
+
+def single_position_requirements(url, pages):
+    """Keep separate page anchors for the explicit single position and mandatory OR group."""
+    roles=[(number,match) for number,page in enumerate(pages,1)
+           for match in SINGLE_POSITION.finditer(page)]
+    if len(roles)!=1:
+        return []
+    profile_page,role=roles[0]
+    if not re.search(r'\b(?:psicolog\w*|psicoterap\w*|counsell?ing)\b',role['profile'],re.I):
+        return []
+    items=[]
+    for number,page in enumerate(pages,1):
+        for match in DEGREES.finditer(page):
+            heading=SINGLE_REQUIRED.search(page[max(0,match.start()-350):match.start()])
+            if not heading or not match[0].endswith('.') or '• ovvero ' not in match[0].lower():
+                continue
+            items.append(dict(source=url,page=number,profile=role['profile'],obligation='mandatory',
+                              requirement=match[0],evidence=heading[0]+match[0],
+                              profile_page=profile_page,profile_evidence=role[0],scope='single_position'))
+    return items if len(items)==1 else []
