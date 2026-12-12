@@ -66,10 +66,27 @@ def extract_hourly(body,url):
             if not qualifier:
                 qualifier=re.search(r'('+QUAL+r')\s*[:=]?\s*$',before[-35:],re.I)
             basis=' '.join(qualifier.group(1 if qualifier.lastindex else 0).lower().split()) if qualifier else None
-            if re.search(r'\b(?:massim[oaie]|fino\s+a|non\s+superiore\s+a)\b',before[-40:]+m[0],re.I):
-                kind='massimo'
-            else: kind='indicato'
-            item={'amount':value,'currency':'EUR','basis':basis,'kind':kind,'source':url,'evidence':m[0][:160]}
+            # A ceiling applies only to this amount, not to an earlier
+            # duration, project budget, or rate in a preceding clause.
+            prefix_start=max(0,m.start()-80)
+            prefix=text[prefix_start:m.start('amount')]
+            boundary=list(re.finditer(r'[;!?]|\.(?=\s|$)',prefix))
+            if boundary:
+                cut=boundary[-1].end()
+                prefix_start+=cut
+                prefix=prefix[cut:]
+            ceilings=list(re.finditer(r'\b(?:massim[oaie]|fino\s+a|non\s+superiore\s+a)\b',prefix,re.I))
+            ceiling=ceilings[-1] if ceilings else None
+            if ceiling and re.search(r'\d|\b(?:ore|giorni|mesi|anni|percorsi|edizioni)\b',prefix[ceiling.end():],re.I):
+                ceiling=None
+            kind='massimo' if ceiling else 'indicato'
+            evidence_start=min(m.start(),prefix_start+ceiling.start()) if ceiling else m.start()
+            evidence_end=m.end()
+            # Preserve the adjacent qualifier in the quoted evidence too.
+            tail_qualifier=re.match(r'^\s*(?:\([^)]{1,35}\)\s*)?[,;(]?\s*('+QUAL+r')\b',after,re.I)
+            if basis and tail_qualifier and basis==' '.join(tail_qualifier[1].lower().split()):
+                evidence_end+=tail_qualifier.end()
+            item={'amount':value,'currency':'EUR','basis':basis,'kind':kind,'source':url,'evidence':text[evidence_start:evidence_end][:240]}
             if not any(x['amount']==value and x['basis']==basis and x['kind']==kind and x['source']==url for x in out): out.append(item)
     # Preserve the second explicit gross basis of the same hourly rate.
     for m in re.finditer(r'\b(?:corrispondent[ei]\s+ad?|equivalent[ei]\s+ad?)\s*'+CURRENCY+r'\s*(?P<amount>'+NUMBER+r')\s*(?:\([^)]{1,60}\)\s*)?lordo\s+dipendente\b',text,re.I):

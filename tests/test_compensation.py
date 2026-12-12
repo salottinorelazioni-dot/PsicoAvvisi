@@ -26,4 +26,21 @@ class CompensationTests(unittest.TestCase):
   self.assertEqual(extract_hourly('compenso orario pari ad € 50,00 (cinquanta) omnicomprensivo',URL)[0]['basis'],'omnicomprensivo')
  def test_basis_before_rate(self):
   self.assertEqual(extract_hourly('Compenso esperto lordo Stato: € 70/ora',URL)[0]['basis'],'lordo stato')
+ def test_hours_ceiling_not_pay_ceiling(self):
+  for text in ('L’incarico si compone di massimo 125 ore; compenso orario onnicomprensivo, pari ad € 40,00.',
+               'Per un massimo di 100 ore, compenso € 50/ora',
+               'Compenso massimo € 60/ora; compenso tutor € 40/ora'):
+   rows=extract_hourly(text,URL)
+   self.assertEqual(rows[-1]['kind'],'indicato')
+   self.assertNotIn('massimo',rows[-1]['evidence'].lower())
+ def test_explicit_ceiling_and_evidence(self):
+  for text in ('Compenso massimo € 50/ora','Compenso non superiore a € 50/ora','Compenso fino a € 50/ora'):
+   row=extract_hourly(text,URL)[0]
+   self.assertEqual(row['kind'],'massimo')
+   self.assertIn('€ 50/ora',row['evidence'])
+   self.assertTrue(any(x in row['evidence'] for x in ('massimo','non superiore','fino a')))
+ def test_qualifier_in_evidence(self):
+  row=extract_hourly('Compenso orario pari ad € 50,00 (cinquanta) omnicomprensivo',URL)[0]
+  self.assertEqual(row['basis'],'omnicomprensivo')
+  self.assertIn('omnicomprensivo',row['evidence'])
 if __name__=='__main__': unittest.main()

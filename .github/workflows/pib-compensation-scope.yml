@@ -1,0 +1,40 @@
+name: PIB 12 - compensation scope regression
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - 'compensation.py'
+      - 'tests/test_compensation.py'
+      - 'pib/compensation_scope_replay.py'
+      - '.github/workflows/pib-compensation-scope.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 084b8e5388a8ebc06a044efadb26615b4b40d4fe
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Paired reviewed development excerpts
+        run: python candidate/pib/compensation_scope_replay.py --baseline baseline
+      - name: Install runtime dependencies
+        run: |
+          pip install -r candidate/requirements.txt lxml
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
+      - name: Python and JavaScript regressions
+        working-directory: candidate
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
