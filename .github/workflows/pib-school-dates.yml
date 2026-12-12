@@ -56,14 +56,9 @@ jobs:
               counts['future_date']+=int(bool(after and after>='2026-12-12'))
               if before and before!=after:
                   counts['regression']+=1
-              # Only fixed vocabulary and masked numeric date shapes in public logs.
-              for m in re.finditer(r'\b(?:entro|termine|pervenire|scadenza|scade)\b.{0,140}?(?:\d{1,2}[./-]\d{1,2}[./-]20\d\d|\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) 20\d\d)',body,re.I):
-                  text=body[max(0,m.start()-120):m.end()+25].lower()
-                  if 'termine' in text:
-                      allowed=set('termine perentorio pervenire entro il giorno ore alle la di le data non oltre avviso presentazione e del delle fissato è stabilito ultimo viene scade lunedì martedì mercoledì giovedì venerdì sabato domenica domanda domande candidature partecipazione dovranno devono dovrà mezzo all indirizzo posta a pena esclusione improrogabilmente tassativamente'.split())
-                      masked=re.sub(r'\w+',lambda t:t[0] if t[0] in allowed else ('N'*len(t[0]) if t[0].isdigit() else '_'),text)
-                      formats[masked]+=1
-                  continue
-          print('DATE_AUDIT',dict(counts),formats.most_common(16),c.count)
+              if after:
+                  from validity import application_time
+                  counts['clock']+=int(bool(application_time(deadline(body)[1])))
+          print('DATE_AUDIT',dict(counts),c.count)
           c.session.close()
           PY
