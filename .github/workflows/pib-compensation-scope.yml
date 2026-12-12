@@ -33,6 +33,8 @@ jobs:
           pip install -r candidate/requirements.txt lxml
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
+      - name: Bounded authentic development PDF replay
+        run: python candidate/pib/compensation_scope_replay.py --baseline baseline --originals
       - name: Python and JavaScript regressions
         working-directory: candidate
         run: |
