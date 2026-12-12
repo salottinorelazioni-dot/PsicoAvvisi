@@ -606,3 +606,31 @@ Main da 5594e93 a 806c0bf679bbd6d637168cd14453b203a16a2365. [Deploy 48982220579]
 - [Riesecuzione connettori 48995849956](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48995849956), job 150700731612, success: 18 candidati di riga riconosciuti contro 0 dal vecchio parser sullo stesso HTML; Nuvola 13 documenti letti, 0 voci; Trasparenza PA 1 voce senza documento; 45 richieste, 12 eventi budget, 7 robots indisponibile, 1 timeout. Confronto di parser e non benchmark di accuratezza indipendente.
 - [Riesecuzione priorità 48995850044](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48995850044), job 150700731839, success: 8/10 siti raggiunti in entrambi i bracci, 56→56 pagine, 5→2 dettagli, 2→2 documenti, 0→0 catalogo, 108 richieste. Nessuna evidenza di aumento della copertura; la riduzione dei dettagli non va interpretata come miglioramento della precisione senza annotazione.
 - Esito finale: acquisizione tecnica migliorata, ammissione di originali professionali ancora non dimostrata sul live. Priorità concreta successiva: separare i motivi di mancata ammissione (profilo non pertinente, principale assente/ambiguo, originale illeggibile, esito/formulario, prova di reclutamento insufficiente) e riservare gli slot ai titoli esplicitamente psicologici senza rilassare i filtri. Verificare su un originale psicologico autentico con provenienza di sviluppo. Evitare ulteriori replay live ridondanti. Produzione `43041001e6e9e0504eec24015de3e5e23b018e42` invariata, nessuna scansione regionale o accesso ai holdout.
+
+
+## 12 dicembre — priorità professionale e motivi di mancata ammissione Nuvola
+- Baseline `c8a7d8d09d913c7fd087f5a131c83d6c74d8c66b`, candidato `0441ddea1c0f41cdc5dd410a8d6ce35f10790c66`. Accoda le candidature Nuvola tra le categorie effettivamente raggiunte; prima profilo psicologo/psicoterapeuta/LM-51, poi temi psicologici e affettività, attività indirette, generici. Mantiene i cap delle pagine, richieste, dettagli e documenti; non altera la pertinenza per il solo ranking. Le verifiche di atti di modifica non passano dalla nuova coda. Contatori aggregati per priorità accodata, tentata, confermata, differita e motivi di mancata ammissione; richiesta prova di reclutamento nel testo originale, non nel solo titolo.
+- [Diagnostica 49005863548](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/49005863548) completata success: albo storico con 2 titoli diretti e 2 collegamenti con codice scuola differente dal tenant; non autorizzato alcun allentamento dell'identità. Albo di sviluppo review-041: 2 righe pertinenti acquisite, 2 dettagli, 3 file nominati letti, 2 classificabili con classify_detail e 1 non classificabile, 7 richieste. Questi sono controlli di classificazione di file, non due bandi ammessi né attivi.
+- [Regressione browser 49006082437](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/49006082437): 427 Python, 29 JS passati; Chromium e WebKit success, catalogo di riferimento e candidature preservati. Nuovo test sintetico: un bando esplicitamente psicologico in categoria successiva ottiene il primo slot documentale prima dei 18 avvisi generici, entro il limite di 18 dettagli; 1 generico differito.
+- Confronti live, stato ed eventuali aggregati verificati:
+```json
+[
+  {
+    "run": 49006082468,
+    "status": "in_progress",
+    "conclusion": null
+  },
+  {
+    "run": 49006082443,
+    "status": "completed",
+    "conclusion": "success",
+    "aggregate": "  \"role\": \"known_development_portals\",\n  \"configured\": 3,\n  \"totals\": {\n    \"board_html\": 12,\n    \"old_category_links\": 0,\n    \"new_category_links\": 38,\n    \"old_row_candidates\": 0,\n    \"new_row_candidates\": 22,\n    \"pages\": 12,\n    \"details\": 17,\n    \"documents\": 10,\n    \"catalog\": 1,\n    \"queued\": 6,\n    \"requests\": 52\n  },\n  \"platforms\": {\n    \"nuvola\": {\n      \"board_html\": 7,\n      \"old_category_links\": 0,\n      \"new_category_links\": 38,\n      \"old_row_candidates\": 0,\n      \"new_row_candidates\": 22,\n      \"pages\": 7,\n      \"details\": 6,\n      \"documents\": 10,\n      \"catalog\": 0,\n      \"queued\": 6,\n      \"requests\": 24\n    },\n    \"trasparenza_pa\": {\n      \"board_html\": 5,\n      \"old_category_links\": 0,\n      \"new_category_links\": 0,\n      \"old_row_candidates\": 0,\n      \"new_row_candidates\": 0,\n      \"pages\": 5,\n      \"details\": 11,\n      \"documents\": 0,\n      \"catalog\": 1,\n      \"queued\": 0,\n      \"requests\": 28\n    }\n  },\n  \"failures\": {\n    \"acquisition_budget\": 4,\n    \"acquisition_robots_unavailable\": 10\n  },\n  \"limitation\": \"Paired parser comparison on identical HTML seen during candidate scan; not an end-to-end before/after catalog benchmark. No document text, URLs or decisions logged.\"\n}"
+  },
+  {
+    "run": 49006082368,
+    "status": "in_progress",
+    "conclusion": null
+  }
+]
+```
+- Main `43041001e6e9e0504eec24015de3e5e23b018e42` invariato. Nessuna scansione regionale, pubblicazione, notifica o uso del holdout. Il materiale storico resta sviluppo, non prova di opportunità attive. Fase 12 con esito negativo già registrato; nessun rilascio 1.0.0. Le verifiche in corso non sono dichiarate concluse.
