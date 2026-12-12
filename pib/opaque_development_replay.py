@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-BASELINE="ed0993eda0be5b38df80dab882c1ed7cdbbdd8fb"
+BASELINE="3fb656a6b8d144a9dbd0f94ffb1a0ddab7ed50cc"
 CASES=[
     ("02","B02","Scuole","cd477145cc7ae7091b2b1756c1dc00ccf2a846951b3b5d0499bfdd2979bec115"),
     ("02","B04","Scuole","ecf49ae6d5eb5e94301d51ed27911839455ebb03e16010c09bd7a716deb08104"),

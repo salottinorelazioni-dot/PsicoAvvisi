@@ -22,6 +22,7 @@ on:
       - 'tests/test_validity_v3.py'
       - 'tests/test_notice_details.py'
       - 'tests/test_generic_reserve.py'
+      - 'tests/test_institutional_sources.py'
 permissions:
   contents: read
 concurrency:
@@ -58,6 +59,10 @@ jobs:
       - working-directory: candidate
         run: |
           pip install -r requirements.txt lxml playwright
+          # Browser dependencies come from Ubuntu, not Microsoft's unrelated runner feed.
+          for f in /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; do
+            if [ -f "$f" ]; then sudo mv "$f" "$f.disabled"; fi
+          done
           python -m playwright install --with-deps "$TEST_BROWSER"
       - name: Syntax and full regressions
         if: matrix.browser == 'chromium'

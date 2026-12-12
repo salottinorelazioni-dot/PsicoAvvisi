@@ -125,3 +125,19 @@ class GenericReserve(unittest.TestCase):
         self.assertFalse(run('Laurea in Psicologia. Graduatoria finale della selezione.')[0])
         self.assertFalse(run('È indetto concorso per infermieri. Domanda di partecipazione.')[0])
         self.assertFalse(run('È indetto avviso di selezione di uno psicologo. Requisito laurea in Psicologia.')[0])
+
+
+    def test_opaque_operative_variants_and_outcomes(self):
+        from scanner import classify_detail
+        body=('Oggetto: Avviso per il reclutamento di uno psicologo. '
+              'Il dirigente rende noto Art. 1 Oggetto DI AVVIARE una procedura di selezione comparativa. '
+              'Le istanze di partecipazione devono essere presentate entro il 20/12/2026. Laurea in psicologia.')
+        self.assertIsNotNone(classify_detail('Bando',body))
+        self.assertIsNone(classify_detail('Bando','Graduatoria definitiva. '+body))
+        self.assertIsNone(classify_detail('Bando','Avviso di revoca. '+body))
+        self.assertIsNone(classify_detail('Bando',body.replace('DI AVVIARE','DI CONCLUDERE')))
+        health=('Avviso pubblico per titoli e colloquio per la copertura di un posto di dirigente psicologo. '
+                'Modalità di presentazione delle domande. La domanda di partecipazione deve essere inviata entro il 20/12/2026.')
+        self.assertIsNotNone(classify_detail('Avviso',health))
+        self.assertIsNone(classify_detail('Avviso',health.replace('deve essere inviata','è stata inviata')))
+        self.assertIsNone(classify_detail('Avviso','Esito della selezione. '+health))

@@ -75,6 +75,19 @@ class InstitutionalRegistryTests(TestCase):
         self.assertEqual(primary['alternate_start_urls'],correct['alternate_start_urls'])
 
 
+    def test_new_school_codes_only_fill_missing_urls(self):
+        for code,home in [('NAIC8JA00B','https://www.ic1capoluogodonmilani.edu.it/'),
+                          ('NAIC8HZ008','https://www.scuolapoerioriviera.edu.it/')]:
+            group=dict(id=code,name='Scuola',sector='Scuole',province='Napoli',url='',
+                       schools=[{'institution_code':code}])
+            found,=build_sources([],{'groups':[group]})
+            self.assertEqual(found['url'],home)
+            self.assertEqual(found['id'],code)
+            group['url']='https://new.example.edu.it/'
+            found,=build_sources([],{'groups':[group]})
+            self.assertEqual(found['url'],group['url'])
+
+
 class InstitutionalPortalTests(TestCase):
     def test_gazzetta_latest_issues_first_and_only_official_links(self):
         url = f'https://{GOV_HOST}/30giorni/concorsi'

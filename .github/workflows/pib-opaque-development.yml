@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: ed0993eda0be5b38df80dab882c1ed7cdbbdd8fb
+          ref: 3fb656a6b8d144a9dbd0f94ffb1a0ddab7ed50cc
           path: baseline
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -30,3 +30,6 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
       - name: Paired replay with bounded official acquisition
         run: python candidate/pib/opaque_development_replay.py --baseline baseline
+      - name: Probe only two restored school homepages
+        working-directory: candidate
+        run: python -m pib.school_source_probe_12

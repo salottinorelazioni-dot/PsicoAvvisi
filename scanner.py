@@ -137,6 +137,27 @@ def opaque_notice_title(title):
     return bool(re.fullmatch(r'(?:avviso|bando)',norm(title)))
 
 
+# Explicit operative formula used in institutional calls, including a numbered
+# article between the issuing declaration and the launch of the selection.
+OPAQUE_ISSUANCE=re.compile(r'\brende\s+noto\s*(?:(?:art(?:icolo)?\.?\s*\d+\s*(?:[-.:–]\s*)?(?:oggetto|finalit[aà])?)\s*)?(?:che\s+|di\s+)?(?:avviare|avvia|[èe]\s+avviat[oa])\s+(?:una?\s+|la\s+)?procedur\w*\s+(?:di\s+)?(?:selezion\w*|comparativ\w*)\b',re.I)
+OPAQUE_HEADING=re.compile(r'\b(?:avviso\s+(?:pubblico\s+)?(?:di\s+mobilit[aà]\s+volontaria|per\s+(?:titoli\s+e\s+colloquio|l[’\x27]assunzione|la\s+copertura|il\s+reclutamento))|concorso\s+pubblico\s+per)\b[^.;]{0,300}\b(?:posto|posti|profilo|figura|incarico)\b[^.;]{0,100}\b(?:psicolog[oaie]|psicoterapeut[aei])\b',re.I)
+OPAQUE_OUTCOME=re.compile(r'\b(?:oggetto\s*:\s*)?(?:graduatoria\s+(?:finale|provvisoria|definitiva)|esito\s+(?:della|del)\s+(?:procedura|selezione|concorso)|(?:decreto|determina|provvedimento)\s+(?:di\s+)?(?:nomina|approvazione|revoca|annullamento|conferimento)|avviso\s+di\s+(?:revoca|annullamento))\b',re.I)
+
+
+def opaque_issuance(body):
+    """Allow explicit launch or early professional call heading, not quoted outcomes."""
+    opening=body[:1500]
+    if OPAQUE_OUTCOME.search(opening):
+        return False
+    if ISSUED_CALL.search(body) or OPAQUE_ISSUANCE.search(body[:16000]):
+        return True
+    # Header-based alternative for OCR variants of the operative verb.
+    # Require an application section and actual submission direction as well.
+    return bool(OPAQUE_HEADING.search(opening)
+                and re.search(r'\b(?:modalit[aà]\s+di\s+presentazione\s+(?:delle\s+)?domand[ae]|presentazione\s+(?:delle\s+)?domand[ae]|domanda\s+di\s+partecipazione)\b',body)
+                and re.search(r'\b(?:dovr[àa]|dovranno|deve|devono)\s+(?:essere\s+)?(?:pervenire|presentat\w*|inviat\w*|trasmess\w*)\b',body))
+
+
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
     if rejected(t) or application_form_only(b) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
@@ -147,7 +168,7 @@ def classify_detail(title, body=''):
     if opaque_notice_title(t):
         # A generic label alone proves nothing. Require an actual issued call,
         # professional application and psychology-specific evidence in one text.
-        if (ISSUED_CALL.search(b) and hit(PROFESSIONAL_APPLICATION,b)
+        if (opaque_issuance(b) and hit(PROFESSIONAL_APPLICATION,b)
                 and (hit(REQUIREMENT,b) or hit(BODYROLE+r'(?:'+ROLE+')',b))):
             return ('da verificare','Psicologia','Indizione, candidatura e profilo nel documento principale')
         return None
