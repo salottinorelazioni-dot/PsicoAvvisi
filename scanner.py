@@ -1072,7 +1072,7 @@ class Crawler:
                     # retain the existing three generic slots and robot checks.
                     deferred.setdefault(link,(title,actual,entries.get(link)))
                     metrics['opaque_candidates']+=1
-                elif (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
+                elif (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices') or src.get('burc_reference_codes'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
                     same_host=urlsplit(link).hostname==urlsplit(actual).hostname
                     if same_host or link in self.institutional_attachments.get(actual,{}):
                         deferred.setdefault(link,(title,actual,entries.get(link)))
