@@ -1,0 +1,48 @@
+name: PIB 12 - final BURC reference reconciliation audit
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - '.github/workflows/pib-burc-final.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Offline registry audit and regression
+        run: |
+          python -m unittest discover -s tests -p 'test_institutional_sources.py' -v
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from regional import build_sources
+          from school_burc import load_references, audit
+          from schools import site_key
+          directory=json.loads(Path('site/schools.json').read_text())
+          manual=json.loads(Path('sources.json').read_text())
+          before=build_sources(manual,directory)
+          refs=load_references()
+          after=build_sources(manual,directory,refs)
+          baseline_ids={s['id'] for s in before}
+          assert baseline_ids <= {s['id'] for s in after}
+          old_urls={site_key(s['url']) for s in before if s.get('url')}
+          new=[s for s in after if s['id'] not in baseline_ids]
+          assert len({site_key(s['url']) for s in new})==len(new)
+          assert not any(site_key(s['url']) in old_urls for s in new)
+          linked={code for s in after for code in s.get('burc_reference_codes',[])}
+          print(json.dumps(dict(**audit(after,directory,refs),sources_before=len(before),sources_after=len(after),
+              unresolved_codes=[r['code'] for r in refs['references'] if r['code'] not in linked],
+              new_sources=[dict(code=s.get('burc_verified_school_code') or s.get('burc_ipa_school_codes'),name=s['name'],url=s['url']) for s in new],
+              regional_scan=False,production=False),indent=2))
+          PY
+      - name: Verify only newly reconciled school sites (bounded, no scan)
+        run: python -m pib.burc_school_probe --codes CEIC8BK00X CEIC82300Q CEIC899001 CEIC84500L NAIC8BD00D NAIC8F400X NAIC85300D NAIC898003 NAMM0AX00B SAIC836006 SAIC8AP00R SAIC8BJ00C
