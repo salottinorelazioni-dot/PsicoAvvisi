@@ -1,0 +1,58 @@
+name: PIB - bounded school date audit
+on:
+  push:
+    branches: [phase12-integration]
+    paths: ['.github/workflows/pib-school-dates.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5594e93b6163fea689a538a60b1ae364bb98a5cb
+          path: published
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Audit only existing public school document dates
+        run: |
+          python - <<'PY'
+          import json,re
+          from collections import Counter
+          from scanner import Crawler,deadline
+          from pathlib import Path
+          rows=json.loads(Path('published/site/data.json').read_text())['notices']
+          selected=[x for x in rows if x['sector']=='Scuole' and not x['deadline'] and x.get('publication_year_hint')==2026]
+          assert len(selected)==9
+          c=Crawler(35)
+          counts=Counter()
+          formats=Counter()
+          for row in selected:
+              target=row.get('primary_document_url') or row['url']
+              try:
+                  kind,body,_,_=c.get(target)
+              except Exception:
+                  counts['unavailable']+=1
+                  continue
+              if not body or kind not in ('pdf','docx'):
+                  counts['other']+=1
+                  continue
+              counts['read']+=1
+              if deadline(body)[0]:
+                  counts['date_detected']+=1
+              # Only fixed vocabulary and masked numeric date shapes in public logs.
+              for m in re.finditer(r'\b(?:entro|termine|pervenire|scadenza|scade)\b.{0,140}?(?:\d{1,2}[./-]\d{1,2}[./-]20\d\d|\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) 20\d\d)',body,re.I):
+                  text=m[0].lower()
+                  words=re.findall(r'\b(?:entro|ore|termine|pervenire|scadenza|scade|del|giorno|non|oltre|le|alle|il|perentorio|e|la|data|delle|di|alle|domande|a|presentazione|candidatura|dovranno|essere|pena|esclusione)\b|\d+(?:[.:/-]\d+)*',text)
+                  formats[re.sub(r'\d','N',' '.join(words))]+=1
+          print('DATE_AUDIT',dict(counts),formats.most_common(16),c.count)
+          c.session.close()
+          PY
