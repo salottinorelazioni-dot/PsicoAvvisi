@@ -1,13 +1,19 @@
 """Bounded school homepage/albo probe. No notice collection or catalogue edits."""
 import json
+import argparse
 import re
 from school_burc import load_references
 from scanner import Crawler
 from smart_discovery import failure_category
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--codes',nargs='*')
+    args=parser.parse_args()
     report=[]
     for src in load_references()['verified_sites']:
+        if args.codes is not None and src['code'] not in args.codes:
+            continue
         crawler=Crawler(max_requests=8)
         row=dict(code=src['code'],home_reached=False,home_code_seen=False,albo_link_found=False,albo_reached=False)
         try:

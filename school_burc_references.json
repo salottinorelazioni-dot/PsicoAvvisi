@@ -1976,6 +1976,80 @@
       ],
       "evidence": "https://www.isdellaportaporziocolosimo.edu.it/",
       "kind": "documented_typographical_correction"
+    },
+    "CEEE04500P": {
+      "current_codes": [
+        "CEIC8BK00X"
+      ],
+      "evidence": "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup/D54D23008700006",
+      "kind": "documented_successor",
+      "site_evidence": "https://www.icmondragone3.edu.it/"
+    },
+    "CEMM84501M": {
+      "current_codes": [
+        "CEIC84500L"
+      ],
+      "evidence": "https://www.cimarosaaversa.edu.it/i-numeri-della-scuola/",
+      "kind": "documented_parent_record",
+      "registry_evidence": "site/schools.json (MIM school and parent codes)"
+    },
+    "NAIC8D00D": {
+      "current_codes": [
+        "NAIC8BD00D"
+      ],
+      "evidence": "https://www.icmassimotroisinapoli.edu.it/contatti/",
+      "kind": "documented_typographical_correction"
+    },
+    "NAIC8F440X": {
+      "current_codes": [
+        "NAIC8F400X"
+      ],
+      "evidence": "https://www.icsantantimo3.edu.it/",
+      "kind": "documented_typographical_correction"
+    },
+    "NAMM85301": {
+      "current_codes": [
+        "NAIC85300D"
+      ],
+      "evidence": "https://www.scuolamascolo.edu.it/",
+      "kind": "documented_parent_record",
+      "registry_evidence": "site/schools.json (MIM school and parent codes)"
+    },
+    "NAMM898018": {
+      "current_codes": [
+        "NAIC898003"
+      ],
+      "evidence": "https://www.icdenicola.edu.it/luoghi?id=590",
+      "kind": "documented_parent_record",
+      "registry_evidence": "site/schools.json (MIM school and parent codes)"
+    },
+    "NAMMOAXOOB": {
+      "current_codes": [
+        "NAMM0AX00B"
+      ],
+      "evidence": "https://www.scuolamontalciniafragola.edu.it/",
+      "kind": "documented_typographical_correction"
+    },
+    "SAIC8360006": {
+      "current_codes": [
+        "SAIC836006"
+      ],
+      "evidence": "https://www.autonomia82.edu.it/struttura/i-c-autonomia-82/",
+      "kind": "documented_typographical_correction"
+    },
+    "SAIC8APOOR": {
+      "current_codes": [
+        "SAIC8AP00R"
+      ],
+      "evidence": "https://iccentola.edu.it/struttura/",
+      "kind": "documented_typographical_correction"
+    },
+    "SAIC8BJOOC": {
+      "current_codes": [
+        "SAIC8BJ00C"
+      ],
+      "evidence": "https://www.iccampagnacapoluogo.edu.it/struttura/istituto-comprensivo-campagna-capoluogo/",
+      "kind": "documented_typographical_correction"
     }
   },
   "verified_sites": [
@@ -2034,6 +2108,90 @@
       "province": "Napoli",
       "url": "https://www.isdellaportaporziocolosimo.edu.it/",
       "evidence": "https://www.isdellaportaporziocolosimo.edu.it/"
+    },
+    {
+      "code": "CEIC8BK00X",
+      "name": "IC Mondragone 3",
+      "province": "Caserta",
+      "url": "https://www.icmondragone3.edu.it/",
+      "evidence": "https://www.icmondragone3.edu.it/"
+    },
+    {
+      "code": "CEIC82300Q",
+      "name": "IAC Dante Alighieri, Bellona",
+      "province": "Caserta",
+      "url": "https://www.iacbellona.it/",
+      "evidence": "https://www.iacbellona.it/struttura/i-a-c-dante-alighieri/"
+    },
+    {
+      "code": "CEIC899001",
+      "name": "IC Mattia De Mare, San Cipriano d'Aversa",
+      "province": "Caserta",
+      "url": "https://www.iacsancipriano.edu.it/",
+      "evidence": "https://www.iacsancipriano.edu.it/amministrazione-trasparente"
+    },
+    {
+      "code": "CEIC84500L",
+      "name": "IC Cimarosa – IV Circolo, Aversa",
+      "province": "Caserta",
+      "url": "https://www.cimarosaaversa.edu.it/",
+      "evidence": "https://www.cimarosaaversa.edu.it/i-numeri-della-scuola/"
+    },
+    {
+      "code": "NAIC8BD00D",
+      "name": "IC Massimo Troisi, Napoli Pianura",
+      "province": "Napoli",
+      "url": "https://www.icmassimotroisinapoli.edu.it/",
+      "evidence": "https://www.icmassimotroisinapoli.edu.it/contatti/"
+    },
+    {
+      "code": "NAIC8F400X",
+      "name": "IC Don Milani – Pestalozzi, Sant'Antimo",
+      "province": "Napoli",
+      "url": "https://www.icsantantimo3.edu.it/",
+      "evidence": "https://www.icsantantimo3.edu.it/"
+    },
+    {
+      "code": "NAIC85300D",
+      "name": "IC Mascolo – De Curtis, Sant'Antonio Abate",
+      "province": "Napoli",
+      "url": "https://www.scuolamascolo.edu.it/",
+      "evidence": "https://www.scuolamascolo.edu.it/"
+    },
+    {
+      "code": "NAIC898003",
+      "name": "IC Enrico De Nicola, Casalnuovo di Napoli",
+      "province": "Napoli",
+      "url": "https://www.icdenicola.edu.it/",
+      "evidence": "https://www.icdenicola.edu.it/luoghi?id=590"
+    },
+    {
+      "code": "NAMM0AX00B",
+      "name": "SSPG Rita Levi Montalcini, Afragola",
+      "province": "Napoli",
+      "url": "https://www.scuolamontalciniafragola.edu.it/",
+      "evidence": "https://www.scuolamontalciniafragola.edu.it/"
+    },
+    {
+      "code": "SAIC836006",
+      "name": "IC Autonomia 82, Baronissi",
+      "province": "Salerno",
+      "url": "https://www.autonomia82.edu.it/",
+      "evidence": "https://www.autonomia82.edu.it/struttura/i-c-autonomia-82/"
+    },
+    {
+      "code": "SAIC8AP00R",
+      "name": "IC Speranza – Lettieri, Centola",
+      "province": "Salerno",
+      "url": "https://iccentola.edu.it/",
+      "evidence": "https://iccentola.edu.it/struttura/"
+    },
+    {
+      "code": "SAIC8BJ00C",
+      "name": "IC Campagna Capoluogo",
+      "province": "Salerno",
+      "url": "https://www.iccampagnacapoluogo.edu.it/",
+      "evidence": "https://www.iccampagnacapoluogo.edu.it/struttura/istituto-comprensivo-campagna-capoluogo/"
     }
   ],
   "ipa_registry": {

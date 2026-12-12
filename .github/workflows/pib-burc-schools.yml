@@ -46,5 +46,5 @@ jobs:
               new_sources=[dict(code=s.get('burc_verified_school_code') or s.get('burc_ipa_school_codes'),name=s['name'],url=s['url']) for s in new],
               regional_scan=False,production=False),indent=2))
           PY
-      - name: Verify IPA-added home and board access (bounded, no scan)
-        run: python -m pib.burc_ipa_probe
+      - name: Verify only newly reconciled school sites (bounded, no scan)
+        run: python -m pib.burc_school_probe --codes CEIC8BK00X CEIC82300Q CEIC899001 CEIC84500L NAIC8BD00D NAIC8F400X NAIC85300D NAIC898003 NAMM0AX00B SAIC836006 SAIC8AP00R SAIC8BJ00C

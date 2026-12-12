@@ -303,7 +303,7 @@ class BurcReferenceTests(TestCase):
         self.assertEqual(len(refs['references']),453)
         self.assertEqual(len({r['code'] for r in refs['references']}),453)
         self.assertTrue(all(r['name'] for r in refs['references']))
-        self.assertEqual(len(refs['verified_sites']),8)
+        self.assertEqual(len(refs['verified_sites']),20)
         self.assertEqual(refs['aliases']['NAI14300X']['current_codes'],['NAIS14300X'])
 
 
@@ -359,3 +359,13 @@ class BurcIpaResolutionTests(TestCase):
             found=build_sources([],directory,self.refs(url))
             self.assertEqual(len(found),2)
             self.assertFalse(any(s.get('burc_ipa_reference_codes') for s in found))
+
+
+    def test_documented_raw_codes_are_preserved(self):
+        from school_burc import load_references
+        refs=load_references()
+        for raw,code in [('NAIC8D00D','NAIC8BD00D'),('NAMMOAXOOB','NAMM0AX00B'),
+                         ('CEEE04500P','CEIC8BK00X'),('SAIC8BJOOC','SAIC8BJ00C')]:
+            self.assertIn(raw,{r['code'] for r in refs['references']})
+            self.assertEqual(refs['aliases'][raw]['current_codes'],[code])
+            self.assertTrue(refs['aliases'][raw]['evidence'])
