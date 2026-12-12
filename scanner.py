@@ -1009,6 +1009,8 @@ class Crawler:
             if link in detail:
                 continue
             metrics['generic_read']+=1
+            if link in fallback_deferred and link not in deferred and link not in adaptive_deferred:
+                metrics['fallback_generic_read']+=1
             if link in adaptive_deferred and link not in deferred:
                 metrics['adaptive_generic_read']+=1
             before=len(notices)

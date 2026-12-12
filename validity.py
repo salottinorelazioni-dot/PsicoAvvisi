@@ -94,17 +94,23 @@ def deadline_candidates(body,official_burc=False):
         for m in pub.finditer(text):
             try: publications.add(date(int(m['year']),int(m['month']) if m['month'] else MONTHS[m['word']],int(m['day'])))
             except ValueError: pass
-        rel=re.compile(APPLICATION+SAME_SECTION+r'{0,180}?\bentro\s+(?:e\s+non\s+oltre\s+)?(\d{1,2})\s+giorni\s+(?:dalla|dalla\s+data\s+di|dalla\s+data\s+della)\s*pubblicazione',re.I)
+        rel=re.compile(APPLICATION+SAME_SECTION+r'{0,180}?\bentro\s+(?:e\s+non\s+oltre\s+)?(\d{1,2}|quindici|trenta)\s+giorni\s+(?:dalla|dalla\s+data\s+di|dalla\s+data\s+della)\s*pubblicazione',re.I)
         ordinal_rel=re.compile(APPLICATION+SAME_SECTION+r'{0,180}?\bentro\s+(?:e\s+non\s+oltre\s+)?(?:le\s+ore\s+(?:'+CLOCK+r'|(?:'+CLOCK_HOUR+r'))\s+)?(?:del\s+|il\s+)?(?P<ordinal>\d{1,2}\s*[°º]|'+ '|'.join(ORDINALS)+r')\s+giorno\s+(?:successivo\s+)?dalla\s+pubblicazione\b',re.I)
-        if len(publications)==1:
+        # Do not project a date when extension rules require a holiday calendar.
+        holiday=re.search(r'\b(?:festiv[oa]|non lavorativo)\b.{0,100}\b(?:prorogat\w*|differit\w*|slitta\w*)',text)
+        def other_event(m):
+            return re.match(r'\s+(?:de(?:l|lla|lle|gli)\s+)?(?:graduatori\w*|esit\w*|risultat\w*|elenc\w*)\b',text[m.end():])
+        if len(publications)==1 and not holiday:
             for m in ordinal_rel.finditer(text):
+                if other_event(m): continue
                 value=m['ordinal']
                 days=ORDINALS.get(value) if value.isalpha() else int(re.match(r'\d+',value)[0])
                 if 1<=days<=90:
                     d=next(iter(publications))
                     dates[(d+timedelta(days=days)).isoformat()]=m[0]+'; pubblicazione esplicita: '+d.isoformat()
             for m in rel.finditer(text):
-                days=int(m[1])
+                if other_event(m): continue
+                days=int(m[1]) if m[1].isdigit() else {'quindici':15,'trenta':30}[m[1]]
                 if 1<=days<=90 and not re.search(r'giorni\s+lavorativi',m[0]):
                     d=next(iter(publications))
                     dates[(d+timedelta(days=days)).isoformat()]=m[0]+'; pubblicazione esplicita: '+d.isoformat()
@@ -339,3 +345,4 @@ def set_status(row,today,seen):
     else: status='scadenza rilevata'
     row['status']=status
     return row
+
