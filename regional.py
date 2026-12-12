@@ -207,7 +207,7 @@ def main():
     registry_info = {'datasets':directory.get('datasets',[]),'error':directory.get('error'),
                      'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),
                      'plessi':sum(len(group['schools']) for group in directory['groups']),
-                     'ipa':directory.get('ipa',{})}
+                     'ipa':{k:v for k,v in directory.get('ipa',{}).items() if k!='sites'}}
     print('Anagrafe:', registry_info, flush=True)
     if args.registry_only:
         return

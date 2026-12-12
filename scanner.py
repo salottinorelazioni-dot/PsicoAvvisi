@@ -232,7 +232,9 @@ def title_route(title):
 
 
 def review_allowed(title,body):
-    return bool(title_route(title) and body and recruitment_signal(title,body) and not hit(EXCLUSIVE_INTERNAL,body) and not MANDATORY_INTERNAL.search(body)
+    return bool(title_route(title) and body and not application_form_only(body)
+                and not (opaque_notice_title(title) and OPAQUE_OUTCOME.search(norm(body)[:1500]))
+                and recruitment_signal(title,body) and not hit(EXCLUSIVE_INTERNAL,body) and not MANDATORY_INTERNAL.search(body)
                 and not hit(r'\briservat[oaie] (?:al|ai|a) (?:sol[oi]|titolari|personale[^.;]{0,135}in servizio)\b',body))
 
 
@@ -598,7 +600,7 @@ class Crawler:
                 decision=('da verificare','Insegnamento','Insegnamento affine alla psicologia indicato nel portale di ateneo')
             if not decision:
                 linked_change=ANNOUNCEMENT.search(title[:100])
-                if (self.semantic and src.get('semantic_pilot') and scope is None and not linked_change
+                if (self.semantic and (src.get('semantic_pilot') or src.get('burc_reference_codes')) and scope is None and not linked_change
                         and semantic_review_current(checked,today)
                         and metrics['semantic_read']<6 and review_allowed(title,classification_body)):
                     for source in dict.fromkeys(filter(None,(resolved,official_article,url,listing[3] if listing else None))):
