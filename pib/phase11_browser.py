@@ -186,9 +186,9 @@ def main():
    page.locator('#filter-panel summary').click()
    page.locator('#status').select_option('all')
    expect(page.locator('#result-count')).to_have_text(f"{len(archive['notices'])} risultati")
-   parent=page.locator('#results .notice-actions > .notice-details').filter(has=page.locator('.application-assistant')).first
+   parent=page.locator('#results .notice-actions > .notice-details:visible:has(> .application-assistant)').first
    parent.locator(':scope > summary').click()
-   panel=parent.locator('.application-assistant').first
+   panel=parent.locator(':scope > .application-assistant')
    panel.locator(':scope > summary').click()
    expect(panel).to_contain_text('Checklist personale')
    inspect_overflow(page)
