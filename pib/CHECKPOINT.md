@@ -571,3 +571,31 @@ Main da 5594e93 a 806c0bf679bbd6d637168cd14453b203a16a2365. [Deploy 48982220579]
 - [Run 48994721916](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48994721916), job 150697126403: 422 Python e 29 JS superati. Tre URL istituzionali di sviluppo già registrati (review-041, review-043-supplement, review-051); 12 HTML di albo, 36 richieste. Confronto parser sul medesimo HTML: categorie riconosciute 0→38 occorrenze (non 38 URL distinti), tutte Nuvola; 6 categorie accodate. Candidati da righe strutturate 0→0. Candidato integrato: 11 tentativi dettagli, 0 documenti letti, 1 voce catalogabile non attestata come aperta/verificata. Nuvola: 7 pagine, 0 dettagli, 0 documenti, 0 voci. Trasparenza PA: 5 pagine, 11 dettagli, 0 documenti, 1 voce. 10 errori robots non disponibile e 1 budget. Nessuna prova di aumento dei bandi integrali o aperti. Argo e Spaggiari testati su strutture simulate, non ancora su albi live in questo confronto.
 - [Run 48994721822](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48994721822): Chromium e WebKit conclusi success, integrità archivio e candidature. Riesecuzione automatica del precedente workflow di priorità ancora in corso all'ultima verifica; nessun esito finale dichiarato.
 - Main `43041001e6e9e0504eec24015de3e5e23b018e42` invariato. Nessun nuovo scan regionale, notifica, pubblicazione o utilizzo del corpus indipendente. Fase 12 con accettazione negativa già registrata; correzioni sperimentali successive. Prossimo ostacolo concreto: azioni di visualizzazione della riga Nuvola senza href statico; ispezionare DOM pubblico e collegamento esplicito al documento, con robot policy invariata. Prima del rilascio, verificare anche isolamento tenant degli allegati e non promuovere voci senza originale come verificate.
+
+
+## 12 dicembre — recupero documenti originali Nuvola
+- Baseline `09c82491d925ab4d30fc1016463b6f819807dfb2`, candidato `fb632e3623dec03e5d90b920392aa76111d99992`. Diagnostiche [48995456347](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48995456347) e [48995565858](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48995565858): due albi pubblici reali, 76 e 57 righe, intestazione Oggetto/Visualizza prima della riga filtri. Collegamento esplicito dalla colonna Visualizza con aria-label uguale al titolo, pagina documento con link pubblici preview/download per lo stesso codice scuola. Non necessario eseguire JavaScript per questo percorso. Albo storico campano NAIC8CN00X aggiunto ai riferimenti di sviluppo e da escludere dai futuri holdout (nessun addestramento sul campione indipendente).
+- Estrattore della riga con titolo e visualizzazione allineati, isolamento codice istituto, deduplicazione preview/download dello stesso UUID, lettura dei file dalla pagina documento anche senza main, selezione del principale unico; ammissione solo se testo originale e prova di reclutamento, non moduli/esiti; campi derivati dal principale. Nessun URL generato, nessun accesso protetto o browser aggiuntivo. Limiti di richiesta invariati.
+- [Run browser 48995850016](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48995850016): 425 test Python e 29 JS superati, Chromium e WebKit conclusi success, archivio di riferimento preservato.
+- Stato/aggregati dei tre confronti live all'ultima verifica (nessuna inferenza su esiti non ancora disponibili):
+```json
+[
+  {
+    "run": 48995850073,
+    "status": "in_progress",
+    "conclusion": null
+  },
+  {
+    "run": 48995849956,
+    "status": "completed",
+    "conclusion": "success",
+    "aggregate": "  \"role\": \"known_development_portals\",\n  \"configured\": 3,\n  \"totals\": {\n    \"board_html\": 7,\n    \"old_category_links\": 0,\n    \"new_category_links\": 17,\n    \"old_row_candidates\": 0,\n    \"new_row_candidates\": 18,\n    \"pages\": 7,\n    \"details\": 25,\n    \"documents\": 13,\n    \"catalog\": 1,\n    \"queued\": 6,\n    \"requests\": 45\n  },\n  \"platforms\": {\n    \"nuvola\": {\n      \"board_html\": 3,\n      \"old_category_links\": 0,\n      \"new_category_links\": 17,\n      \"old_row_candidates\": 0,\n      \"new_row_candidates\": 18,\n      \"pages\": 3,\n      \"details\": 18,\n      \"documents\": 13,\n      \"catalog\": 0,\n      \"queued\": 6,\n      \"requests\": 24\n    },\n    \"trasparenza_pa\": {\n      \"board_html\": 4,\n      \"old_category_links\": 0,\n      \"new_category_links\": 0,\n      \"old_row_candidates\": 0,\n      \"new_row_candidates\": 0,\n      \"pages\": 4,\n      \"details\": 7,\n      \"documents\": 0,\n      \"catalog\": 1,\n      \"queued\": 0,\n      \"requests\": 21\n    }\n  },\n  \"failures\": {\n    \"acquisition_budget\": 12,\n    \"acquisition_robots_unavailable\": 7,\n    \"acquisition_timeout\": 1\n  },\n  \"limitation\": \"Paired parser comparison on identical HTML seen during candidate scan; not an end-to-end before/after catalog benchmark. No document text, URLs or decisions logged.\"\n}"
+  },
+  {
+    "run": 48995850044,
+    "status": "in_progress",
+    "conclusion": null
+  }
+]
+```
+- Main `43041001e6e9e0504eec24015de3e5e23b018e42` invariato. Nessun scan regionale, nessuna pubblicazione o notifica, nessuna lettura del corpus indipendente. I test su documenti storici non attestano disponibilità attuale. Fase 12 con accettazione negativa già registrata; miglioramento sperimentale successivo. Non promuovere 1.0.0 senza validazione indipendente.
