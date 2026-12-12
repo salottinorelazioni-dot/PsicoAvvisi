@@ -492,3 +492,8 @@ Produzione 5594e93, dati della scansione del 12 dicembre. Su 2.832 fonti con set
 - 806c0bf679bbd6d637168cd14453b203a16a2365 candidato isolato phase12-school-candidate-061 con le due modifiche per la navigazione e il nuovo estrattore, 332 Python e 29 JS locali. La pubblicazione richiede approvazione esplicita e comporta la rilettura mirata delle scadenze scolastiche prevista dal workflow di main (40 record scolastici selezionati in simulazione locale, incluse altre verifiche di reclutamento). Nessun aggiornamento di main, notifica o ulteriore scansione regionale in questa sessione.
 
 Resta aperta la fase 12. Il campione scolastico di sviluppo non sostituisce la terza validazione indipendente. Misurare sulla successiva scansione ordinaria le schede e i documenti effettivamente recuperati e i bandi ancora aperti. Soglie invariate.
+
+
+## 12 dicembre — pubblicazione autorizzata delle correzioni scuola
+
+Main da 5594e93 a 806c0bf679bbd6d637168cd14453b203a16a2365. [Deploy 48982220579](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48982220579) riuscito, log Pages confermato, 332 Python e 29 JS superati. Riletti 40 avvisi, aggiornamento dati 43041001e6e9e0504eec24015de3e5e23b018e42. Fonti e last_scan invariati, nessuna nuova scansione regionale o notifica di prova. Versione 0.6.1 invariata. Catalogo 99→98, esclusa una comunicazione SAFI priva di prova di reclutamento. Scuole 76→75, sei nuove date con ora già trascorse. 47 scaduti, 19 scadenze da verificare, 7 documenti da acquisire, 2 storici e zero aperti verificati. La nuova navigazione sarà valutabile alla prossima scansione ordinaria. Validazione indipendente della fase 12 ancora aperta.
