@@ -119,3 +119,9 @@ class Mobility(unittest.TestCase):
         for text in [self.section.replace('b)','e)'),self.section.replace('b)','b) in alternativa'),
                      self.section.replace('Psicologo','Medico'),self.section+'\f'+self.section]:
             self.assertFalse(scoped_requirements('doc',text))
+
+    def test_multiple_positions_block_projection(self):
+        items=scoped_requirements('doc',self.section)
+        native={'scoped_requirements':items,'positions':[{'title':'Medico'}]}
+        result=adapt(dict(id='dev',native_row=native))
+        self.assertEqual(result['fields']['requirements'],[])
