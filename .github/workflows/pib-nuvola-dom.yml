@@ -1,0 +1,22 @@
+name: PIB 12 - Nuvola DOM diagnostic
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - 'pib/nuvola_dom_probe.py'
+      - '.github/workflows/pib-nuvola-dom.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - run: python pib/nuvola_dom_probe.py
