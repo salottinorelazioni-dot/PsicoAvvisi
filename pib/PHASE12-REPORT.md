@@ -1,6 +1,22 @@
 # PsicoAvvisi, validazione di fase 12
 
-Aggiornamento del 12 dicembre 2026. **Accettazione 1.0.0 ancora aperta.** Nella seconda validazione il richiamo è stato del 96% e la precisione dell’85,71%. Scadenze esatte 24/49, compensi esatti 8/44 e requisiti esatti al massimo 1/48. La produzione verificata via HTTP è la 0.6.1 con 98 avvisi, di cui 75 scolastici. Il [checkpoint](CHECKPOINT.md#12-dicembre--allegati-principali-ambigui-e-terza-raccolta-indipendente) riporta i risultati del replay e le verifiche ancora necessarie prima dello scoring del nuovo campione.
+Aggiornamento del 12 dicembre 2026. **Fase 12 chiusa con esito di accettazione negativo. Il rilascio 1.0.0 è respinto.** La produzione verificata via HTTP è la 0.6.1 con 98 avvisi, di cui 75 scolastici. Gli esiti delle verifiche precedenti restano riportati sotto come storico.
+
+## Decisione conclusiva del 12 dicembre 2026
+
+Il candidato `750672fbd9d1ddc500af40cbb3d1bc73d574718a` è l'ultimo valutato in modo indipendente. Il ricalcolo usa i tre file di predizioni archiviati, i riferimenti e il comparatore congelati. I digest delle predizioni, dei riferimenti usati e del codice confrontato coincidono con i riferimenti archiviati. Il riepilogo ricalcolato è identico byte per byte a quello originale. Il calcolo assegna lo stesso esito a tutte e tre le repliche (48 veri positivi, 8 falsi positivi, 42 veri negativi e 2 falsi negativi).
+
+| Criterio | Esito dell'ultimo candidato valutato | Soglia |
+| --- | ---: | ---: |
+| Recall | 96% (48/50) | 98% |
+| Precisione | 85,71% (48/56) | 95% |
+| Scadenze esatte | 24/49 | 98% |
+| Requisiti | ≤1/48, limite superiore | 95% |
+| Compensi esatti | 8/44 | 95% |
+
+La correzione sperimentale successiva (`83f98c43887df41380c7ac3547e569231ca08770`) ha superato 409 test Python, 29 test JavaScript e verifiche Chromium e WebKit. Il miglioramento con due allegati marcati come principali è misurato su quattro schede ricostruite e su PDF autentici. I risultati indipendenti in tabella appartengono al candidato precedente. [Regressioni](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48985887226) · [Confronto di acquisizione](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48985887271)
+
+Il terzo campione è archiviato in quarantena privata con 100 PDF distinti, cinque revisioni testuali preliminari, zero ammissioni definitive e zero scoring. Famiglie, bilanciamento 50+50, riferimenti e denominatori devono essere verificati prima di qualsiasi valutazione. Le soglie restano quelle concordate. Il commit di produzione è `43041001e6e9e0504eec24015de3e5e23b018e42`. La correzione resta sul ramo sperimentale.
 
 Le sezioni sulla prima validazione usano come riferimento storico la 0.6.0 al commit `a012c088a8795259079ee0f6915ef8a62b580a6b`, con 99 avvisi e 2.869 fonti diagnosticate. Il ramo `phase12-integration` deriva da quel commit e da `7b6a89fb8dd6726e2391919a7d06a00bc37bb1c5`.
 

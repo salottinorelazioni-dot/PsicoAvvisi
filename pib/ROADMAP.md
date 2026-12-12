@@ -9,11 +9,11 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 | 5 SmartValidator | completata: gate autentico di sviluppo |
 | 6 Corpus indipendente | infrastruttura e archivio completati; gate revisione integrale 50+50 trasferito all'ingresso fase 8 per autorizzazione esplicita |
 | 7 IA ibrida | completata: gate tecnico Hybrid-1 congelato, miglioramento non ancora dimostrato |
-| 8 Benchmark indipendente | infrastruttura tecnica pronta; gate integrale rinviato alla fase 12 per autorizzazione esplicita, non superato |
+| 8 Benchmark indipendente | eseguito sui candidati valutati. Soglie di accettazione mancate |
 | 9 Risorse | completata: gate tecnico circoscritto verificato |
 | 10 Restyling | completata: gate tecnico browser verificato |
 | 11 Assistente candidature | completata: gate tecnico funzionale e privacy verificato |
-| 12 Validazione e pubblicazione | prossima: gate integrali 6/8 obbligatori, rilascio soggetto ad approvazione |
+| 12 Validazione e pubblicazione | chiusa con esito negativo. Rilascio 1.0.0 respinto. Produzione 0.6.1 |
 
 ## 1 MultiExtractor
 - Poppler Layout, RAW, PyPDF; Tesseract OCR condizionale; tabelle, colonne e frammentazione; integrità e completezza; confronto estrattori su sviluppo.
@@ -51,7 +51,7 @@ Approvato il 10 dicembre 2026. Sequenziale: analisi, implementazione sperimental
 - Gate: test funzionali, affidabilità, privacy.
 ## 12 Validazione e pubblicazione
 - Suite completa Python/JS, sicurezza/privacy, regressioni, verifica sperimentale, rilascio, GitHub Pages solo dopo approvazione.
-- Gate: tutti i controlli superati. Stato operativo in [PHASE12-REPORT.md](PHASE12-REPORT.md). Il manifesto di classificazione privato 50+50 è congelato. Restano obbligatori l’audit dei campi, la riproducibilità E5, il benchmark indipendente e la verifica di acquisizione/catalogo. Rilascio soggetto ad approvazione.
+- Gate di pubblicazione: tutti i controlli superati e approvazione esplicita. L'ultimo candidato valutato ha mancato le cinque soglie. La successiva correzione sperimentale ha superato le regressioni di sviluppo. Il terzo campione resta in quarantena. Decisione e riferimenti in [PHASE12-REPORT.md](PHASE12-REPORT.md).
 
 ## Vincoli
 Zero euro, GitHub Actions/Pages, una scansione regionale effettiva al mattino, test e acquisizioni mirate separati, niente API AI a pagamento, rispetto robots.txt e restrizioni. Non modificare main o altri repository durante sperimentazione. Dataset supervisionato fermo alla verifica 64; negativi 59–64 separati. Non usare holdout per sviluppo; non pubblicare originali/testi con dati personali. Checkpoint aggiornato e prompt di ripresa prima del limite chat.

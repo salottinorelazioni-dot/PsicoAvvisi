@@ -1,5 +1,9 @@
 # PsicoAvvisi — checkpoint di ripresa (10 dicembre 2026)
 
+## Decisione conclusiva — 12 dicembre 2026
+
+Fase 12 chiusa con esito di accettazione negativo. Il ricalcolo sulle tre repliche indipendenti archiviate del candidato `750672fbd9d1ddc500af40cbb3d1bc73d574718a` conferma che tutti e cinque i criteri restano sotto soglia. La correzione sperimentale successiva resta documentata con le regressioni e i limiti del replay. Il sito pubblico serve la 0.6.1. Il terzo campione è archiviato in quarantena privata e non è stato valutato. [Decisione e dati aggregati](PHASE12-REPORT.md#decisione-conclusiva-del-12-dicembre-2026)
+
 ## Riferimenti
 - Repository: salottinorelazioni-dot/PsicoAvvisi; produzione main, versione di riferimento 0.5.15.
 - Main verificato: ee0b1ba28bfd05b405e24e80f912f6dc99955feb.
