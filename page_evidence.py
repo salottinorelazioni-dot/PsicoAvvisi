@@ -78,7 +78,8 @@ def scoped_requirements(url,layout):
                                   r"professionale degli Psicologi, sezione [AB])\.",page[match.end():],re.I)
             if registration:
                 items.append(dict(common,requirement=registration[1],evidence=scope[0]+match[0]+registration[0]))
-    return items or single_position_requirements(url, [' '.join(p.split()) for p in layout.split('\f')])
+    pages=[' '.join(p.split()) for p in layout.split('\f')]
+    return items or single_position_requirements(url,pages) or school_requirements(url,pages)
 
 
 SINGLE_POSITION = re.compile(
@@ -110,3 +111,68 @@ def single_position_requirements(url, pages):
                               requirement=match[0],evidence=heading[0]+match[0],
                               profile_page=profile_page,profile_evidence=role[0],scope='single_position'))
     return items if len(items)==1 else []
+
+
+# Mandatory professional clauses in a single-profile school call. The subject,
+# heading and each clause retain independent page anchors.
+SCHOOL_PROFILE = re.compile(
+    r'\bavviso pubblico per l[’\x27]individuazione di (?:un\s+)?'
+    r'professionist[ai]\s+psicolog[oi](?:\s*[-–—]\s*|\s+per\s+(?:il\s+|'
+    r'l[’\x27]attivazione e potenziamento del\s+))servizio(?:\s+di)?\s+psicologia scolastica\b',re.I)
+SCHOOL_REQUIRED = re.compile(
+    r'\bArt\.?\s*\d+\s*[-–—:]?\s*Requisiti di ammissibilit[àa][’\x27]? delle candidature\s+'
+    r'Possono partecipare alla selezione di cui al presente Avviso,\s*esclusivamente coloro che siano in '
+    r'possesso dei seguenti requisiti:',re.I)
+SCHOOL_CLAUSE = re.compile(
+    r'(?:Diploma di laurea in psicologia|'
+    r'Essere iscritt[oi] da almeno (?:\d{1,2}|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci) '
+    r'ann[oi] all[’\x27]albo professionale degli Psicologi|'
+    r'Essere in regola con il versamento delle quote annuali di iscrizione all[’\x27]Ordine degli Psicologi '
+    r'e non risultare sospesi a seguito di provvedimenti deontologici e/o amministrativi|'
+    r'Essere titolari di Partita IVA)[.;]?',re.I)
+SCHOOL_LIST_MARKER = re.compile(r'(?<!\S)[−•–-]\s+')
+
+
+def school_requirements(url,pages):
+    if not pages:
+        return []
+    roles=list(SCHOOL_PROFILE.finditer(pages[0]))
+    if len(roles)!=1:
+        return []
+    role=roles[0]
+    starts=[]
+    offset=0
+    for page in pages:
+        starts.append((offset,offset+len(page)))
+        offset+=len(page)+1
+    text=' '.join(pages)
+    headings=list(SCHOOL_REQUIRED.finditer(text))
+    if len(headings)!=1:
+        return []
+    heading=headings[0]
+    # Require the mandatory list to terminate at a following article, not a
+    # table of scored titles or an attached application form.
+    following=re.search(r'\bArt\.?\s*\d+\s*[-–—:(]?\s*[A-ZÀ]',text[heading.end():heading.end()+6000],re.I)
+    if not following:
+        return []
+    end=heading.end()+following.start()
+    def locate(start,stop):
+        return next((i for i,(lo,hi) in enumerate(starts,1) if lo<=start<stop<=hi),None)
+    section_page=locate(heading.start(),heading.end())
+    if not section_page:
+        return []
+    markers=list(SCHOOL_LIST_MARKER.finditer(text,heading.end(),end))
+    items=[]
+    for index,marker in enumerate(markers):
+        stop=markers[index+1].start() if index+1<len(markers) else end
+        raw=text[marker.end():stop].strip()
+        if not SCHOOL_CLAUSE.fullmatch(raw):
+            continue
+        page=locate(marker.end(),marker.end()+len(raw))
+        if not page:
+            continue
+        items.append(dict(source=url,page=page,profile='psicologo',obligation='mandatory',
+                          requirement=raw,evidence=raw,scope='school_mandatory',
+                          profile_page=1,profile_evidence=role[0],
+                          section_page=section_page,section_evidence=heading[0]))
+    return items

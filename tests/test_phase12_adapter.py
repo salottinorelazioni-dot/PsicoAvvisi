@@ -52,3 +52,31 @@ class SinglePosition(unittest.TestCase):
                             (self.role+' '+self.role,self.clause),
                             (self.role,self.clause.replace('richiesto','preferito'))]:
             self.assertFalse(scoped_requirements('doc',role+'\f'+clause))
+
+
+class SchoolMandatory(unittest.TestCase):
+    role="OGGETTO: AVVISO PUBBLICO PER L’INDIVIDUAZIONE DI UN PROFESSIONISTA PSICOLOGO PER IL SERVIZIO DI PSICOLOGIA SCOLASTICA."
+    section=("Art. 4 - Requisiti di ammissibilità delle candidature "
+             "Possono partecipare alla selezione di cui al presente Avviso, esclusivamente coloro che siano in possesso dei seguenti requisiti:")
+    clauses=("- Diploma di laurea in psicologia; - Essere iscritti da almeno due anni all’albo professionale degli Psicologi; "
+             "- Essere in regola con il versamento delle quote annuali di iscrizione all’Ordine degli Psicologi e non risultare sospesi a seguito di provvedimenti deontologici e/o amministrativi; "
+             "- Essere titolari di Partita IVA.")
+    end=" Art. 5 - Tempi e modalità per la presentazione delle candidature"
+    def project(self,items,**kwargs):
+        return adapt(dict(id='demo',native_row=dict(scoped_requirements=items,**kwargs)))['fields']['requirements']
+
+    def test_requirements_after_page_break(self):
+        layout=self.role+'\f'+self.section+'\f'+self.clauses+self.end
+        items=scoped_requirements('doc',layout)
+        self.assertEqual(len(items),4)
+        self.assertTrue(all(i['page']==3 and i['section_page']==2 and i['profile_page']==1 for i in items))
+        self.assertEqual(len(self.project(items)),4)
+        self.assertFalse(self.project([dict(items[0],section_evidence='Titoli preferenziali')]))
+        self.assertFalse(self.project([dict(items[0],profile='tutor')]))
+        self.assertFalse(self.project(items,positions=[{'title':'tutor'}]))
+
+    def test_preferred_and_ambiguous_do_not_promote(self):
+        for role,section,end in [(self.role,self.section.replace('esclusivamente','preferibilmente'),self.end),
+                                 (self.role.replace('PSICOLOGO','EDUCATORE'),self.section,self.end),
+                                 (self.role,self.section,'')]:
+            self.assertFalse(scoped_requirements('doc',role+'\f'+section+'\f'+self.clauses+end))
