@@ -1,0 +1,23 @@
+name: PsicoAvvisi - collaudo assistente Telegram
+on:
+  push:
+    branches: [telegram-interactive]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Regres­sioni senza invii o dispatch reali
+        run: |
+          python -m compileall -q .
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js

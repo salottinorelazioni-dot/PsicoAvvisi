@@ -49,6 +49,7 @@ on:
       - 'site/opportunities.js'
       - 'notify_preview.py'
       - 'telegram_digest.py'
+      - 'telegram_preferences.py'
       - 'benchmark.py'
       - 'validate_sample.py'
       - 'compare_coverage.py'
@@ -354,6 +355,7 @@ jobs:
         env:
           PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
           PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
+          PSICO_GITHUB_TOKEN: ${{ github.token }}
         run: |
           args=()
           if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then

@@ -1,0 +1,41 @@
+name: PsicoAvvisi - assistente Telegram
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'telegram_bot.py'
+      - 'telegram_preferences.py'
+      - '.github/workflows/telegram-bot.yml'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: psicoavvisi-telegram-bot
+  cancel-in-progress: false
+jobs:
+  commands:
+    if: github.ref == 'refs/heads/main' && github.repository == 'salottinorelazioni-dot/PsicoAvvisi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt lxml
+      - name: Processa i comandi della sola chat configurata
+        env:
+          PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
+          PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
+          PSICO_GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          args=()
+          if [[ "$EVENT" != schedule ]]; then args+=(--setup); fi
+          python telegram_bot.py "${args[@]}"

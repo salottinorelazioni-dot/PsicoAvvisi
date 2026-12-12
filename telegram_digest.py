@@ -41,7 +41,7 @@ def recent(row, now):
         return False
 
 
-def digest_events(rows, state, now):
+def digest_events(rows, state, now, reminders=True):
     recorded={key for entry in state for key in entry['keys']}
     notified={key for entry in state for key in entry['notices']}
     local=now.astimezone(ITALY)
@@ -79,7 +79,7 @@ def digest_events(rows, state, now):
                 remaining=(datetime.fromisoformat(date).date()-local.date()).days
             except ValueError:
                 continue
-            if known and not identities & notified_today and 0<=remaining<=REMINDER_DAYS:
+            if reminders and known and not identities & notified_today and 0<=remaining<=REMINDER_DAYS:
                 label='Scade oggi' if remaining==0 else 'In scadenza'
                 candidate.append((2,label,row['title'],destination,date,hour,
                                   event_keys(keys,'reminder',date+'|'+hour),identities))
@@ -224,7 +224,20 @@ def main():
     now=datetime.now(timezone.utc)
     state=json.loads(args.state.read_text()) if args.state.exists() else []
     rows=json.loads(args.archive.read_text())['notices']
-    events=digest_events(rows,state,now)
+    reminders=True
+    if enabled:
+        from telegram_preferences import load, matches, ConfigurationError
+        try:
+            preferences=load(os.environ.get('PSICO_GITHUB_TOKEN',''),token,chat)
+        except ConfigurationError:
+            print('::warning::Impostazioni Telegram non verificabili; invio sospeso per rispettare le preferenze.')
+            return
+        if preferences['paused']:
+            print('Telegram: notifiche in pausa.')
+            return
+        rows=[row for row in rows if matches(row,preferences)]
+        reminders=preferences['reminders']
+    events=digest_events(rows,state,now,reminders=reminders)
     if not enabled:
         print(f'Anteprima Telegram: {len(events)} avvisi. Invio da attivare con i segreti GitHub.')
         return
