@@ -53,7 +53,7 @@ const noticeOpportunities = (() => {
   'TZOFFSETFROM:+0100','TZOFFSETTO:+0200','END:DAYLIGHT','BEGIN:STANDARD',
   'DTSTART:19961027T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
   'TZOFFSETFROM:+0200','TZOFFSETTO:+0100','END:STANDARD','END:VTIMEZONE'];
- function calendar(row,position,index,today,clock,now=new Date()){
+ function calendar(row,position,index,today,clock,now=new Date(),reminderDays=0){
   const term=verifiedDeadline(row,position,today,clock);
   if(!term)return '';
   let day=compactDate(term.date);
@@ -71,7 +71,7 @@ const noticeOpportunities = (() => {
           'DTSTAMP:'+now.toISOString().replace(/[-:]|\.\d{3}/g,''),start,
           'SUMMARY:'+escapeText('Scadenza candidatura · '+position.title),
           'DESCRIPTION:'+escapeText([row.entity,position.deadline_evidence].filter(Boolean).join('\n')),
-          'URL:'+term.source,'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+          'URL:'+term.source,...([1,3].includes(reminderDays)?['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P'+reminderDays+'D','DESCRIPTION:Controlla la scadenza sul documento ufficiale','END:VALARM']:[]),'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
  }
  function amendment(row){
   const change=row.replaced_by;

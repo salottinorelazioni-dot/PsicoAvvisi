@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#104545">
+<meta name="theme-color" content="#292d65">
 <title>PsicoAvvisi · Opportunità professionali</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=059">
+<link rel="stylesheet" href="style.css?v=071">
 </head>
 <body data-tab="home">
 <a class="skip-link" href="#main">Vai ai contenuti</a>
@@ -24,7 +24,7 @@
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
 </svg>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="./"><img src="icon.svg" width="38" height="38" alt="">PsicoAvvisi</a>
+<a class="brand" href="./"><img src="icon.svg" width="40" height="40" alt=""><span>Psico<span class="brand-accent">Avvisi</span><small>Bandi e opportunità</small></span></a>
 <nav aria-label="Navigazione principale">
 <button type="button" data-tab="home" aria-pressed="true"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</button>
 <button type="button" data-tab="list" aria-pressed="false"><svg aria-hidden="true"><use href="#i-search"/></svg>Cerca</button>
@@ -32,15 +32,19 @@
 <button type="button" data-tab="notifications" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bell"/></svg>Notifiche</button>
 <button type="button" data-tab="profile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-settings"/></svg>Impostazioni</button>
 </nav>
-<div id="release" class="tag">Campania</div>
+<div class="header-meta"><span id="release" class="tag">Campania</span></div>
 </div></header>
 <main id="main">
 <section id="filters" aria-label="Ricerca bandi">
  <div class="search-controls">
   <p class="territory"><svg aria-hidden="true"><use href="#i-pin"/></svg>Campania</p>
-  <h1>Opportunità per psicologi</h1>
-  <label class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="Cerca bandi" placeholder="Cerca incarico, ente o comune"></label>
+  <h1 id="search-title">Il tuo prossimo incarico.</h1>
+  <p class="search-intro">Bandi e concorsi per psicologi e psicoterapeuti, dalle fonti ufficiali.</p>
+  <label class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="Cerca bandi" placeholder="Incarico, ente, parola chiave"></label>
+  <p class="search-hint">Es. sportello d’ascolto, dirigente, Napoli</p>
  </div>
+ <div class="search-refine">
+  <div class="primary-filters"><label>Provincia<select id="province"><option value="">Tutte</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option>Campania</option></select></label><label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option></select></label></div>
  <div class="filter-toolbar">
   <div class="quick-filters" aria-label="Filtri rapidi">
    <button type="button" data-quick="open" aria-pressed="true">Aperti</button>
@@ -48,17 +52,18 @@
    <button type="button" data-quick="imminent" aria-pressed="false">In scadenza</button>
    <button type="button" data-quick="schools" aria-pressed="false">Scuole</button>
    <button type="button" data-quick="dirigente" aria-pressed="false">Dirigenti</button>
+   <button type="button" data-quick="unknown" aria-pressed="false">Da verificare</button>
   </div>
   <button id="clear-filters" type="button" class="quiet-button" hidden>Azzera filtri</button>
  </div>
  <details id="filter-panel" class="advanced-filters">
-  <summary><svg aria-hidden="true"><use href="#i-settings"/></svg> Filtri e archivio <span id="filter-count" hidden></span></summary>
+  <summary><svg aria-hidden="true"><use href="#i-settings"/></svg> Altri filtri e archivio <span id="filter-count" hidden></span></summary>
   <div class="advanced-filter-fields">
    <label>Stato<select id="status"><option value="open">Aperti</option><option value="recent">Nuovi, ultimi 7 giorni</option><option value="imminent">Entro 7 giorni</option><option value="unknown">Da verificare</option><option value="expired">Scaduti e procedure chiuse</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label>
 
-<label>Provincia<select id="province"><option value="">Tutte</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option>Campania</option></select></label>
+
  <label>Profilo professionale<select id="role-filter"><option value="">Tutti</option><option value="dirigente">Dirigente psicologo</option><option value="other">Altri profili</option></select></label>
- <label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option></select></label>
+ 
  <label>Compenso<select id="pay"><option value="all">Qualsiasi</option><option value="known">Importo indicato</option><option value="hourly">Tariffa oraria</option><option value="total">Importo per incarico</option><option value="annual">Importo annuo</option></select></label>
  <label>Accesso per esterni<select id="access"><option value="all">Qualsiasi</option><option value="allowed">Aperto agli esterni</option><option value="conditional">Esterni ammessi a condizione</option><option value="restricted">Riservato al personale interno</option><option value="unknown">Da verificare</option></select></label>
  <label>Compenso minimo (€)<input id="min-pay" type="number" min="0" step="0.01" disabled></label>
@@ -69,10 +74,12 @@
   </div>
  </details>
  <div id="active-filters" aria-label="Filtri attivi" hidden></div>
+ </div>
 </section>
 <section id="directory" class="directory">
  <div class="results-column">
-  <div class="results-heading"><h2 id="results-title" tabindex="-1">Bandi aperti</h2><p id="result-count" class="meta" role="status"></p></div>
+  <div class="results-heading"><div><h2 id="results-title" tabindex="-1">Bandi aperti</h2><p id="result-count" class="meta" role="status"></p></div><label class="sort-field" id="sort-field">Ordina per<select id="sort-order"><option value="relevance">Rilevanza</option><option value="deadline">Scadenza</option><option value="newest">Più recenti</option></select></label></div>
+  <section id="my-applications" class="profile-panel application-dashboard" aria-label="Le mie candidature" hidden></section>
   <section id="saved-updates" class="updates" aria-label="Aggiornamenti dei salvati" aria-live="polite" hidden></section>
   <div id="results"></div>
  </div>
@@ -85,7 +92,7 @@
 <section id="notifications" class="view-panel" hidden>
  <h1>Notifiche</h1>
  <section class="profile-panel telegram-panel" aria-labelledby="telegram-title">
-  <div><h2 id="telegram-title">Telegram</h2><p>Ricevi un riepilogo dei nuovi bandi, delle modifiche documentate e delle scadenze imminenti.</p></div>
+  <div><h2 id="telegram-title">Telegram</h2><p>Ricevi un riepilogo generale dei nuovi bandi, delle modifiche documentate e delle scadenze imminenti. Il bot configurato dal gestore non riceve il tuo profilo o la checklist locale.</p></div>
   <p id="telegram-status" class="meta" role="status">Verifica della configurazione…</p>
   <a id="telegram-bot" class="view-notice" target="_blank" rel="noopener noreferrer" hidden>Apri il bot</a>
   <details id="telegram-how">
@@ -96,11 +103,17 @@
    <a href="https://github.com/salottinorelazioni-dot/PsicoAvvisi#notifiche-telegram" target="_blank" rel="noopener noreferrer">Guida al collegamento</a>
   </details>
  </section>
+ <section id="application-reminders" class="profile-panel" aria-label="Promemoria candidature"></section>
  <div id="notification-saved" class="updates" aria-live="polite"></div>
  <div id="profile-updates" class="updates" aria-live="polite"></div>
 </section>
 <section id="profile" class="view-panel" hidden>
  <h1>Impostazioni</h1>
+ <section class="profile-panel">
+ <h3>Aspetto</h3>
+ <p>Personalizza il tema su questo dispositivo.</p>
+ <label class="theme-field">Tema<select id="theme-choice"><option value="system">Automatico (sistema)</option><option value="light">Chiaro</option><option value="dark">Scuro</option></select></label>
+ </section>
  <section class="profile-panel">
  <h3>Profilo di ricerca</h3>
  <p>Salva o recupera i tuoi filtri su questo dispositivo.</p>
@@ -108,6 +121,13 @@
 <label class="inline-option"><input id="profile-alerts" type="checkbox">Mostra nelle notifiche i nuovi bandi compatibili con il profilo</label>
 
 </section>
+ <section class="profile-panel" id="credentials-panel">
+ <h3>Requisiti personali</h3>
+ <p>Indica solo le qualifiche che possiedi. Sono autodichiarazioni orientative, non una verifica di ammissione. Restano nel browser di questo dispositivo.</p>
+ <div id="credentials-fields" class="credentials-fields"></div>
+ <div class="profile-actions"><button type="button" id="save-credentials">Salva requisiti</button><button type="button" id="clear-credentials">Cancella requisiti e candidature</button></div>
+ <p id="credentials-message" class="meta" role="status"></p>
+ </section>
  <section class="profile-panel settings-panel"><h3>Fonti e diagnostica</h3>
   <a href="#notifications" data-tab="notifications">Notifiche e bot Telegram</a>
   <button type="button" data-tab="schools">Scuole per provincia</button>
@@ -121,10 +141,11 @@
 </section>
 <section id="schools" class="view-panel" hidden></section>
 </main>
-<footer>PsicoAvvisi · Campania</footer>
+<footer>PsicoAvvisi · Campania <span>Consulta sempre il documento ufficiale prima di candidarti.</span></footer>
 <script src="feedback.js?v=056" defer></script>
 <script src="filters.js?v=056" defer></script>
-<script src="opportunities.js?v=060" defer></script>
-<script src="app.js?v=060" defer></script>
+<script src="opportunities.js?v=071" defer></script>
+<script src="applications.js?v=002" defer></script>
+<script src="app.js?v=071" defer></script>
 </body>
 </html>

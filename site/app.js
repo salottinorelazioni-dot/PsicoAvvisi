@@ -2,6 +2,8 @@
 const $=id=>document.getElementById(id); let data={notices:[],sources:[],last_scan:null},tab='home', registry={groups:[]};
 let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('psicoavvisi-saved')||'[]'))}catch{}
 let feedback=noticeFeedback.read({getItem:key=>localStorage.getItem(key)});
+let applications=noticeApplications.read(browserStorage());
+let credentials=noticeApplications.readProfile(browserStorage());
 const isSaved=r=>saved.has(r.id)||(r.alias_ids||[]).some(id=>saved.has(id));
 function toggleSaved(r){if(isSaved(r)){saved.delete(r.id);for(const id of r.alias_ids||[])saved.delete(id)}else saved.add(r.id);try{localStorage.setItem('psicoavvisi-saved',JSON.stringify([...saved]))}catch{}}
 const el=(tag,text,cls)=>{let n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
@@ -34,13 +36,17 @@ function render(){
  $('filters').hidden=!browsing;
  $('directory').hidden=!browsing&&tab!=='saved';
  $('home-aside').hidden=tab!=='home';
+ $('search-title').textContent=tab==='list'?'Trova il bando giusto.':'Il tuo prossimo incarico.';
+ $('sort-field').hidden=!browsing;
  $('saved-updates').hidden=tab!=='saved';
+ $('my-applications').hidden=tab!=='saved';
  $('notifications').hidden=tab!=='notifications';
  $('monitor').hidden=tab!=='monitor';
  $('profile').hidden=tab!=='profile';
  schoolRoot.hidden=tab!=='schools';
  if(tab==='profile')return;
  if(tab==='notifications'){
+  renderApplicationDashboard($('application-reminders'),true);
   renderUpdates($('notification-saved'),true);
   renderUpdates($('profile-updates'));
   return;
@@ -79,7 +85,7 @@ function render(){
   monitor.append(c);
  }return}
  root.replaceChildren();
- if(tab==='saved')renderUpdates($('saved-updates'),true);
+ if(tab==='saved'){renderApplicationDashboard($('my-applications'));renderUpdates($('saved-updates'),true);}
  if(tab==='home')renderHomeSummary();
  const current=tab==='saved'?{...defaultProfile,status:'all'}:Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
  const {province,sector,status,pay,access}=current;
@@ -105,7 +111,10 @@ function render(){
   return true;
  });
  const learned=noticeFeedback.profiles(feedback);
+ const sort=tab==='saved'?'relevance':$('sort-order').value;
+ const compareDeadline=(a,b)=>{const x=daysUntil(a),y=daysUntil(b);return x===y?0:x<y?-1:1;};
  rows.sort((a,b)=>Number(expired(a)||false)-Number(expired(b)||false)||
+   (sort==='deadline'?compareDeadline(a,b):sort==='newest'?(b.first_seen||'').localeCompare(a.first_seen||''):0)||
    (tab==='saved'?0:noticeFeedback.penalty(feedback,learned,a)-noticeFeedback.penalty(feedback,learned,b))||
    scores.get(b.id)-scores.get(a.id)|| (a.deadline||'9999').localeCompare(b.deadline||'9999'));
  const reviews=browsing&&status==='unknown'?(data.semantic_reviews||[]).filter(r=>
@@ -214,6 +223,7 @@ function renderActiveFilters(){
  count.textContent=String(selected.length);
 }
 for(const id of noticeFilters.profileFields)$(id).addEventListener('input',updateFilters);
+$('sort-order').addEventListener('change',render);
 function updateFilters(){
  $('min-pay').disabled=!['hourly','total','annual'].includes($('pay').value);
  render();
@@ -270,11 +280,11 @@ function updateDescription(event){
  const newTerm=event.next?' · Nuovo termine '+fmt(event.next):'';
  return labels[event.kind]+oldTerm+newTerm;
 }
-function calendarButton(row,position,index){
+function calendarButton(row,position,index,reminder=false){
  if(!noticeOpportunities.verifiedDeadline(row,position,today(),italyTime()))return null;
- const button=el('button','Aggiungi al calendario','calendar-button');
+ const button=el('button',reminder?'Calendario con avviso 1 giorno prima':'Aggiungi al calendario','calendar-button');
  button.onclick=()=>{
-  const ics=noticeOpportunities.calendar(row,position,index,today(),italyTime());
+  const ics=noticeOpportunities.calendar(row,position,index,today(),italyTime(),new Date(),reminder?1:0);
   if(!ics)return;
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
   const anchor=el('a');
@@ -290,8 +300,172 @@ function restoreProfile(profile){
  }
  updateFilters();
 }
+const credentialLabels={degree:'Laurea in Psicologia (specifica classe da verificare)',register:'Iscrizione all’Albo degli psicologi',psychotherapy:'Specializzazione in psicoterapia',vat:'Partita IVA',insurance:'Polizza professionale',employee:'Dipendente pubblico o scolastico'};
+function renderCredentialFields(){
+ const root=$('credentials-fields');root.replaceChildren();
+ for(const key of noticeApplications.fields){
+  const label=el('label',credentialLabels[key]),select=el('select');select.id='credential-'+key;
+  for(const [value,title] of [['unknown','Non indicato'],['yes','Sì'],['no','No']]){
+   const option=el('option',title);option.value=value;select.append(option);
+  }
+  select.value=credentials[key];label.append(select);root.append(label);
+ }
+}
+function persistApplications(next){
+ if(!next||!noticeApplications.save(browserStorage(),next))return false;
+ applications=next;return true;
+}
+function downloadText(text,name){
+ const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+ const anchor=el('a');anchor.href=url;anchor.download=name;anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function assistantPanel(row,position,index){
+ const box=el('details',null,'application-assistant');
+ const initial=noticeApplications.current(applications,row,position,index);
+ const header=el('summary','Assistente candidatura'+(initial.tracked?' · '+(initial.changed?'Da ricontrollare':initial.checked.length+'/6'):''));box.append(header);
+ box.dataset.position=String(index);
+ const body=el('div',null,'assistant-body');box.append(body);
+ function refresh(){
+  body.replaceChildren();
+  const entry=noticeApplications.current(applications,row,position,index);
+  const items=noticeApplications.evidence(row,position,credentials);
+  const term=noticeOpportunities.verifiedDeadline(row,position,today(),italyTime());
+  const status=el('p','','meta');status.setAttribute('role','status');
+  header.textContent='Assistente candidatura'+(entry.tracked?' · '+(entry.changed?'Da ricontrollare':entry.checked.length+'/6'):'');
+  body.append(el('p','Controllo orientativo: i requisiti estratti non garantiscono l’ammissione. Leggi il bando ufficiale.','meta'));
+  if(entry.changed)body.append(el('p','Avviso o incarico modificato: ricontrolla i documenti. Le spunte e lo stato precedenti non sono confermati.','application-warning'));
+  if(!term)body.append(el('p','Termine non verificato, trascorso o procedura non aperta: nessun promemoria automatico di scadenza.','application-warning'));
+  else body.append(el('p','Termine documentato: '+fmt(term.date)+(term.hour?' ore '+term.hour:''),'application-term'),link('Fonte della scadenza',term.source));
+  const openProfile=el('button','Modifica i requisiti personali','quiet-button');openProfile.type='button';
+  openProfile.onclick=()=>{showTab('profile',{focusSearch:false});$('credentials-panel').scrollIntoView({block:'start'});$('credential-degree').focus({preventScroll:true});};
+  body.append(openProfile,el('h4','Requisiti e passaggi documentati'));
+  const list=el('div',null,'requirement-list');
+  if(!items.length)list.append(el('p','Nessun requisito dettagliato verificabile nell’estrazione. Non significa che non siano richiesti requisiti.','meta'));
+  for(const item of items){
+   const part=el('div',null,'requirement-item');
+   part.append(el('strong',item.label),el('span',item.state==='declared'?'Qualifica autodichiarata':item.state==='check'?'Da confrontare con il bando':'Verifica necessaria','status-chip '+(item.state==='check'?'unknown':'')));
+   if(item.description)part.append(el('p',item.description));
+   part.append(el('p',item.quote,'meta'),link('Fonte ufficiale',item.source));
+   if(item.other)part.append(el('p',item.other.quote,'meta'),link('Clausola alternativa',item.other.source));
+   list.append(part);
+  }
+  body.append(list,el('h4','Checklist personale'));
+  body.append(el('p','Promemoria generico, non elenco certificato dei documenti richiesti. Le spunte sono una tua verifica.','meta'));
+  const checkList=el('div',null,'application-checklist');
+  let checked=entry.checked.slice();
+  function update(patch){
+   if(!persistApplications(noticeApplications.edit(applications,row,position,index,patch))){
+    status.textContent='Salvataggio locale non disponibile o limite raggiunto.';return false;
+   }
+   const parent=box.closest('.application-item');
+   const updated=noticeApplications.current(applications,row,position,index);
+   if(parent){
+    const progress=parent.querySelector('.application-progress');
+    if(progress){progress.className='meta application-progress';progress.textContent=(updated.stage==='submitted'?'Invio autodichiarato':'In preparazione')+' · '+updated.checked.length+'/6 controlli';}
+   }else if(tab==='saved')renderApplicationDashboard($('my-applications'));
+   status.textContent='Salvato su questo dispositivo.';return true;
+  }
+  for(const [key,title] of noticeApplications.checklist){
+   const label=el('label',null,'application-check'),input=el('input');input.type='checkbox';input.checked=checked.includes(key);
+   input.dataset.check=key;label.append(input,el('span',title));checkList.append(label);
+   input.onchange=()=>{
+    const latest=noticeApplications.current(applications,row,position,index).checked;
+    const next=input.checked?[...new Set([...latest,key])]:latest.filter(k=>k!==key);
+    if(update({checked:next})){checked=next;header.textContent='Assistente candidatura · '+checked.length+'/6';
+     if(!entry.tracked||entry.changed){refresh();body.querySelector('[data-check="'+key+'"]').focus();}
+    }
+    else input.checked=checked.includes(key);
+   };
+  }
+  body.append(checkList);
+  const tools=el('div',null,'application-tools');
+  const track=el('button',entry.tracked?(entry.changed?'Ricontrolla e aggiorna candidatura':'Candidatura in preparazione'):'Segui candidatura');track.type='button';
+  track.disabled=entry.tracked&&!entry.changed;
+  track.onclick=()=>{if(update({checked:noticeApplications.current(applications,row,position,index).checked,stage:'preparing'}))refresh();};
+  const submitted=el('button',entry.stage==='submitted'?'Segna di nuovo in preparazione':'Segna come inviata');submitted.type='button';
+  submitted.onclick=()=>{
+   const latest=noticeApplications.current(applications,row,position,index);
+   if(update({checked:latest.checked,stage:latest.stage==='submitted'?'preparing':'submitted'})){
+    if(tab==='notifications')renderApplicationDashboard($('application-reminders'),true);else refresh();
+   }
+  };
+  if(!entry.tracked||entry.changed)tools.append(track);else tools.append(submitted);
+  if(entry.tracked&&!entry.changed)body.append(el('p',entry.stage==='submitted'?'Invio dichiarato da te (non verificato dal portale).':'Candidatura in preparazione.','meta'));
+  const draft=el('button','Scarica bozza da adattare');draft.type='button';
+  draft.onclick=()=>downloadText(noticeApplications.template(row,position),'psicoavvisi-bozza-candidatura.txt');
+  tools.append(draft);
+  const reminder=entry.changed?null:calendarButton(row,position,index,true);if(reminder){tools.append(reminder);body.append(el('p','Il promemoria vale dopo l’importazione nel calendario: controlla l’avviso e aggiornalo se il termine cambia.','meta'));}
+  const share=noticeApplications.share(row,position);
+  if(share)tools.append(link('Condividi bando su Telegram',share));
+  if(entry.tracked){
+   const remove=el('button','Rimuovi dalla lista candidature','quiet-button');remove.type='button';
+   remove.onclick=()=>{if(persistApplications(noticeApplications.remove(applications,entry.id))){if(tab==='saved')renderApplicationDashboard($('my-applications'));else if(tab==='notifications')renderApplicationDashboard($('application-reminders'),true);refresh();}else status.textContent='Impossibile rimuovere la candidatura.';};
+   tools.append(remove);
+  }
+  body.append(tools,status);
+ }
+ box.addEventListener('toggle',()=>{if(box.open)refresh();});
+ return box;
+}
+function renderApplicationDashboard(root,reminders=false){
+ root.replaceChildren();
+ root.append(el('h3',reminders?'Promemoria candidature':'Le mie candidature'));
+ root.append(el('p',reminders?'Scadenze documentate entro 7 giorni delle candidature in preparazione. Questi avvisi sono visibili nell’app; non sono notifiche push.':'Checklist e stato conservati solo su questo browser, anche senza aggiungere il bando ai preferiti.','meta'));
+ if(!data.last_scan&&Object.keys(applications).length){root.append(el('p','Archivio in caricamento: le candidature sono conservate localmente.','meta'));return;}
+ const rows=new Map(data.notices.map(r=>[r.id,r]));
+ let visible=0;
+ for(const [id,stored] of Object.entries(applications)){
+  const [rowId,number]=id.split(':'),row=rows.get(rowId),index=Number(number);
+  const position=row&&(row.positions?.length?row.positions[index]:index===0?row:null);
+  const entry=position&&noticeApplications.current(applications,row,position,index);
+  const term=entry&&!entry.changed&&noticeOpportunities.verifiedDeadline(row,position,today(),italyTime());
+  const days=term?civilDays(today(),term.date):Infinity;
+  if(reminders&&entry&&!entry.changed&&(entry.stage==='submitted'||days>7))continue;
+  if(reminders&&!entry&&!data.last_scan)continue;
+  visible++;
+  const item=el('div',null,'application-item');
+  item.append(el('strong',position?prettyTitle(position.title):'Avviso non più presente nell’archivio'));
+  if(!position||entry.changed)item.append(el('p','Da ricontrollare: collegamento o documento modificato.','application-warning application-progress'));
+  else{
+   item.append(el('p',(entry.stage==='submitted'?'Invio autodichiarato':'In preparazione')+' · '+entry.checked.length+'/6 controlli','meta application-progress'));
+   if(term)item.append(el('p',fmt(term.date)+(term.hour?' ore '+term.hour:'')+(days<=7?' · entro 7 giorni':''),'application-term'));
+   else item.append(el('p','Nessun termine utilizzabile per un promemoria.','meta'));
+  }
+  if(position){
+   item.append(assistantPanel(row,position,index));
+  }
+  const remove=el('button','Rimuovi','quiet-button');remove.type='button';remove.onclick=()=>{if(persistApplications(noticeApplications.remove(applications,id)))renderApplicationDashboard(root,reminders);else item.append(el('p','Rimozione non riuscita.','meta'));};
+  item.append(remove);root.append(item);
+ }
+ if(!visible)root.append(el('p',reminders?'Nessun promemoria attuale.':'Nessuna candidatura seguita. Apri l’assistente da una scheda bando.','meta'));
+}
+renderCredentialFields();
+$('save-credentials').onclick=()=>{
+ const next=Object.fromEntries(noticeApplications.fields.map(k=>[k,$('credential-'+k).value]));
+ const success=noticeApplications.saveProfile(browserStorage(),next);
+ if(success)credentials=noticeApplications.cleanProfile(next);
+ $('credentials-message').textContent=success?'Requisiti salvati solo su questo dispositivo.':'Salvataggio locale non disponibile.';
+};
+$('clear-credentials').onclick=()=>{
+ if(!window.confirm('Cancellare requisiti e tutte le checklist su questo dispositivo? I preferiti restano.'))return;
+ const success=noticeApplications.clear(browserStorage());
+ if(success){credentials=noticeApplications.cleanProfile({});applications={};renderCredentialFields();}
+ $('credentials-message').textContent=success?'Requisiti e candidature cancellati.':'Cancellazione locale non riuscita.';
+};
 const defaultProfile=Object.fromEntries(noticeFilters.profileFields.map(key=>[key,$(key).value]));
 const profileMessage=$('profile-message');
+const themeChoice=$('theme-choice');
+const themeKey='psicoavvisi-theme-v1';
+function applyTheme(value){
+ const theme=['system','light','dark'].includes(value)?value:'system';
+ if(theme==='system')delete document.documentElement.dataset.theme;
+ else document.documentElement.dataset.theme=theme;
+ themeChoice.value=theme;
+ return theme;
+}
+applyTheme(readSetting(themeKey,'system'));
+themeChoice.onchange=()=>{const theme=applyTheme(themeChoice.value);storeSetting(themeKey,theme);};
 const profileAlerts=$('profile-alerts');
 profileAlerts.checked=Boolean(readSetting(alertOptionKey,false));
 profileAlerts.onchange=()=>{
@@ -403,6 +577,7 @@ function renderPositions(notice){
   if(row.deadline)card.append(el('p',`Scadenza · ${fmt(row.deadline)}${details.deadline_time?' ore '+details.deadline_time:''}`,'meta'),el('p',row.deadline_evidence,'meta'),link('Fonte scadenza',row.source));
   for(const item of row.deadline_conflicts||[])card.append(el('p',`Data discordante · ${fmt(item.date)} · ${item.evidence}`,'meta'),link('Fonte della data',item.source));
   const event=calendarButton(notice,row,index);if(event)card.append(event);
+  card.append(assistantPanel(notice,row,index));
   list.append(card);
  }
  return list;
@@ -434,7 +609,7 @@ function renderNotice(r,matches=[]){
  const status=closedStatuses[r.status]||(r.deadline_conflicts?.length?'Scadenze in conflitto':
   expired(r)?'Scaduto':verified(r)?(remains<=7?'In scadenza':'Aperto'):
   r.status==='documento da acquisire'?'Documento da acquisire':'Da verificare');
- const tone=expired(r)?'expired':status==='Aperto'?'active':'unknown';
+ const tone=expired(r)?'expired':status==='Aperto'?'active':status==='In scadenza'?'urgent':'unknown';
  const tag=el('span',status,'status-chip '+tone);
  const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(isSaved(r)));heart.onclick=()=>{toggleSaved(r);heart.setAttribute('aria-pressed',String(isSaved(r)));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render();else if(tab==='home')$('saved-count').textContent=String(data.notices.filter(isSaved).length);};
  top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));if(r.procedure_type)c.append(el('p',r.procedure_type,'meta'));
@@ -510,7 +685,7 @@ function renderNotice(r,matches=[]){
  more.append(link('Condividi su Telegram',share.href),renderFeedback(r));
  const action=link(/\.pdf(?:$|[?#])/i.test(target)?'Apri PDF originale':r.primary_document_url?'Apri documento originale':'Apri avviso ufficiale',target);
  action.classList.add('view-notice');
- c.append(more,action);return c
+ const actions=el('div',null,'notice-actions');actions.append(action);if(!r.positions?.length)actions.append(assistantPanel(r,r,0));actions.append(more);c.append(actions);return c
 }
 
 function renderRelated(group,matches){
