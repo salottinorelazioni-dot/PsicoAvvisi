@@ -140,7 +140,7 @@ def opaque_notice_title(title):
 # Explicit operative formula used in institutional calls, including a numbered
 # article between the issuing declaration and the launch of the selection.
 OPAQUE_ISSUANCE=re.compile(r'\brende\s+noto\s*(?:(?:art(?:icolo)?\.?\s*\d+\s*(?:[-.:–]\s*)?(?:oggetto|finalit[aà])?)\s*)?(?:che\s+|di\s+)?(?:avviare|avvia|[èe]\s+avviat[oa])\s+(?:una?\s+|la\s+)?procedur\w*\s+(?:di\s+)?(?:selezion\w*|comparativ\w*)\b',re.I)
-OPAQUE_HEADING=re.compile(r'\b(?:avviso\s+(?:pubblico\s+)?(?:di\s+mobilit[aà]\s+volontaria|per\s+(?:titoli\s+e\s+colloquio|l[’\x27]assunzione|la\s+copertura|il\s+reclutamento))|concorso\s+pubblico\s+per)\b[^.;]{0,300}\b(?:posto|posti|profilo|figura|incarico)\b[^.;]{0,100}\b(?:psicolog[oaie]|psicoterapeut[aei])\b',re.I)
+OPAQUE_HEADING=re.compile(r'\b(?:avviso\s+(?:pubblico\s+)?(?:di\s+mobilit[aà][’\x27]?\s+volontaria|per\s+(?:titoli\s+e\s+colloquio|l[’\x27]assunzione|la\s+copertura|il\s+reclutamento))|concorso\s+pubblico\s+per)\b(?:[^.;]|\bn\.){0,300}\b(?:posto|posti|profilo|figura|incarico)\b[^.;]{0,100}\b(?:psicolog[oaie]|psicoterapeut[aei])\b',re.I)
 OPAQUE_OUTCOME=re.compile(r'\b(?:oggetto\s*:\s*)?(?:graduatoria\s+(?:finale|provvisoria|definitiva)|esito\s+(?:della|del)\s+(?:procedura|selezione|concorso)|(?:decreto|determina|provvedimento)\s+(?:di\s+)?(?:nomina|approvazione|revoca|annullamento|conferimento)|avviso\s+di\s+(?:revoca|annullamento))\b',re.I)
 
 
@@ -169,7 +169,8 @@ def classify_detail(title, body=''):
         # A generic label alone proves nothing. Require an actual issued call,
         # professional application and psychology-specific evidence in one text.
         if (opaque_issuance(b) and hit(PROFESSIONAL_APPLICATION,b)
-                and (hit(REQUIREMENT,b) or hit(BODYROLE+r'(?:'+ROLE+')',b))):
+                and (hit(REQUIREMENT,b) or hit(BODYROLE+r'(?:'+ROLE+')',b)
+                     or OPAQUE_HEADING.search(b[:1500]))):
             return ('da verificare','Psicologia','Indizione, candidatura e profilo nel documento principale')
         return None
     if not b or not hit(GENERIC,t): return None

@@ -139,5 +139,7 @@ class GenericReserve(unittest.TestCase):
         health=('Avviso pubblico per titoli e colloquio per la copertura di un posto di dirigente psicologo. '
                 'Modalità di presentazione delle domande. La domanda di partecipazione deve essere inviata entro il 20/12/2026.')
         self.assertIsNotNone(classify_detail('Avviso',health))
+        self.assertIsNotNone(classify_detail('Avviso',health.replace('un posto','n. 01 posto')))
+        self.assertIsNone(classify_detail('Avviso',health.replace('dirigente psicologo','dirigente infermiere')))
         self.assertIsNone(classify_detail('Avviso',health.replace('deve essere inviata','è stata inviata')))
         self.assertIsNone(classify_detail('Avviso','Esito della selezione. '+health))
