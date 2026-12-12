@@ -28,9 +28,11 @@ class MobileShellTests(unittest.TestCase):
         self.assertEqual(len(self.page.select('#filters #province')), 1)
         self.assertIsNotNone(self.page.select_one('#active-filters'))
 
-    def test_manual_scan_opens_authorized_github_workflow(self):
+    def test_manual_scan_dispatches_without_navigation(self):
         action=self.page.select_one('#manual-scan')
-        self.assertEqual(action['href'],'https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/workflows/scan.yml')
-        self.assertEqual(action['target'],'_blank')
-        self.assertIn('noopener',action['rel'])
-        self.assertIn('force_scan',self.page.select_one('#scan-help').get_text())
+        self.assertEqual(action.name,'button')
+        self.assertEqual(action['type'],'button')
+        self.assertFalse(action.has_attr('href'))
+        self.assertEqual(self.page.select_one('#scan-token')['type'],'password')
+        self.assertFalse(self.page.select_one('#scan-token').has_attr('value'))
+        self.assertIsNotNone(self.page.select_one('script[src^="manual-scan.js"]'))
