@@ -1,0 +1,41 @@
+name: PIB 12 - public school board connectors
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - 'acquisition.py'
+      - 'scanner.py'
+      - 'tests/test_acquisition.py'
+      - 'pib/school_portal_connector_probe.py'
+      - '.github/workflows/pib-school-connectors.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0783cf4f79aca2833ce5e101415c290d972cabba
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r candidate/requirements.txt lxml
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
+      - name: Python and JavaScript regressions
+        working-directory: candidate
+        run: |
+          python -m py_compile acquisition.py scanner.py pib/school_portal_connector_probe.py
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - name: Public development board probe
+        run: python candidate/pib/school_portal_connector_probe.py baseline

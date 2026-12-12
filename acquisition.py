@@ -15,6 +15,10 @@ def portal_kind(url):
         if 'amministrazionetrasparente' in path or host=='gecodoc.portaleargo.it': return 'gecodoc'
         if '/albopretorio/online' in path or '/albopretoriopf3/frontend/' in path: return 'argo'
     if host=='archivium.biz' or host.endswith('.archivium.biz'): return 'gecodoc'
+    if host.removeprefix('www.')=='trasparenza-pa.net' and path in ('','/','/index.php'):
+        codes=parse_qs(p.query).get('codcli',[])
+        if len(codes)==1 and re.fullmatch(r'[A-Z]{2}\d{4,8}',codes[0],re.I):
+            return 'trasparenza_pa'
     return ''
 
 def public_attachment(url):
@@ -24,6 +28,10 @@ def public_attachment(url):
     parsed = urlsplit(url)
     host = (parsed.hostname or '').removeprefix('www.')
     if re.fullmatch(r'/dsi-download/\d+/\d+/?', parsed.path):
+        return True
+    if host=='nuvola.madisoft.it' and re.fullmatch(
+            r'/file/api/public-file-preview/[A-Z0-9]{10}/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/?',
+            parsed.path,re.I):
         return True
     if host == 'trasparenza-pa.net' and parsed.path == '/action/download.php':
         return any(value.isdecimal() for value in parse_qs(parsed.query).get('file_id', []))
@@ -44,6 +52,58 @@ def school_section(title, current, target):
             and bool(SCHOOL_SECTIONS.fullmatch(title)))
 
 
+
+# Only explicit public categories on the same board/tenant. No invented
+# endpoints, guessed customer codes, search submissions or authentication.
+BOARD_SECTION = re.compile(
+    r'(?:bandi(?: di concorso| e concorsi| e avvisi| di gara e contratti)?|concorsi(?: e selezioni)?|'
+    r'avvisi(?: pubblici| di selezione| e bandi)?|selezioni(?: pubbliche)?|'
+    r'consulenti e collaboratori|incarichi (?:e consulenze|professionali)|'
+    r'titolari di incarichi di collaborazione o consulenza|'
+    r'atti relativi alle singole procedure di affidamento di appalti pubblici|'
+    r'atti e documenti di carattere generale relativi ai bandi di concorso)',re.I)
+BOARD_SECTION_PREFIX='Sezione albo: '
+
+
+def board_tenant(url):
+    p=urlsplit(url)
+    kind=portal_kind(url)
+    if kind=='nuvola':
+        match=re.match(r'/bacheca-digitale/bacheca/([A-Z0-9]{10})/(\d+)(?:/|$)',p.path,re.I)
+        return (kind,match[1].upper(),match[2]) if match else None
+    if kind=='trasparenza_pa':
+        codes=parse_qs(p.query).get('codcli',[])
+        return (kind,codes[0].upper()) if len(codes)==1 else None
+    if kind=='spaggiari':
+        match=re.match(r'/sdg2/(?:alboonline|trasparenza)/([A-Z0-9]{5,20})(?:/|$)',p.path,re.I)
+        return (kind,match[1].upper()) if match else None
+    if kind in ('argo','gecodoc'):
+        pairs=[*parse_qs(p.query).items(),*parse_qs(p.fragment.partition('?')[2]).items()]
+        codes=[v for k,values in pairs if k.casefold() in {'codcli','customercode','codice'} for v in values]
+        if len(codes)==1 and re.fullmatch(r'[A-Z0-9]{3,20}',codes[0],re.I):
+            return (kind,codes[0].upper())
+    return None
+
+
+def board_navigation(label,current,target):
+    a,b=urlsplit(current),urlsplit(target)
+    tenant=board_tenant(current)
+    if (not tenant or tenant!=board_tenant(target) or a.scheme!=b.scheme or a.netloc!=b.netloc
+            or a.scheme not in ('http','https') or b.username or b.password or current==target
+            or public_attachment(target)):
+        return None
+    if BOARD_SECTION.fullmatch(label):
+        return BOARD_SECTION_PREFIX+label
+    if tenant[0]=='trasparenza_pa' and PAGINATION.fullmatch(label):
+        old,new=parse_qs(a.query),parse_qs(b.query)
+        if {k:v for k,v in old.items() if k!='contentsPage'}!={k:v for k,v in new.items() if k!='contentsPage'}:
+            return None
+        before=old.get('contentsPage',['1']); after=new.get('contentsPage',[])
+        if len(before)==len(after)==1 and before[0].isdecimal() and after[0].isdecimal() and int(after[0])>int(before[0]):
+            return 'Pagina successiva'
+    return None
+
+
 def public_links(soup,base):
     for tag in soup.select('a[href], iframe[src]'):
         href=tag.get('href') or tag.get('src')
@@ -51,7 +111,10 @@ def public_links(soup,base):
         url=urljoin(base,href)
         kind=portal_kind(url)
         title=' '.join(tag.stripped_strings) or tag.get('title','') or tag.get('aria-label','')
-        if kind and not public_attachment(url):
+        navigation=board_navigation(title,base,url) if kind else None
+        if navigation:
+            yield navigation,url
+        elif kind and not public_attachment(url):
             yield 'Albo pretorio '+kind,url
         elif tag.name=='a':
             if not title and looks_like_attachment(tag.get('download','')):
@@ -73,6 +136,7 @@ SCHOOL_ROW_TABLES = {
     'spaggiari': 'table tbody tr, tr[data-id], [role=row]',
     'nuvola': 'table tbody tr, [role=row], .bacheca-item',
     'gecodoc': 'table tbody tr, [role=row], .pubblicazione',
+    'trasparenza_pa': 'table tr, [role=row], .pubblicazione',
 }
 SUBJECT = re.compile(r'\b(?:oggetto|titolo|descrizione)\b',re.I)
 PAGINATION = re.compile(r'^(?:pagina successiva|successiva|avanti|next|[›»])$',re.I)
@@ -115,14 +179,32 @@ def school_listing(soup, base):
             p=urlsplit(url)
             if p.scheme not in ('http','https') or not p.hostname or p.username or p.password:
                 continue
-            label=' '.join(anchor.stripped_strings)
+            label=' '.join(anchor.stripped_strings) or anchor.get('aria-label','') or anchor.get('title','')
+            if kind in ('nuvola','trasparenza_pa') and urlsplit(url).hostname!=host:
+                # A board can link to other institutions. Do not mix their rows.
+                continue
             if (public_attachment(url) or looks_like_attachment(label) or anchor.has_attr('download')
                     or re.search(r'\b(?:allegato|scarica|download)\b',label,re.I)):
                 files.append(url)
-            elif p.hostname==host and url!=base:
+            elif p.hostname==host and url!=base and not board_navigation(label,base,url) and not portal_kind(url):
+                detail_urls.append(url)
+            elif p.hostname==host and url!=base and kind not in ('nuvola','trasparenza_pa') and not board_navigation(label,base,url):
                 detail_urls.append(url)
         if detail_urls or files:
-            primary=(detail_urls or files)[0]
+            if kind in ('nuvola','trasparenza_pa'):
+                # Prefer a unique explicit detail or a unique principal file.
+                detail_urls=list(dict.fromkeys(detail_urls))
+                files=list(dict.fromkeys(files))
+                named=[url for url in files if attachment_names_principal(
+                    urlsplit(url).path.rsplit('/',1)[-1]) or any(
+                    urljoin(base,a['href'])==url and attachment_names_principal(
+                        a.get_text(' ',strip=True) or a.get('title','') or a.get('aria-label',''))
+                    for a in row.select('a[href]'))]
+                primary=detail_urls[0] if len(detail_urls)==1 else named[0] if len(named)==1 else files[0] if len(files)==1 else None
+                if not primary:
+                    continue
+            else:
+                primary=(detail_urls or files)[0]
             links.append((title,primary))
             attachments[primary]=list(dict.fromkeys(files))
     for anchor in soup.select('a[rel=next][href], .pagination a[href], a.ui-paginator-next[href]'):

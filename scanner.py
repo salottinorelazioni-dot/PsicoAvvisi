@@ -16,7 +16,8 @@ from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_am
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
 from school_navigation import school_priority, school_cards, bounded_school_enqueue, school_next_links
 from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
-                         school_listing, institutional_listing, public_attachment, school_section)
+                         school_listing, institutional_listing, public_attachment, school_section,
+                         BOARD_SECTION_PREFIX, board_navigation)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
@@ -1077,6 +1078,14 @@ class Crawler:
             for title,link in sorted(links,key=lambda pair: (not bool(previous_pdf(*pair)),not is_specialty(*pair),not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
                 if is_gazzetta and title=='Sommario Gazzetta':
                     queue.append((link,depth+1))
+                    continue
+                if (self.adaptive and self.school_mode and public_board
+                        and title.startswith(BOARD_SECTION_PREFIX)
+                        and board_navigation(title[len(BOARD_SECTION_PREFIX):],actual,link)==title):
+                    if depth<3 and link not in visited:
+                        school_ranks[link]=min(1,school_ranks.get(link,4))
+                        if bounded_school_enqueue(queue,link,depth+1,school_ranks):
+                            metrics['board_section_queued']+=1
                     continue
                 pagination=title=='Pagina successiva'
                 # Existing paths always retain priority. New same-origin routes
