@@ -33,6 +33,20 @@ APPLICANT_SUBMISSION=re.compile(
     rf'\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre){QUAL}{DATE}'
     rf'(?={SAME_SECTION}{{0,190}}?\b(?:candidatur[ae]|(?:istanz[ae]|domand[ae])\s+(?:di\s+(?:partecipazione|ammissione)|per\s+il\s+conferimento))\b)',re.I,
 )
+# Only an explicit submission obligation. Do not match the end of publication,
+# requests for clarifications, appeal deadlines or a contract expiry.
+PEREMPTORY_SUBMISSION=re.compile(
+    rf'\b{APPLICATION}\b(?:(?!\b(?:chiariment\w*|ricors\w*|reclam\w*|osservazion\w*|istanze di accesso|'
+    rf'accesso agli atti|integrazion\w*|opposizion\w*|articolo|art)\b)[^;!?.]){{0,420}}?'
+    rf'\b(?:deve|devono|dovrà|dovranno|dovra|far)\s+(?:far\s+)?'
+    rf'pervenire(?:\s+(?!(?:ricors|chiariment|reclam|graduator|esit|pubblicazion|entro|articol))[^\s;.!?\d]+){{0,6}}\s+entro\s+il\s+termine\s+perentorio\s+delle\s+ore\s+{CLOCK}'
+    rf'\s+del\s+(?:giorno\s+)?{DATE}',re.I)
+# The second sentence explicitly fixes the preceding application cutoff.
+# Require both sentences and a clock, never an isolated "termine".
+FIXED_APPLICATION=re.compile(
+    rf'\ble candidature\s+\w+\s+oltre\s+\w+\s+termine\s+non\s+'
+    rf'(?:\w+\s+){{1,4}}di\s+\w+\.\s+il termine è fissato (?:per )?il giorno {DATE}'
+    rf'(?= alle ore {CLOCK}\b)',re.I)
 AVAILABILITY_CLOSE=re.compile(r'\bdevono presentare,?\s+perentoriamente,?\s+dal\s+\d{1,2}(?:\s+[a-zà]+(?:\s+20\d{2})?)?\s+al\s+'+DATE+r'\s+inclus[oi]\s+comunicazione di disponibilit[àa]',re.I)
 BURC_PUBLICATION=re.compile(r'\bn\.\s*\d{1,3}\s+del\s+'+DATE,re.I)
 ORDINALS={'decimo':10,'quindicesimo':15,'ventesimo':20,'trentesimo':30,'quarantacinquesimo':45,'sessantesimo':60}
@@ -78,7 +92,7 @@ def deadline_candidates(body,official_burc=False):
     text=re.sub(r'\s+',' ',body or '').strip().lower()
     dates={}
     inpa_field=INPA_CLOSE.fullmatch(text)
-    absolute=[match for pattern in (PAT,APPLICATION_CLOSE,SUBMITTED,APPLICANT_SUBMISSION,AVAILABILITY_CLOSE)
+    absolute=[match for pattern in (PAT,APPLICATION_CLOSE,SUBMITTED,APPLICANT_SUBMISSION,PEREMPTORY_SUBMISSION,FIXED_APPLICATION,AVAILABILITY_CLOSE)
               for match in pattern.finditer(text)]
     # Search application sections in addition to standalone phrases. Never use
     # a date without a submission verb and a deadline connector.

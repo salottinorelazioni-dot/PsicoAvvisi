@@ -80,3 +80,27 @@ class SchoolDeadlinesTests(unittest.TestCase):
         self.assertEqual(row['notice_details']['deadline_time'],'12:00')
         self.assertEqual(row['deadline_review']['page'],4)
         self.assertTrue(all(item['deadline'] is None for item in (other,conflicting,reopened)))
+
+
+class PeremptorySubmissionTests(unittest.TestCase):
+    def test_peremptory_school_times(self):
+        for suffix in ('12:30 del 18 dicembre 2026','12,30 del giorno 18.12.2026'):
+            text='Le domande di partecipazione dovranno pervenire entro il termine perentorio delle ore '+suffix
+            result,evidence=deadline(text)
+            self.assertEqual(result,'2026-12-18')
+            self.assertEqual(extract_details([],evidence)['deadline_time'],'12:30')
+
+    def test_no_invented_application_deadline(self):
+        for start in ('Le domande di chiarimento','Le richieste di chiarimenti','I ricorsi','La domanda è chiusa. Le osservazioni'):
+            text=start+' dovranno pervenire entro il termine perentorio delle ore 12:00 del 18 dicembre 2026'
+            self.assertIsNone(deadline(text)[0])
+
+    def test_delivery_method_and_separate_sentence(self):
+        for body,time in [
+            ('Le domande di partecipazione dovranno pervenire a questa istituzione scolastica entro il termine perentorio delle ore 12:15 del 18 dicembre 2026','12:15'),
+            ('Le candidature pervenute oltre tale termine non saranno oggetto di valutazione. Il termine è fissato per il giorno 18 dicembre 2026 alle ore 14.30.', '14:30')]:
+            date,quote=deadline(body)
+            self.assertEqual(date,'2026-12-18')
+            self.assertEqual(extract_details([],quote)['deadline_time'],time)
+        self.assertIsNone(deadline('Il termine è fissato per il giorno 18 dicembre 2026 alle ore 14.30.')[0])
+        self.assertIsNone(deadline('Le domande dovranno pervenire per reclami entro il termine perentorio delle ore 12:15 del 18 dicembre 2026')[0])
