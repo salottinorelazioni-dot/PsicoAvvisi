@@ -25,7 +25,10 @@ jobs:
       - name: Audit only existing public school document dates
         run: |
           python - <<'PY'
-          import json,re
+          import json,re,importlib.util
+          spec=importlib.util.spec_from_file_location('reference','published/validity.py')
+          reference=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(reference)
           from collections import Counter
           from scanner import Crawler,deadline
           from pathlib import Path
@@ -46,8 +49,13 @@ jobs:
                   counts['other']+=1
                   continue
               counts['read']+=1
-              if deadline(body)[0]:
-                  counts['date_detected']+=1
+              before=reference.deadline(body)[0]
+              after=deadline(body)[0]
+              counts['prior_date']+=int(bool(before))
+              counts['candidate_date']+=int(bool(after))
+              counts['future_date']+=int(bool(after and after>='2026-12-12'))
+              if before and before!=after:
+                  counts['regression']+=1
               # Only fixed vocabulary and masked numeric date shapes in public logs.
               for m in re.finditer(r'\b(?:entro|termine|pervenire|scadenza|scade)\b.{0,140}?(?:\d{1,2}[./-]\d{1,2}[./-]20\d\d|\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) 20\d\d)',body,re.I):
                   text=m[0].lower()

@@ -33,6 +33,12 @@ APPLICANT_SUBMISSION=re.compile(
     rf'\b(?:entro(?:\s+e\s+non\s+oltre)?|non\s+oltre){QUAL}{DATE}'
     rf'(?={SAME_SECTION}{{0,190}}?\b(?:candidatur[ae]|(?:istanz[ae]|domand[ae])\s+(?:di\s+(?:partecipazione|ammissione)|per\s+il\s+conferimento))\b)',re.I,
 )
+# Only an explicit submission obligation. Do not match the end of publication,
+# requests for clarifications, appeal deadlines or a contract expiry.
+PEREMPTORY_SUBMISSION=re.compile(
+    rf'\b{APPLICATION}\b[^.;!?]{{0,150}}?\b(?:deve|devono|dovrà|dovranno)\s+(?:far\s+)?'
+    rf'pervenire\s+entro\s+il\s+termine\s+perentorio\s+delle\s+ore\s+{CLOCK}'
+    rf'\s+del\s+(?:giorno\s+)?{DATE}',re.I)
 AVAILABILITY_CLOSE=re.compile(r'\bdevono presentare,?\s+perentoriamente,?\s+dal\s+\d{1,2}(?:\s+[a-zà]+(?:\s+20\d{2})?)?\s+al\s+'+DATE+r'\s+inclus[oi]\s+comunicazione di disponibilit[àa]',re.I)
 BURC_PUBLICATION=re.compile(r'\bn\.\s*\d{1,3}\s+del\s+'+DATE,re.I)
 ORDINALS={'decimo':10,'quindicesimo':15,'ventesimo':20,'trentesimo':30,'quarantacinquesimo':45,'sessantesimo':60}
@@ -78,7 +84,7 @@ def deadline_candidates(body,official_burc=False):
     text=re.sub(r'\s+',' ',body or '').strip().lower()
     dates={}
     inpa_field=INPA_CLOSE.fullmatch(text)
-    absolute=[match for pattern in (PAT,APPLICATION_CLOSE,SUBMITTED,APPLICANT_SUBMISSION,AVAILABILITY_CLOSE)
+    absolute=[match for pattern in (PAT,APPLICATION_CLOSE,SUBMITTED,APPLICANT_SUBMISSION,PEREMPTORY_SUBMISSION,AVAILABILITY_CLOSE)
               for match in pattern.finditer(text)]
     # Search application sections in addition to standalone phrases. Never use
     # a date without a submission verb and a deadline connector.
