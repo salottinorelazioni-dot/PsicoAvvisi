@@ -142,6 +142,7 @@ MANDATORY_INTERNAL=re.compile(r'\b(?:essere\s+(?:personale\s+)?docente\s+in\s+se
 EXTERNAL_GROUP = r'(?:candidat[oi]|personale|espert[oi]|soggetti|professionist[ei])\s+estern[oi]'
 EXTERNAL_RULES = {
     'conditional': re.compile(
+        r'\brivolt[oa] (?:prioritariamente )?al personale interno (?:e|o),? in subordine,? (?:a|al|ai) '+EXTERNAL_GROUP+r'\b|'
         r'\b(?:in (?:assenza|mancanza) di|in caso di (?:assenza|indisponibilit[àa]) di)\s+'
         r'[^.;]{0,80}\bintern\w+\b[^.;]{0,110}'+EXTERNAL_GROUP+r'\b'
         r'|\bprioritariamente\s+rivolt[oa]\s+al\s+personale\s+interno\s+e[,]?\s+in\s+subordine[,]?\s+al\s+personale\s+esterno\b'
@@ -184,3 +185,4 @@ def external_access(parts):
         if opening['value']!='conditional' or opening['source']!=restriction['source']:
             return {**opening,'value':'conflict','other_source':restriction['source'],'other_evidence':restriction['evidence']}
     return opening or restriction
+

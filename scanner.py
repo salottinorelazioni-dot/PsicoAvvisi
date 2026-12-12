@@ -56,7 +56,7 @@ INTERNAL=r"""\b(?:riservat[oaie]\s+(?:al|ai|a)\s+(?:personale|docenti|espert\w*)
 EXTERNAL=r"""\b(?:estern[oaie]|liber[oa]\s.profession\w*|apert[oa]\s+a\s+tutti)\b"""
 REQUIREMENT=r"""(?:\b(?:laurea|titolo\s+di\s+studio|requisit\w*|classe\s+di\s+laurea|iscrizion\w*\s+all['’ ]*albo)\b.{0,100}\b(?:psicologia|psicolog[oaie]|lm\s*[-– ]?\s*51|58\s*/\s*s)\b|\blm\s*[-– ]?\s*51\b|\b58\s*/\s*s\b)"""
 BODYROLE=r"""\b(?:incaric\w*|espert\w*|professionist\w*|selezion\w*|reclut\w*|individuazion\w*|conferimento|profil[oi]|figur[ae])\b.{0,95}"""
-GENERIC=r"""\b(?:concors\w*|bors[ae] di (?:studio|ricerca)|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
+GENERIC=r"""\b(?:avviso di mobilit[aà]|concors\w*|bors[ae] di (?:studio|ricerca)|espert\w*|professionist\w*|incaric\w*|selezion\w*|reclut\w*|avviso pubblico|consulen\w*|interpello)\b"""
 DEGREE_LIST=r"\b(?:laure[ae]|titol[oi] di studio|classi di laurea)\s+(?:magistral\w*\s+)?(?:ammess\w*|richiest\w*)\s*[:–-]?\s*[^.;]{0,100}\b(?:psicologia|l\s*[-– ]?\s*24)\b"
 EXCLUSIVE_INTERNAL=r"\b(?:riservat[oaie] esclusivamente (?:a[lil]{0,2} )?|(?:esclusivamente|solo) (?:per )?)(?:personale|docenti|dipendent\w*)\s+(?:intern\w*|in servizio presso (?:questo|questa|la presente|il presente))"
 SERVICE_UPDATE=r'\b(?:riapertura|attivazione|avvio|ripresa|prosecuzione|sospensione|chiusura)\b'
@@ -66,6 +66,24 @@ PROCEDURE_UPDATE=r'\b(?:nessuna banca dati|pubblicazione (?:della |delle )?banc[
 # A procedural act and admission to a training course are not new professional calls.
 ANNULMENT_TITLE=r"^\s*(?:(?:decret\w*|determin\w*|provvediment\w*|avvis\w*|comunicazion\w*)\s+(?:(?:di|del|dell['’])\s*)?)?annullament\w*\s+(?:in\s+autotutela\s+)?(?:del|della|dell['’]|di|procedur\w*|avvis\w*|band\w*)"
 COURSE_ADMISSION_TITLE=r"\b(?:ammissione|accesso|iscrizione)\s+(?:al|alla|ai|alle|ad\s+un|a)\s+(?:cors[oi]\s+(?:di\s+)?(?:perfezionamento|formazione|specializzazione|laurea)|master\b)"
+FORM_LABEL=r'(?:fac[\s-]*simile\s+(?:di\s+)?domanda|(?:modello|schema)\s+(?:di\s+)?domanda|domanda\s+di\s+partecipazione|dichiarazione\s+sostitutiva\s+di\s+certificazione)'
+FORM_TITLE=re.compile(r'^\s*(?:allegato\s+[a-z0-9]+\s*[\s).:–-]*)?'+FORM_LABEL+r'\b',re.I)
+FORM_HEADER=re.compile(r'\b(?:fac[\s-]*simile\s+(?:di\s+)?domanda|(?:modello|schema)\s+(?:di\s+)?domanda|dichiarazione\s+sostitutiva\s+di\s+certificazione)\b',re.I)
+ISSUED_CALL=re.compile(r'\b(?:[èe]\s+indett[oa]|si\s+indice|indice\s+(?:il|la|un)|emana\s+(?:il|l[’\x27]|un)|rende\s+noto\s+che|avviso pubblico per l[’\x27]individuazione)\b',re.I)
+
+
+def application_form_only(body):
+    """First-page applicant template, not an entire call with appended forms."""
+    text=norm(body)
+    heading=FORM_HEADER.search(text[:900])
+    if not heading or ISSUED_CALL.search(text[:heading.start()]):
+        return False
+    passage=text[heading.end():heading.end()+2200]
+    return bool(re.search(r'\b(?:il/la sottoscritto/a|il sottoscritto|la sottoscritta|io sottoscritto)\b',passage,re.I)
+                and re.search(r'_{4,}|[.…]{5,}',passage)
+                and re.search(r'\b(?:chiede|dichiara)\b',passage,re.I)
+                and not ISSUED_CALL.search(passage))
+
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
@@ -75,7 +93,7 @@ def rejected(title):
         t=re.sub(r'\s+(?:a seguito (?:di|della)|dopo(?: la)?)\s+(?:revoca|annullamento)(?:\s+del precedente (?:avviso|bando))?\s*$', '',t)
     service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
     sponsorship=bool(re.search(r'manifestazion\w*\s+d[’\x27]\s*interesse\s+a\s+supporto\s+del\s+progetto',t,re.I))
-    return sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    return bool(FORM_TITLE.match(t)) or sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
 
 
@@ -114,13 +132,47 @@ def retain_recruitment(row):
     return (not needs_recruitment_proof(row['title'])
             or row.get('recruitment_evidence',{}).get('kind')=='document')
 
+def opaque_notice_title(title):
+    """A singular generic notice label, not a listing or a procedural outcome."""
+    return bool(re.fullmatch(r'(?:avviso|bando)',norm(title)))
+
+
+# Explicit operative formula used in institutional calls, including a numbered
+# article between the issuing declaration and the launch of the selection.
+OPAQUE_ISSUANCE=re.compile(r'\brende\s+noto\s*(?:(?:art(?:icolo)?\.?\s*\d+\s*(?:[-.:–]\s*)?(?:oggetto|finalit[aà])?)\s*)?(?:che\s+|di\s+)?(?:avviare|avvia|[èe]\s+avviat[oa])\s+(?:una?\s+|la\s+)?procedur\w*\s+(?:di\s+)?(?:selezion\w*|comparativ\w*)\b',re.I)
+OPAQUE_HEADING=re.compile(r'\b(?:avviso\s+(?:pubblico\s+)?(?:di\s+mobilit[aà][’\x27]?\s+volontaria|per\s+(?:titoli\s+e\s+colloquio|l[’\x27]assunzione|la\s+copertura|il\s+reclutamento))|concorso\s+pubblico\s+per)\b(?:[^.;]|\bn\.){0,300}\b(?:posto|posti|profilo|figura|incarico)\b[^.;]{0,100}\b(?:psicolog[oaie]|psicoterapeut[aei])\b',re.I)
+OPAQUE_OUTCOME=re.compile(r'\b(?:oggetto\s*:\s*)?(?:graduatoria\s+(?:finale|provvisoria|definitiva)|esito\s+(?:della|del)\s+(?:procedura|selezione|concorso)|(?:decreto|determina|provvedimento)\s+(?:di\s+)?(?:nomina|approvazione|revoca|annullamento|conferimento)|avviso\s+di\s+(?:revoca|annullamento))\b',re.I)
+
+
+def opaque_issuance(body):
+    """Allow explicit launch or early professional call heading, not quoted outcomes."""
+    opening=body[:1500]
+    if OPAQUE_OUTCOME.search(opening):
+        return False
+    if ISSUED_CALL.search(body) or OPAQUE_ISSUANCE.search(body[:16000]):
+        return True
+    # Header-based alternative for OCR variants of the operative verb.
+    # Require an application section and actual submission direction as well.
+    return bool(OPAQUE_HEADING.search(opening)
+                and re.search(r'\b(?:modalit[aà]\s+di\s+presentazione\s+(?:delle\s+)?domand[ae]|presentazione\s+(?:delle\s+)?domand[ae]|domanda\s+di\s+partecipazione)\b',body)
+                and re.search(r'\b(?:dovr[àa]|dovranno|deve|devono)\s+(?:essere\s+)?(?:pervenire|presentat\w*|inviat\w*|trasmess\w*)\b',body))
+
+
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
-    if rejected(t) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
+    if rejected(t) or application_form_only(b) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
     if b and (hit(EXCLUSIVE_INTERNAL,b) or MANDATORY_INTERNAL.search(b)): return None
     if (hit(SERVICE_TOPIC,t) or hit(SERVICE_COMMUNICATION,b)) and not recruitment_signal(t,b): return None
     if hit(ROLE,t): return ('alta','Dirigente psicologo' if re.search(r'\bdirigent[ei]\s+(?:sanitar[ioae]+\s+)?psicolog[oaie]\b',t,re.I) else 'Psicologia / counseling','Profilo o servizio esplicito nel titolo')
     if hit(ACTIVITY,t) and hit(ASSIGNMENT,t): return ('da verificare','Mentoring' if hit(r'\bmentoring\b',t) else 'Counseling','Selezione professionale nel titolo')
+    if opaque_notice_title(t):
+        # A generic label alone proves nothing. Require an actual issued call,
+        # professional application and psychology-specific evidence in one text.
+        if (opaque_issuance(b) and hit(PROFESSIONAL_APPLICATION,b)
+                and (hit(REQUIREMENT,b) or hit(BODYROLE+r'(?:'+ROLE+')',b)
+                     or OPAQUE_HEADING.search(b[:1500]))):
+            return ('da verificare','Psicologia','Indizione, candidatura e profilo nel documento principale')
+        return None
     if not b or not hit(GENERIC,t): return None
     # Generic calls require specific professional evidence in the notice, not navigation or project buzzwords.
     # Explicit numbered professional profiles in a collaborative research call.
@@ -140,6 +192,7 @@ PRIMARY_CANDIDATE=r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* speci
 GENERIC_DISCOVERY=r'conferimento.*incaric|bors[ae] (?:di )?(?:studio|ricerca)|incaric\w*.*(?:collaborazione|consulenza)|centro.{0,6}famigli|concors\w* pubblic|procedur\w* comparativ|selezion\w* (?:per titoli|personale)'
 THEMATIC_DISCOVERY=r'\b(?:educazione\s+affettiva|gestione\s+delle\s+emozioni|intelligenza\s+emotiva|psicologia\s+scolastica|sportell[oi].{0,30}ascolto|benessere\s+psicologico)\b'
 GENERIC_LIMIT=3
+INPA_BACKLOG_LIMIT=96
 
 def thematic_attachment_candidate(title):
     """Read a bounded set of thematic pages, not an automatic job match."""
@@ -154,6 +207,18 @@ def attachment_recruitment(title,body):
     return bool(hit(ROLE,body) or hit(REQUIREMENT,body)) and not hit(EXCLUSIVE_INTERNAL,body) and not MANDATORY_INTERNAL.search(norm(body))
 
 GENERIC_CONTEXT=r'centro.{0,6}famigli|psicoeduc|genitorial|socio.educativ|scienze umane|\bm[- /]edf\b|\bm[- /]psi\b|\bmentoring\b|inclusione sociale'
+
+
+def generic_fallback(profile,title):
+    """Last priority only. A matching title authorizes reading, never admission."""
+    patterns={
+        'health':r'avviso (?:pubblico )?di mobilit[aà](?: in ambito nazionale| volontaria)?',
+        'local':r'selezione per esami per l[’\x27]assunzione\b.{0,60}',
+        'university':r'concorso pubblico per (?:titoli ed )?esami',
+        'school':r'selezione per titoli per (?:il )?supporto (?:agli studenti|alle famiglie)',
+    }
+    return (profile in patterns and not rejected(title)
+            and bool(re.fullmatch(patterns[profile],norm(title),re.I)))
 
 
 def title_route(title):
@@ -212,11 +277,16 @@ def strong_etag(value):
     return isinstance(value,str) and bool(re.fullmatch(r'"[!#-~]{1,250}"',value))
 
 class Crawler:
-    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None,smart_validator=True):
+    def __init__(self,max_requests=180,browser_budget=None,semantic=None,*,adaptive=True,source_memory=None,smart_validator=True,robots_cache=None):
         self.session=requests.Session(); self.session.headers['User-Agent']=UA
         self.adaptive=adaptive
         self.source_memory=source_memory
         self.smart_validator=smart_validator
+        self.robots_cache=robots_cache
+        self.robots_http_requests=0
+        self.robots_avoided_requests=0
+        self.payload_bytes=0
+        self.extraction_seconds=0.0
         self.robots={}; self.last={}; self.count=0; self.max_requests=max_requests; self.cache={}; self.pdf_hashes={}; self.robots_errors={}; self.ocr_count=0
         self.listing_entries={}
         self.unisa_entries={}
@@ -254,17 +324,26 @@ class Crawler:
         self.pdf_quality.setdefault(fingerprint,[]).append(report)
         self.pdf_alternatives.setdefault(fingerprint,[]).append(alternatives)
 
-    def discover_attachments(self,root,initial,fetch,*,available):
+    def discover_attachments(self,root,initial,fetch,*,available,max_extra=6):
         return recover(root,initial,
             lambda target:self.discovery_links.get(target,[]) if target==root or self.content_link_count.get(target,141)<=20 else [],
-            fetch,available=available)
+            fetch,available=available,max_extra=max_extra)
 
     def allowed(self,url):
         if not public_http_url(url):
             return False
         u=urlsplit(url); host=f'{u.scheme}://{u.netloc}'
         if host not in self.robots:
-            rp,n,err=load_robots(self.session,host+'/robots.txt')
+            loader=lambda:load_robots(self.session,host+'/robots.txt')
+            # Only anonymous requests are eligible for shared robots policies.
+            if (self.robots_cache is not None and not self.session.cookies
+                    and not self.session.auth and not any(k in self.session.headers
+                    for k in ('Authorization','Cookie'))):
+                rp,n,err,saved=self.robots_cache.resolve(host,UA,loader)
+                self.robots_avoided_requests+=saved
+            else:
+                rp,n,err=loader()
+            self.robots_http_requests+=n
             self.count+=n; self.robots[host]=rp; self.robots_errors[host]=err
         return self.robots[host].can_fetch(url,UA)
     def wait_for_host(self,url,deadline=None):
@@ -324,6 +403,7 @@ class Crawler:
             r.raise_for_status(); data=bytearray()
             size_limit=MAX_BURC_BYTES if burc_pdf(url) else MAX_BYTES
             for chunk in r.iter_content(65536):
+                self.payload_bytes+=len(chunk)
                 data.extend(chunk)
                 if len(data)>size_limit: raise RuntimeError(f'documento oltre {size_limit // 1024**2} MB')
             if data[:5]==b'%PDF-' and burc_pdf(url):
@@ -350,9 +430,13 @@ class Crawler:
 
                 document=self.document_text.get(fingerprint)
                 if document is None:
-                    document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended,
-                                              ocr_pages=targeted_ocr_with_budget,
-                                              pdf_result=lambda result:self.remember_pdf_extraction(fingerprint,result))
+                    started=time.monotonic()
+                    try:
+                        document=extract_document(bytes(data),url,content_type,ocr_with_budget,extended=extended,
+                                                  ocr_pages=targeted_ocr_with_budget,
+                                                  pdf_result=lambda result:self.remember_pdf_extraction(fingerprint,result))
+                    finally:
+                        self.extraction_seconds+=time.monotonic()-started
                 if document:
                     kind, body=document
                     if kind=='pdf' and bytes(data).startswith(b'%PDF-'):
@@ -450,6 +534,7 @@ class Crawler:
         checkpoint=None
         deferred={}
         adaptive_deferred={}
+        fallback_deferred={}
         adaptive_queue=[]
         profile=profile_for(src)
         semantic_reviews=[]
@@ -489,7 +574,7 @@ class Crawler:
             scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality')) if resolved in self.document_layout and not academic else None
             listing=self.cache.get(url)
             authority={url,resolved,official_article,listing[3] if listing else None}
-            checked={'url':url,'documents':attachments}
+            checked={'url':url,'documents':attachments,'sector':src['sector']}
             if primary_url:
                 checked['primary_document_url']=primary_url
             parts=list(pay_parts)
@@ -524,7 +609,7 @@ class Crawler:
                         if not result:
                             continue
                         metrics['semantic_read']+=1
-                        if result['margin']>=REVIEW_MARGIN:
+                        if (result['review_recommended'] if 'review_recommended' in result else result['margin']>=REVIEW_MARGIN):
                             semantic_reviews.append({'id':notice_id(src['id'],url),'url':url,'title':title[:400],
                                                      'entity':metadata.get('name',src['name']),'province':metadata.get('province',src['province']),
                                                      'sector':src['sector'],'source_id':src['id'],'source':source,
@@ -565,6 +650,13 @@ class Crawler:
                 views=groups[0] if len(groups)==1 and len(reports)==1 else []
                 quality=reports[0] if len(groups)==1 and len(reports)==1 else None
                 smart_validate(row,evidence_parts,original=resolved,views=views,report=quality)
+            if resolved in self.pdf_hashes and resolved in self.document_layout and not academic:
+                from page_evidence import enrich, scoped_requirements
+                enrich(row,resolved,self.document_layout[resolved])
+                if scope is None:
+                    requirements=scoped_requirements(resolved,self.document_layout[resolved])
+                    if requirements:
+                        row['scoped_requirements']=requirements
             old=previous.get(ident) or archived_aliases.get(ident,{})
             if (row.get('deadline_document_read') is False and not row.get('deadline') and not row.get('deadline_conflicts')
                     and not amendment and not old.get('replaced_by') and not old.get('deadline_conflicts')
@@ -685,9 +777,12 @@ class Crawler:
                     return False
                 docs.add(al)
                 return True
-            if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140 and not exploratory:
+            if o and typ=='html' and final not in visited and self.content_link_count.get(final,len(sub))<=140:
+                # The residual generic queue can also contain an explicit public viewer
+                # or download wrapper. Keep its extra budget lower than the regular path.
                 recovered,extra=self.discover_attachments(final,attachments_to_read,
-                    lambda target:get(target,stage='document'),available=reserve_document)
+                    lambda target:get(target,stage='document'),available=reserve_document,
+                    max_extra=2 if exploratory else 6)
                 metrics['smart_discovery_attempts']+=extra
             else:
                 recovered=[]
@@ -731,7 +826,7 @@ class Crawler:
             named=self.principal_links.get(final,set()).intersection(attachments) if o else set()
             if row_primary in attachments:
                 named.add(row_primary)
-            if o and typ=='html' and not exploratory and not named:
+            if o and typ=='html' and not named:
                 # A nested original becomes primary only when exactly one PDF/DOCX
                 # was retrieved and its filename explicitly identifies a notice.
                 recovered_named={al for al,doc in recovered if doc[0] in ('pdf','docx') and
@@ -741,6 +836,9 @@ class Crawler:
             if exploratory:
                 named.update(target for label,target in linked
                              if target in attachments and attachment_names_principal(label))
+                # An explicit scoped principal link can use an opaque download URL.
+                named.update(target for rank,label,target in self.discovery_links.get(final if o else link,[])
+                             if rank==0 and target in attachments and attachment_names_principal(label))
             if src['id']=='sele-inclusione':
                 named.update(target for label,target in linked if target in attachments and hit(r'\bbando\b',label)
                              and not hit(r'domanda|determina',label))
@@ -769,6 +867,15 @@ class Crawler:
                                 if classify_detail(label,passage)),None)
                     if label:
                         add(label,attachment,passage,[attachment],[(target,passage)],metadata,primary_url=attachment)
+                return
+            if opaque_notice_title(title):
+                # Never assemble proof from unrelated attachments or a listing.
+                resolved=self.cache[primary_url][3] if primary_url and self.cache.get(primary_url) else primary_url
+                passage=next((body for target,body in pay_parts if target==resolved),None)
+                if not passage:
+                    metrics['opaque_missing_principal']+=1
+                    return
+                add(title,link,passage,attachments,[(resolved,passage)],metadata,primary_url=primary_url,exploratory=True)
                 return
             add(title,link,text,attachments,pay_parts,metadata,official_article,primary_url,amended,exploratory=exploratory)
         specialty=r'avviso (?:di )?pubblicazione incarichi specialistica ambulatoriale'
@@ -838,7 +945,12 @@ class Crawler:
                         active.append(url)
                 refresh_limit=max(0,min(6,src.get('active_recheck_limit',0)))
                 priority=sorted(active,key=lambda url: previous[notice_id(src['id'],url)]['deadline'])[:refresh_limit]
-                batch,checkpoint,pending=pending_entries(links,progress or {},INPA_DETAIL_LIMIT,priority=priority)
+                # inPA is the sole national sitemap source; a larger bounded daily
+                # slice reduces starvation without a second scan or extra workers.
+                limit=min(INPA_BACKLOG_LIMIT if self.adaptive else INPA_DETAIL_LIMIT,
+                          max(0,self.max_requests-self.count))
+                metrics['inpa_detail_limit']=limit
+                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=priority)
                 metrics['reused']+=len(links)-pending
                 for link in batch:
                     if self.count>=self.max_requests:
@@ -854,6 +966,9 @@ class Crawler:
                         pending+=int(not needs_read)
                         if item:
                             problem('detail',link,'Scheda inPA senza area geografica riconoscibile')
+                        if self.discovery_failures.get(link) in ('http_429','http_503','source_memory_retry_after','budget'):
+                            metrics['inpa_backpressure']+=1
+                            break
                         continue
                     pending-=int(needs_read)
                     _, passage, _, final=item
@@ -947,13 +1062,23 @@ class Crawler:
                 update=bool((ANNOUNCEMENT.search(title[:100]) or (self.smart_validator and school and CANCEL_ACT_TITLE.search(title[:150]))) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
-                if (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
+                row_primary,row_files=self.institutional_attachments.get(actual,{}).get(link,(None,[]))
+                school_files=self.school_attachments.get(actual,{}).get(link,[])
+                explicit_principal=bool(row_primary or any(attachment_names_principal(urlsplit(target).path.rsplit('/',1)[-1]) for target in school_files))
+                if self.adaptive and opaque_notice_title(title) and explicit_principal and route!='regular':
+                    # Use only an attachment associated with the actual board row;
+                    # retain the existing three generic slots and robot checks.
+                    deferred.setdefault(link,(title,actual,entries.get(link)))
+                    metrics['opaque_candidates']+=1
+                elif (route=='generic' and (src.get('semantic_pilot') or src.get('read_generic_notices'))) or (route is None and src['sector']=='Scuole' and thematic_attachment_candidate(title)):
                     same_host=urlsplit(link).hostname==urlsplit(actual).hostname
                     if same_host or link in self.institutional_attachments.get(actual,{}):
                         deferred.setdefault(link,(title,actual,entries.get(link)))
                 elif self.adaptive and route=='generic' and same_site and contextual_candidate(profile,title):
                     # No change to title_route, rejection or document proof.
                     adaptive_deferred.setdefault(link,(title,actual,entries.get(link)))
+                elif self.adaptive and same_site and route in (None,'generic') and generic_fallback(profile.name,title):
+                    fallback_deferred.setdefault(link,(title,actual,entries.get(link)))
                 if route!='regular' or len(detail)>=detail_limit:
                     continue
                 scan_candidate(title,link,actual,entries.get(link),update,is_gazzetta,is_specialty)
@@ -964,12 +1089,18 @@ class Crawler:
         # fill only unused slots, never expand the per-source generic budget.
         if self.adaptive:
             ordered.extend((link,info) for link,info in adaptive_deferred.items() if link not in deferred)
+            ordered.extend((link,info) for link,info in fallback_deferred.items()
+                           if link not in deferred and link not in adaptive_deferred)
+        metrics['generic_queued']=len(ordered)
+        metrics['generic_deferred_budget']=max(0,len(ordered)-GENERIC_LIMIT)
         for link,(title,listing,metadata) in ordered[:GENERIC_LIMIT]:
             if self.count>=self.max_requests:
                 break
             if link in detail:
                 continue
             metrics['generic_read']+=1
+            if link in fallback_deferred and link not in deferred and link not in adaptive_deferred:
+                metrics['fallback_generic_read']+=1
             if link in adaptive_deferred and link not in deferred:
                 metrics['adaptive_generic_read']+=1
             before=len(notices)
@@ -1017,3 +1148,4 @@ def main():
     data={'version':VERSION,'last_scan':now,'requests':c.count,'sources':diagnostics,'notices':sorted(merged,key=lambda x:x['last_seen'],reverse=True)[:1500]}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n'); print('Richieste',c.count,'risultati',len(found))
 if __name__=='__main__': main()
+

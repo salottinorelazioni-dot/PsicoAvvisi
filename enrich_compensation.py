@@ -53,6 +53,20 @@ def enrich_group(rows):
             print('Compenso:',row['id'],len(row['hourly_rates']),'tariffe;',errors,'errori',flush=True)
     finally:
         c.session.close()
+def pending_groups(data,reverify_documents=False,reverify_school_deadlines=False):
+    """Select existing notices for backfill; no network or mutation."""
+    groups=defaultdict(list)
+    for row in data.get('notices',[]):
+        if row.get('positions') and not needs_recruitment_proof(row['title']):
+            continue
+        needs_school_deadline = (reverify_school_deadlines and row.get('sector')=='Scuole'
+                                 and not row.get('deadline') and not row.get('deadline_conflicts')
+                                 and not row.get('replaced_by') and not row.get('portal_status'))
+        if ((needs_recruitment_proof(row['title']) and not retain_recruitment(row)) or needs_school_deadline or 'notice_details' not in row or row.get('validity_version')!=2
+                or (reverify_documents and not row.get('deadline') and row.get('source_id') not in ('inpa','burc'))):
+            groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
+    return groups
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--reverify-documents',action='store_true')
@@ -63,16 +77,7 @@ def main():
     filtered=[row for row in data.get('notices',[]) if not rejected(row['title'])]
     print('Comunicazioni e avvisi esclusi:',len(data.get('notices',[]))-len(filtered),flush=True)
     data['notices']=filtered
-    groups=defaultdict(list)
-    for row in data.get('notices',[]):
-        if row.get('positions') and not needs_recruitment_proof(row['title']):
-            continue
-        needs_school_deadline = (args.reverify_school_deadlines and row.get('sector')=='Scuole'
-                                 and not row.get('deadline') and not row.get('deadline_conflicts')
-                                 and not row.get('replaced_by') and not row.get('portal_status'))
-        if ((needs_recruitment_proof(row['title']) and not retain_recruitment(row)) or needs_school_deadline or 'notice_details' not in row or row.get('validity_version')!=2
-                or (args.reverify_documents and not row.get('deadline') and row.get('source_id') not in ('inpa','burc'))):
-            groups[urlsplit(row['url']).netloc.lower().removeprefix('www.')].append(row)
+    groups=pending_groups(data,args.reverify_documents,args.reverify_school_deadlines)
     if groups:
         with ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(enrich_group,groups.values()))
     before_recruitment=len(data.get('notices',[]))

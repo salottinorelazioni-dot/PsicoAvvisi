@@ -14,27 +14,76 @@ from evidence import apply_amendments
 from scanner import Crawler, ROOT, rejected, retain_notice
 from render_public import BrowserBudget
 from semantic import SemanticAssessor
+from hybrid import HybridAssessor, load_training, review_sort_key
+from supervised_model import fit
 from schools import refresh, site_key
 from supervised_archive import apply_supervised_archive
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
 from source_memory import SourceMemory, STATE_KEY
+from robots_cache import RobotsCache
+from school_burc import load_references, apply_school_references, audit as audit_school_references
+
+# Keyed by the MIM parent code. Bound each correction to the obsolete
+# host (or to a missing URL) so a newer registry entry takes precedence.
+SCHOOL_SITE_CORRECTIONS = {
+    'AVIC86800C': ('icmontella.gov.it', 'https://icpalatuccimontella.edu.it/'),
+    'AVIS028006': ('agrariogeometra.gov.it', 'https://agrariogeometra.edu.it/'),
+    'BNIC85700T': ('icsangiorgiodelsannio.gov.it', 'https://www.icsangiorgiodelsannio.edu.it/'),
+    'BNIS01600Q': ('iisgalileivetrone.gov.it', 'https://www.iisgalileivetrone.edu.it/'),
+    'CEPS14000X': ('liceosianiaversa.gov.it', 'https://www.liceosianiaversa.edu.it/'),
+    'NAIC8DZ00T': ('icpaoloditarso.gov.it', 'https://www.icpaoloditarso.edu.it/'),
+    'NAIC8EE005': ('icdigiacomo-denicola.gov.it', 'https://www.icdigiacomo-denicola.edu.it/'),
+    'NAIC8FK008': ('ictassosorrento.gov.it', 'https://www.ictassosorrento.edu.it/'),
+    'NAIC8GF006': ('istitutocomprensivotrecase.gov.it', 'https://www.istitutocomprensivotrecase.edu.it/'),
+    'NAIC8JA00B': ('', 'https://www.ic1capoluogodonmilani.edu.it/'),
+    'NAIC8HZ008': ('', 'https://www.scuolapoerioriviera.edu.it/'),
+    'NAIC8HT009': ('', 'https://www.icischia1porto.edu.it/'),
+    'NAIC8HU005': ('', 'https://www.24icdantealighieri.edu.it/'),
+    'NAIC8HV001': ('', 'https://www.sianiilluminatocirino.edu.it/'),
+    'NAIC8HW00R': ('', 'https://www.icpompei1.edu.it/'),
+    'NAIC8HX00L': ('', 'https://www.icbruscianocapoluogo.edu.it/'),
+    'SAIC8A800L': ('icvicinanza.gov.it', 'https://www.icvicinanza.edu.it/'),
+    'SAPS08000T': ('liceomangino.gov.it', 'https://www.liceomangino.edu.it/'),
+    'SAIC8CJ003': ('', 'https://www.iisancelkeys.edu.it/'),
+}
+
+SCHOOL_OFFICIAL_ALBI = {
+    'BNIC85700T': 'https://www.icsangiorgiodelsannio.edu.it/albo-online/',
+    'BNIS01600Q': 'https://www.iisgalileivetrone.edu.it/albo-pretorio-online/',
+    'CEPS14000X': 'https://www.liceosianiaversa.edu.it/servizio/albo-online/',
+    'NAIC8DZ00T': 'https://www.icpaoloditarso.edu.it/albo-online/',
+    'NAIC8EE005': 'https://www.icdigiacomo-denicola.edu.it/albo-online/',
+    'NAIC8FK008': 'https://www.ictassosorrento.edu.it/albo-pretorio/',
+    'NAIC8HT009': 'https://www.icischia1porto.edu.it/albo-online/',
+    'NAIC8HU005': 'https://www.24icdantealighieri.edu.it/albo-online/',
+    'NAIC8HW00R': 'https://www.icpompei1.edu.it/albo-pretorio-online/',
+    'NAIC8HX00L': 'https://www.icbruscianocapoluogo.edu.it/tipologia-documento/albo-online/',
+    'SAPS08000T': 'https://www.liceomangino.edu.it/albo-online/',
+    'SAIC8CJ003': 'https://www.iisancelkeys.edu.it/albo-online/',
+}
 
 
 def host(url):
     return (urlsplit(url).hostname or '').removeprefix('www.')
 
 
-def build_sources(manual, directory):
+def build_sources(manual, directory, references=None):
     # Corrections confirmed against institutional documents and school codes.
     # Preserve registry IDs so existing archive and diagnostics remain traceable.
-    verified_domains={'NAIC8GF006':'https://www.istitutocomprensivotrecase.edu.it/'}
     groups=[]
+    corrected=set()
     for group in directory['groups']:
         item={k:v for k,v in group.items() if k!='schools'}
         codes={s.get('institution_code') for s in group.get('schools',[])}
-        if len(codes)==1 and next(iter(codes)) in verified_domains:
-            item['url']=verified_domains[next(iter(codes))]
+        code=next(iter(codes)) if len(codes)==1 else None
+        correction=SCHOOL_SITE_CORRECTIONS.get(code)
+        if correction and host(item['url'])==correction[0]:
+            item['url']=correction[1]
+            corrected.add(item['id'])
+        albo=SCHOOL_OFFICIAL_ALBI.get(code)
+        if albo and host(albo)==host(item['url']):
+            item['alternate_start_urls']=list(dict.fromkeys([*item.get('alternate_start_urls',[]),albo]))
         groups.append(item)
     schools_by_host = defaultdict(list)
     for group in groups:
@@ -63,17 +112,34 @@ def build_sources(manual, directory):
             if matching:
                 used.add(matching['id'])
                 source['school_registry_id'] = matching['id']
-                if site_key(matching['url']) != site_key(source['url']):
-                    source['alternate_start_urls'] = [*source.get('alternate_start_urls', []), matching['url']]
+                starts=[matching['url'],*matching.get('alternate_start_urls',[])]
+                extra=[url for url in starts if site_key(url)!=site_key(source['url'])]
+                if extra:
+                    source['alternate_start_urls']=list(dict.fromkeys([*source.get('alternate_start_urls',[]),*extra]))
         sources.append(source)
-    return sources + [group for group in groups if group['id'] not in used]
+    sources.extend(group for group in groups if group['id'] not in used)
+    primary_by_site={(s['province'],site_key(s['url'])):s for s in sources
+                     if s['url'] and s['id'] not in corrected}
+    scan_sources=[]
+    for source in sources:
+        primary=primary_by_site.get((source['province'],site_key(source['url'])))
+        if source['id'] in corrected and primary:
+            primary.setdefault('shared_school_sources',[]).append(source)
+            starts=primary.get('alternate_start_urls',[])+source.get('alternate_start_urls',[])
+            if starts:
+                primary['alternate_start_urls']=list(dict.fromkeys(starts))
+            continue
+        scan_sources.append(source)
+    return apply_school_references(scan_sources,directory,references) if references is not None else scan_sources
 
 
-def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False):
+def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False,robots_cache=None):
     rows = []
     diagnostics = []
     count = 0
     for src in sources:
+        resources={'robots_requests':0,'robots_avoided_requests':0,'payload_bytes':0,
+                   'document_extraction_seconds':0.0,'ocr_calls':0}
         if not src.get('url'):
             diag = {'id':src['id'],'name':src['name'],'url':'','status':'unavailable','pages':0,'details':0,
                     'documents':0,'matches':0,'errors':[{'url':'','error':'Sito web assente nelle anagrafi MIM e Indice PA'}]}
@@ -83,7 +149,8 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
             if source_memory_enabled:
                 stored=(progress or {}).get(STATE_KEY,{})
                 memory=SourceMemory(src,stored.get(src['id']) if isinstance(stored,dict) else None)
-            crawler = Crawler(70 if src['id']=='gazzetta' else 60,browser_budget,semantic,source_memory=memory)
+            request_limit=110 if src['id']=='inpa' else 70 if src['id']=='gazzetta' else 60
+            crawler = Crawler(request_limit,browser_budget,semantic,source_memory=memory,robots_cache=robots_cache)
             try:
                 found, diag = crawler.scan(src,previous,(progress or {}).get(src['id']))
                 rows.extend(found)
@@ -92,16 +159,33 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
                         'documents':0,'matches':0,'errors':[{'url':src['url'],'error':str(exc)[:180]}]}
             finally:
                 requests = crawler.count
+                resources.update(robots_requests=crawler.robots_http_requests,
+                    robots_avoided_requests=crawler.robots_avoided_requests,
+                    payload_bytes=crawler.payload_bytes,
+                    document_extraction_seconds=round(crawler.extraction_seconds,3),
+                    ocr_calls=crawler.ocr_count)
                 if memory is not None and 'source_memory_checkpoint' not in diag:
                     diag['source_memory_checkpoint']=memory.checkpoint('unknown',diag['status'])
                 crawler.session.close()
         count += requests
-        diag.update(province=src['province'], sector=src['sector'], requests=requests)
+        diag.update(province=src['province'], sector=src['sector'], requests=requests,resources=resources)
         if src.get('pilot'):
             diag['pilot'] = True
         if src.get('school_registry_id'):
             diag['school_registry_id'] = src['school_registry_id']
+        for key in ('burc_reference_codes','burc_verified_school_code','burc_site_evidence',
+                    'burc_ipa_school_codes','burc_ipa_reference_codes','burc_ipa_evidence','burc_ipa_added_url'):
+            if key in src:
+                diag[key]=src[key]
         diagnostics.append(diag)
+        for alias in src.get('shared_school_sources',[]):
+            diagnostics.append({
+                'id':alias['id'],'name':alias['name'],'url':alias['url'],
+                'province':alias['province'],'sector':alias['sector'],
+                'status':diag['status'],'errors':diag.get('errors',[]),
+                'pages':0,'details':0,'documents':0,'matches':0,'requests':0,
+                'shared_with':src['id'],
+            })
     return rows, diagnostics, count
 
 
@@ -113,7 +197,9 @@ def main():
                         help='Aggiorna solo le fonti selezionate e l’anagrafe, senza scansione regionale.')
     parser.add_argument('--browser-pages', type=int, default=0, help='Numero massimo di albi JavaScript nel run.')
     parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
+    parser.add_argument('--hybrid-review', action='store_true', help='PIB sperimentale: NB + E5 solo revisione, nessuna autorità sul catalogo.')
     parser.add_argument('--source-memory', action='store_true', help='Memoria metadati sperimentale; riuso solo di PDF storici esplicitamente immutabili.')
+    parser.add_argument('--shared-robots', action='store_true', help='Cache robots temporanea, limitata al singolo run.')
     parser.add_argument('--registry-only', action='store_true', help='Aggiorna solo l’anagrafe scolastica.')
     args = parser.parse_args()
     started = monotonic()
@@ -127,7 +213,9 @@ def main():
         return
 
     manual = json.loads((ROOT/'sources.json').read_text())
-    sources=build_sources(manual,directory)
+    references=load_references()
+    sources=build_sources(manual,directory,references)
+    print('BURC school references:',audit_school_references(sources,directory,references),flush=True)
     if args.previous_sources and args.institutions_only:
         previous_sources={source['id']:source for source in json.loads(args.previous_sources.read_text())}
         changed={source['id'] for source in manual if previous_sources.get(source['id'])!=source}
@@ -158,8 +246,15 @@ def main():
         except Exception as exc:
             semantic_error=str(exc)[:180]
             print('Modello semantico non disponibile:',semantic_error,flush=True)
+    if args.hybrid_review:
+        try:
+            semantic=HybridAssessor(fit(load_training()),semantic)
+        except Exception as exc:
+            semantic_error="Hybrid unavailable: "+str(exc)[:140]
+            print(semantic_error,flush=True)
+    robots_cache=RobotsCache() if args.shared_robots else None
     with ThreadPoolExecutor(max_workers=max(1,min(16,args.workers))) as executor:
-        futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress,args.source_memory) for batch in groups.values()]
+        futures = [executor.submit(run_group,batch,browser_budget,old,semantic,progress,args.source_memory,robots_cache) for batch in groups.values()]
         for future in as_completed(futures):
             rows, diags, requests = future.result()
             count += requests
@@ -202,7 +297,7 @@ def main():
         reviews.extend(row for row in previous.get('semantic_reviews',[]) if row['source_id'] not in completed)
     known_urls={url_key(url) for row in merged for url in (row['url'],*row.get('alternate_urls',[]),*row.get('documents',[]))}
     unique_reviews={}
-    for row in sorted(reviews,key=lambda r:(-r['margin'],r['url'])):
+    for row in sorted(reviews,key=review_sort_key):
         key=url_key(row['url'])
         if semantic_review_current(row,today) and key and key not in known_urls and url_key(row['source']) not in known_urls:
             unique_reviews.setdefault(key,row)
@@ -216,21 +311,34 @@ def main():
             'notices':sorted(merged,key=lambda row:row['last_seen'],reverse=True)[:3000],'school_registry':registry_info,
             'semantic_reviews':list(unique_reviews.values())[:24]}
     if semantic:
-        data['semantic']={'model':'multilingual-e5-small','documents':semantic.scored,
+        data['semantic']={'model':'hybrid-1' if isinstance(semantic,HybridAssessor) else 'multilingual-e5-small','documents':semantic.scored,
                           'positive_signal':semantic.positive,'to_review':len(data['semantic_reviews']),'error':semantic.error,
                           'generic_reads':sum(d.get('acquisition',{}).get('generic_read',0) for d in diagnostics if d['id'] in completed),
                           'generic_matches':sum(d.get('acquisition',{}).get('generic_matches',0) for d in diagnostics if d['id'] in completed)}
+        if isinstance(semantic,HybridAssessor):
+            data['semantic']['hybrid']=semantic.summary()
+        if semantic_error:
+            data['semantic']['setup_warning']=semantic_error
     elif semantic_error:
         data['semantic']={'error':semantic_error}
     elif args.institutions_only and 'semantic' in previous:
         data['semantic']=previous['semantic']
+    resources={k:round(sum(d.get('resources',{}).get(k,0) for d in diagnostics if d['id'] in completed),3)
+               for k in ('robots_requests','robots_avoided_requests','payload_bytes','document_extraction_seconds','ocr_calls')}
+    resources.update(source_requests=count,shared_robots=args.shared_robots,
+                     source_count=len(completed),elapsed_seconds=round(monotonic()-started,1))
+    # Payload is decoded response bytes, not compressed wire size or billing.
     if args.institutions_only:
+        if 'regional_resources' in previous:
+            data['regional_resources']=previous['regional_resources']
+        data['institutional_resources']=resources
         if 'regional_elapsed_seconds' in previous:
             data['regional_elapsed_seconds'] = previous['regional_elapsed_seconds']
         data['institutional_elapsed_seconds'] = round(monotonic()-started,1)
         data['last_institutional_scan'] = now
         data['institutional_requests'] = count
     else:
+        data['regional_resources']=resources
         data['regional_elapsed_seconds'] = round(monotonic()-started,1)
     # Retain unscanned registered sources during targeted institutional updates;
     # remove obsolete source memory only on a full regional run.

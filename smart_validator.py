@@ -13,9 +13,10 @@ from validity import deadline_candidates, DATE, parsed_date, application_time
 from compensation import extract_hourly
 from notice_details import extract_details
 
-VERSION=6
+VERSION=7
 PREFERRED=re.compile(r"\b(?:costituisc[eo](?:no)?\s+)?titol[oi]\s+preferenzial[ei][^.;]{0,230}",re.I)
 SCORED=re.compile(r"\b(?:specializzazion\w*|esperienz\w*|laurea)[^.;]{0,130}?(?:[:–-]\s*)?(?:punti\s+\d+|\d+\s+punti)\b",re.I)
+EXPLICIT_POINTS=re.compile(r":\s*(?:punti\s+\d+|\d+\s+punti)\b",re.I)
 LOGIC=re.compile(r"\brequisiti\s+(?:inderogabili\s+)?di\s+accesso\s*\(?\s*almeno\s+(?P<n>uno|due|tre|quattro|\d{1,2})\s+(?:tra\s+quelli\s+indicati|requisiti|tra\s+i\s+seguenti)\b",re.I)
 CONDITIONAL=re.compile(r"\bin\s+caso\s+di\s+(?:accertata\s+)?assenza\s+di\s+candidatur\w*[^.;]{0,150}\b(?:personale\s+docente\s+in\s+servizio|personale\s+interno)\b[^.;]{0,180}\b(?:personale\s+esterno|professionisti\s+esterni)\b",re.I)
 EXTENSION=re.compile(r"\b(?:termin[ei]\s+(?:ultimo\s+)?(?:per|di)\s+(?:la\s+)?presentazione\s+dell[ae]\s+(?:domand[ae]|candidatur[ae]|istanz[ae])|scadenza\s+(?:delle\s+domande|del\s+bando))\s+(?:[èe]|viene|sono|vengono)\s+(?:prorogat[oaie]|riapert[oaie]|rettificat[oaie])\s+(?:fino\s+)?(?:al|alle\s+ore\s+\d{1,2}[:.]\d{2}\s+del|al\s+giorno)\s*"+DATE,re.I)
@@ -30,7 +31,7 @@ def proof(value,m,url):
 
 def requirements(row,parts):
     fields=row.setdefault("document_evidence",{})
-    preferred=[]; scored=[]; other=[]; logic=[]
+    preferred=[]; scored=[]; scored_experience=[]; other=[]; logic=[]
     for url,body in parts:
         text=clean(body)
         prefs=list(PREFERRED.finditer(text))
@@ -40,8 +41,13 @@ def requirements(row,parts):
                 preferred.append(proof(m[0][:280],m,url))
         for m in scores:
             scored.append(proof("scored",m,url))
+        # A nearby points mention is only a hint. Suppress the generic
+        # experience entry when the clause explicitly assigns points to it.
+        explicit_scores = [m for m in scores if EXPERIENCE_REQUIRED.match(m[0]) and EXPLICIT_POINTS.search(m[0])]
+        scored_experience.extend(proof("scored",m,url) for m in explicit_scores)
+        classified = prefs + explicit_scores
         for m in EXPERIENCE_REQUIRED.finditer(text):
-            if not any(p.start()<=m.start() and m.end()<=p.end() for p in prefs):
+            if not any(clause.start()<=m.start() and m.end()<=clause.end() for clause in classified):
                 other.append(proof(m[0],m,url))
         for m in LOGIC.finditer(text):
             n={"uno":1,"due":2,"tre":3,"quattro":4}.get(m["n"].lower())
@@ -54,7 +60,7 @@ def requirements(row,parts):
     # to an explicitly preferred or scored clause in the same source.
     old=fields.get("experience")
     if old and any(p["source"]==old.get("source") and clean(old.get("evidence","")).casefold() in clean(p["evidence"]).casefold()
-                   for p in preferred):
+                   for p in preferred + scored_experience):
         if other:
             fields["experience"]=other[0]
         else:

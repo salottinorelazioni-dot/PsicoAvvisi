@@ -86,16 +86,22 @@ def school_listing(soup, base):
     links=[]
     attachments={}
     host=urlsplit(base).hostname
+    # Header search is invariant for all rows in the same immutable soup table.
+    # Cache only the first matching column, not row contents or attachments.
+    subject_columns={}
     for row in soup.select(SCHOOL_ROW_TABLES[kind]):
         title=''
         cells=row.find_all(['td','th'],recursive=False)
         table=row.find_parent('table')
         if table and cells:
-            headers=table.select('thead tr:last-child th') or table.select('tr:first-child th')
-            for index,head in enumerate(headers[:len(cells)]):
-                if SUBJECT.search(' '.join(head.stripped_strings)):
-                    title=' '.join(cells[index].stripped_strings)
-                    break
+            key=id(table)
+            if key not in subject_columns:
+                headers=table.select('thead tr:last-child th') or table.select('tr:first-child th')
+                subject_columns[key]=next((i for i,head in enumerate(headers)
+                    if SUBJECT.search(' '.join(head.stripped_strings))),None)
+            index=subject_columns[key]
+            if index is not None and index<len(cells):
+                title=' '.join(cells[index].stripped_strings)
         if not title:
             label=row.select_one('[data-label="Oggetto"], [data-title="Oggetto"], .oggetto, .titolo')
             if label:

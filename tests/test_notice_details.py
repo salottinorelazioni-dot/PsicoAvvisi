@@ -9,4 +9,14 @@ class DetailsTests(unittest.TestCase):
  def test_no_random_hours(self): self.assertEqual(extract_details([('x','La riunione inizia alle ore 15:00')])['durations'],[])
  def test_conflict(self): self.assertIsNone(extract_details([],'ore 15:00 o ore 16:00')['deadline_time'])
  def test_multiple(self): self.assertEqual(len(extract_details([('x','Monte ore: 30 ore. Monte ore: 40 ore.')])['durations']),2)
+ def test_declared_total_after_hourly(self):
+  d=extract_details([('x','Il compenso orario è determinato in € 70,00 (settanta euro) lordo stato, corrispondenti ad € 52,75 (cinquantadue/75 euro) lordo dipendente per un totale complessivo di € 700,00 onnicomprensivo, per 10 ore.')])
+  self.assertEqual([(i['amount'],i['basis']) for i in d['totals']],[(700,'onnicomprensivo')])
+  self.assertIn('onnicomprensivo',d['totals'][0]['evidence'])
+ def test_total_basis_and_maximum(self):
+  d=extract_details([('x','Compenso complessivo massimo lordo Stato: € 900,00. Compenso complessivo € 900,00 netto.')])
+  self.assertEqual([(x['amount'],x['basis'],bool(x.get('maximum'))) for x in d['totals']],[(900,'lordo stato',True),(900,'netto',False)])
+ def test_not_budget_or_hours(self):
+  self.assertFalse(extract_details([('x','Il progetto ha un totale complessivo di € 700,00.')])['totals'])
+  self.assertFalse(extract_details([('x','Compenso orario € 50 per un totale massimo di 100 ore.')])['totals'])
 if __name__=='__main__': unittest.main()

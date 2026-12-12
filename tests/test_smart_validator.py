@@ -30,6 +30,17 @@ class SmartValidatorTests(unittest.TestCase):
         item=row(body);validate(item,[(URL,body)],original=URL)
         self.assertIn("comprovata",item["document_evidence"]["experience"]["evidence"])
 
+    def test_scored_experience_is_not_an_unscoped_requirement(self):
+        body="Esperienza professionale di almeno 2 anni: 5 punti."
+        item=row(body)
+        validate(item,[(URL,body)],original=URL)
+        self.assertNotIn("experience",item.get("document_evidence",{}))
+        self.assertEqual(item["smart_validation"]["scored_mentions"][0]["source"],URL)
+        body+=" È richiesta comprovata esperienza in psicologia scolastica."
+        item=row(body)
+        validate(item,[(URL,body)],original=URL)
+        self.assertIn("comprovata",item["document_evidence"]["experience"]["evidence"])
+
     def test_access_or_logic_not_mandatory_all(self):
         body="Requisiti di accesso (almeno uno tra quelli indicati): laurea, abilitazione, albo."
         item=row(body);validate(item,[(URL,body)],original=URL)

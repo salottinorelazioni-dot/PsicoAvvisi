@@ -105,7 +105,7 @@ def refresh(path, force=False):
     ipa_sites={}
     try:
         ipa_sites=fetch_ipa_school_sites(site_url)
-        ipa={'dataset':IPA_DATASET,'fetched_at':fetched_at,'fetched_epoch':epoch,'error':None}
+        ipa={'dataset':IPA_DATASET,'fetched_at':fetched_at,'fetched_epoch':epoch,'error':None,'sites':ipa_sites}
     except Exception as exc:
         ipa={**ipa,'dataset':IPA_DATASET,'fetched_epoch':epoch,'error':str(exc)[:180]}
     try:
