@@ -30,7 +30,7 @@ def public_attachment(url):
     if re.fullmatch(r'/dsi-download/\d+/\d+/?', parsed.path):
         return True
     if host=='nuvola.madisoft.it' and re.fullmatch(
-            r'/file/api/public-file-preview/[A-Z0-9]{10}/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/?',
+            r'/file/api/(?:public-file-preview|public-download-file-from-entity)/[A-Z0-9]{10}/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/?',
             parsed.path,re.I):
         return True
     if host == 'trasparenza-pa.net' and parsed.path == '/action/download.php':
@@ -104,12 +104,117 @@ def board_navigation(label,current,target):
     return None
 
 
+
+NUVOLA_DETAIL = re.compile(r'/bacheca-digitale/\d+/documento/([A-Z0-9]{10})/\d+/?',re.I)
+NUVOLA_FILE = re.compile(
+    r'/file/api/(public-file-preview|public-download-file-from-entity)/([A-Z0-9]{10})/'
+    r'([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})/?',re.I)
+
+
+def nuvola_detail_school(url):
+    p=urlsplit(url)
+    m=NUVOLA_DETAIL.fullmatch(p.path)
+    if p.scheme=='https' and p.netloc=='nuvola.madisoft.it' and m and not p.query:
+        return m[1].upper()
+    return None
+
+
+def nuvola_file_identity(url):
+    p=urlsplit(url)
+    m=NUVOLA_FILE.fullmatch(p.path)
+    if p.scheme=='https' and p.netloc=='nuvola.madisoft.it' and m and not p.query:
+        return m[2].upper(),m[3].lower(),m[1].lower()
+    return None
+
+
+def _text(tag):
+    return ' '.join(tag.get_text(' ',strip=True).split())
+
+
+def nuvola_board_rows(soup,base):
+    """Use the actual labelled header, not the following filters row.
+    Associate only the published Visualizza link of the same row and school."""
+    tenant=board_tenant(base)
+    if not tenant or tenant[0]!='nuvola':
+        return []
+    found={}
+    conflicts=set()
+    for table in soup.select('table'):
+        indices=set()
+        for header in table.select('thead tr'):
+            cells=header.find_all(['td','th'],recursive=False)
+            labels=[_text(c).casefold() for c in cells]
+            if labels.count('oggetto')==labels.count('visualizza')==1:
+                indices.add((labels.index('oggetto'),labels.index('visualizza')))
+        if len(indices)!=1:
+            continue
+        subject,view=next(iter(indices))
+        for row in table.select('tbody tr'):
+            if row.find_parent('table') is not table:
+                continue
+            cells=row.find_all(['td','th'],recursive=False)
+            if len(cells)<=max(subject,view) or cells[subject].select_one('input,select'):
+                continue
+            title=_text(cells[subject])
+            if not 8<=len(title)<=600:
+                continue
+            targets=set()
+            for a in cells[view].select('a[href]'):
+                target=urljoin(base,a['href'])
+                if (nuvola_detail_school(target)==tenant[1]
+                        and ' '.join(a.get('aria-label','').split()).casefold()==title.casefold()):
+                    targets.add(target)
+            if len(targets)!=1:
+                continue
+            target=next(iter(targets))
+            if target in found and found[target]!=title:
+                conflicts.add(target)
+            found[target]=title
+    return [(title,target) for target,title in found.items() if target not in conflicts]
+
+
+def nuvola_detail_files(soup,base):
+    """The actual public detail page has no main element. Read only its
+    explicitly linked file endpoints for the same school. Collapse the preview
+    and download of the same entity, preserving the more informative label."""
+    school=nuvola_detail_school(base)
+    if not school:
+        return [],set()
+    grouped={}
+    for a in soup.select('a[href],iframe[src],object[data],embed[src]'):
+        if a.find_parent(['nav','header','footer','aside','form']):
+            continue
+        raw=a.get('href') or a.get('src') or a.get('data')
+        target=urljoin(base,raw)
+        identity=nuvola_file_identity(target)
+        if not identity or identity[0]!=school:
+            continue
+        label=' '.join(filter(None,(_text(a),a.get('title',''),a.get('aria-label',''),a.get('download',''))))
+        group=grouped.setdefault(identity[1],[])
+        group.append((identity[2],label,target))
+    links=[]
+    principals=set()
+    for choices in grouped.values():
+        # Prefer the published preview when both routes reference one entity.
+        _,label,target=min(choices,key=lambda item:(item[0]!='public-file-preview',not attachment_names_principal(item[1])))
+        labels=[v[1] for v in choices if v[1]]
+        primary_labels=[v for v in labels if attachment_names_principal(v)]
+        if primary_labels:
+            label=primary_labels[0]
+            principals.add(target)
+        links.append((label or 'Documento originale',target))
+    return sorted(links,key=lambda pair:pair[1] not in principals),principals
+
+
 def public_links(soup,base):
     for tag in soup.select('a[href], iframe[src]'):
         href=tag.get('href') or tag.get('src')
         if not href: continue
         url=urljoin(base,href)
         kind=portal_kind(url)
+        # Nuvola detail links get their title only from the verified row.
+        if portal_kind(base)=='nuvola' and nuvola_detail_school(url):
+            continue
         title=' '.join(tag.stripped_strings) or tag.get('title','') or tag.get('aria-label','')
         navigation=board_navigation(title,base,url) if kind else None
         if navigation:
@@ -147,22 +252,32 @@ def school_listing(soup, base):
     kind=portal_kind(base)
     if not kind:
         return [],{}
-    links=[]
-    attachments={}
+    links=nuvola_board_rows(soup,base) if kind=='nuvola' else []
+    attachments={target:[] for _,target in links}
     host=urlsplit(base).hostname
     # Header search is invariant for all rows in the same immutable soup table.
     # Cache only the first matching column, not row contents or attachments.
     subject_columns={}
     for row in soup.select(SCHOOL_ROW_TABLES[kind]):
+        # The dedicated Nuvola row parser owns every explicit document view
+        # link; the legacy fallback must not undo the title/tenant checks.
+        if kind=='nuvola' and any(nuvola_detail_school(urljoin(base,a['href']))
+                                 for a in row.select('a[href]')):
+            continue
         title=''
         cells=row.find_all(['td','th'],recursive=False)
         table=row.find_parent('table')
         if table and cells:
             key=id(table)
             if key not in subject_columns:
-                headers=table.select('thead tr:last-child th') or table.select('tr:first-child th')
-                subject_columns[key]=next((i for i,head in enumerate(headers)
-                    if SUBJECT.search(' '.join(head.stripped_strings))),None)
+                candidates=[]
+                for header in table.select('thead tr') or table.select('tr:first-child'):
+                    headers=header.find_all(['th','td'],recursive=False)
+                    indices=[i for i,head in enumerate(headers)
+                             if SUBJECT.fullmatch(_text(head))]
+                    if len(indices)==1:
+                        candidates.append(indices[0])
+                subject_columns[key]=candidates[0] if candidates and len(set(candidates))==1 else None
             index=subject_columns[key]
             if index is not None and index<len(cells):
                 title=' '.join(cells[index].stripped_strings)
@@ -180,6 +295,10 @@ def school_listing(soup, base):
             if p.scheme not in ('http','https') or not p.hostname or p.username or p.password:
                 continue
             label=' '.join(anchor.stripped_strings) or anchor.get('aria-label','') or anchor.get('title','')
+            if kind=='nuvola' and nuvola_file_identity(url):
+                tenant=board_tenant(base)
+                if not tenant or nuvola_file_identity(url)[0]!=tenant[1]:
+                    continue
             if kind in ('nuvola','trasparenza_pa') and urlsplit(url).hostname!=host:
                 # A board can link to other institutions. Do not mix their rows.
                 continue

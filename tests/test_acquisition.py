@@ -73,3 +73,63 @@ class PublicSchoolBoardConnectorTests(unittest.TestCase):
   self.assertEqual(seen,[base,category,detail])
   self.assertEqual((diag['pages'],diag['details']),(2,1))
   self.assertEqual(diag['acquisition']['board_section_queued'],1)
+
+
+class NuvolaOriginalTests(unittest.TestCase):
+ base='https://nuvola.madisoft.it/bacheca-digitale/bacheca/NAIC123456/7/0/aaa/show'
+ detail='https://nuvola.madisoft.it/bacheca-digitale/12/documento/NAIC123456/34'
+ file='https://nuvola.madisoft.it/file/api/public-file-preview/NAIC123456/12345678-1234-1234-1234-123456789abc'
+ download='https://nuvola.madisoft.it/file/api/public-download-file-from-entity/NAIC123456/12345678-1234-1234-1234-123456789abc'
+ other='https://nuvola.madisoft.it/file/api/public-download-file-from-entity/NAIC654321/12345678-1234-1234-1234-123456789abc'
+ title='AVVISO PER LA SELEZIONE DI ESPERTO PSICOLOGO'
+ def board(self,detail=None,label=None):
+  return BeautifulSoup('<table><thead><tr><th>Azioni</th><th>Visualizza</th><th><a>Oggetto</a></th><th>Registro</th></tr>'
+    '<tr><th>Ricerca</th><th>Ricerca</th><th><select><option>Uguale</option></select><input></th><th>Registro</th></tr></thead>'
+    f'<tbody><tr><td></td><td><a href="{detail or self.detail}" title="Clicca per vedere il documento" aria-label="{label or self.title}"> </a></td><td>{self.title}</td><td>Protocollo</td></tr></tbody></table>','html.parser')
+ def test_actual_header_and_view_label(self):
+  from acquisition import school_listing
+  links,files=school_listing(self.board(),self.base)
+  self.assertIn((self.title,self.detail),links)
+  self.assertIn(self.detail,files)
+  self.assertFalse(list(public_links(self.board(),self.base)))
+  for soup in (self.board(detail=self.detail.replace('NAIC123456','NAIC654321')),
+               self.board(label='Altra pubblicazione')):
+   self.assertEqual(school_listing(soup,self.base)[0],[])
+ def test_deduplicate_public_routes_and_isolate_school(self):
+  from acquisition import nuvola_detail_files,public_attachment
+  html=f'<div><a href="{self.file}">Avviso di selezione.pdf</a><a href="{self.download}">Scarica</a><a href="{self.other}">Bando</a></div>'
+  self.assertTrue(public_attachment(self.download))
+  self.assertEqual(nuvola_detail_files(BeautifulSoup(html,'html.parser'),self.detail),
+                   ([('Avviso di selezione.pdf',self.file)],{self.file}))
+  self.assertEqual(nuvola_detail_files(BeautifulSoup(html,'html.parser'),self.base),([],set()))
+ def test_requires_principal_original(self):
+  from scanner import Crawler
+  def replay(original,hash_present=True,ambiguous=False):
+   c=Crawler(20)
+   self.addCleanup(c.session.close)
+   c.school_attachments[self.base]={self.detail:[]}
+   c.principal_links[self.detail]={self.file}
+   if hash_present:
+    c.pdf_hashes[self.file]='a'*64
+   links=[('Avviso di selezione.pdf',self.file)]
+   if ambiguous:
+    extra=self.file.replace('123456789abc','123456789abd')
+    links.append(('Avviso di selezione.pdf',extra))
+    c.principal_links[self.detail].add(extra)
+    c.pdf_hashes[extra]='b'*64
+   def fetch(url,**kwargs):
+    if url==self.base: data=('html','',[(self.title,self.detail)],url)
+    elif url==self.detail: data=('html','',links,url)
+    else: data=('pdf',original,[],url)
+    c.cache[url]=data
+    return data
+   c.get=fetch
+   return c.scan(dict(id='sc',name='Scuola',province='NA',sector='Scuole',url=self.base))
+  original='AVVISO PUBBLICO PER LA SELEZIONE DI UNO PSICOLOGO. Gli aspiranti dovranno far pervenire la propria candidatura entro le ore 12 del giorno 12 giugno 2026. Requisiti: laurea in psicologia e iscrizione all albo.'
+  rows,diag=replay(original)
+  self.assertEqual(len(rows),1)
+  self.assertEqual(rows[0]['primary_document_url'],self.file)
+  self.assertEqual(diag['acquisition']['nuvola_original_confirmed'],1)
+  self.assertFalse(replay(original,False)[0])
+  self.assertFalse(replay(original,ambiguous=True)[0])
+  self.assertFalse(replay('Graduatoria definitiva. '+original)[0])

@@ -17,7 +17,8 @@ from validity import apply_reviewed_deadlines, deadline, verify, set_status, sem
 from school_navigation import school_priority, school_cards, bounded_school_enqueue, school_next_links
 from acquisition import (portal_kind, public_links, rss_links, load_robots, ocr_pdf, ocr_pdf_pages,
                          school_listing, institutional_listing, public_attachment, school_section,
-                         BOARD_SECTION_PREFIX, board_navigation)
+                         BOARD_SECTION_PREFIX, board_navigation, nuvola_detail_school,
+                         nuvola_detail_files)
 from documents import extract_document, looks_like_attachment, MAX_CONTENT_BYTES
 from smart_discovery import scoped_links, recover, failure_category, access_challenge, document_base
 from adaptive_crawler import profile_for, navigation_reason, contextual_candidate
@@ -499,6 +500,11 @@ class Crawler:
                     listing, attachments=school_listing(soup,url)
                     links=list(dict.fromkeys([*listing,*links]))
                     self.school_attachments[url]=attachments
+                elif self.adaptive and nuvola_detail_school(url):
+                    # On the explicit public detail page, no generic site links
+                    # or unrelated school attachments may enter the evidence.
+                    links,principal=nuvola_detail_files(soup,url)
+                    self.principal_links[url]=principal
                 else:
                     if getattr(self,'school_mode',False) and self.adaptive:
                         for card in school_cards(soup,url,canonical):
@@ -538,7 +544,8 @@ class Crawler:
                         self.notice_page_primary[url]=next(iter(hosted))
                 resolution_base=document_base(soup,url,canonical)
                 self.discovery_bases[url]=resolution_base!=url
-                self.discovery_links[url]=scoped_links(content,url,canonical,resolution_base=resolution_base)
+                self.discovery_links[url]=([] if self.adaptive and nuvola_detail_school(url)
+                                           else scoped_links(content,url,canonical,resolution_base=resolution_base))
                 self.content_link_count[url]=len(content.select('a[href]')) if content else len(links)
                 text=clean(content.get_text(' ',strip=True)) if content else ''
                 obj=('html',text,links,url)
@@ -878,6 +885,28 @@ class Crawler:
                     primary_url=linked_notice
                     if linked_notice not in attachments:
                         attachments.append(linked_notice)
+            if self.adaptive and nuvola_detail_school(link) and not update:
+                # The row and preview are leads, not proof. Only a unique
+                # actual principal PDF/DOCX may supply classification and fields.
+                if not o or typ!='html' or nuvola_detail_school(final)!=nuvola_detail_school(link):
+                    metrics['nuvola_unconfirmed']+=1
+                    return
+                actual_files={al:doc for al,doc in recovered if doc[0] in ('pdf','docx')}
+                if not primary_url and len(actual_files)==1 and len(attachments_to_read)==1:
+                    primary_url=next(iter(actual_files))
+                original=actual_files.get(primary_url)
+                if not original or not original[1] or not self.pdf_hashes.get(original[3]) and original[0]=='pdf':
+                    metrics['nuvola_unconfirmed']+=1
+                    return
+                passage=original[1]
+                if (application_form_only(passage) or OPAQUE_OUTCOME.search(norm(passage[:900]))
+                        or not recruitment_signal(title,passage)):
+                    metrics['nuvola_unconfirmed']+=1
+                    return
+                before=len(notices)
+                add(title,link,passage,attachments,[(original[3],passage)],metadata,primary_url=primary_url,exploratory=exploratory)
+                metrics['nuvola_original_confirmed']+=len(notices)-before
+                return
             if change and change['identity_verified'] and change['type'] in ('revoca','annullamento') and primary_url==change['original']:
                 amendments.append({**change,'original':link,'url':change['source']})
             if exploratory and thematic_attachment_candidate(title):
