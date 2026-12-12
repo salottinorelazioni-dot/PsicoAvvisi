@@ -84,6 +84,12 @@ def application_form_only(body):
                 and re.search(r'\b(?:chiede|dichiara)\b',passage,re.I)
                 and not ISSUED_CALL.search(passage))
 
+# Only an isolated trailing document label, not "bando e schema di domanda".
+DOCUMENT_SUFFIX=re.compile(
+    r'\s+[-–—:]\s+(?:(?:modello|schema|modulo) di domanda|'
+    r'individuazione (?:del vincitore|della vincitrice))\s*$',re.I)
+MOBILITY_SHORT=re.compile(r'^mobilit[aà] volontaria(?: per titoli e colloquio)?$',re.I)
+
 FILTER_VERSION=2
 def rejected(title):
     t=norm(title).replace('_',' ')
@@ -93,7 +99,7 @@ def rejected(title):
         t=re.sub(r'\s+(?:a seguito (?:di|della)|dopo(?: la)?)\s+(?:revoca|annullamento)(?:\s+del precedente (?:avviso|bando))?\s*$', '',t)
     service_only=hit(SERVICE_UPDATE,t) and hit(PUBLIC_SERVICE,t) and not hit(RECRUITMENT_TERMS,t)
     sponsorship=bool(re.search(r'manifestazion\w*\s+d[’\x27]\s*interesse\s+a\s+supporto\s+del\s+progetto',t,re.I))
-    return bool(FORM_TITLE.match(t)) or sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
+    return bool(FORM_TITLE.match(t) or DOCUMENT_SUFFIX.search(t)) or sponsorship or service_only or hit(ANNULMENT_TITLE,t) or hit(COURSE_ADMISSION_TITLE,t) or hit(PROCEDURE_UPDATE,t) or hit(POST,t) or hit(IRRELEVANT,t) or (hit(INTERNAL,t) and not hit(EXTERNAL,t))
 ADDITIONAL_RECRUITMENT=r'\b(?:bors[ae] di (?:ricerca|studio)|conferimento (?:di |dell[’\x27])?incaric\w*|procedur\w* comparativ\w*)\b'
 
 
@@ -160,6 +166,11 @@ def opaque_issuance(body):
 
 def classify_detail(title, body=''):
     t=norm(title).replace('_',' '); b=norm(body)
+    if MOBILITY_SHORT.fullmatch(t):
+        if (not hit(r"\bavviso (?:pubblico )?di mobilit[aà]",b[:1300])
+                or not hit(PROFESSIONAL_APPLICATION,b) or OPAQUE_OUTCOME.search(b[:1300])):
+            return None
+        t='avviso di '+t
     if rejected(t) or application_form_only(b) or not hit(RECRUIT+'|'+ADDITIONAL_RECRUITMENT,t) or hit(r'^(?:bandi di concorso|concorsi attivi|avvisi di selezione|bandi e concorsi)\s*$',t): return None
     if b and (hit(EXCLUSIVE_INTERNAL,b) or MANDATORY_INTERNAL.search(b)): return None
     if (hit(SERVICE_TOPIC,t) or hit(SERVICE_COMMUNICATION,b)) and not recruitment_signal(t,b): return None
@@ -213,12 +224,13 @@ def generic_fallback(profile,title):
     """Last priority only. A matching title authorizes reading, never admission."""
     patterns={
         'health':r'avviso (?:pubblico )?di mobilit[aà](?: in ambito nazionale| volontaria)?',
-        'local':r'selezione per esami per l[’\x27]assunzione\b.{0,60}',
-        'university':r'concorso pubblico per (?:titoli ed )?esami',
+        'local':r'selezione (?:pubblica )?per esami per l[’\x27]assunzione\b.{0,60}',
+        'university':r'concorso (?:pubblico )?per (?:titoli ed )?esami(?: a tempo (?:in)?determinato)?',
         'school':r'selezione per titoli per (?:il )?supporto (?:agli studenti|alle famiglie)',
     }
     return (profile in patterns and not rejected(title)
-            and bool(re.fullmatch(patterns[profile],norm(title),re.I)))
+            and bool(re.fullmatch(patterns[profile],norm(title),re.I)
+                     or (profile=='health' and MOBILITY_SHORT.fullmatch(norm(title)))))
 
 
 def title_route(title):
@@ -868,12 +880,13 @@ class Crawler:
                     if label:
                         add(label,attachment,passage,[attachment],[(target,passage)],metadata,primary_url=attachment)
                 return
-            if opaque_notice_title(title):
+            if opaque_notice_title(title) or MOBILITY_SHORT.fullmatch(norm(title)):
                 # Never assemble proof from unrelated attachments or a listing.
                 resolved=self.cache[primary_url][3] if primary_url and self.cache.get(primary_url) else primary_url
                 passage=next((body for target,body in pay_parts if target==resolved),None)
                 if not passage:
-                    metrics['opaque_missing_principal']+=1
+                    if opaque_notice_title(title):
+                        metrics["opaque_missing_principal"]+=1
                     return
                 add(title,link,passage,attachments,[(resolved,passage)],metadata,primary_url=primary_url,exploratory=True)
                 return
