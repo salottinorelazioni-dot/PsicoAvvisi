@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-12",
+  "role": "school_reference_expansion",
+  "baseline": "66caea19bc00bc2f663ea5242e7ae7d36d5413c2",
+  "candidate": "849428cdbb76975bd950b765f7bfe02750a0fed3",
+  "registry": "school_burc_references.json",
+  "references": 453,
+  "province_counts": {
+    "Napoli": 275,
+    "Salerno": 76,
+    "Caserta": 70,
+    "Avellino": 19,
+    "Benevento": 13
+  },
+  "direct_registry_matches": 409,
+  "direct_multiple_groups": 200,
+  "documented_alias_references": 25,
+  "linked_references": 238,
+  "linked_with_configured_url": 234,
+  "not_linked": 215,
+  "sources_before": 2864,
+  "sources_after": 2872,
+  "new_supplemental_sources": 8,
+  "probe": {
+    "homes": 7,
+    "home_code_seen": 1,
+    "board_links": 7,
+    "boards_reached": 3,
+    "requests": 24,
+    "failures": {
+      "robots_denied": 1,
+      "http_403": 1,
+      "robots_unavailable": 3
+    }
+  },
+  "regressions": {
+    "python": 389,
+    "javascript": 29,
+    "chromium": "success",
+    "webkit": "success",
+    "institutional_tests": 16,
+    "audit_run": 48971150422,
+    "full_run": 48971150410
+  },
+  "limitations": "Configured sources and code references, not verified live regional coverage. 215 references unresolved; 4 linked with no configured URL. Eight URLs supported by institutional web evidence but three boards reached by bounded crawler probe. No inference of grants, program eligibility or open notices.",
+  "production": "e57883453e8b19f3102f22db91f4b17adf57feb5",
+  "regional_scan": false,
+  "promotion": false
+}
