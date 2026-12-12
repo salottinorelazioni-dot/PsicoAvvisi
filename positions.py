@@ -34,6 +34,9 @@ SCHOOL_ROLE_ROW=re.compile(
 def school_role_table_scope(url,layout,municipality=None):
     """Return only the explicitly allocated psychology role; fail closed on
     ambiguous headers, rows, mandatory sections or shared terms."""
+    # pdftotext -layout may place an article immediately after a form feed.
+    # Preserve page boundaries for role evidence while restoring line anchors.
+    layout=layout.replace('\f','\n\f\n')
     articles=list(SCHOOL_ARTICLE.finditer(layout))
     if len(articles)<6 or len({m['number'] for m in articles})!=len(articles):
         return None

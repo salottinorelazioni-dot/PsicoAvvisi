@@ -4,6 +4,8 @@ on:
     branches: [phase12-integration]
     paths:
       - 'pib/school_original_scope_probe.py'
+      - 'positions.py'
+      - 'tests/test_positions.py'
       - '.github/workflows/pib-school-original-scope.yml'
 permissions:
   contents: read

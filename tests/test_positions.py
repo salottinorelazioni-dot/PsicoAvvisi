@@ -83,6 +83,7 @@ Articolo 7 – Selezione
 Reclami entro sette giorni.
 """
         roles,_=school_role_table_scope(SOURCE,document)
+        self.assertEqual(school_role_table_scope(SOURCE,document.replace('\nArticolo 3','\fArticolo 3').replace('\nArticolo 8','\fArticolo 8')),(roles,{}))
         self.assertEqual(len(roles),1)
         role=roles[0]
         self.assertEqual(role['document_evidence']['positions']['value'],1)
