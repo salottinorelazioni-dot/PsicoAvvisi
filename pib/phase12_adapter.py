@@ -3,7 +3,8 @@ from pib.phase8_adapter import adapt as legacy, explicit
 from pib.phase8_fields import normalize, canonical_text
 from page_evidence import (mobility_requirements, SINGLE_POSITION, SINGLE_REQUIRED, DEGREES,
                            SCHOOL_PROFILE, SCHOOL_REQUIRED, SCHOOL_CLAUSE,
-                           RELATIVE, HOLIDAY_EXTENSION)
+                           RELATIVE, HOLIDAY_EXTENSION, SCHOOL_PROFILE_PREAMBLE,
+                           SCHOOL_HEADING_V2, SCHOOL_INTRO_V2, SCHOOL_CLAUSE_V2)
 
 
 def adapt(prediction):
@@ -35,6 +36,18 @@ def adapt(prediction):
                        and raw.endswith(requirement) and SINGLE_REQUIRED.search(raw[:-len(requirement)])
                        and DEGREES.fullmatch(requirement) and requirement.endswith('.')
                        and '• ovvero ' in requirement.lower() and not row.get('positions'))
+        elif item.get('scope')=='school_mandatory_v2':
+            role=item.get('profile_evidence')
+            heading=item.get('heading_evidence')
+            section=item.get('section_evidence')
+            hp=item.get('heading_page'); sp=item.get('section_page')
+            supported=(item.get('profile_page')==1 and type(hp) is int and type(sp) is int
+                       and 1<=hp<=sp<=item['page'] and sp-hp<=1
+                       and isinstance(role,str) and (SCHOOL_PROFILE.fullmatch(role) or SCHOOL_PROFILE_PREAMBLE.fullmatch(role))
+                       and isinstance(heading,str) and SCHOOL_HEADING_V2.fullmatch(heading)
+                       and isinstance(section,str) and SCHOOL_INTRO_V2.fullmatch(section)
+                       and value['profile']=='psicologo' and item['evidence']==value['requirement']
+                       and SCHOOL_CLAUSE_V2.fullmatch(value['requirement']) and not row.get('positions'))
         elif item.get('scope')=='school_mandatory':
             role=item.get('profile_evidence')
             section=item.get('section_evidence')

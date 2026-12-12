@@ -125,3 +125,39 @@ class Mobility(unittest.TestCase):
         native={'scoped_requirements':items,'positions':[{'title':'Medico'}]}
         result=adapt(dict(id='dev',native_row=native))
         self.assertEqual(result['fields']['requirements'],[])
+
+
+class SchoolRequirementScopeV2(unittest.TestCase):
+    role=("CONSIDERATA la necessità di individuare con urgenza un professionista psicologo per fornire "
+          "supporto psicologico al personale scolastico e alle famiglie EMANA IL SEGUENTE AVVISO INTERNO/ESTERNO")
+    heading="ART. 6 - REQUISITI E COMPETENZE"
+    intro="Possono partecipare alla selezione di cui al presente Avviso esclusivamente coloro che siano in possesso dei seguenti requisiti:"
+    clauses=("- Possesso partita IVA (se Associazione o Società/Ente) oppure lavoratore autonomo abituale; "
+             "- Diploma di laurea in psicologia e documentata iscrizione all’albo degli psicologi; "
+             "- Esperienze di lavoro nell’ambito della psicologia scolastica; "
+             "- Esperienze nel supporto a bambini in difficoltà di apprendimento e/o in situazione di disagio; "
+             "- Esperienze nel supporto a contesti familiari in difficoltà. ")
+    end="ART. 7 - TITOLI PREFERENZIALI - Esperienze di lavoro nell’ambito della psicologia scolastica;"
+    def layout(self,role=None,heading=None,intro=None,clauses=None,end=None):
+        return '\f'.join([self.role if role is None else role,
+                          self.heading if heading is None else heading,
+                          'Intestazione ripetuta '+(self.intro if intro is None else intro)+' '+
+                          (self.clauses if clauses is None else clauses)+(self.end if end is None else end)])
+    def test_split_heading_alternatives_and_scope(self):
+        items=scoped_requirements('doc',self.layout())
+        self.assertEqual(len(items),5)
+        self.assertTrue(all(i['heading_page']==2 and i['section_page']==3 and i['page']==3 for i in items))
+        self.assertIn('oppure',items[0]['requirement'])
+        projected=adapt(dict(id='dev',native_row={'scoped_requirements':items}))
+        self.assertEqual(len(projected['fields']['requirements']),5)
+        self.assertFalse(adapt(dict(id='dev',native_row={'scoped_requirements':[dict(items[0],heading_page=0)]}))['fields']['requirements'])
+        self.assertFalse(adapt(dict(id='dev',native_row={'scoped_requirements':items,'positions':[{'title':'tutor'}]}))['fields']['requirements'])
+    def test_incomplete_or_preferred_not_promoted(self):
+        for layout in (self.layout(role=self.role.replace('psicologo','educatore')),
+                       self.layout(intro=self.intro.replace('esclusivamente','preferibilmente')),
+                       self.layout(end=''),
+                       self.layout(heading='ART. 6 - TITOLI PREFERENZIALI')):
+            self.assertFalse(scoped_requirements('doc',layout))
+    def test_does_not_split_following_alternative(self):
+        items=scoped_requirements('doc',self.layout(clauses="- Diploma di laurea in psicologia; oppure titolo equipollente. "))
+        self.assertFalse(items)
