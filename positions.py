@@ -20,6 +20,86 @@ GROUP = re.compile(r'\b\d{1,3}\s+incaric(?:o|hi)\s+di\s+\d{1,2}\s+ore\s+settiman
 EXPERIENCE = re.compile(r'\b(?:almeno\s+\d{1,2}\s+(?:anni|mesi)\s+di\s+esperienz\w*|esperienza\s+(?:professionale\s+)?(?:di\s+)?(?:almeno\s+)?\d{1,2}\s+(?:anni|mesi)|senza\s+esperienza(?:\s+pregressa)?)\b',re.I)
 
 
+
+# Explicit school calls with a professional allocation table and a separate
+# mandatory requirements section for each role. Do not infer the role from
+# the project name, the scoring table or the total project budget.
+SCHOOL_ARTICLE=re.compile(r'(?im)^[ \t]*art(?:icolo)?\.?\s*(?P<number>[1-9]\d?)\s*[-–—.:]\s*(?P<label>[^\n]+)')
+SCHOOL_ROLE_REQUIREMENTS=re.compile(
+    r"(?im)^[ \t]*per\s+l['’]\s*esperto\s+(?P<role>[a-zàèéìòù /-]{3,60}?)\s+i\s+requisiti\s+da\s+possedere\s+al\s+momento\s+della\s+candidatura\s+sono\s*:")
+SCHOOL_ROLE_ROW=re.compile(
+    r'(?im)^[ \t]*(?P<activity>[^\n\d]{6,160}?) {2,}(?P<hours>[1-9]\d{0,3}) {2,}(?P<count>[1-9]\d{0,2}) {2,}(?P<role>psicolog[oa]|psicoterapeuta)[ \t]*$')
+
+
+def school_role_table_scope(url,layout,municipality=None):
+    """Return only the explicitly allocated psychology role; fail closed on
+    ambiguous headers, rows, mandatory sections or shared terms."""
+    articles=list(SCHOOL_ARTICLE.finditer(layout))
+    if len(articles)<6 or len({m['number'] for m in articles})!=len(articles):
+        return None
+    sections={m['number']:(m['label'],layout[m.end():articles[i+1].start() if i+1<len(articles) else len(layout)])
+              for i,m in enumerate(articles)}
+    if not all(n in sections for n in ('1','2','3','5','6')):
+        return None
+    intro=layout[:articles[0].start()]
+    if not re.search(r'(?im)^[ \t]*EMANA[ \t]*$',intro):
+        return None
+    if not re.search(r'\bavviso\s+(?:pubblico\s+)?(?:esterno|integrato)\s+per\s+espert\w*\s+per\s+la\s+selezione\b',' '.join(intro.split()),re.I):
+        return None
+    rows=list(SCHOOL_ROLE_ROW.finditer(intro))
+    if len(rows)!=1:
+        return None
+    allocation=rows[0]
+    table_header=intro[max(0,allocation.start()-500):allocation.start()]
+    if not all(re.search(p,table_header,re.I) for p in (r'\bnome\s+modulo\b',r'\bdurata\b',r'\(h\)',r'\bfigura\s+richiesta\b',r'\besperto\b')):
+        return None
+    declared=re.search(r'(?im)^[ \t]*[-•]\s*esperto\s+'+re.escape(allocation['role'])+r'[ \t]*$',intro)
+    if not declared:
+        return None
+    if not re.search(r'requisiti',sections['3'][0],re.I):
+        return None
+    req=sections['3'][1]
+    requirements=list(SCHOOL_ROLE_REQUIREMENTS.finditer(req))
+    matching=[m for m in requirements if m['role'].strip().casefold()==allocation['role'].casefold()]
+    if len(requirements)<2 or len(matching)!=1:
+        return None
+    selected=matching[0]
+    later=[m.start() for m in requirements if m.start()>selected.start()]
+    end=min(later,default=len(req))
+    portion=req[selected.end():end].split('\f',1)[0]
+    portion=re.split(r'(?im)^[ \t]*(?:i criteri di valutazione|tabella di valutazione)\b',portion,maxsplit=1)[0]
+    if not DEGREE.search(' '.join(portion.split())):
+        return None
+    admission=' '.join(sections['2'][1].split())
+    admission_clause=re.search(r"\bil presente avviso è destinato esclusivamente a persone fisiche interne o in subordine esterne alla scuola\b",admission,re.I)
+    if not admission_clause:
+        return None
+    if not re.search(r'corrispettivo|remunerazione|compenso',sections['5'][0],re.I) or not re.search(r'candidature|domand',sections['6'][0],re.I):
+        return None
+    # A shared rate is inherited only when the text says it applies to all experts.
+    rate=re.search(r'\bgli esperti saranno pagati\b[^.\n]{1,250}',sections['5'][1],re.I)
+    rates=collect_hourly([(url,rate[0])]) if rate else []
+    application=' '.join((sections['6'][0]+' '+sections['6'][1]).split())
+    dates=deadline_candidates(application)
+    date,quote=next(iter(dates.items())) if len(dates)==1 else (None,None)
+    body=' '.join(portion.split())
+    fields=extract_evidence([(url,body)],municipality)
+    evidence=' '.join(table_header[table_header.lower().rfind('durata'):].split())+' '+ ' '.join(allocation[0].split())
+    fields['profession']={'value':allocation['role'],'source':url,'evidence':allocation[0].strip()}
+    fields['positions']={'value':int(allocation['count']),'source':url,'evidence':evidence}
+    fields['external_access']={'value':'conditional','source':url,'evidence':admission_clause[0]}
+    hours=int(allocation['hours'])
+    details=extract_details([],quote)
+    details['durations']=[{'hours':hours,'source':url,'evidence':evidence}]
+    if len(rates)==1 and rates[0].get('kind')!='maximum':
+        details['calculated_totals']=[{'amount':round(hours*rates[0]['amount'],2),'kind':'per_position','source':url,
+                                       'evidence':evidence+'; '+rates[0]['evidence']}]
+    return ([{'title':'Esperto '+allocation['role'],'source':url,'document_evidence':fields,
+              'deadline':date,'deadline_evidence':quote,
+              'deadline_conflicts':[{'date':d,'evidence':q,'source':url} for d,q in sorted(dates.items())] if len(dates)>1 else [],
+              'notice_details':details,'hourly_rates':rates}],{})
+
+
 def position_scope(url, layout, municipality=None):
     """Return scoped positions and common evidence, or None if headings are ambiguous."""
     headings = list(HEADING.finditer(layout))

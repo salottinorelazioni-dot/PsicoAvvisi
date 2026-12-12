@@ -48,3 +48,50 @@ Convocazione il 29/12/2026 ore 15:00.
         self.assertEqual(roles[0]['document_evidence']['positions']['value'],4)
         self.assertEqual(common['publication']['value'],'2026-12-01')
         self.assertEqual(position_scope(SOURCE,'Avviso riservato ai titolari di incarico presso l’ASL.\n'+document)[0],[])
+
+
+    def test_school_role_table_does_not_mix_journalist_and_psychologist(self):
+        from positions import school_role_table_scope
+        document="""EMANA
+il seguente avviso ESTERNO per Esperti per la selezione delle figure:
+- ESPERTO PSICOLOGO
+- ESPERTO GIORNALISTA
+                 Durata       Figura richiesta
+Nome modulo          Esperto
+                 (h)
+Laboratori di educazione affettiva    23    1    Psicologo
+Incontro con giornalista    2    1    Giornalista
+Articolo 1 – oggetto dell’incarico
+Avviso di selezione.
+Articolo 2 – Destinatari
+Il presente avviso è destinato esclusivamente a persone fisiche interne o in subordine esterne alla scuola.
+Articolo 3 – Requisiti e criteri di selezione
+Per l’esperto psicologo i requisiti da possedere al momento della candidatura sono:
+- Diploma di laurea in psicologia;
+- Essere iscritti da almeno due anni all’albo professionale degli Psicologi;
+- Essere titolari di Partita IVA.
+Per l’esperto giornalista i requisiti da possedere al momento della candidatura sono:
+- Diploma di laurea;
+- Essere iscritti all’albo dei giornalisti.
+Articolo 4 – Durata dell’incarico
+Entro la chiusura del progetto.
+Articolo 5 – Corrispettivo e modalità di remunerazione
+Gli Esperti saranno pagati € 80,00 per ora omnicomprensivi di ogni onere previdenziale e fiscale.
+Articolo 6 – Modalità e termini di presentazione delle candidature
+La domanda di partecipazione dovrà essere trasmessa improrogabilmente entro le ore 24:00 del 19/11/2026.
+Articolo 7 – Selezione
+Reclami entro sette giorni.
+"""
+        roles,_=school_role_table_scope(SOURCE,document)
+        self.assertEqual(len(roles),1)
+        role=roles[0]
+        self.assertEqual(role['document_evidence']['positions']['value'],1)
+        self.assertIn('registration_seniority',role['document_evidence'])
+        self.assertIn('vat_requirement',role['document_evidence'])
+        self.assertEqual(role['notice_details']['durations'][0]['hours'],23)
+        self.assertEqual(role['hourly_rates'][0]['amount'],80)
+        self.assertEqual(role['notice_details']['calculated_totals'][0]['amount'],1840)
+        self.assertEqual(role['deadline'],'2026-11-19')
+        self.assertEqual(role['document_evidence']['external_access']['value'],'conditional')
+        self.assertIsNone(school_role_table_scope(SOURCE,document.replace('Figura richiesta','Figura')))
+        self.assertIsNone(school_role_table_scope(SOURCE,document.replace('Per l’esperto giornalista','Per l’esperto psicologo')))

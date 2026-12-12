@@ -178,3 +178,19 @@ class NuvolaPriorityTests(unittest.TestCase):
   self.assertEqual(diag['acquisition']['nuvola_confirmed_rank_0'],1)
   self.assertEqual(diag['acquisition']['nuvola_deferred_rank_3'],1)
   self.assertEqual(diag['acquisition']['nuvola_reject_principal_missing'],17)
+
+
+class NuvolaDisambiguationTests(unittest.TestCase):
+ def test_only_proven_ancillary_or_identical_bytes_can_be_removed(self):
+  from scanner import disambiguate_nuvola_primary
+  one,two='https://example.edu.it/a.pdf','https://example.edu.it/b.pdf'
+  original='AVVISO PUBBLICO PER LA SELEZIONE DI UNO PSICOLOGO. La domanda di partecipazione deve essere trasmessa entro il 19/11/2026.'
+  outcome='OGGETTO: Decreto di pubblicazione della graduatoria provvisoria di cui all’Avviso di selezione. IL DIRIGENTE SCOLASTICO. VISTI gli atti.'
+  actual={one:('pdf',original,[],one),two:('pdf',outcome,[],two)}
+  hashes={one:'a'*64,two:'b'*64}
+  self.assertEqual(disambiguate_nuvola_primary({one,two},[one,two],actual,hashes),one)
+  self.assertIsNone(disambiguate_nuvola_primary({one,two},[one,two,'unread'],actual,hashes))
+  actual[two]=('pdf',original,[],two)
+  self.assertIsNone(disambiguate_nuvola_primary({one,two},[one,two],actual,hashes))
+  hashes[two]=hashes[one]
+  self.assertEqual(disambiguate_nuvola_primary({one,two},[one,two],actual,hashes),one)

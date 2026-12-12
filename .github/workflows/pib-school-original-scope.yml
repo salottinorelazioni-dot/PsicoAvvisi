@@ -1,0 +1,31 @@
+name: PIB 12 - school principal and multiprofile original
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - 'pib/school_original_scope_probe.py'
+      - '.github/workflows/pib-school-original-scope.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r requirements.txt lxml
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
+      - name: Python and JavaScript regressions
+        run: |
+          python -m py_compile scanner.py positions.py pib/school_original_scope_probe.py
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+      - name: Reviewed original hash and position scope
+        run: python pib/school_original_scope_probe.py

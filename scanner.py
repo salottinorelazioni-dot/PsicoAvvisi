@@ -9,7 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 from compensation import collect_hourly
 from notice_details import extract_details
-from positions import apply_position_scope, position_scope
+from positions import apply_position_scope, position_scope, school_role_table_scope
 from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
@@ -245,6 +245,47 @@ def title_route(title):
         return 'generic'
     return None
 
+
+
+
+def nuvola_principal_ancillary(body):
+    """An explicitly titled outcome/form, not a quoted recital of an outcome."""
+    if application_form_only(body):
+        return True
+    opening=norm(body[:6000])
+    # Own subject heading precedes the issuing officer or first recital.
+    subject=re.search(r'\boggetto\s*:\s*(.{1,350}?)(?=\bil dirigente scolastico\b|\bvisti?\b|\bconsiderato\b|$)',opening)
+    own=subject[1] if subject else opening[:300]
+    return bool(re.match(r'\s*(?:decreto\s+(?:di\s+)?pubblicazione\s+(?:della|delle)\s+graduatori\w*|'
+                         r'graduatori\w*|verbale\s+(?:di\s+)?valutazione|'
+                         r'(?:decreto|determina)\s+(?:di\s+)?(?:nomina|conferimento|approvazione)|'
+                         r'esito\s+(?:della|del)\s+selezione)\b',own,re.I))
+
+
+def disambiguate_nuvola_primary(named,expected,actual_files,pdf_hashes):
+    """Remove only proven ancillary documents or byte-identical PDFs.
+    Never choose the most relevant of two distinct calls; unread files block
+    resolution, and a missing name alone cannot identify a principal."""
+    if len(named)<2 or not named.issubset(actual_files):
+        return None
+    if not set(expected).issubset(actual_files):
+        return None
+    candidates={}
+    for target in sorted(named):
+        doc=actual_files[target]
+        if not doc[1] or (doc[0]=='pdf' and not pdf_hashes.get(doc[3])):
+            return None
+        if nuvola_principal_ancillary(doc[1]):
+            continue
+        fingerprint=pdf_hashes.get(doc[3]) if doc[0]=='pdf' else None
+        candidates.setdefault(fingerprint or target,target)
+    if len(candidates)!=1:
+        return None
+    target=next(iter(candidates.values()))
+    body=actual_files[target][1]
+    if not recruitment_signal('',body) or not hit(PROFESSIONAL_APPLICATION,body):
+        return None
+    return target
 
 
 def nuvola_candidate_priority(title):
@@ -613,6 +654,10 @@ class Crawler:
             cached=self.cache.get(primary) if primary else None
             resolved=cached[3] if cached else primary
             scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality')) if resolved in self.document_layout and not academic else None
+            if scope is None and self.smart_validator and src['sector']=='Scuole' and resolved in self.document_layout:
+                scope=school_role_table_scope(resolved,self.document_layout[resolved],src.get('municipality'))
+                if scope is not None:
+                    metrics['school_table_scope']+=1
             listing=self.cache.get(url)
             authority={url,resolved,official_article,listing[3] if listing else None}
             checked={'url':url,'documents':attachments,'sector':src['sector']}
@@ -909,6 +954,10 @@ class Crawler:
                     unconfirmed('detail_identity')
                     return
                 actual_files={al:doc for al,doc in recovered if doc[0] in ('pdf','docx')}
+                if not primary_url and len(named)>1:
+                    primary_url=disambiguate_nuvola_primary(named,attachments_to_read,actual_files,self.pdf_hashes)
+                    if primary_url:
+                        metrics['nuvola_principal_disambiguated']+=1
                 if not primary_url and len(actual_files)==1 and len(attachments_to_read)==1:
                     primary_url=next(iter(actual_files))
                 original=actual_files.get(primary_url)
@@ -925,7 +974,7 @@ class Crawler:
                 if application_form_only(passage):
                     unconfirmed('application_form')
                     return
-                if OPAQUE_OUTCOME.search(norm(passage[:900])):
+                if nuvola_principal_ancillary(passage) or OPAQUE_OUTCOME.search(norm(passage[:900])):
                     unconfirmed('outcome')
                     return
                 if not recruitment_signal('',passage):
