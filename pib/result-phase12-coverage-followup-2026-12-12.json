@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-12",
+  "role": "development_only",
+  "baseline": "203d879f792d59e49f30ed07c74c205dcd45e969",
+  "candidate": "57c58567762eefbaadbf63722576375fc022aaea",
+  "production": "e57883453e8b19f3102f22db91f4b17adf57feb5",
+  "diagnostic": {
+    "commit": "3fb656a6b8d144a9dbd0f94ffb1a0ddab7ed50cc",
+    "run": 48969448366,
+    "missed": 2,
+    "indiction": 0,
+    "application": 2,
+    "profile": 2,
+    "recruitment": 2,
+    "internal": 0,
+    "form": 0
+  },
+  "comparison": {
+    "commit": "4c08db481cef40622d7f2008f6d97e732f14d154",
+    "run": 48969650320,
+    "originals_verified": 4,
+    "before_catalog": 2,
+    "after_catalog": 3,
+    "no_catalog_loss": true,
+    "requests": 11
+  },
+  "final_comparison": {
+    "run": 48969818899,
+    "originals_verified": 4,
+    "before_catalog": 3,
+    "after_catalog": 3,
+    "missed": 1,
+    "no_catalog_loss": true,
+    "requests": 11
+  },
+  "schools": {
+    "baseline_missing": 1176,
+    "candidate_missing": 1174,
+    "configured_sources": 2864,
+    "home_reached": 2,
+    "board_links": 2,
+    "board_reached": 1,
+    "robots_unavailable": 1,
+    "probe_requests": 6,
+    "raw_registry_missing": {
+      "statali": 17,
+      "paritarie": 1165
+    },
+    "raw_secondary_paritarie_grade_counts": {
+      "first": 19,
+      "second": 238
+    },
+    "codes": [
+      "NAIC8JA00B",
+      "NAIC8HZ008"
+    ]
+  },
+  "regressions": {
+    "run": 48969818932,
+    "python": 386,
+    "javascript": 29,
+    "chromium": "success",
+    "webkit": "success",
+    "intermediate_failures": [
+      {
+        "run": 48969448383,
+        "reason": "WebKit dependency apt Microsoft feed HTTP 403"
+      },
+      {
+        "run": 48969650315,
+        "reason": "health fixture lacked recognition of explicit vacancy heading as profile"
+      }
+    ]
+  },
+  "third_holdout": {
+    "private_head": "6b2708f091650c16f2eb7631ee5ce25be9fefdc4",
+    "archive_manifest_documents": 109,
+    "archive_expected_parts": 80,
+    "archive_present_parts": 15,
+    "previously_reported_verified_pairs": 25,
+    "archive_status": "incomplete_until_verified",
+    "admissions_certified": 0,
+    "scoring": false,
+    "limitations": "metadata and Git tree inspection only; no new byte-level validation or labels"
+  },
+  "regional_scan": false,
+  "main_modified": false,
+  "notification": false,
+  "promotion": false
+}

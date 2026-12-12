@@ -179,3 +179,8 @@ Candidato funzionale `c34a9754d9da4315ccf0f1771a2f60650da6c618`, [Actions 489584
 ### Fase 12 — copertura, ultimo aggiornamento
 
 Candidato funzionale `fcdad20e001639cfce07bc0f2d43ac1d83d5179b`. [Regressione 48962139815](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48962139815): 384 Python, 29 JS, Chromium e WebKit verdi. [Replay autentico di sviluppo 48961930857](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48961930857): 4/4 originali hash-verificati, 0→2 avvisi nel catalogo simulato con titolo generico. inPA slice 48→96 con arresto prudenziale; fixture 100 schede 52→4 pendenti, nessuna scansione reale. Terzo holdout ancora 0/100 ammessi. Gate 12 non superato, nessuna promozione. Vedere CHECKPOINT.md e result-phase12-coverage-2026-12-12.json.
+
+
+### Fase 12 — ulteriore verifica indizione e fonti
+
+Candidato funzionale `57c58567762eefbaadbf63722576375fc022aaea`: [Actions 48969818932](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48969818932) 386 Python/29 JS e due browser verdi. Replay autentico a righe ricostruite 2→3/4, finale 3→3/4; due home scolastiche aggiunte, un albo raggiunto e uno robots non verificabile, 1.174 gruppi senza URL su 2.864 fonti configurate. Terzo archivio privato incompleto (15/80 parti presenti, nessuna ammissione certificata). Gate 12 non superato. Report e checkpoint aggiornati, nessuna promozione.
