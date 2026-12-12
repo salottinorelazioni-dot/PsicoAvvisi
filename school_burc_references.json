@@ -1,0 +1,2018 @@
+{
+  "source": {
+    "title": "Allegato_224010 (1).pdf — Graduatoria",
+    "publisher": "BURC Regione Campania (footer)",
+    "sha256": "4c3cbd19bde42f3973f913501287d7936855a23dd94a1e80487cc2a8cf3b4250",
+    "pages": 7,
+    "imported": "2026-12-12",
+    "limitations": "School names and raw codes only; no grant/program/date established by this attachment. No inference of awards or active recruitment. Scores and application IDs omitted."
+  },
+  "references": [
+    {
+      "name": "ISTITUTO COMPRENSIVO SAN TOMMASO - F. TEDESCO",
+      "code": "AVIC81200C"
+    },
+    {
+      "name": "IC \"CARLO DEL BALZO\"",
+      "code": "AVIC81800B"
+    },
+    {
+      "name": "IC MONS. P. GUERRIERO -AVELLA",
+      "code": "AVIC842008"
+    },
+    {
+      "name": "Istituto comprensivo Benedetto Croce di Lauro",
+      "code": "AVIC84600G"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"N. Iannaccone\"",
+      "code": "AVIC86000T"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO CARDITO \"P.S.MANCINI\"",
+      "code": "AVIC86200D"
+    },
+    {
+      "name": "IC A. Manzoni",
+      "code": "AVIC864005"
+    },
+    {
+      "name": "IC GIOVANNI XXIII - G.PARINI",
+      "code": "AVIC86600R"
+    },
+    {
+      "name": "ISTITUTO OMNICOMPRENSIVO F. DE SANCTIS",
+      "code": "AVIC86700L"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO GIOVANNI PALATUCCI",
+      "code": "AVIC86800C"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"R. GUARINI\"",
+      "code": "AVIC87000C"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"Francesco De Sanctis\"",
+      "code": "AVIC871008"
+    },
+    {
+      "name": "IC CRISCUOLI",
+      "code": "AVIC87500G"
+    },
+    {
+      "name": "ISTITUTO OMNICOMPRENSIVO FRANCESCO DESANCTIS",
+      "code": "AVIC877007"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"A.F.GALIANI\"",
+      "code": "AVIC880003"
+    },
+    {
+      "name": "IISS RUGGERO II",
+      "code": "AVIS023003"
+    },
+    {
+      "name": "IS AECLANUM",
+      "code": "AVIS02700A"
+    },
+    {
+      "name": "ITE \"LUIGI AMABILE\"",
+      "code": "AVTD03000B"
+    },
+    {
+      "name": "Convitto Nazionale Avellino",
+      "code": "AVVC01000E"
+    },
+    {
+      "name": "IC ANDREA MAZZARELLA",
+      "code": "BNIC813004"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE - COLLE SANNITA",
+      "code": "BNIC833009"
+    },
+    {
+      "name": "istituto comprensivo francesco de sanctis",
+      "code": "BNIC83800C"
+    },
+    {
+      "name": "Istituto comprensivo \"I.Alpi\" di Montesarchio",
+      "code": "BNIC855006"
+    },
+    {
+      "name": "IIS E. Fermi",
+      "code": "BNIS00300N"
+    },
+    {
+      "name": "IIS \" A. LOMBARDI\" Airola",
+      "code": "BNIS00800R"
+    },
+    {
+      "name": "bnis013008@pec.istruzione.it",
+      "code": "BNIS013008"
+    },
+    {
+      "name": "ISTITUTO DI ISTRUZIONE SUPERIORE \"G. ALBERTI\"",
+      "code": "BNIS014004"
+    },
+    {
+      "name": "IIS Galilei-Vetrone",
+      "code": "BNIS01600Q"
+    },
+    {
+      "name": "IIS \"CARAFA GIUSTINIANI\"",
+      "code": "BNIS022003"
+    },
+    {
+      "name": "IIS \"Aldo Moro\"",
+      "code": "BNIS02600A"
+    },
+    {
+      "name": "LICEO CLASSICO PIETRO GIANNONE",
+      "code": "BNPC02000N"
+    },
+    {
+      "name": "Ipsar Le Streghe",
+      "code": "BNRH030005"
+    },
+    {
+      "name": "TERZO CIRCOLO DIDATTICO DI MONDRAGONE",
+      "code": "CEEE04500P"
+    },
+    {
+      "name": "CIRCOLO DIDATTICO PAPA GIOVANNI PAOLO II",
+      "code": "CEEE07300V"
+    },
+    {
+      "name": "I.C \"F. COLLECINI - GIOVANNI XXII\"",
+      "code": "CEIC80800N"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO DI ALIFE",
+      "code": "CEIC81500R"
+    },
+    {
+      "name": "ICS CALES SALVO D'ACQUISTO",
+      "code": "CEIC82200X"
+    },
+    {
+      "name": "IAC DANTE ALIGHIERI",
+      "code": "CEIC82300Q"
+    },
+    {
+      "name": "IC VITULAZIO",
+      "code": "CEIC82500B"
+    },
+    {
+      "name": "I.A.C. S. Giovanni Bosco",
+      "code": "CEIC82900P"
+    },
+    {
+      "name": "Istituto comprensivo Raffaele Calderisi",
+      "code": "CEIC84000D"
+    },
+    {
+      "name": "IAC \"SOLIMENE\"",
+      "code": "CEIC84600C"
+    },
+    {
+      "name": "I.C. \"G. GALILEI\"",
+      "code": "CEIC848004"
+    },
+    {
+      "name": "I.A.C. \"L. VAN BEETHOVEN\"",
+      "code": "CEIC855007"
+    },
+    {
+      "name": "IAC Giovanni XXIII",
+      "code": "CEIC85900E"
+    },
+    {
+      "name": "A. De Curtis",
+      "code": "CEIC863006"
+    },
+    {
+      "name": "I.A.C. \"ALVIGNANO\"",
+      "code": "CEIC868009"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"Giuseppe Ungaretti\"",
+      "code": "CEIC87300R"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO CASTEL VOLTURNO VILL.COPPOLA D.D.",
+      "code": "CEIC87900Q"
+    },
+    {
+      "name": "Istituto Comprensivo Castel Volturno Centro",
+      "code": "CEIC88000X"
+    },
+    {
+      "name": "IC MACERATA CAMPANIA",
+      "code": "CEIC88300B"
+    },
+    {
+      "name": "Istituto Comprensivo \"De Filippo - Viviani\"",
+      "code": "CEIC88600V"
+    },
+    {
+      "name": "\"Carinola Falciano del Massico\"",
+      "code": "CEIC88700P"
+    },
+    {
+      "name": "I.C. ROCCO - CAV- CINQUEGRANA",
+      "code": "CEIC89400T"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO CASAPESENNA",
+      "code": "CEIC89600D"
+    },
+    {
+      "name": "IC BASILE DON MILANI",
+      "code": "CEIC898005"
+    },
+    {
+      "name": "Istituto Comprensivo \"Mattia De Mare\"",
+      "code": "CEIC899001"
+    },
+    {
+      "name": "I.C. \"Ruggiero-3°Circolo\"",
+      "code": "CEIC8A000N"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE \"Pier delle Vigne\" - CAPUA (CE)",
+      "code": "CEIC8A3005"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE \"GARIBALDI MONTALCINI\"",
+      "code": "CEIC8A600L"
+    },
+    {
+      "name": "Istituto Comprensivo don Milani",
+      "code": "CEIC8A9004"
+    },
+    {
+      "name": "I.C. DE AMICIS",
+      "code": "CEIC8AA00D"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"FALCONE E BORSELLINO\"",
+      "code": "CEIC8AB009"
+    },
+    {
+      "name": "Istituto Compensivo di Gricignano di Aversa \"F. Santagata\"",
+      "code": "CEIC8AH008"
+    },
+    {
+      "name": "I.C. \"SERAO - FERMI\" CELLOLE",
+      "code": "CEIC8AK009"
+    },
+    {
+      "name": "MADDALONI 2 VALLE DI MADDALONI",
+      "code": "CEIC8AL005"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO di GRAZZANISE",
+      "code": "CEIC8AM001"
+    },
+    {
+      "name": "Istituto comprensivo Franco Imposimato",
+      "code": "CEIC8AN00R"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE LUIGI SETTEMBRINI",
+      "code": "CEIC8AU001"
+    },
+    {
+      "name": "I.C.A.Moro di Maddaloni",
+      "code": "CEIC8AV00R"
+    },
+    {
+      "name": "ICMIGNANO M.L..-MARZNAO",
+      "code": "CEIC8AX00C"
+    },
+    {
+      "name": "Istituto Comprensivo",
+      "code": "CEIC8AZ004"
+    },
+    {
+      "name": "Istituto Comprensivo “Dante Alighieri”",
+      "code": "CEIC8BB00X"
+    },
+    {
+      "name": "Istituto Comprensivo \"Giannone - De Amicis\"",
+      "code": "CEIC8BC00Q"
+    },
+    {
+      "name": "Istituto Comprensivo Alto Casertano",
+      "code": "CEIC8BE00B"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE MATESE",
+      "code": "CEIC8BG003"
+    },
+    {
+      "name": "- I.S.I.S.S. Piedimonte Matese",
+      "code": "CEIS00200V"
+    },
+    {
+      "name": "ISISS G. MARCONI",
+      "code": "CEIS006006"
+    },
+    {
+      "name": "ISISS G.B. NOVELLI",
+      "code": "CEIS01100N"
+    },
+    {
+      "name": "IIS Vincenzo De Franchis",
+      "code": "CEIS02900V"
+    },
+    {
+      "name": "IIS Leonardo Da Vinci Aversa",
+      "code": "CEIS03100V"
+    },
+    {
+      "name": "ISIS Galileo Ferraris",
+      "code": "CEIS03200P"
+    },
+    {
+      "name": "isis Alessandro Volta",
+      "code": "CEIS03700T"
+    },
+    {
+      "name": "ISISS \"P. S. Lener\"",
+      "code": "CEIS03900D"
+    },
+    {
+      "name": "IIS Liceo Artistico \"San Leucio\"",
+      "code": "CEIS042009"
+    },
+    {
+      "name": "ISIS \"FEDERICO II\" CAPUA",
+      "code": "CEIS044001"
+    },
+    {
+      "name": "istituto superiore statale francesco giordani",
+      "code": "CEIS04600L"
+    },
+    {
+      "name": "I.I.S. \"Leonardo Da Vinci S. Maria C.V.\"",
+      "code": "CEIS04700C"
+    },
+    {
+      "name": "scuola secondaria di primo grado “Massimo Stanzione”",
+      "code": "CEMM07000A"
+    },
+    {
+      "name": "I.C. CIMAROSA- IV CIRCOLO",
+      "code": "CEMM84501M"
+    },
+    {
+      "name": "I.C. PRINCIPE DI PIEMONTE",
+      "code": "CEMM877015"
+    },
+    {
+      "name": "LICEO CLASSICO E MUSICALE \"DOMENICO CIRILLO\"",
+      "code": "CEPC02000P"
+    },
+    {
+      "name": "Liceo Classico \"Pietro Giannone\"",
+      "code": "CEPC110001"
+    },
+    {
+      "name": "LICEO STATALE \"N. jOMMELLI\"",
+      "code": "CEPM02000V"
+    },
+    {
+      "name": "Liceo Statale \"S. Pizzi\" -",
+      "code": "CEPM03000D"
+    },
+    {
+      "name": "Liceo Scientifico Statale E. Fermi",
+      "code": "CEPS02000T"
+    },
+    {
+      "name": "Liceo \"Federico Quercia\"",
+      "code": "CEPS03000C"
+    },
+    {
+      "name": "Liceo Leonardo da Vinci",
+      "code": "CEPS060008"
+    },
+    {
+      "name": "liceo scientifico statale Emilio Gino Segrè",
+      "code": "CEPS130009"
+    },
+    {
+      "name": "Istituto Tecnico Statale \"C.Andreozzi\"",
+      "code": "CETD21000R"
+    },
+    {
+      "name": "I.T. Guido Carli",
+      "code": "CETD22000B"
+    },
+    {
+      "name": "ITS \"M. Buonarroti\"",
+      "code": "CETL06000E"
+    },
+    {
+      "name": "IC \"TITO LIVIO-FIORELLI\"",
+      "code": "NAAA8G401B"
+    },
+    {
+      "name": "30° CIRCOLO DIDATTICO DI NAPOLI \"G. PARINI\"",
+      "code": "NAEE03000V"
+    },
+    {
+      "name": "PRIMO CIRCOLO DIDATTICO DON ANTONIO RIBOLDI",
+      "code": "NAEE10100Q"
+    },
+    {
+      "name": "2 C D Don Peppe Diana",
+      "code": "NAEE10200G"
+    },
+    {
+      "name": "Direzione Didattica 3° Circolo Aldo Moro",
+      "code": "NAEE105003"
+    },
+    {
+      "name": "1° CIRCOLO DIDATTICO \"ENRICO FERMI\"",
+      "code": "NAEE13600P"
+    },
+    {
+      "name": "Circolo didattico Statale G.Pascoli Grumo Nevano",
+      "code": "NAEE14300T"
+    },
+    {
+      "name": "Direzione didattica statale Primo Circolo di Ischia",
+      "code": "NAEE14400N"
+    },
+    {
+      "name": "POGGIOMARINO 2 -TORTORELLE",
+      "code": "NAEE15800G"
+    },
+    {
+      "name": "I Circolo Didattico Pompei Capoluogo",
+      "code": "NAEE162007"
+    },
+    {
+      "name": "QUALIANO 1 - rione principe",
+      "code": "NAEE17200T"
+    },
+    {
+      "name": "DIREZIONE DIDATTICA STATALE 1° CIRCOLO",
+      "code": "NAEE17300N"
+    },
+    {
+      "name": "DIREZIONE DIDATTICA I CIRCOLO",
+      "code": "NAEE177001"
+    },
+    {
+      "name": "4 Circolo Didattico \"C.N. Cesaro\"",
+      "code": "NAEE191007"
+    },
+    {
+      "name": "DIREZIONE DIDATTICA STATALE 3° CIRCOLO DI GIUGLIANO",
+      "code": "NAEE218002"
+    },
+    {
+      "name": "SECONDO CIRCOLO ENRICO CELENTANO POMPEI",
+      "code": "NAEE220002"
+    },
+    {
+      "name": "D.D. 3°CIRCOLO \"M.T. DI CALCUTTA\"",
+      "code": "NAEE32300A"
+    },
+    {
+      "name": "IV Circolo Didattico \"Verolino-Verone\"",
+      "code": "NAEE34400B"
+    },
+    {
+      "name": "5° CIRCOLO MARIA MONTESSORI",
+      "code": "NAEE346003"
+    },
+    {
+      "name": "Settimo Circolo Didattico \"Salvatore Di Giacomo\"",
+      "code": "NAEE361005"
+    },
+    {
+      "name": "circolo didattico",
+      "code": "NAEE515005"
+    },
+    {
+      "name": "IS DELLA PORTA PORZIO COLOSIMO",
+      "code": "NAI14300X"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE MARCO POLO",
+      "code": "NAIC80200L"
+    },
+    {
+      "name": "Istituto Comprensivo \"Padre Arturo d?Onofrio\"",
+      "code": "NAIC80300C"
+    },
+    {
+      "name": "I.C. 43° Tasso San Gaetano",
+      "code": "NAIC80700Q"
+    },
+    {
+      "name": "IC NOVARO CAVOUR",
+      "code": "NAIC82200T"
+    },
+    {
+      "name": "IC SABATINO MINUCCI",
+      "code": "NAIC825009"
+    },
+    {
+      "name": "I.C. Savio Alfieri",
+      "code": "NAIC827001"
+    },
+    {
+      "name": "I.C. 80 BERLINGUER",
+      "code": "NAIC82800R"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE Domenico Cimarosa",
+      "code": "NAIC833008"
+    },
+    {
+      "name": "Istituto Comprensivo Anna Baldino",
+      "code": "NAIC839007"
+    },
+    {
+      "name": "IC DENZA- C.MARE 4",
+      "code": "NAIC847006"
+    },
+    {
+      "name": "IC VITTORINO DA FELTRE - SARRIA MONTI",
+      "code": "NAIC85100T"
+    },
+    {
+      "name": "Istituto comprensivo \" A. D'Avino\"",
+      "code": "NAIC855005"
+    },
+    {
+      "name": "ICS 'Matilde Serao'",
+      "code": "NAIC85700R"
+    },
+    {
+      "name": "Istituto Comprensivo Statale Agostino Gemelli",
+      "code": "NAIC85800L"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO EDUARDO DE FILIPPO",
+      "code": "NAIC863004"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"M.Buonocore-A.Fienga\"",
+      "code": "NAIC871003"
+    },
+    {
+      "name": "I.C. \"G. Falcone\"",
+      "code": "NAIC87500A"
+    },
+    {
+      "name": "IC Vincenzo Mennella",
+      "code": "NAIC88000T"
+    },
+    {
+      "name": "ISTITUO COMPRENSIVO SALVATORE QUASIMODO",
+      "code": "NAIC88100N"
+    },
+    {
+      "name": "Istituto Comprensivo \"G. Capuozzo\"",
+      "code": "NAIC892004"
+    },
+    {
+      "name": "T. Confalonieri-A. Ristori",
+      "code": "NAIC89900V"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO SAN GIOVANNI BOSCO NAPOLI",
+      "code": "NAIC8A500P"
+    },
+    {
+      "name": "I.C. 9° CUOCO-SCHIPA",
+      "code": "NAIC8A8006"
+    },
+    {
+      "name": "Istituto Comprensivo \"Roberto Bracco\"",
+      "code": "NAIC8AD00V"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE FRANCESCO DI CAPUA",
+      "code": "NAIC8AH006"
+    },
+    {
+      "name": "Aldo Moro",
+      "code": "NAIC8AJ002"
+    },
+    {
+      "name": "ic ten m de rosa",
+      "code": "NAIC8AL00B"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO 2 \"FILIPPO CAULINO\"",
+      "code": "NAIC8AM007"
+    },
+    {
+      "name": "IC IBESEN DI CASAMICCIOLA TERME",
+      "code": "NAIC8AR00E"
+    },
+    {
+      "name": "I.C.Pellico-Iozzino",
+      "code": "NAIC8AS00A"
+    },
+    {
+      "name": "IC 49° Toti Borsi Giurleo",
+      "code": "NAIC8B0006"
+    },
+    {
+      "name": "IC ALDO MORO",
+      "code": "NAIC8B200T"
+    },
+    {
+      "name": "IC 88° E. DE FILIPPO DI NAPOLI",
+      "code": "NAIC8B300N"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"MATTEO DELLA CORTE\"",
+      "code": "NAIC8B400D"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"AMEDEO MAIURI\"",
+      "code": "NAIC8B5009"
+    },
+    {
+      "name": "Forzati-De curtis",
+      "code": "NAIC8B7001"
+    },
+    {
+      "name": "I.C.San giovanni Bosco - De Sica",
+      "code": "NAIC8B800R"
+    },
+    {
+      "name": "IC SAURO ERRICO PASCOLI",
+      "code": "NAIC8B900L"
+    },
+    {
+      "name": "IC PIERO ANGELA",
+      "code": "NAIC8BF005"
+    },
+    {
+      "name": "I.C. V. Alfieri",
+      "code": "NAIC8BG001"
+    },
+    {
+      "name": "ICS GIAMPIETRO-ROMANO",
+      "code": "NAIC8BK00T"
+    },
+    {
+      "name": "I. C. G. B. ANGIOLETTI",
+      "code": "NAIC8BM00D"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"PIANO DI SORRENTO\"",
+      "code": "NAIC8BN009"
+    },
+    {
+      "name": "Istituto Comprensivo 3 \"DON PEPPE DIANA\" PORTICI",
+      "code": "NAIC8BP001"
+    },
+    {
+      "name": "Imbriani De' Liguori",
+      "code": "NAIC8BQ00R"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO CASANOVA-COSTANTINOPOLI",
+      "code": "NAIC8BV009"
+    },
+    {
+      "name": "Istituto Comprensivo 2 Omero Mazzini Don Milani",
+      "code": "NAIC8BW005"
+    },
+    {
+      "name": "Ic29 miraglia-sogliano",
+      "code": "NAIC8BY00R"
+    },
+    {
+      "name": "I.C.3 DON BOSCO-D'ASSISI",
+      "code": "NAIC8C4004"
+    },
+    {
+      "name": "Istituto comprensivo 4 De Lauzieres Portici",
+      "code": "NAIC8CC008"
+    },
+    {
+      "name": "IC 1 Mazza COlamarino",
+      "code": "NAIC8CL008"
+    },
+    {
+      "name": "IC2Sauro-Morelli",
+      "code": "NAIC8CN00X"
+    },
+    {
+      "name": "GIOVANNI FALCONE",
+      "code": "NAIC8CP00G"
+    },
+    {
+      "name": "IC GAETANO DONIZETTI",
+      "code": "NAIC8CT008"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO DON GIUSTINO RUSSOLILLO",
+      "code": "NAIC8CU004"
+    },
+    {
+      "name": "I.C. 72° PALASCIANO",
+      "code": "NAIC8CV00X"
+    },
+    {
+      "name": "IC 78 Cariteo Italico",
+      "code": "NAIC8CX00G"
+    },
+    {
+      "name": "IC 41 CONSOLE",
+      "code": "NAIC8CY00B"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO DON LORENZO MILANI",
+      "code": "NAIC8CZ007"
+    },
+    {
+      "name": "istituto comprensivo Massimo Troisi",
+      "code": "NAIC8D00D"
+    },
+    {
+      "name": "Istituto comprensivo 19 Russo Montale",
+      "code": "NAIC8D1007"
+    },
+    {
+      "name": "I. C. 2 F. DATI",
+      "code": "NAIC8D300V"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO 2 DE GASPERI",
+      "code": "NAIC8D400P"
+    },
+    {
+      "name": "IC 5 ARTIACO",
+      "code": "NAIC8D7006"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO PULCARELLI PASTENA",
+      "code": "NAIC8D900T"
+    },
+    {
+      "name": "IC3 de Curtis - Ungaretti Iovino",
+      "code": "NAIC8DA007"
+    },
+    {
+      "name": "Istituto Comprensivo 28 Giovanni XXIII-Aliotta",
+      "code": "NAIC8DC00V"
+    },
+    {
+      "name": "IC 5 FALCONE PACIANO",
+      "code": "NAIC8DE00E"
+    },
+    {
+      "name": "I.C. \"G. FALCONE - R. SCAUDA\"",
+      "code": "NAIC8DF00A"
+    },
+    {
+      "name": "IC 64° - Rodari - Moscati -D'Acquisto",
+      "code": "NAIC8DG006"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO 2 PANZINI",
+      "code": "NAIC8DH002"
+    },
+    {
+      "name": "IC 2 \"De Amicis Diaz\"",
+      "code": "NAIC8DL00V"
+    },
+    {
+      "name": "IC STATALE \"DON MILANI ALIPERTI\"",
+      "code": "NAIC8DT00V"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO 3 RODARI ANNECCHINO",
+      "code": "NAIC8DU00P"
+    },
+    {
+      "name": "IC 4 PERGOLESI",
+      "code": "NAIC8DV00E"
+    },
+    {
+      "name": "Istituto Comprensivo Statale 2 Don Bosco - Verdi",
+      "code": "NAIC8DX006"
+    },
+    {
+      "name": "Istituto Comprensivo Forio1",
+      "code": "NAIC8E0002"
+    },
+    {
+      "name": "Istituto Comprensivo Novio Atellano",
+      "code": "NAIC8E200N"
+    },
+    {
+      "name": "IC 35 Scudillo Carafa Salvemini",
+      "code": "NAIC8E300D"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO GRAGNANO 3 \"STAGLIE - P.CO IMPERIALE\"",
+      "code": "NAIC8E6001"
+    },
+    {
+      "name": "IC NICOLINI DI GIACOMO",
+      "code": "NAIC8E800L"
+    },
+    {
+      "name": "I C FOSCOLO OBERDAN",
+      "code": "NAIC8E900C"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO S.M. MILANI-CAIVANO",
+      "code": "NAIC8EB00N"
+    },
+    {
+      "name": "I.C. 46 SCIALOJA CORTESE RODINO'",
+      "code": "NAIC8EC00D"
+    },
+    {
+      "name": "IC 3 “Castaldi-Rodari”",
+      "code": "NAIC8ED009"
+    },
+    {
+      "name": "I.C. S.DI GIACOMO - E. DE NICOLA",
+      "code": "NAIC8EE005"
+    },
+    {
+      "name": "Boscotrecase IC 1 - S.M. Prisco",
+      "code": "NAIC8EJ00T"
+    },
+    {
+      "name": "Istituto Comprensivo G.SPERANZA D.A LETTIERI CENTOLA",
+      "code": "NAIC8EM009"
+    },
+    {
+      "name": "I.C. NINO CORTESE CASORIA",
+      "code": "NAIC8EN005"
+    },
+    {
+      "name": "Istituto Comprensivo Casoria 1 Ludovico da Casoria",
+      "code": "NAIC8ET00D"
+    },
+    {
+      "name": "Istituto Comprensivo Mauro Mitilini",
+      "code": "NAIC8EU009"
+    },
+    {
+      "name": "IC \"BOVIO-PONTILLO-PASCOLI",
+      "code": "NAIC8EX00R"
+    },
+    {
+      "name": "Istituto Comprensivo \"F.lli Mercogliano-Guadagni\"",
+      "code": "NAIC8EZ00C"
+    },
+    {
+      "name": "Istituto comprensivo 20 Villa Fleurent",
+      "code": "NAIC8F100C"
+    },
+    {
+      "name": "Giovanni XXIII",
+      "code": "NAIC8F2008"
+    },
+    {
+      "name": "ic don milani pestalozzi",
+      "code": "NAIC8F440X"
+    },
+    {
+      "name": "I.C. DON L. MILANI di QUARTO",
+      "code": "NAIC8F700B"
+    },
+    {
+      "name": "IC RADICE SANZIO AMMATURO",
+      "code": "NAIC8F8007"
+    },
+    {
+      "name": "SANT'ANTIMO IC 1 ROMEO",
+      "code": "NAIC8FB008"
+    },
+    {
+      "name": "I.C. 3°-Gadda",
+      "code": "NAIC8FC004"
+    },
+    {
+      "name": "I.C. 2 Massaia",
+      "code": "NAIC8FE00Q"
+    },
+    {
+      "name": "istituto comprensivo 3 Dorso",
+      "code": "NAIC8FF00G"
+    },
+    {
+      "name": "Istituto Comprensivo Statale I.C. 4 Stanziale",
+      "code": "NAIC8FG00B"
+    },
+    {
+      "name": "I. C. 2 A. CICCONE",
+      "code": "NAIC8FH007"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO 3 CESCELLI",
+      "code": "NAIC8FJ00C"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"A. CAPRARO\"",
+      "code": "NAIC8FN00Q"
+    },
+    {
+      "name": "I.C.S. \" A. Omodeo-L.V. Beethoven\"",
+      "code": "NAIC8FQ007"
+    },
+    {
+      "name": "I.C. AMANZIO RANUCCI ALFIERI",
+      "code": "NAIC8FU00X"
+    },
+    {
+      "name": "ic santagata",
+      "code": "NAIC8FV00Q"
+    },
+    {
+      "name": "I.C. LEOPARDI PARINI ROVIGLIANO",
+      "code": "NAIC8FY007"
+    },
+    {
+      "name": "IC 1 D'ACQUISTO-LEONE",
+      "code": "NAIC8G1003"
+    },
+    {
+      "name": "IC 4 SULMONA CATULLO SALESIANE",
+      "code": "NAIC8G200V"
+    },
+    {
+      "name": "IC NA 55 PISCICELLI-MAIURI",
+      "code": "NAIC8G300P"
+    },
+    {
+      "name": "I.C. \"D'OVIDIO - NICOLARDI - E.A. MARIO\"",
+      "code": "NAIC8G500A"
+    },
+    {
+      "name": "IC SIANI ALIGHIERI",
+      "code": "NAIC8G7002"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO MARCONI TORRICELLI",
+      "code": "NAIC8GC00P"
+    },
+    {
+      "name": "I.C.D'ANGIO VIA VESUVIO",
+      "code": "NAIC8GF006"
+    },
+    {
+      "name": "I.C SAN ROCCO MARANO DI NAPOLI",
+      "code": "NAIC8GH00T"
+    },
+    {
+      "name": "IC COZZOLINO D'AVINO",
+      "code": "NAIC8GK00V"
+    },
+    {
+      "name": "I.C.5 AMEDEO MAIURI",
+      "code": "NAIC8GL00P"
+    },
+    {
+      "name": "IC FORIO2 \" Don Vincenzo Avallone\"",
+      "code": "NAIC8GN00A"
+    },
+    {
+      "name": "IC 3 DON MILANI CAPASSO",
+      "code": "NAIC8GQ00T"
+    },
+    {
+      "name": "Istituto Comprensivo Di Giacomo - Santa Chiara",
+      "code": "NAIC8GR00N"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO MICHELANGELO AUGUSTO",
+      "code": "NAIC8GT00P"
+    },
+    {
+      "name": "IC Colombo",
+      "code": "NAIC8GV00A"
+    },
+    {
+      "name": "IC MADRE CLAUDIA RUSSO SOLIMENA",
+      "code": "NAIC8GW006"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO ERCOLANO 2 - GIAMPAGLIA IACCARINO",
+      "code": "NAIC8GY00T"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"5 MONTALE\"",
+      "code": "NAIC8GZ00N"
+    },
+    {
+      "name": "MDP Capoluogo Vespucci",
+      "code": "NAIC8HA00N"
+    },
+    {
+      "name": "Istituto Comprensivo \" Ischia2-G.Scotti\"",
+      "code": "NAIC8HN001"
+    },
+    {
+      "name": "I.C. 69# S.BARBATO - MARINO S.ROSA",
+      "code": "NAIC8HP00L"
+    },
+    {
+      "name": "17° ANDREA ANGIULLI",
+      "code": "NAIC8HQ00C"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"Ungaretti-Fucini\"",
+      "code": "NAIC8HR008"
+    },
+    {
+      "name": "IC \"Lizzadri-Roncalli\"",
+      "code": "NAIC8HS00D"
+    },
+    {
+      "name": "ISIS Luca Pacioli",
+      "code": "NAIS001001"
+    },
+    {
+      "name": "IISS DUCA DEGLI ABRUZZI DI NAPOLI",
+      "code": "NAIS00300L"
+    },
+    {
+      "name": "iss Pitagora",
+      "code": "NAIS00400C"
+    },
+    {
+      "name": "I.I.S. \"M.P. VITRUVIO\"",
+      "code": "NAIS00900G"
+    },
+    {
+      "name": "IIS A. TILGHER",
+      "code": "NAIS01100G"
+    },
+    {
+      "name": "istituto istruzione superiore cristofaro mennella",
+      "code": "NAIS01200B"
+    },
+    {
+      "name": "I.I.S. don Milani Gragnano",
+      "code": "NAIS013007"
+    },
+    {
+      "name": "Istituto Polispecialistico \"San Paolo\" Sorrento",
+      "code": "NAIS01600P"
+    },
+    {
+      "name": "IS ITCG LS LEONARDO DA VINCI di POGGIOMARINO",
+      "code": "NAIS019006"
+    },
+    {
+      "name": "ISIS Elena di Savoia",
+      "code": "NAIS021006"
+    },
+    {
+      "name": "IISS\"F. CARACCIOLO-G.DA PROCIDA\"",
+      "code": "NAIS02300T"
+    },
+    {
+      "name": "LICEO STATALE GANDHI di Casoria (Na)",
+      "code": "NAIS02900R"
+    },
+    {
+      "name": "ISTITUTO F. DEGNI",
+      "code": "NAIS048006"
+    },
+    {
+      "name": "ISTITUTO ALFONSO CASANOVA",
+      "code": "NAIS051002"
+    },
+    {
+      "name": "ISTITUTO DI ISTRUZIONE SUPERIORE \"LUIGI DE' MEDICI\"",
+      "code": "NAIS05800R"
+    },
+    {
+      "name": "Istituto d'Istruzione Secondaria Superiore “Giancarlo Siani”",
+      "code": "NAIS05900L"
+    },
+    {
+      "name": "I. S. Andrea Torrente",
+      "code": "NAIS06700G"
+    },
+    {
+      "name": "isis filangieri",
+      "code": "NAIS07600A"
+    },
+    {
+      "name": "ISIS EUROPA",
+      "code": "NAIS078002"
+    },
+    {
+      "name": "IIS ROCCO SCOTELLARO",
+      "code": "NAIS08200N"
+    },
+    {
+      "name": "Istituto di Istruzione Superiore Liceale \"Q. Orazio Flacco\"",
+      "code": "NAIS08300D"
+    },
+    {
+      "name": "IIS CARLO LEVI",
+      "code": "NAIS084009"
+    },
+    {
+      "name": "I.S. MARIO PAGANO",
+      "code": "NAIS08700R"
+    },
+    {
+      "name": "ISIS TASSINARI",
+      "code": "NAIS09100C"
+    },
+    {
+      "name": "IIS DON GEREMIA PISCOPO",
+      "code": "NAIS092008"
+    },
+    {
+      "name": "IIS SANNINO - DE CILLIS",
+      "code": "NAIS09600G"
+    },
+    {
+      "name": "ISIS VITTORIO VENETO",
+      "code": "NAIS098007"
+    },
+    {
+      "name": "IIS G.Siani di Napoli",
+      "code": "NAIS099003"
+    },
+    {
+      "name": "IIS F.S.NITTI",
+      "code": "NAIS10200N"
+    },
+    {
+      "name": "ISIS MELISSA BASSI",
+      "code": "NAIS11100C"
+    },
+    {
+      "name": "Saviano Marigliano Montalcini-Ferraris",
+      "code": "NAIS113004"
+    },
+    {
+      "name": "LEONE-NOBILE",
+      "code": "NAIS11400X"
+    },
+    {
+      "name": "ISIS EMILIO SERENI",
+      "code": "NAIS121003"
+    },
+    {
+      "name": "Istituto d'Istruzione Superiore Statale \"Francesco de Gennaro\"",
+      "code": "NAIS12200V"
+    },
+    {
+      "name": "I.I.S.S.S. \"E. Pantaleo\" -Torre del Greco",
+      "code": "NAIS12800T"
+    },
+    {
+      "name": "ISS MANLIO ROSSI DORIA",
+      "code": "NAIS134005"
+    },
+    {
+      "name": "IS MARCONI",
+      "code": "NAIS13700L"
+    },
+    {
+      "name": "ISTITUTO SUPERIORE STATALE \"CARLO ALBERTO DALLA CHIESA\"",
+      "code": "NAIS13800C"
+    },
+    {
+      "name": "Istituto Superiore Bernini De Sanctis",
+      "code": "NAIS141008"
+    },
+    {
+      "name": "ISIS ENRICO CARUSO",
+      "code": "NAIS142004"
+    },
+    {
+      "name": "IS GALIANI DA VINCI",
+      "code": "NAIS14400Q"
+    },
+    {
+      "name": "I.S. MASULLO THETI",
+      "code": "NAIS14600B"
+    },
+    {
+      "name": "IS Polo delle Arti \"Caselli Palizzi\"",
+      "code": "NAIS147007"
+    },
+    {
+      "name": "Scuola secondaria di primo grado Andrea Belvedere",
+      "code": "NAMM005005"
+    },
+    {
+      "name": "Illuminato-Cirino",
+      "code": "NAMM0A000L"
+    },
+    {
+      "name": "Scuola Secondaria Statale di primo grado Gobetti-De Filippo",
+      "code": "NAMM0A100C"
+    },
+    {
+      "name": "Scuola Secondaria di primo grado Gramsci-Impastato",
+      "code": "NAMM0AY007"
+    },
+    {
+      "name": "Scuola Secondaria di Secondo Grado \"G. Caporale\" - Acerra",
+      "code": "NAMM15100Q"
+    },
+    {
+      "name": "Scuola secondaria di Primo Grado \"Angelo Mozzillo\"",
+      "code": "NAMM162006"
+    },
+    {
+      "name": "SCUOLA SECONDARIA STATALE DI 1° \"G.M. CANTE\"",
+      "code": "NAMM29500A"
+    },
+    {
+      "name": "SSSI GRADO ADA NEGRI",
+      "code": "NAMM535009"
+    },
+    {
+      "name": "SCUOLA SECONDARIA DI PRIMO GRADO \"VIALE DELLE ACACIE\"",
+      "code": "NAMM607002"
+    },
+    {
+      "name": "S.S.S. DI PRIMO GRADO PIRANDELLO-SVEVO",
+      "code": "NAMM649004"
+    },
+    {
+      "name": "I.C. NICOLA ROMEO",
+      "code": "NAMM84501G"
+    },
+    {
+      "name": "I C MASCOLO DE CURTIS",
+      "code": "NAMM85301"
+    },
+    {
+      "name": "Istituto comprensivo statale \"E. De Nicola\"",
+      "code": "NAMM898018"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"Antonio De Curtis\"",
+      "code": "NAMM8A701B"
+    },
+    {
+      "name": "IC Leonardo da Vinci",
+      "code": "NAMM8AK01L"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO \"G. MAMELI\"",
+      "code": "NAMM8AP01X"
+    },
+    {
+      "name": "IC BORRELLI",
+      "code": "NAMM8B6016"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO D'AOSTA",
+      "code": "NAMM8CG01L"
+    },
+    {
+      "name": "IC 71 Aganoor Marconi",
+      "code": "NAMM8CK01D"
+    },
+    {
+      "name": "Istituto Comprensivo Statale De Nicola-Sasso",
+      "code": "NAMM8CS01D"
+    },
+    {
+      "name": "Istituto Comprensivo 2 \"Castaldo-Nosengo\"",
+      "code": "NAMM8DQ013"
+    },
+    {
+      "name": "IC 7° Pergolesi 2",
+      "code": "NAMM8DW01B"
+    },
+    {
+      "name": "I.C.6 Quasimodo Dicearchia",
+      "code": "NAMM8DY013"
+    },
+    {
+      "name": "Istituto Comprensivo Arzano 4 D'Auria Nosengo",
+      "code": "NAMM8EF012"
+    },
+    {
+      "name": "I.C. PUCCINI 4CD",
+      "code": "NAMM8ES01P"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO POGGIOMARINO 1 CAPOLUOGO",
+      "code": "NAMM8F9014"
+    },
+    {
+      "name": "IC-S.S.VESUVIO - SALVEMINI",
+      "code": "NAMM8HK01E"
+    },
+    {
+      "name": "AMMENDOLA - DE AMICIS - SAN GIUSEPPE",
+      "code": "NAMM8HM016"
+    },
+    {
+      "name": "RITA LEVI MONTALCINI",
+      "code": "NAMMOAXOOB"
+    },
+    {
+      "name": "Liceo Statale Antonio Genovesi",
+      "code": "NAPC010002"
+    },
+    {
+      "name": "LICEO G. B. VICO",
+      "code": "NAPC09000V"
+    },
+    {
+      "name": "Liceo Classico Linguistico Scienze Umane Publio Virgilio Marone",
+      "code": "NAPC130004"
+    },
+    {
+      "name": "Liceo classico-scientifico Statale 'V. Imbriani'",
+      "code": "NAPC19000Q"
+    },
+    {
+      "name": "Liceo Statale Giorgio Buchner Ischia",
+      "code": "NAPC22000A"
+    },
+    {
+      "name": "Liceo Classico \"F. Durante\"",
+      "code": "NAPC300002"
+    },
+    {
+      "name": "LICEO CLASSICO STATALE G.CARDUCCI",
+      "code": "NAPC33000T"
+    },
+    {
+      "name": "LICEO CLASSICO ARMANDO DIAZ",
+      "code": "NAPC39000D"
+    },
+    {
+      "name": "Liceo Statale \"Eleonora Pimentel Fonseca\"",
+      "code": "NAPM010006"
+    },
+    {
+      "name": "Liceo statale \"Pasquale Villari\"",
+      "code": "NAPM05000L"
+    },
+    {
+      "name": "IMA VIRGILIO",
+      "code": "NAPM07000T"
+    },
+    {
+      "name": "Liceo Statale Don Lorenzo Milani",
+      "code": "NAPM10000C"
+    },
+    {
+      "name": "Liceo statale comenio",
+      "code": "NAPM160004"
+    },
+    {
+      "name": "Liceo Statale C. Colombo",
+      "code": "NAPS02000Q"
+    },
+    {
+      "name": "liceo scientifico Filippo Silvestri",
+      "code": "NAPS03000A"
+    },
+    {
+      "name": "Liceo Statale \"Alberti\"",
+      "code": "NAPS08000B"
+    },
+    {
+      "name": "Liceo Scientifico \"F. Severi\"",
+      "code": "NAPS110002"
+    },
+    {
+      "name": "Liceo Statale Ernesto Pascal",
+      "code": "NAPS12000L"
+    },
+    {
+      "name": "Liceo Scientifico Statale \"A. Nobel\"",
+      "code": "NAPS130007"
+    },
+    {
+      "name": "LICEO SCIENTIFICO STATALE FILIPPO BRUNELLESCHI",
+      "code": "NAPS14000T"
+    },
+    {
+      "name": "Liceo Scientifico Linguistico A. M. DE CARLO- GIUGLIANO -NA",
+      "code": "NAPS15000C"
+    },
+    {
+      "name": "Liceo scientifico G.Salvemini",
+      "code": "NAPS180008"
+    },
+    {
+      "name": "Liceo Statale \"Elio Vittorini\"",
+      "code": "NAPS22000D"
+    },
+    {
+      "name": "Liceo Statale \"enrico Medi",
+      "code": "NAPS24000P"
+    },
+    {
+      "name": "Liceo Scientifico E. Segre'",
+      "code": "NAPS32000A"
+    },
+    {
+      "name": "LICEO SCIENTIFICO GIORDANO BRUNO",
+      "code": "NAPS43000T"
+    },
+    {
+      "name": "LICEO STATALE NICCOLO' BRAUCCI",
+      "code": "NAPS55000X"
+    },
+    {
+      "name": "Liceo Statale \"Laura Bassi\"",
+      "code": "NAPS73000C"
+    },
+    {
+      "name": "liceo statle \"Pitagora-B. Croce\"",
+      "code": "NAPS930006"
+    },
+    {
+      "name": "liceo salvatore di giacomo",
+      "code": "NAPS97000L"
+    },
+    {
+      "name": "IPSEOA I.CAVALCANTI",
+      "code": "NARH01000V"
+    },
+    {
+      "name": "I.P.S. Vincenzo Telese",
+      "code": "NARH04000P"
+    },
+    {
+      "name": "ISTITUTO PROFESSIONALE PER I SERVIZI ENOGASTRONOMICI E L'OSPITALITA' ALBERGHIERA GIOACCHINO ROSSINI",
+      "code": "NARH080005"
+    },
+    {
+      "name": "IPSSEOA \"Raffaele Viviani\"",
+      "code": "NARH09000Q"
+    },
+    {
+      "name": "IPSSEOA C.RUSSO-U.TOGNAZZI",
+      "code": "NARH28000V"
+    },
+    {
+      "name": "IPIA M. NIGLIO DI FRATTAMAGGIORE",
+      "code": "NARI01000A"
+    },
+    {
+      "name": "liceo artistico statale giorgio de chirico",
+      "code": "NASD04000B"
+    },
+    {
+      "name": "Liceo Artistico Statale Di Napoli",
+      "code": "NASL010002"
+    },
+    {
+      "name": "Istituto Tecnico \"E. Mattei\"",
+      "code": "NATD05000B"
+    },
+    {
+      "name": "Istituto Tecnico Economico e Tecnologico \"Vilfredo Pareto\"",
+      "code": "NATD130003"
+    },
+    {
+      "name": "ITI Augusto Righi",
+      "code": "NATF02000T"
+    },
+    {
+      "name": "ITI \"E. BARSANTI\"",
+      "code": "NATF040003"
+    },
+    {
+      "name": "ITT Giordani Striano",
+      "code": "NATF05000N"
+    },
+    {
+      "name": "ITI RENATO ELIA",
+      "code": "NATF10000D"
+    },
+    {
+      "name": "ITS LUIGI GALVANI",
+      "code": "NATF130009"
+    },
+    {
+      "name": "ISTITUTO TECNICO INDUSTRIALE ENRICO MEDI",
+      "code": "NATF14000X"
+    },
+    {
+      "name": "ITI \"FERMI-GADDA\"",
+      "code": "NATF24000R"
+    },
+    {
+      "name": "PRIMO CIRCOLO DIDATTICO S.ALFONSO MARIA FUSCO",
+      "code": "SAEE010004"
+    },
+    {
+      "name": "DIREZIONE DIDATTICA STATALE DI BARONISSI",
+      "code": "SAEE01400B"
+    },
+    {
+      "name": "Direzione didattica statale I circolo",
+      "code": "SAEE09900B"
+    },
+    {
+      "name": "CIRCOLO DIDATTICO STATALE SCAFATI I \"ANNA FERRARA\"",
+      "code": "SAEE16100T"
+    },
+    {
+      "name": "Istituto Comprensivo Jacopo Sannazaro",
+      "code": "SAIC81300D"
+    },
+    {
+      "name": "Omnicomprensivo Autonomia 168",
+      "code": "SAIC816001"
+    },
+    {
+      "name": "I.C. \"SalernoV - Ogliara\"",
+      "code": "SAIC81800L"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO AUTONOMIA 82",
+      "code": "SAIC8360006"
+    },
+    {
+      "name": "Istituto Comprensivo Alfonso Gatto",
+      "code": "SAIC83800T"
+    },
+    {
+      "name": "IC Palatucci",
+      "code": "SAIC84100N"
+    },
+    {
+      "name": "Istituto Comprensivo Statale Don Milani - Linguiti",
+      "code": "SAIC857007"
+    },
+    {
+      "name": "Istituto comprensivo Montecorvino Pugliano",
+      "code": "SAIC86200P"
+    },
+    {
+      "name": "L. Da Vinci",
+      "code": "SAIC86400A"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"Leonardo da Vinci\" Omignano-Gioi Cilento",
+      "code": "SAIC866002"
+    },
+    {
+      "name": "IC SANTA CROCE",
+      "code": "SAIC878008"
+    },
+    {
+      "name": "Ic Can. Samuele Falco Scafati",
+      "code": "SAIC88200X"
+    },
+    {
+      "name": "amedeo moscati",
+      "code": "SAIC88800V"
+    },
+    {
+      "name": "I.C. \"Alfano - Quasimodo\"",
+      "code": "SAIC89300A"
+    },
+    {
+      "name": "Istituto Comprensivo Castellabate",
+      "code": "SAIC8A0002"
+    },
+    {
+      "name": "I.C. \"G. Pascoli\" - COLLIANO",
+      "code": "SAIC8A200N"
+    },
+    {
+      "name": "I.C. CARDUCCI TREZZA",
+      "code": "SAIC8A300D"
+    },
+    {
+      "name": "IC GIOVANNI PAOLO II",
+      "code": "SAIC8A6001"
+    },
+    {
+      "name": "ISTITUTO SALERNO VICINANZA",
+      "code": "SAIC8A800L"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO SAN MARZANO SUL SARNO",
+      "code": "SAIC8A900C"
+    },
+    {
+      "name": "Istituto Comprensivo Statale \"Rita Levi-Montalcini\"",
+      "code": "SAIC8AB00N"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO G. MARCONI",
+      "code": "SAIC8AD009"
+    },
+    {
+      "name": "I.C.G. Speranza- Centola/Lettieri",
+      "code": "SAIC8APOOR"
+    },
+    {
+      "name": "IC SALVEMINI BATTIPAGLIA",
+      "code": "SAIC8AS00N"
+    },
+    {
+      "name": "\"G.ROSSI VAIRO\"",
+      "code": "SAIC8AT00D"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE BELLIZZI",
+      "code": "SAIC8AX00R"
+    },
+    {
+      "name": "istituto comprensivo carducci",
+      "code": "SAIC8AY00L"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO DON BOSCO",
+      "code": "SAIC8B000L"
+    },
+    {
+      "name": "I.C.S. MONTECORVINO ROVELLA",
+      "code": "SAIC8B3004"
+    },
+    {
+      "name": "Istituto Comprensivo T. Tasso",
+      "code": "SAIC8B400X"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO FRESA PASCOLI",
+      "code": "SAIC8B8007"
+    },
+    {
+      "name": "MONS. MARIO VASSALLUZZO",
+      "code": "SAIC8BD00X"
+    },
+    {
+      "name": "I.C.CAMPAGNA CAPOLUOGO",
+      "code": "SAIC8BJOOC"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO STATALE VALLO DELLA LUCANIA-NOVI VEIA",
+      "code": "SAIC8BL004"
+    },
+    {
+      "name": "IC \"DON ENRICO SMALDONE\"",
+      "code": "SAIC8BN00Q"
+    },
+    {
+      "name": "V ISTITUTO COMPRENSIVO",
+      "code": "SAIC8BR003"
+    },
+    {
+      "name": "I ISTITUTO COMPRENSIVO Angelo e Francesco Solimena",
+      "code": "SAIC8BS008"
+    },
+    {
+      "name": "IV ISTITUTO COMPRENSIVO ILARIA ALPI",
+      "code": "SAIC8BV00Q"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO SARNO EPISCOPIO",
+      "code": "SAIC8BX00B"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO VIETRI SUL MARE",
+      "code": "SAIC8BY007"
+    },
+    {
+      "name": "I.C. Balzico-Giovanni XXIII",
+      "code": "SAIC8BZ003"
+    },
+    {
+      "name": "ISTITUTO COMPRENSIVO “A.Criscuolo” PAGANI",
+      "code": "SAIC8CB00V"
+    },
+    {
+      "name": "1° ISTITUTO COMPRENSIVO MERCATO SAN SEVERINO",
+      "code": "SAIC8CC00P"
+    },
+    {
+      "name": "IC Mercato San Severino II",
+      "code": "SAIC8CD00E"
+    },
+    {
+      "name": "Istituto Comprensivo Barra Mari",
+      "code": "SAIC8CE00A"
+    },
+    {
+      "name": "IC Calcedonia - San Tommaso D'Aquino",
+      "code": "SAIC8CH00T"
+    },
+    {
+      "name": "IIS GIOVANNI XXIII",
+      "code": "SAIS00600E"
+    },
+    {
+      "name": "I.I.S. PARMENIDE - VALLO DELLA LUCANIA",
+      "code": "SAIS01200T"
+    },
+    {
+      "name": "IIS M.T. CICERONE",
+      "code": "SAIS01300N"
+    },
+    {
+      "name": "ISTITUTO OMNICOMPRENSIVO \"A. SACCO\" SANT'ARSENIO",
+      "code": "SAIS02100L"
+    },
+    {
+      "name": "IIS GUGLIELMO MARCONI",
+      "code": "SAIS04100T"
+    },
+    {
+      "name": "Istituto Istruzione Superiore \"E. Fermi\"",
+      "code": "SAIS052008"
+    },
+    {
+      "name": "IIS GEnovesi-da Vinci",
+      "code": "SAIS061003"
+    },
+    {
+      "name": "IIS CUOMO-MILONE",
+      "code": "SAIS06800T"
+    },
+    {
+      "name": "I.I.S.S. \"S. CATERINA DA SIENA-AMENDOLA\"",
+      "code": "SAIS06900N"
+    },
+    {
+      "name": "Istituto Superiore Basilio Focaccia",
+      "code": "SAIS074005"
+    },
+    {
+      "name": "I.I.S. Antonio Pacinotti",
+      "code": "SAIS07600R"
+    },
+    {
+      "name": "I. I. S. \"Domenico Rea\"",
+      "code": "SAIS07700L"
+    },
+    {
+      "name": "SSPG Galvani-Opromolla",
+      "code": "SAMM29100D"
+    },
+    {
+      "name": "CPIA di Salerno \"Paulo Freire\"",
+      "code": "SAMM33800D"
+    },
+    {
+      "name": "Istituto Comprensivo \"Lucantonio Porzio\"",
+      "code": "SAMM873027"
+    },
+    {
+      "name": "3° I.C. NOCERA INFERIORE",
+      "code": "SAMM8BU011"
+    },
+    {
+      "name": "I.C. \"Carolina Senatore- Martiri d'Ungheria\"",
+      "code": "SAMM8CA014"
+    },
+    {
+      "name": "LICEO STATALE F. DE SANCTIS",
+      "code": "SAPC040008"
+    },
+    {
+      "name": "Liceo Torquato Tasso",
+      "code": "SAPC12000X"
+    },
+    {
+      "name": "Liceo Statale \"regina Margherita\"",
+      "code": "SAPM050003"
+    },
+    {
+      "name": "Liceo Mons B. Mangino",
+      "code": "SAPS08000T"
+    },
+    {
+      "name": "Liceo scientifico, linguistico e classico E.Medi",
+      "code": "SAPS120003"
+    },
+    {
+      "name": "Liceo Statale \"Don Carlo La Mura\"",
+      "code": "SAPS170004"
+    },
+    {
+      "name": "LICEO \"B. RESCIGNO\"",
+      "code": "SAPS18000P"
+    },
+    {
+      "name": "IPSASR \"PROFAGRI\"",
+      "code": "SARA010005"
+    },
+    {
+      "name": "LICEO ARTISTICO SABATINI-MENNA",
+      "code": "SASL040008"
+    }
+  ],
+  "aliases": {
+    "NAIC8HQ00C": {
+      "current_codes": [
+        "NAIC8JF00E"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8CZ007": {
+      "current_codes": [
+        "NAIC8H3009"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8CN00X": {
+      "current_codes": [
+        "NAIC8H4005"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAMM29500A": {
+      "current_codes": [
+        "NAIC8H5001"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAEE218002": {
+      "current_codes": [
+        "NAIC8H5001"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAEE361005": {
+      "current_codes": [
+        "NAIC8H600R"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAMM0AY007": {
+      "current_codes": [
+        "NAIC8H600R"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAEE03000V": {
+      "current_codes": [
+        "NAIC8H700L"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC82800R": {
+      "current_codes": [
+        "NAIC8H700L"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8D7006": {
+      "current_codes": [
+        "NAIC8H800C"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8DL00V": {
+      "current_codes": [
+        "NAIC8H800C"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAEE515005": {
+      "current_codes": [
+        "NAIC8H9008"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8FH007": {
+      "current_codes": [
+        "NAIC8H9008"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAEE17300N": {
+      "current_codes": [
+        "NAIC8JA00B"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8F700B": {
+      "current_codes": [
+        "NAIC8JA00B"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8BW005": {
+      "current_codes": [
+        "NAIC8JC003",
+        "NAIC8JE00P"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8DE00E": {
+      "current_codes": [
+        "NAIC8JD00V",
+        "NAIC8JE00P"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAIC8G200V": {
+      "current_codes": [
+        "NAIC8JD00V",
+        "NAIC8JE00P"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2026/02/DIMENS_RETE_SCOLASTICA-2026_2027-ISTITUTI-COMPRENSIVI.pdf"
+    },
+    "NAEE14400N": {
+      "current_codes": [
+        "NAIC8HT009"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2025/01/m_pi.AOOUSPNA.REGISTRO-UFFICIALEU.0001381.29-01-2025.pdf"
+    },
+    "NAMM0A000L": {
+      "current_codes": [
+        "NAIC8HV001"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2025/01/m_pi.AOOUSPNA.REGISTRO-UFFICIALEU.0001381.29-01-2025.pdf"
+    },
+    "NAEE162007": {
+      "current_codes": [
+        "NAIC8HW00R"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2025/01/m_pi.AOOUSPNA.REGISTRO-UFFICIALEU.0001381.29-01-2025.pdf"
+    },
+    "NAMM649004": {
+      "current_codes": [
+        "NAIC8HY00C"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2025/01/m_pi.AOOUSPNA.REGISTRO-UFFICIALEU.0001381.29-01-2025.pdf"
+    },
+    "NAIC8D900T": {
+      "current_codes": [
+        "NAIC8H000T"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2025/01/m_pi.AOOUSPNA.REGISTRO-UFFICIALEU.0001381.29-01-2025.pdf"
+    },
+    "NAIC8B400D": {
+      "current_codes": [
+        "NAIC8HW00R",
+        "NAIC8B5009"
+      ],
+      "evidence": "https://www.uat-napoli.it/wp-content/uploads/2025/01/m_pi.AOOUSPNA.REGISTRO-UFFICIALEU.0001381.29-01-2025.pdf"
+    }
+  },
+  "verified_sites": [
+    {
+      "code": "NAIC8H800C",
+      "name": "IC Artiaco – De Amicis – Diaz, Pozzuoli",
+      "province": "Napoli",
+      "url": "https://www.artiacodeamicisdiaz.edu.it/",
+      "evidence": "https://www.artiacodeamicisdiaz.edu.it/"
+    },
+    {
+      "code": "NAIC8H600R",
+      "name": "IC Di Giacomo – Gramsci – Impastato, Giugliano",
+      "province": "Napoli",
+      "url": "https://www.scuolagramscimpastato.edu.it/",
+      "evidence": "https://www.scuolagramscimpastato.edu.it/"
+    },
+    {
+      "code": "AVIS023003",
+      "name": "IISS Ruggero II, Ariano Irpino",
+      "province": "Avellino",
+      "url": "https://www.istitutoruggerosecondo.edu.it/",
+      "evidence": "https://www.istitutoruggerosecondo.edu.it/contatti/"
+    },
+    {
+      "code": "CEIC8A3005",
+      "name": "IC Pier delle Vigne, Capua",
+      "province": "Caserta",
+      "url": "https://www.icdellevigne.it/",
+      "evidence": "https://www.icdellevigne.it/struttura/i-c-pier-delle-vigne/"
+    },
+    {
+      "code": "CEIS03200P",
+      "name": "ISIS Galileo Ferraris, Caserta",
+      "province": "Caserta",
+      "url": "https://www.isisferrariscaserta.edu.it/",
+      "evidence": "https://www.isisferrariscaserta.edu.it/index.php?Itemid=371&download=560%3Agraduatorie-interne-a-s-2026-2027-pdf-pades&id=18%3Amaster-folder&option=com_phocadownload&start=300&view=category"
+    },
+    {
+      "code": "SAIS06900N",
+      "name": "IISS Santa Caterina da Siena – Amendola, Salerno",
+      "province": "Salerno",
+      "url": "https://www.santacaterina-amendola.it/",
+      "evidence": "https://www.santacaterina-amendola.it/perfezionamento-iscrizioni-classi-prime-2026-2027/"
+    }
+  ]
+}

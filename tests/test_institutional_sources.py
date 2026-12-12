@@ -264,3 +264,43 @@ class InstitutionalPortalTests(TestCase):
             _, retried=crawler.scan(source,progress=diagnostic['portal_checkpoint'])
         self.assertEqual([call.args[0] for call in read.call_args_list],[start,second])
         self.assertEqual(retried['acquisition']['pending'],0)
+
+
+class BurcReferenceTests(TestCase):
+    def test_exact_and_documented_alias_only(self):
+        from school_burc import apply_school_references, audit
+        groups=[dict(id='new',name='School',province='Napoli',sector='Scuole',url='',
+                     schools=[dict(code='NEW',institution_code='NEW')])]
+        directory={'groups':groups}
+        refs=dict(references=[dict(code='OLD'),dict(code='NEW'),dict(code='UNKNOWN')],
+                  aliases={'OLD':dict(current_codes=['NEW'],evidence='official')},
+                  verified_sites=[dict(code='NEW',name='School',province='Napoli',
+                                      url='https://school.example.it/',evidence='official')])
+        sources=build_sources([],directory,refs)
+        self.assertEqual(len(sources),1)
+        self.assertEqual(sources[0]['id'],'new')
+        self.assertEqual(sources[0]['url'],'https://school.example.it/')
+        self.assertEqual(sources[0]['burc_reference_codes'],['NEW','OLD'])
+        self.assertEqual(audit(sources,directory,refs)['not_linked'],1)
+        self.assertEqual(directory['groups'][0]['url'],'')
+    def test_no_duplicate_homepage_and_no_guessed_ambiguous_source(self):
+        from school_burc import apply_school_references
+        directory={'groups':[dict(id='a',schools=[dict(code='X')]),dict(id='b',schools=[dict(code='X')])]}
+        sources=[dict(id='a',name='A',province='Napoli',sector='Scuole',url='https://school.example.it/'),
+                 dict(id='b',name='B',province='Napoli',sector='Scuole',url='https://other.example.it/')]
+        refs=dict(references=[dict(code='X')],aliases={},verified_sites=[])
+        result=apply_school_references(sources,directory,refs)
+        self.assertFalse(any(s.get('burc_reference_codes') for s in result))
+        refs['verified_sites']=[dict(code='X',name='School',province='Napoli',
+                                    url='https://www.school.example.it/',evidence='official')]
+        result=apply_school_references(sources,directory,refs)
+        self.assertEqual(len(result),2)
+        self.assertEqual(result[0]['burc_reference_codes'],['X'])
+        self.assertNotIn('burc_reference_codes',result[1])
+    def test_uploaded_burc_register_complete(self):
+        from school_burc import load_references
+        refs=load_references()
+        self.assertEqual(len(refs['references']),453)
+        self.assertEqual(len({r['code'] for r in refs['references']}),453)
+        self.assertTrue(all(r['name'] for r in refs['references']))
+        self.assertEqual(len(refs['verified_sites']),6)

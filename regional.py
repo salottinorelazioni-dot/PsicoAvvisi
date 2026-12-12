@@ -22,6 +22,7 @@ from validity import apply_reviewed_deadlines, semantic_review_current, set_stat
 from version import VERSION
 from source_memory import SourceMemory, STATE_KEY
 from robots_cache import RobotsCache
+from school_burc import load_references, apply_school_references, audit as audit_school_references
 
 # Keyed by the MIM parent code. Bound each correction to the obsolete
 # host (or to a missing URL) so a newer registry entry takes precedence.
@@ -67,7 +68,7 @@ def host(url):
     return (urlsplit(url).hostname or '').removeprefix('www.')
 
 
-def build_sources(manual, directory):
+def build_sources(manual, directory, references=None):
     # Corrections confirmed against institutional documents and school codes.
     # Preserve registry IDs so existing archive and diagnostics remain traceable.
     groups=[]
@@ -129,7 +130,7 @@ def build_sources(manual, directory):
                 primary['alternate_start_urls']=list(dict.fromkeys(starts))
             continue
         scan_sources.append(source)
-    return scan_sources
+    return apply_school_references(scan_sources,directory,references) if references is not None else scan_sources
 
 
 def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False,robots_cache=None):
@@ -172,6 +173,9 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
             diag['pilot'] = True
         if src.get('school_registry_id'):
             diag['school_registry_id'] = src['school_registry_id']
+        for key in ('burc_reference_codes','burc_verified_school_code','burc_site_evidence'):
+            if key in src:
+                diag[key]=src[key]
         diagnostics.append(diag)
         for alias in src.get('shared_school_sources',[]):
             diagnostics.append({
@@ -208,7 +212,9 @@ def main():
         return
 
     manual = json.loads((ROOT/'sources.json').read_text())
-    sources=build_sources(manual,directory)
+    references=load_references()
+    sources=build_sources(manual,directory,references)
+    print('BURC school references:',audit_school_references(sources,directory,references),flush=True)
     if args.previous_sources and args.institutions_only:
         previous_sources={source['id']:source for source in json.loads(args.previous_sources.read_text())}
         changed={source['id'] for source in manual if previous_sources.get(source['id'])!=source}
