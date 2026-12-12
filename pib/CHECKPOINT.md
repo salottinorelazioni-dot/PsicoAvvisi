@@ -640,3 +640,48 @@ Main da 5594e93 a 806c0bf679bbd6d637168cd14453b203a16a2365. [Deploy 48982220579]
 - [Run 49006082468](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/49006082468), job 150733881863, concluso success: confronto live separato sull'albo di sviluppo review-041, pagine 3→7, dettagli 18→10, documenti 16→16, richieste 36→34, catalogo 0→0, originali associati con hash 0→0, scadenze documentali 0→0. Candidato: una priorità 0 e due priorità 1 tutte tentate; 19 priorità 3, 5 tentate, 14 differite; nove mancati ingressi di cui 3 principale ambiguo, 1 principale mancante, 5 non classificati. I contatori comprendono anche elaborazioni fuori dalla coda prioritaria. Nessun aumento dei bandi validati; classificazione negativa non equivale automaticamente a falso negativo. Le scansioni separate possono ricevere risposte diverse.
 - [Run 49006082368](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/49006082368), job 150733881881, concluso success: 10/10 siti raggiunti in entrambi i bracci, 70→70 pagine, 5→2 dettagli, 2→2 documenti, 0→0 catalogo, 128 richieste condivise. Nessun incremento dimostrato della copertura.
 - Prossimo intervento mirato: disambiguare il principale usando contenuto e identità della procedura (non semplice nome file); verificare il caso autentico review-041 e separare i veri falsi negativi dai corretti scarti. Non rilassare i filtri di ammissione; mantenere corpus indipendente separato. Main `43041001e6e9e0504eec24015de3e5e23b018e42` invariato; nessun nuovo scan regionale, pubblicazione o notifica. Fase 12 con accettazione negativa già registrata.
+
+
+## 12 dicembre — disambiguazione del principale e tabella professionale scolastica
+- Candidato `1cd0e39a614e2b5cb28cb53193532b613de6d800`, implementazione `8636f254492a580107fa15aac4987c5c9baa1e4c`: risolve principali Nuvola multipli solo dopo lettura dei file attesi, rimuovendo atti accessori provati o copie con hash identico; non seleziona arbitrariamente tra due procedure distinte. Tabella scolastica con intestazione esplicita, riga professionale, requisiti distinti e sezioni comuni di accesso, remunerazione e domanda. Compenso calcolato distinto da quello dichiarato. Correzione degli ancoraggi dopo form feed, verificata strutturalmente sul PDF autentico review-041 conservato nella libreria; 12 articoli riconosciuti, 1 psicologo, 23 ore, 80 euro/ora, ruolo giornalista separato, termine 19/11/2026. Hash SHA-256 dell'originale verificato localmente: 8a7600dabe9e2267aa9b24c92dde2c290fbda9fd77261118f3f69e91b0774446. Nessun PDF della libreria caricato sul repository.
+- Regressioni 429 Python + 29 JS superate sul primo commit; browser [49007362852](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/49007362852) Chromium e WebKit conclusi success su tale commit, non ripetuti per la sola correzione di confine pagina. Sul commit corretto la fase regressioni risulta superata. Risultati live verificati:
+```json
+[
+  {
+    "run_id": 49007536000,
+    "status": "in_progress",
+    "conclusion": null
+  },
+  {
+    "run_id": 49007362979,
+    "status": "completed",
+    "conclusion": "success",
+    "summary": [
+      "Ran 429 tests in 1.249s",
+      "# pass 29",
+      "{\"role\": \"review041_development_original\", \"totals\": {\"pages\": 7, \"details\": 10, \"documents\": 16, \"catalog\": 0, \"nuvola_queued_rank_0\": 1, \"nuvola_attempted_rank_0\": 1, \"nuvola_unconfirmed\": 9, \"nuvola_reject_principal_ambiguous\": 3, \"nuvola_queued_rank_1\": 2, \"nuvola_attempted_rank_1\": 2, \"nuvola_reject_not_classified\": 5, \"nuvola_queued_rank_3\": 19, \"nuvola_attempted_rank_3\": 5, \"nuvola_deferred_rank_3\": 14, \"nuvola_reject_principal_missing\": 1, \"reviewed_original_hash_match\": 1, \"reviewed_original_catalogued\": 0, \"requests\": 34}, \"limitation\": \"Known development source; exact PDF hash required for authentic checks; not independent and not open opportunity.\"}"
+    ]
+  },
+  {
+    "run_id": 49007362849,
+    "status": "completed",
+    "conclusion": "success",
+    "summary": [
+      "Ran 429 tests in 1.194s",
+      "# pass 29"
+    ],
+    "aggregate": "  \"role\": \"known_development_portals\",\n  \"configured\": 3,\n  \"totals\": {\n    \"board_html\": 8,\n    \"old_category_links\": 0,\n    \"new_category_links\": 38,\n    \"old_row_candidates\": 0,\n    \"new_row_candidates\": 22,\n    \"pages\": 8,\n    \"details\": 7,\n    \"documents\": 10,\n    \"catalog\": 1,\n    \"queued\": 6,\n    \"requests\": 32\n  },\n  \"platforms\": {\n    \"nuvola\": {\n      \"board_html\": 7,\n      \"old_category_links\": 0,\n      \"new_category_links\": 38,\n      \"old_row_candidates\": 0,\n      \"new_row_candidates\": 22,\n      \"pages\": 7,\n      \"details\": 6,\n      \"documents\": 10,\n      \"catalog\": 0,\n      \"queued\": 6,\n      \"requests\": 24\n    },\n    \"trasparenza_pa\": {\n      \"pages\": 1,\n      \"details\": 1,\n      \"documents\": 0,\n      \"catalog\": 1,\n      \"queued\": 0,\n      \"requests\": 8,\n      \"board_html\": 1,\n      \"old_category_links\": 0,\n      \"new_category_links\": 0,\n      \"old_row_candidates\": 0,\n      \"new_row_candidates\": 0\n    }\n  },\n  \"failures\": {\n    \"acquisition_budget\": 3,\n    \"acquisition_robots_denied\": 1,\n    \"acquisition_robots_unavailable\": 1\n  },\n  \"limitation\": \"Paired parser comparison on identical HTML seen during candidate scan; not an end-to-end before/after catalog benchmark. No document text, URLs or decisions logged.\"\n}"
+  },
+  {
+    "run_id": 49007362891,
+    "status": "completed",
+    "conclusion": "success",
+    "summary": [
+      "Ran 429 tests in 1.544s",
+      "# pass 29"
+    ],
+    "aggregate": "  \"role\": \"bounded_public_school_development\",\n  \"eligible\": 247,\n  \"sample\": 10,\n  \"before\": {\n    \"pages\": 70,\n    \"details\": 5,\n    \"documents\": 2,\n    \"classified\": 0,\n    \"catalog\": 0,\n    \"reached\": 10,\n    \"with_details\": 1,\n    \"exhausted\": 0\n  },\n  \"after\": {\n    \"pages\": 70,\n    \"details\": 2,\n    \"documents\": 2,\n    \"classified\": 0,\n    \"catalog\": 0,\n    \"reached\": 10,\n    \"with_details\": 1,\n    \"exhausted\": 0\n  },\n  \"requests\": 129,\n  \"limitation\": \"Paired routing priority comparison with shared cache and explicit next links in both arms. Not independent; no regional scan; not proof of open opportunities.\"\n}"
+  }
+]
+```
+- Primo replay: hash originale autentico trovato, ma nessuna ammissione; correzione del confine di pagina successiva. Eventuali controlli strutturali non equivalgono a una validazione del catalogo. Non dichiarare l'originale catalogato in assenza del contatore positivo. Confronti limitati a fonti di sviluppo, non indipendenti; mantenere separato il holdout. Main `43041001e6e9e0504eec24015de3e5e23b018e42` invariato, nessuna pubblicazione o scansione regionale. Fase 12 con esito negativo già registrato; nessun rilascio 1.0.0.
