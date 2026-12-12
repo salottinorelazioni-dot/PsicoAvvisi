@@ -169,3 +169,8 @@ Il ramo sperimentale contiene cinque siti scolastici istituzionali aggiunti, qua
 4. **Secondo campione indipendente.** Partire dai dieci originali di riserva, ancora provvisori. Completare 50 bandi e 50 negativi con un insieme nuovo e disgiunto per famiglie. Includere avvisi correnti, originali scansionati, allegati e atti collegati. Usare il primo benchmark esclusivamente come confronto aggregato. Congelare classificazioni, campi, normalizzazione, criteri, soglie e candidato prima del nuovo scoring. Conservare le soglie del 98% recall e scadenze e del 95% precisione, requisiti e compensi.
 
 Le modifiche restano sperimentali fino al superamento delle verifiche obbligatorie e all'approvazione esplicita per `main` e la pubblicazione.
+
+
+### Stato dopo le ulteriori correzioni del 12 dicembre
+
+Candidato funzionale `c34a9754d9da4315ccf0f1771a2f60650da6c618`, [Actions 48958455106](https://github.com/salottinorelazioni-dot/PsicoAvvisi/actions/runs/48958455106): 382 Python e 29 JS verdi, Chromium e WebKit verdi. Recupero bounded dei wrapper dei titoli generici; miglioramento compensi complessivi, requisiti scolastici espliciti con ancoraggi, separazione della pubblicazione inPA dalle altre date e guard dei moduli autonomi. Prove autentiche isolate di sviluppo, non benchmark indipendente. Terzo holdout ancora in quarantena (26 candidati, 0 ammessi). Gate di accettazione fase 12 non superato. Conservare tutti i pin e le soglie; nessuna promozione prima di terza validazione completa e approvazione esplicita.
