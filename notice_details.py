@@ -2,7 +2,7 @@
 import re
 from compensation import NUMBER,CURRENCY,amount_value,extract_hourly
 from validity import application_time
-TOTAL=r'\b(?:(?:compenso|corrispettivo|importo|onorario)\s+(?:complessiv[oa]|total[ei]|per\s+(?:l[’\x27])?incarico)|totale\s+massimo\s+corrisposto|importo\s+complessivo\s+per\s+il\s+compenso\s+disponibile\s+in\s+bilancio)\s*(?:(?:lord[oa]|omnicomprensivo)\s*)?(?:[èe]\s+)?(?:pari\s+a|di|:|=|\s)*'
+TOTAL=r'\b(?:(?:compenso|corrispettivo|importo|onorario)\s+(?:(?:complessiv[oa]|total[ei])(?:\s+massimo)?|per\s+(?:l[’\x27])?incarico)|totale\s+massimo\s+corrisposto|importo\s+complessivo\s+per\s+il\s+compenso\s+disponibile\s+in\s+bilancio)\s*(?:(?:lord[oa]|omnicomprensivo)\s*)?(?:[èe]\s+)?(?:pari\s+a|di|:|=|\s)*'
 HOURS=r'\b(?:durata(?:\s+(?:complessiva|dell[’\x27]incarico))?|monte\s+ore(?:\s+complessivo)?|numero\s+(?:totale\s+)?di\s+ore|totale\s+(?:di\s+)?ore|totale\s+massimo\s+di|ore\s+previste|massimo(?=\s+\d{1,4}\s+(?:ore|h)\b))\s*(?:previst[oa]|pari\s+a|di|n\.?|:|=|\s)*(\d{1,4})\s*(?:ore\b|h\b)?'
 ANNUAL=r'\b(?:compenso|corrispettivo|importo|onorario)\s+annu(?:o|ale)\s*(?:lord[oa]\s*)?(?:pari\s+a|di|:|=|\s)*'
 WEEKLY=r'\b(?:(?P<minimum>non inferiore alle|almeno)\s+)?(?P<hours>\d{1,2})\s+ore\s+settimanali\b'
@@ -22,7 +22,9 @@ def extract_details(parts,deadline_evidence=None):
                             value=float(m[1].replace('.','').replace(',','.')) if ',' in m[1] else float(m[1].replace('.','') if re.fullmatch(r'\d{1,3}(?:\.\d{3})+',m[1]) else m[1])
                         except ValueError: continue
                     if 0<value<=1000000 and not re.match(r'\s*(?:/ora|/h|per ora|all[’\x27]ora)',text[m.end():],re.I):
-                        target.setdefault(value,{'amount':value,'source':url,'evidence':m[0][:180]})
+                        maximum=bool(re.search(r'\bmassimo\b',m[0],re.I))
+                        target.setdefault((value,maximum),{'amount':value,'source':url,'evidence':m[0][:180],
+                                                          **({'maximum':True} if maximum else {})})
         for m in re.finditer(HOURS,text,re.I):
             value=int(m[1])
             if re.search(r'\b(?:inserire come|indicare come)\s*$',text[max(0,m.start()-45):m.start()],re.I):
@@ -66,3 +68,4 @@ def extract_details(parts,deadline_evidence=None):
     if computed: details['calculated_totals']=computed[:10]
     if conflicts: details['compensation_conflicts']=conflicts[:10]
     return details
+

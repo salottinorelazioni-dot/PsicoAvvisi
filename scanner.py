@@ -597,6 +597,9 @@ class Crawler:
                 views=groups[0] if len(groups)==1 and len(reports)==1 else []
                 quality=reports[0] if len(groups)==1 and len(reports)==1 else None
                 smart_validate(row,evidence_parts,original=resolved,views=views,report=quality)
+            if resolved in self.pdf_hashes and resolved in self.document_layout and not academic:
+                from page_evidence import enrich
+                enrich(row,resolved,self.document_layout[resolved])
             old=previous.get(ident) or archived_aliases.get(ident,{})
             if (row.get('deadline_document_read') is False and not row.get('deadline') and not row.get('deadline_conflicts')
                     and not amendment and not old.get('replaced_by') and not old.get('deadline_conflicts')
