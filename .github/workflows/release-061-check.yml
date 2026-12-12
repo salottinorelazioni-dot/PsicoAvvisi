@@ -1,0 +1,63 @@
+name: PsicoAvvisi 0.6.1 - release gate
+on:
+  push:
+    branches: [release-0.6.1]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      TEST_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e57883453e8b19f3102f22db91f4b17adf57feb5
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: candidate
+        run: |
+          pip install -r requirements.txt lxml playwright
+          for f in /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; do
+            if [ -f "$f" ]; then sudo mv "$f" "$f.disabled"; fi
+          done
+          python -m playwright install --with-deps "$TEST_BROWSER"
+      - name: Full regression and immutable archive
+        if: matrix.browser == 'chromium'
+        working-directory: candidate
+        run: |
+          python -m compileall -q .
+          for f in site/*.js; do node --check "$f"; done
+          python -m unittest discover -s tests -v
+          node --test tests/*.test.js
+          for file in site/data.json site/schools.json portal_state.json supervised/reviews.json; do cmp "$file" "../baseline/$file"; done
+          python school_coverage.py
+          python - <<'PY'
+          import json
+          d=json.load(open('site/coverage.json'))
+          assert d['reference_count']==453
+          assert d['linked_references']>=432
+          assert d['configured_sources']>=2916
+          assert d['version']=='0.6.1'
+          PY
+      - name: Browser parity and application privacy
+        working-directory: candidate
+        run: |
+          python school_coverage.py
+          python -m pib.phase10_browser --candidate site --baseline ../baseline/site --archive ../baseline/site/data.json --out "$RUNNER_TEMP/phase10" --browser "$TEST_BROWSER"
+          python -m pib.phase11_browser --site site --archive ../baseline/site/data.json --out "$RUNNER_TEMP/phase11" --browser "$TEST_BROWSER"
+      - name: School coverage browser check
+        working-directory: candidate
+        run: python -m pib.release_coverage_browser --browser "$TEST_BROWSER"

@@ -22,6 +22,12 @@ on:
       - 'regional.py'
       - 'schedule_guard.py'
       - 'schools.py'
+      - 'school_burc.py'
+      - 'school_burc_references.json'
+      - 'school_coverage.py'
+      - 'hybrid.py'
+      - 'page_evidence.py'
+      - 'robots_cache.py'
       - 'institutional_*.py'
       - 'sources.json'
       - 'requirements.txt'
@@ -64,8 +70,6 @@ on:
         default: scan
   schedule:
     - cron: '13 8 * * *'
-      timezone: 'Europe/Rome'
-    - cron: '17 9 * * *'
       timezone: 'Europe/Rome'
 permissions:
   actions: read
@@ -129,7 +133,7 @@ jobs:
               git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
             fi
           fi
-          if [[ "$EVENT" == push && "$mode" == publish_only ]] && ! git diff --quiet "$BEFORE" HEAD -- version.py && [[ "$(python3 -c 'from version import VERSION; print(VERSION)')" == 0.6.0 ]]; then
+          if [[ "$EVENT" == push && "$mode" == publish_only ]] && ! git diff --quiet "$BEFORE" HEAD -- version.py && [[ "$(python3 -c 'from version import VERSION; print(VERSION)')" == 0.6.1 ]]; then
             release_metadata_only=true
           fi
           echo "release_metadata_only=$release_metadata_only" >> "$GITHUB_OUTPUT"
@@ -144,7 +148,21 @@ jobs:
         run: pip install -r requirements.txt lxml
       - name: OCR locale gratuito
         if: steps.scan-mode.outputs.mode != 'skip'
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ita poppler-utils
+        run: |
+          packages=()
+          for package in tesseract-ocr tesseract-ocr-ita poppler-utils; do
+            if [[ "$(dpkg-query -W -f='${Status}' "$package" 2>/dev/null || true)" != "install ok installed" ]]; then packages+=("$package"); fi
+          done
+          if (( ${#packages[@]} )); then
+            for f in /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; do
+              if [ -f "$f" ]; then sudo mv "$f" "$f.disabled"; fi
+            done
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          fi
+          command -v pdftotext
+          command -v pdftoppm
+          tesseract --list-langs | grep -Fx ita
       - name: Verifica sintassi di tutti i moduli
         if: steps.scan-mode.outputs.mode != 'skip'
         run: |
@@ -186,7 +204,7 @@ jobs:
       - name: Scansione regionale
         if: steps.scan-mode.outputs.mode == 'scan'
         run: |
-          arguments=(--source-memory --workers 16 --browser-pages "${BROWSER_PAGES:-0}")
+          arguments=(--source-memory --shared-robots --hybrid-review --workers 16 --browser-pages "${BROWSER_PAGES:-0}")
           if [[ -n "${SEMANTIC_PATH:-}" ]]; then
             arguments+=(--semantic-model "$SEMANTIC_PATH")
           fi
@@ -195,7 +213,7 @@ jobs:
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18
         run: |
-          arguments=(--source-memory --institutions-only --workers 10)
+          arguments=(--source-memory --shared-robots --hybrid-review --institutions-only --workers 10)
           if [[ -f "$RUNNER_TEMP/previous-sources.json" ]]; then
             arguments+=(--previous-sources "$RUNNER_TEMP/previous-sources.json")
           fi
@@ -213,7 +231,7 @@ jobs:
             git commit -m 'Aggiorna indice bandi'
             git push origin "HEAD:$GITHUB_REF"
           fi
-      - name: Aggiorna soltanto la versione del catalogo per il rilascio 0.6.0
+      - name: Aggiorna soltanto la versione del catalogo per il rilascio 0.6.1
         if: steps.scan-mode.outputs.release_metadata_only == 'true'
         run: |
           python - <<'PY'
@@ -230,7 +248,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add site/data.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Aggiorna versione catalogo a 0.6.0'
+            git commit -m 'Aggiorna versione catalogo a 0.6.1'
             git push origin "HEAD:$GITHUB_REF"
           fi
       - name: Rilettura degli avvisi già presenti
@@ -278,6 +296,9 @@ jobs:
           PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
           PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
         run: python telegram_digest.py --public-config site/telegram.json
+      - name: Genera copertura scolastica aggiornata senza scansione
+        if: steps.scan-mode.outputs.mode != 'skip'
+        run: python school_coverage.py
       - uses: actions/configure-pages@v5
         if: steps.scan-mode.outputs.mode != 'skip'
       - uses: actions/upload-pages-artifact@v3
