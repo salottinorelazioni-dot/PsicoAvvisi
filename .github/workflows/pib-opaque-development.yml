@@ -1,0 +1,32 @@
+name: PIB 12 - bounded development opaque routing
+on:
+  push:
+    branches: [phase12-integration]
+    paths:
+      - 'pib/opaque_development_replay.py'
+      - '.github/workflows/pib-opaque-development.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ed0993eda0be5b38df80dab882c1ed7cdbbdd8fb
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r candidate/requirements.txt lxml
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita
+      - name: Paired replay with bounded official acquisition
+        run: python candidate/pib/opaque_development_replay.py --baseline baseline
