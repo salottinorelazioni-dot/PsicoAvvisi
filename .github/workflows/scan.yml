@@ -22,6 +22,7 @@ on:
       - 'regional.py'
       - 'schedule_guard.py'
       - 'schools.py'
+      - 'territory.py'
       - 'school_burc.py'
       - 'school_burc_references.json'
       - 'school_coverage.py'
@@ -108,7 +109,7 @@ jobs:
             echo "Nuova scansione regionale richiesta manualmente da un gestore."
           elif [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == scan ) ]]; then
             mode=scan
-            if python3 schedule_guard.py site/data.json; then
+            if python3 schedule_guard.py site/data.json && python3 -c 'import json; d=json.load(open("site/data.json")); assert "LAZIO" in d.get("school_scan_regions", [])' ; then
               mode=publish_only
               published="$RUNNER_TEMP/psicoavvisi-live.json"
               if curl --fail --silent --show-error --max-time 15 --max-filesize 10000000 \
@@ -133,7 +134,9 @@ jobs:
             if ! git diff --quiet "$BEFORE" HEAD -- validity.py; then
               reverify_schools=true
             fi
-            if ! git diff --quiet "$BEFORE" HEAD -- sources.json; then
+            if ! git diff --quiet "$BEFORE" HEAD -- territory.py; then
+              mode=registry_only
+            elif ! git diff --quiet "$BEFORE" HEAD -- sources.json; then
               mode=institutions
               git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
             fi
@@ -226,8 +229,11 @@ jobs:
             arguments+=(--semantic-model "$SEMANTIC_PATH")
           fi
           python regional.py "${arguments[@]}"
+      - name: Importa anagrafe scolastica Campania e Lazio
+        if: steps.scan-mode.outputs.mode == 'registry_only'
+        run: python regional.py --registry-only
       - name: Salva archivio
-        if: steps.scan-mode.outputs.mode == 'scan' || steps.scan-mode.outputs.mode == 'institutions'
+        if: steps.scan-mode.outputs.mode == 'scan' || steps.scan-mode.outputs.mode == 'institutions' || steps.scan-mode.outputs.mode == 'registry_only'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -257,7 +263,7 @@ jobs:
             git push origin "HEAD:$GITHUB_REF"
           fi
       - name: Rilettura degli avvisi già presenti
-        if: github.event_name == 'push' && steps.scan-mode.outputs.release_metadata_only != 'true'
+        if: github.event_name == 'push' && steps.scan-mode.outputs.release_metadata_only != 'true' && steps.scan-mode.outputs.mode != 'registry_only'
         timeout-minutes: 18
         env:
           REVERIFY: ${{ steps.scan-mode.outputs.reverify }}

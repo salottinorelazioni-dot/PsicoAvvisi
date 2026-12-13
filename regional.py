@@ -17,6 +17,7 @@ from semantic import SemanticAssessor
 from hybrid import HybridAssessor, load_training, review_sort_key
 from supervised_model import fit
 from schools import refresh, site_key
+from territory import in_scope, school_registry_complete, LAZIO, REGIONS
 from supervised_archive import apply_supervised_archive
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
@@ -130,7 +131,8 @@ def build_sources(manual, directory, references=None):
                 primary['alternate_start_urls']=list(dict.fromkeys(starts))
             continue
         scan_sources.append(source)
-    return apply_school_references(scan_sources,directory,references) if references is not None else scan_sources
+    result=apply_school_references(scan_sources,directory,references) if references is not None else scan_sources
+    return [s for s in result if in_scope(s)]
 
 
 def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False,robots_cache=None):
@@ -153,7 +155,7 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
             crawler = Crawler(request_limit,browser_budget,semantic,source_memory=memory,robots_cache=robots_cache)
             try:
                 found, diag = crawler.scan(src,previous,(progress or {}).get(src['id']))
-                rows.extend(found)
+                rows.extend(row for row in found if in_scope(row))
             except Exception as exc:
                 diag = {'id':src['id'],'name':src['name'],'url':src['url'],'status':'error','pages':0,'details':0,
                         'documents':0,'matches':0,'errors':[{'url':src['url'],'error':str(exc)[:180]}]}
@@ -205,11 +207,17 @@ def main():
     started = monotonic()
     directory = refresh(ROOT/'site/schools.json')
     registry_info = {'datasets':directory.get('datasets',[]),'error':directory.get('error'),
-                     'fetched_at':directory.get('fetched_at'),'groups':len(directory['groups']),
+                     'fetched_at':directory.get('fetched_at'),'regions':directory.get('regions',[]),'groups':len(directory['groups']),
                      'plessi':sum(len(group['schools']) for group in directory['groups']),
                      'ipa':{k:v for k,v in directory.get('ipa',{}).items() if k!='sites'}}
     print('Anagrafe:', registry_info, flush=True)
     if args.registry_only:
+        if not school_registry_complete(directory):
+            raise RuntimeError('Anagrafe Lazio non confermata: archivio precedente preservato')
+        path=ROOT/'site/data.json'
+        data=json.loads(path.read_text())
+        data['school_registry']=registry_info
+        path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
         return
 
     manual = json.loads((ROOT/'sources.json').read_text())
@@ -288,9 +296,9 @@ def main():
         replaced_schools={diag['school_registry_id'] for diag in diagnostics if diag.get('school_registry_id')}
         diagnostics.extend(diag for diag in previous.get('sources',[]) if diag['id'] not in completed|replaced_schools)
     for key, row in old.items():
-        found.setdefault(key,row)
+        if in_scope(row):found.setdefault(key,row)
     apply_amendments(found.values(),diagnostics)
-    merged = deduplicate(found.values())
+    merged = [row for row in deduplicate(found.values()) if in_scope(row)]
     apply_reviewed_deadlines(merged,today,ROOT/'deadline_reviews.json')
     apply_supervised_archive(merged,today,ROOT/'supervised/reviews.json')
     if args.institutions_only:
@@ -299,7 +307,7 @@ def main():
     unique_reviews={}
     for row in sorted(reviews,key=review_sort_key):
         key=url_key(row['url'])
-        if semantic_review_current(row,today) and key and key not in known_urls and url_key(row['source']) not in known_urls:
+        if in_scope(row) and semantic_review_current(row,today) and key and key not in known_urls and url_key(row['source']) not in known_urls:
             unique_reviews.setdefault(key,row)
     last_scan = previous.get('last_scan') if args.institutions_only else now
     request_count = previous.get('requests',0) if args.institutions_only else count
@@ -310,6 +318,10 @@ def main():
     data = {'version':VERSION,'last_scan':last_scan,'requests':request_count,'sources':diagnostics,
             'notices':sorted(merged,key=lambda row:row['last_seen'],reverse=True)[:3000],'school_registry':registry_info,
             'semantic_reviews':list(unique_reviews.values())[:24]}
+    if args.institutions_only:
+        if 'school_scan_regions' in previous:data['school_scan_regions']=previous['school_scan_regions']
+    elif school_registry_complete(directory) and set(LAZIO).issubset({d['province'] for d in diagnostics if d['sector']=='Scuole'}):
+        data['school_scan_regions']=list(REGIONS)
     if semantic:
         data['semantic']={'model':'hybrid-1' if isinstance(semantic,HybridAssessor) else 'multilingual-e5-small','documents':semantic.scored,
                           'positive_signal':semantic.positive,'to_review':len(data['semantic_reviews']),'error':semantic.error,

@@ -11,10 +11,11 @@ IPA_DATASET = (
     'resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx'
 )
 CAMPANIA_ISTAT = ('061', '062', '063', '064', '065')
+LAZIO_ISTAT = ('056','057','058','059','060')
 MAX_DATASET_BYTES = 12 * 1024 * 1024
 
 
-def ipa_school_sites(content, normalize_url):
+def ipa_school_sites(content, normalize_url, province_prefixes=CAMPANIA_ISTAT):
     workbook = load_workbook(BytesIO(content), read_only=True, data_only=True)
     matches = defaultdict(dict)
     try:
@@ -26,7 +27,7 @@ def ipa_school_sites(content, normalize_url):
         indices = [headers[name] for name in columns]
         for row in rows:
             category, codes, municipality, address = (row[i] for i in indices)
-            if category != 'L33' or not str(municipality).zfill(6).startswith(CAMPANIA_ISTAT):
+            if category != 'L33' or not str(municipality).zfill(6).startswith(province_prefixes):
                 continue
             url = normalize_url(str(address or ''))
             if not url:
@@ -40,7 +41,7 @@ def ipa_school_sites(content, normalize_url):
     finally:
         workbook.close()
     if not matches:
-        raise ValueError('Indice PA non contiene siti scolastici associabili in Campania')
+        raise ValueError('Indice PA non contiene siti scolastici associabili nelle province richieste')
     return {code: next(iter(urls.values())) for code, urls in matches.items() if len(urls) == 1}
 
 
@@ -52,4 +53,4 @@ def fetch_ipa_school_sites(normalize_url):
             content.extend(chunk)
             if len(content) > MAX_DATASET_BYTES:
                 raise ValueError('Dataset Indice PA troppo grande')
-    return ipa_school_sites(content, normalize_url)
+    return ipa_school_sites(content, normalize_url, CAMPANIA_ISTAT+LAZIO_ISTAT)

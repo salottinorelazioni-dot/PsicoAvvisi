@@ -6,6 +6,7 @@ from collections import defaultdict
 from regional import build_sources
 from school_burc import load_references, audit
 from schools import PROVINCES, site_key
+from territory import LAZIO, CAMPANIA
 from version import VERSION, UI_REVISION
 ROOT=Path(__file__).resolve().parent
 
@@ -33,7 +34,13 @@ def coverage(manual,directory,refs,archive):
         rows=[r for r in entries if r['province']==province]
         provinces[province]=dict(total=len(rows),linked=sum(r['linked'] for r in rows),
                                  configured=sum(r['configured'] for r in rows))
-    return dict(version=VERSION,ui_revision=UI_REVISION,generated_at=datetime.now(timezone.utc).isoformat(),
+    school_sources=[s for s in sources if s.get('sector')=='Scuole']
+    regional_coverage={}
+    for region,areas in [('Campania',CAMPANIA),('Lazio',LAZIO)]:
+        selected=[s for s in school_sources if s.get('province') in areas]
+        regional_coverage[region]={'configured':len(selected),'with_url':sum(bool(s.get('url')) for s in selected),
+            'scanned':sum(bool(s.get('url') and diagnostics.get(s['id'],{}).get('url') and site_key(s['url'])==site_key(diagnostics[s['id']]['url']) and diagnostics[s['id']].get('last_scan')) for s in selected)}
+    return dict(school_regions=regional_coverage,version=VERSION,ui_revision=UI_REVISION,generated_at=datetime.now(timezone.utc).isoformat(),
                 last_scan=archive.get('last_scan'),configured_sources=len(sources),
                 configured_with_url=sum(bool(s.get('url')) for s in sources),
                 reference_count=stats['references'],linked_references=stats['linked_references'],
