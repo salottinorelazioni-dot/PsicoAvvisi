@@ -21,6 +21,7 @@ on:
       - 'scanner.py'
       - 'regional.py'
       - 'schedule_guard.py'
+      - 'scripts/save_scan_archive.sh'
       - 'schools.py'
       - 'territory.py'
       - 'school_burc.py'
@@ -92,13 +93,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-          ref: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'main' || github.sha }}
+          # Queued pushes must not republish a catalogue from an older checkout.
+          ref: main
       - name: Seleziona modalità di scansione
         id: scan-mode
         env:
           EVENT: ${{ github.event_name }}
           REQUESTED_MODE: ${{ inputs.mode }}
           BEFORE: ${{ github.event.before }}
+          TRIGGER_SHA: ${{ github.sha }}
         run: |
           mode=publish_only
           reverify=false
@@ -128,20 +131,30 @@ jobs:
             if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
               git fetch --depth=1 origin "$BEFORE"
             fi
-            if ! git diff --quiet "$BEFORE" HEAD -- documents.py; then
+            if ! git cat-file -e "$TRIGGER_SHA^{commit}" 2>/dev/null; then
+              git fetch --depth=1 origin "$TRIGGER_SHA"
+            fi
+            if ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- documents.py; then
               reverify=true
             fi
-            if ! git diff --quiet "$BEFORE" HEAD -- validity.py; then
+            if ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- validity.py; then
               reverify_schools=true
             fi
-            if ! git diff --quiet "$BEFORE" HEAD -- territory.py; then
+            # One-time recovery of the failed Lazio scan on installation of the safer writer.
+            # Later pushes do not schedule a crawl; the daily schedule remains unchanged.
+            if ! git cat-file -e "$BEFORE:scripts/save_scan_archive.sh" 2>/dev/null &&
+               git cat-file -e "$TRIGGER_SHA:scripts/save_scan_archive.sh" 2>/dev/null &&
+               ! python3 -c 'import json; d=json.load(open("site/data.json")); assert "LAZIO" in d.get("school_scan_regions", [])'; then
+              mode=scan
+              echo "Recupero iniziale della scansione Lazio non pubblicata."
+            elif ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- territory.py; then
               mode=registry_only
-            elif ! git diff --quiet "$BEFORE" HEAD -- sources.json; then
+            elif ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- sources.json; then
               mode=institutions
               git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
             fi
           fi
-          if [[ "$EVENT" == push && "$mode" == publish_only ]] && ! git diff --quiet "$BEFORE" HEAD -- version.py && [[ "$(python3 -c 'from version import VERSION; print(VERSION)')" == 0.6.1 ]]; then
+          if [[ "$EVENT" == push && "$mode" == publish_only ]] && ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- version.py && [[ "$(python3 -c 'from version import VERSION; print(VERSION)')" == 0.6.1 ]]; then
             release_metadata_only=true
           fi
           echo "release_metadata_only=$release_metadata_only" >> "$GITHUB_OUTPUT"
@@ -235,13 +248,7 @@ jobs:
       - name: Salva archivio
         if: steps.scan-mode.outputs.mode == 'scan' || steps.scan-mode.outputs.mode == 'institutions' || steps.scan-mode.outputs.mode == 'registry_only'
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json site/schools.json portal_state.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Aggiorna indice bandi'
-            git push origin "HEAD:$GITHUB_REF"
-          fi
+          bash scripts/save_scan_archive.sh 'Aggiorna indice bandi' site/data.json site/schools.json portal_state.json
       - name: Aggiorna soltanto la versione del catalogo per il rilascio 0.6.1
         if: steps.scan-mode.outputs.release_metadata_only == 'true'
         run: |
@@ -255,15 +262,9 @@ jobs:
               data["version"]=VERSION
               path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Aggiorna versione catalogo a 0.6.1'
-            git push origin "HEAD:$GITHUB_REF"
-          fi
+          bash scripts/save_scan_archive.sh 'Aggiorna versione catalogo a 0.6.1' site/data.json
       - name: Rilettura degli avvisi già presenti
-        if: github.event_name == 'push' && steps.scan-mode.outputs.release_metadata_only != 'true' && steps.scan-mode.outputs.mode != 'registry_only'
+        if: github.event_name == 'push' && steps.scan-mode.outputs.release_metadata_only != 'true' && steps.scan-mode.outputs.mode != 'registry_only' && steps.scan-mode.outputs.mode != 'scan'
         timeout-minutes: 18
         env:
           REVERIFY: ${{ steps.scan-mode.outputs.reverify }}
@@ -277,13 +278,7 @@ jobs:
             arguments+=(--reverify-school-deadlines)
           fi
           python enrich_compensation.py "${arguments[@]}"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Integra compensi orari rilevati nei bandi'
-            git push origin "HEAD:$GITHUB_REF"
-          fi
+          bash scripts/save_scan_archive.sh 'Integra compensi orari rilevati nei bandi' site/data.json
       - name: Verifica il campione dei bandi
         if: steps.scan-mode.outputs.mode != 'skip'
         run: |
