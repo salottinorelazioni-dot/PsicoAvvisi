@@ -2,11 +2,12 @@
 const SITE='https://salottinorelazioni-dot.github.io/PsicoAvvisi/';
 const WORKFLOW='https://api.github.com/repos/salottinorelazioni-dot/PsicoAvvisi/actions/workflows/scan.yml';
 const DEFAULT={province:'Tutte',sector:'Tutti',paused:false,reminders:true};
-const PROVINCES=['Tutte','Avellino','Benevento','Caserta','Napoli','Salerno','Campania'];
+const LAZIO=['Lazio','Frosinone','Latina','Rieti','Roma','Viterbo'];
+const PROVINCES=['Tutte','Avellino','Benevento','Caserta','Napoli','Salerno','Campania',...LAZIO];
 const SECTORS=['Tutti','Scuole','Sanità','Enti pubblici','Ordine professionale'];
 const BUTTONS={'Bandi aperti':'/bandi','Nuovi bandi':'/nuovi','Scuole':'/scuole','Sanità':'/sanita',
- Napoli:'/napoli',Scadenze:'/scadenze','Nuova ricerca':'/cerca','Stato ricerca':'/stato',Impostazioni:'/impostazioni',Menu:'/start'};
-const MENU={keyboard:[['Bandi aperti','Nuovi bandi'],['Scuole','Sanità','Napoli'],['Scadenze','Stato ricerca'],['Nuova ricerca','Impostazioni']],resize_keyboard:true,is_persistent:true};
+ Napoli:'/napoli','Lazio (scuole)':'/lazio',Scadenze:'/scadenze','Nuova ricerca':'/cerca','Stato ricerca':'/stato',Impostazioni:'/impostazioni',Menu:'/start'};
+const MENU={keyboard:[['Bandi aperti','Nuovi bandi'],['Scuole','Sanità'],['Napoli','Lazio (scuole)'],['Scadenze','Stato ricerca'],['Nuova ricerca','Impostazioni']],resize_keyboard:true,is_persistent:true};
 const JSON_HEADERS={'Content-Type':'application/json','Cache-Control':'no-store'};
 const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:JSON_HEADERS});
 const ok=()=>new Response('ok',{headers:{'Cache-Control':'no-store'}});
@@ -26,8 +27,8 @@ function validPrefs(p){
 function publicURL(value){try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'?value:null;}catch{return null;}}
 function settings(p){
  const keyboard=[];for(let i=0;i<PROVINCES.length;i+=2)keyboard.push(PROVINCES.slice(i,i+2).map(x=>'Provincia: '+x));
- keyboard.push(...SECTORS.map(x=>['Settore: '+x]),['Pausa notifiche','Riprendi notifiche'],['Promemoria sì','Promemoria no'],['Ripristina filtri','Menu']);
- return {text:'Notifiche: '+(p.paused?'in pausa':'attive')+'\nProvincia: '+p.province+'\nSettore: '+p.sector+'\nPromemoria: '+(p.reminders?'attivi':'disattivati')+'\nI filtri valgono per le notifiche automatiche.',keyboard:{keyboard,resize_keyboard:true}};
+ keyboard.push(...(LAZIO.includes(p.province)?['Scuole']:SECTORS).map(x=>['Settore: '+x]),['Pausa notifiche','Riprendi notifiche'],['Promemoria sì','Promemoria no'],['Ripristina filtri','Menu']);
+ return {text:'Notifiche: '+(p.paused?'in pausa':'attive')+'\nProvincia: '+p.province+'\nSettore: '+p.sector+'\nPromemoria: '+(p.reminders?'attivi':'disattivati')+'\nLazio: solo scuole. I filtri valgono per le notifiche automatiche.',keyboard:{keyboard,resize_keyboard:true}};
 }
 function commandOf(text){const c=(BUTTONS[text]||text).trim();return c.startsWith('/')?c.split(/\s/)[0].split('@')[0].toLowerCase():c;}
 async function request(fetcher,url,options={}){
@@ -43,6 +44,8 @@ function listing(d,cmd,now){
  const {day,time}=local(now),end=new Date(Date.parse(day+'T00:00:00Z')+7*86400000).toISOString().slice(0,10);
  const rows=[];
  for(const row of d.rows){
+  if(LAZIO.includes(row.province)&&row.sector!=='Scuole')continue;
+  if(cmd==='/lazio'&&!LAZIO.includes(row.province))continue;
   if(cmd==='/scuole'&&row.sector!=='Scuole'||cmd==='/sanita'&&row.sector!=='Sanità'||cmd==='/napoli'&&row.province!=='Napoli')continue;
   const age=now.getTime()-Date.parse(row.first_seen);
   if(cmd==='/nuovi'&&!(age>=0&&age<=172800000))continue;
@@ -71,7 +74,7 @@ async function telegram(fetcher,env,method,payload){
 async function answer(text,storage,env,fetcher,now,messageDate){
  const cmd=commandOf(text);
  if(cmd==='/start'||cmd==='/aiuto')return {text:'Benvenuto in PsicoAvvisi! Usa il menu per consultare i bandi verificati, le scadenze o chiedere una nuova ricerca.\n'+SITE,keyboard:MENU};
- if(['/bandi','/nuovi','/scuole','/sanita','/napoli','/scadenze'].includes(cmd))return {text:listing(await archive(fetcher),cmd,now),keyboard:MENU};
+ if(['/bandi','/nuovi','/scuole','/sanita','/napoli','/lazio','/scadenze'].includes(cmd))return {text:listing(await archive(fetcher),cmd,now),keyboard:MENU};
  if(cmd==='/stato'){
   const [d,rr]=await Promise.all([archive(fetcher),runs(fetcher,env)]);
   const last=new Date(d.last_scan||'invalid');const stamp=Number.isFinite(last.getTime())?local(last):null;
@@ -92,8 +95,8 @@ async function answer(text,storage,env,fetcher,now,messageDate){
   if(cmd==='/impostazioni')return settings(p);
   const updated={...p};
   if(cmd==='Ripristina filtri')Object.assign(updated,DEFAULT);
-  else if(cmd.startsWith('Provincia: ')&&PROVINCES.includes(cmd.slice(11)))updated.province=cmd.slice(11);
-  else if(cmd.startsWith('Settore: ')&&SECTORS.includes(cmd.slice(9)))updated.sector=cmd.slice(9);
+  else if(cmd.startsWith('Provincia: ')&&PROVINCES.includes(cmd.slice(11))){updated.province=cmd.slice(11);if(LAZIO.includes(updated.province))updated.sector='Scuole';}
+  else if(cmd.startsWith('Settore: ')&&SECTORS.includes(cmd.slice(9))){if(LAZIO.includes(updated.province)&&cmd.slice(9)!=='Scuole')return settings(p);updated.sector=cmd.slice(9);}
   else if(cmd==='Pausa notifiche')updated.paused=true;
   else if(cmd==='Riprendi notifiche')updated.paused=false;
   else if(cmd==='Promemoria sì')updated.reminders=true;

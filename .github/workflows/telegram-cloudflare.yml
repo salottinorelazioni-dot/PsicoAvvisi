@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/telegram-cloudflare.yml'
+      - 'cloudflare/telegram/worker.mjs'
+      - 'telegram_bot.py'
+      - 'telegram_preferences.py'
   workflow_dispatch:
     inputs:
       mode:

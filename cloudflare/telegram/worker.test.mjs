@@ -61,3 +61,21 @@ test('outbound requests use supported manual redirect and reject redirects witho
  await assert.rejects(request(remote,'https://api.github.com/',{headers:{Authorization:'Bearer fake'}}),/remote failure/);
  assert.equal(calls,1);
 });
+
+test('Lazio shortcut lists school notices only; province preferences preserve existing settings',async()=>{
+ const rows=[...data.rows,{...data.rows[0],title:'Roma scuola',province:'Roma'},{...data.rows[0],title:'Latina scuola',province:'Latina'},{...data.rows[0],title:'Roma sanità',province:'Roma',sector:'Sanità'}];
+ const out=listing({...data,rows},'/lazio',now);
+ assert.match(out,/Roma scuola/);assert.match(out,/Latina scuola/);assert.doesNotMatch(out,/Roma sanità|Napoli/);
+ const s=store({prefs:{...prefs,sector:'Sanità',paused:true}});
+ const noNetwork=()=>assert.fail('unexpected network');
+ const menu=await answer('/start',s,env,noNetwork,now,0);
+ assert.ok(menu.keyboard.keyboard.flat().includes('Lazio (scuole)'));
+ const settings=await answer('/impostazioni',s,env,noNetwork,now,0);
+ for(const p of ['Lazio','Roma','Frosinone','Latina','Rieti','Viterbo'])assert.ok(settings.keyboard.keyboard.flat().includes('Provincia: '+p));
+ await answer('Provincia: Lazio',s,env,noNetwork,now,0);
+ assert.deepEqual(await s.get('prefs'),{...prefs,province:'Lazio',sector:'Scuole',paused:true});
+ await answer('Settore: Sanità',s,env,noNetwork,now,0);
+ assert.equal((await s.get('prefs')).sector,'Scuole');
+ await answer('Provincia: Viterbo',s,env,noNetwork,now,0);
+ assert.equal((await s.get('prefs')).province,'Viterbo');
+});

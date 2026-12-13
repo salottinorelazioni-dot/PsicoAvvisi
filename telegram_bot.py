@@ -8,17 +8,18 @@ from telegram_preferences import (ConfigurationError, DEFAULT, PROVINCES, SECTOR
                                   github, load, save, REPOSITORY)
 from notify_preview import live_deadlines
 from scanner import public_http_url
+from territory import LAZIO_AREAS, in_scope
 
 SITE='https://salottinorelazioni-dot.github.io/PsicoAvvisi/'
 WORKFLOW='/actions/workflows/scan.yml'
 COMMANDS={'start':'Menu principale','bandi':'Bandi aperti','nuovi':'Nuovi bandi',
-          'scuole':'Bandi scolastici','sanita':'Bandi sanitari','napoli':'Bandi Napoli',
+          'scuole':'Bandi scolastici','sanita':'Bandi sanitari','napoli':'Bandi Napoli','lazio':'Bandi scolastici Lazio',
           'scadenze':'Scadenze nei prossimi 7 giorni','cerca':'Avvia ricerca regionale',
           'stato':'Stato della ricerca','impostazioni':'Preferenze notifiche','aiuto':'Comandi disponibili'}
 BUTTONS={'Bandi aperti':'/bandi','Nuovi bandi':'/nuovi','Scuole':'/scuole','Sanità':'/sanita',
-         'Napoli':'/napoli','Scadenze':'/scadenze','Nuova ricerca':'/cerca',
+         'Napoli':'/napoli','Lazio (scuole)':'/lazio','Scadenze':'/scadenze','Nuova ricerca':'/cerca',
          'Stato ricerca':'/stato','Impostazioni':'/impostazioni','Menu':'/start'}
-MENU={'keyboard':[['Bandi aperti','Nuovi bandi'],['Scuole','Sanità','Napoli'],
+MENU={'keyboard':[['Bandi aperti','Nuovi bandi'],['Scuole','Sanità'],['Napoli','Lazio (scuole)'],
                   ['Scadenze','Stato ricerca'],['Nuova ricerca','Impostazioni']],
       'resize_keyboard':True,'is_persistent':True}
 ROME=ZoneInfo('Europe/Rome')
@@ -37,6 +38,8 @@ def listing(archive,command,now):
     end=(local.date()+timedelta(days=7)).isoformat()
     result=[]
     for row in archive['notices']:
+        if not in_scope(row):continue
+        if command=='/lazio' and row.get('province') not in LAZIO_AREAS:continue
         if command=='/scuole' and row.get('sector')!='Scuole':continue
         if command=='/sanita' and row.get('sector')!='Sanità':continue
         if command=='/napoli' and row.get('province')!='Napoli':continue
@@ -90,9 +93,9 @@ def settings_menu(p):
     return ('Notifiche automatiche: '+('in pausa' if p['paused'] else 'attive')+
             '\nProvincia: '+p['province']+'\nSettore: '+p['sector']+
             '\nPromemoria: '+('attivi' if p['reminders'] else 'disattivati')+
-            '\nScegli un filtro. Le modifiche valgono per le notifiche automatiche, non per i comandi di consultazione.',
+            '\nLazio: solo scuole. Scegli un filtro per le notifiche automatiche; usa il menu per consultare i bandi.',
             {'keyboard':[['Provincia: '+x for x in PROVINCES[i:i+2]] for i in range(0,len(PROVINCES),2)]+
-                        [['Settore: '+x] for x in SECTORS]+[['Pausa notifiche','Riprendi notifiche'],
+                        [['Settore: '+x] for x in (('Scuole',) if p['province'] in LAZIO_AREAS else SECTORS)]+[['Pausa notifiche','Riprendi notifiche'],
                          ['Promemoria sì','Promemoria no'],['Ripristina filtri','Menu']],
              'resize_keyboard':True})
 
@@ -101,7 +104,7 @@ def reply(text,archive,gh,bot,chat,now):
     if command.startswith('/'):command=command.split()[0].split('@')[0].lower()
     if command in ('/start','/aiuto'):
         return ('Benvenuto in PsicoAvvisi. Usa il menu per consultare i bandi verificati, controllare le scadenze o chiedere una nuova ricerca.\n'+SITE,MENU)
-    if command in ('/bandi','/nuovi','/scuole','/sanita','/napoli','/scadenze'):
+    if command in ('/bandi','/nuovi','/scuole','/sanita','/napoli','/lazio','/scadenze'):
         return listing(archive,command,now),MENU
     if command=='/stato':return scan_status(gh,archive),MENU
     if command=='/cerca':return trigger(gh,now),MENU
@@ -111,8 +114,12 @@ def reply(text,archive,gh,bot,chat,now):
         command in ('Pausa notifiche','Riprendi notifiche','Promemoria sì','Promemoria no')):
         prefs=load(gh,bot,chat)
         if command=='/impostazioni':return settings_menu(prefs)
-        if command.startswith('Provincia: ') and command[11:] in PROVINCES:prefs['province']=command[11:]
-        elif command.startswith('Settore: ') and command[9:] in SECTORS:prefs['sector']=command[9:]
+        if command.startswith('Provincia: ') and command[11:] in PROVINCES:
+            prefs['province']=command[11:]
+            if prefs['province'] in LAZIO_AREAS:prefs['sector']='Scuole'
+        elif command.startswith('Settore: ') and command[9:] in SECTORS:
+            if prefs['province'] in LAZIO_AREAS and command[9:]!='Scuole':return settings_menu(prefs)
+            prefs['sector']=command[9:]
         elif command=='Pausa notifiche':prefs['paused']=True
         elif command=='Riprendi notifiche':prefs['paused']=False
         elif command=='Promemoria sì':prefs['reminders']=True

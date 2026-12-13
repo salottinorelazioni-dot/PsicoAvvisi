@@ -1,12 +1,13 @@
 """Encrypted single-owner Telegram settings in a separate state branch."""
 import base64, hashlib, json
 import requests
+from territory import LAZIO, LAZIO_AREAS, in_scope
 
 REPOSITORY='salottinorelazioni-dot/PsicoAvvisi'
 API='https://api.github.com/repos/'+REPOSITORY
 BRANCH='telegram-settings'
 PATH='telegram_preferences.enc'
-PROVINCES=('Tutte','Avellino','Benevento','Caserta','Napoli','Salerno','Campania')
+PROVINCES=('Tutte','Avellino','Benevento','Caserta','Napoli','Salerno','Campania','Lazio',*LAZIO)
 SECTORS=('Tutti','Scuole','Sanità','Enti pubblici','Ordine professionale')
 DEFAULT={'province':'Tutte','sector':'Tutti','paused':False,'reminders':True}
 
@@ -68,5 +69,7 @@ def save(token,bot,chat,data):
     github(token,'PUT','/contents/'+PATH,body,allowed=(200,201))
 
 def matches(row,prefs):
-    return ((prefs['province']=='Tutte' or row.get('province')==prefs['province']) and
+    area=prefs['province']
+    province=row.get('province')
+    return (in_scope(row) and (area=='Tutte' or (province in LAZIO_AREAS if area=='Lazio' else province==area)) and
             (prefs['sector']=='Tutti' or row.get('sector')==prefs['sector']))

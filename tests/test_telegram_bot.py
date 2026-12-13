@@ -81,3 +81,25 @@ class TelegramBotTests(TestCase):
         later=self.now+timedelta(days=1)
         self.assertEqual(len(digest_events([self.row],prior,later)),1)
         self.assertEqual(digest_events([self.row],prior,later,reminders=False),[])
+
+    def test_lazio_menu_listing_and_notification_scope(self):
+        rows=[self.row,{**self.row,'province':'Roma','title':'Roma scuola'},{**self.row,'province':'Viterbo','title':'Viterbo scuola'},{**self.row,'province':'Roma','sector':'Sanità','title':'Roma sanità'}]
+        out=listing({'notices':rows},'/lazio',self.now)
+        self.assertIn('Roma scuola',out)
+        self.assertIn('Viterbo scuola',out)
+        self.assertNotIn('Roma sanità',out)
+        self.assertNotIn('Napoli',out)
+        p={**DEFAULT,'province':'Lazio','sector':'Scuole'}
+        self.assertTrue(matches(rows[1],p))
+        self.assertTrue(matches(rows[2],p))
+        self.assertFalse(matches(rows[0],p))
+        self.assertFalse(matches(rows[3],{**p,'sector':'Tutti'}))
+        self.assertFalse(matches(rows[2],{**p,'province':'Roma'}))
+        self.assertEqual(decode(encode(p,'fake','123'),'fake','123'),p)
+        self.assertIn('Lazio (scuole)',sum(MENU['keyboard'],[]))
+        with patch('telegram_bot.load',return_value={**DEFAULT,'sector':'Sanità'}),patch('telegram_bot.save') as persist:
+            _,keyboard=reply('/impostazioni',self.archive,'gh','bot','123',self.now)
+            for area in ('Lazio','Roma','Frosinone','Latina','Rieti','Viterbo'):
+                self.assertIn('Provincia: '+area,sum(keyboard['keyboard'],[]))
+            reply('Provincia: Lazio',self.archive,'gh','bot','123',self.now)
+            self.assertEqual(persist.call_args.args[3],p)
