@@ -60,7 +60,7 @@ function listing(d,cmd,now){
  return out+'\n\nArchivio completo: '+SITE;
 }
 async function gh(fetcher,env,path,method='GET',body){
- const res=await request(fetcher,WORKFLOW+path,{method,headers:{Authorization:'Bearer '+env.GITHUB_ACTIONS_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+ const res=await request(fetcher,WORKFLOW+path,{method,headers:{Authorization:'Bearer '+env.GITHUB_ACTIONS_TOKEN,Accept:'application/vnd.github+json','User-Agent':'PsicoAvvisi-Telegram','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
  return res.status===204?null:res.json();
 }
 async function runs(fetcher,env){const d=await gh(fetcher,env,'/runs?branch=main&per_page=20');if(!Array.isArray(d?.workflow_runs))throw Error('runs unavailable');return d.workflow_runs;}
@@ -118,8 +118,10 @@ export class TelegramState {
    }
    if(path==='/admin/health'&&req.method==='GET'){
     if(!validPrefs(await s.get('prefs')))return json({ready:false},409);
-    const [d,rr,bot,chat]=await Promise.all([archive(this.fetcher),runs(this.fetcher,env),telegram(this.fetcher,env,'getMe',{}),telegram(this.fetcher,env,'getChat',{chat_id:env.CHAT_ID})]);
-    return bot?.is_bot===true&&String(chat?.id)===env.CHAT_ID&&chat?.type==='private'&&Array.isArray(d.rows)&&Array.isArray(rr)?json({ready:true}):json({ready:false},503);
+    const results=await Promise.allSettled([archive(this.fetcher),runs(this.fetcher,env),telegram(this.fetcher,env,'getMe',{}),telegram(this.fetcher,env,'getChat',{chat_id:env.CHAT_ID})]);
+    const [d,rr,bot,chat]=results.map(x=>x.status==='fulfilled'?x.value:null);
+    const checks={archive:Array.isArray(d?.rows),github:Array.isArray(rr),bot:bot?.is_bot===true,chat:String(chat?.id)===env.CHAT_ID&&chat?.type==='private'};
+    return Object.values(checks).every(Boolean)?json({ready:true}):json({ready:false,checks},503);
    }
    if(path!=='/telegram'||req.method!=='POST')return json({error:'not found'},404);
    const update=await req.json();

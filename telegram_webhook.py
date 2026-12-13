@@ -1,7 +1,7 @@
 """Safe handoff between GitHub polling and the Cloudflare Worker.
 All credentials come from environment secrets. Never print HTTP responses.
 """
-import argparse,hashlib,json,os,re
+import argparse,hashlib,json,os,re,time
 from pathlib import Path
 from urllib.parse import urlsplit
 import requests
@@ -33,10 +33,27 @@ def worker_call(base,path,bot,chat,method='GET',body=None):
     try:
         r=requests.request(method,base+path,headers={'Authorization':'Bearer '+derived(bot,chat,'control')},
              json=body,timeout=(4,15),allow_redirects=False)
-        if not r.ok:raise ConfigurationError('Worker non confermato')
+        if not r.ok:
+            if path=='/admin/health' and r.status_code==503:
+                try:
+                    checks=r.json().get('checks',{})
+                    if isinstance(checks,dict):print('Verifica servizi: '+', '.join(k+'='+str(checks.get(k) is True) for k in ('archive','github','bot','chat')))
+                except (ValueError,TypeError,AttributeError):pass
+            print('Worker '+path+' HTTP '+str(r.status_code))
+            raise ConfigurationError('Worker non confermato')
         return r.json()
     except (requests.RequestException,ValueError):
         raise ConfigurationError('Worker non raggiungibile') from None
+
+def wait_worker(base,path,bot,chat,method='GET',body=None):
+    # A new workers.dev hostname and its TLS route can take time to propagate.
+    # Only idempotent preference import before webhook registration and health reads.
+    for attempt in range(5):
+        try:return worker_call(base,path,bot,chat,method,body)
+        except ConfigurationError:
+            if attempt==4:raise
+            print('Worker in verifica; nuovo tentativo '+str(attempt+2))
+            time.sleep(5*(attempt+1))
 
 def preferences(gh,bot,chat):
     url=info(bot)
@@ -67,17 +84,22 @@ def prepare(path,bot,chat,pat):
     with os.fdopen(fd,'w') as stream:json.dump(data,stream)
 
 def activate(base,bot,chat,gh):
+    print('Verifica configurazione Telegram esistente.')
     before=info(bot)
     if before and before!=base+'/telegram':raise ConfigurationError('Esiste un webhook diverso; nessuna modifica')
     if not before:
         prefs=load(gh,bot,chat)
-        if worker_call(base,'/admin/import',bot,chat,'POST',prefs)!={'ready':True}:
+        print('Migrazione preferenze cifrate.')
+        if wait_worker(base,'/admin/import',bot,chat,'POST',prefs)!={'ready':True}:
             raise ConfigurationError('Migrazione non confermata')
-    if worker_call(base,'/admin/health',bot,chat)!={'ready':True}:
+    print('Collaudo servizi Worker.')
+    if wait_worker(base,'/admin/health',bot,chat)!={'ready':True}:
         raise ConfigurationError('Collaudo Worker non riuscito')
+    print('Configurazione menu Telegram.')
     if telegram_read(bot,'setMyCommands',{'scope':{'type':'chat','chat_id':int(chat)},
         'commands':[{'command':k,'description':v} for k,v in COMMANDS.items()]}) is not True:
         raise ConfigurationError('Menu Telegram non confermato')
+    print('Registrazione webhook dopo collaudo.')
     if telegram_read(bot,'setWebhook',{'url':base+'/telegram','secret_token':derived(bot,chat,'webhook'),
             'max_connections':1,'allowed_updates':['message'],'drop_pending_updates':False}) is not True:
         raise ConfigurationError('Attivazione webhook non confermata')
