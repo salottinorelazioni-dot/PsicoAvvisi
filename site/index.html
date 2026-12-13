@@ -7,7 +7,7 @@
 <title>PsicoAvvisi · Opportunità professionali</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=039">
+<link rel="stylesheet" href="style.css?v=040">
 </head>
 <body data-tab="home">
 <a class="skip-link" href="#main">Vai ai contenuti</a>
@@ -31,17 +31,17 @@
 <button type="button" data-tab="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#i-save"/></svg>Salvati</button>
 <button type="button" data-tab="profile" aria-pressed="false"><svg aria-hidden="true"><use href="#i-settings"/></svg>Impostazioni</button>
 </nav>
-<div class="header-meta"><span id="release" class="tag">Campania</span></div>
+<div class="header-meta"><span id="release" class="tag">Campania · Lazio scuole</span></div>
 </div></header>
 <main id="main">
 <section id="filters" aria-label="Ricerca bandi">
  <div class="search-controls">
   <h1 id="search-title">Bandi per psicologi</h1>
-  <p class="search-intro">Opportunità professionali in Campania</p>
+  <p class="search-intro">Campania · Lazio (solo scuole)</p>
   <label class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="Cerca bandi" placeholder="Cerca per incarico, ente o parola chiave"></label>
  </div>
  <div class="search-refine">
-  <div class="primary-filters"><label>Provincia<select id="province"><option value="">Tutte</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option>Campania</option></select></label><label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option></select></label><label>Stato<select id="status"><option value="open">Aperti</option><option value="recent">Nuovi, ultimi 7 giorni</option><option value="imminent">Entro 7 giorni</option><option value="unknown">Da verificare</option><option value="expired">Scaduti e procedure chiuse</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label></div>
+  <div class="primary-filters"><label>Provincia<select id="province"><option value="">Tutte</option><optgroup label="Campania"><option value="region:campania">Tutta la Campania</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option value="Campania">Avvisi regionali Campania</option></optgroup><optgroup label="Lazio · solo scuole"><option value="region:lazio">Tutto il Lazio</option><option>Roma</option><option>Frosinone</option><option>Latina</option><option>Rieti</option><option>Viterbo</option></optgroup></select></label><label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option></select></label><label>Stato<select id="status"><option value="open">Aperti</option><option value="recent">Nuovi, ultimi 7 giorni</option><option value="imminent">Entro 7 giorni</option><option value="unknown">Da verificare</option><option value="expired">Scaduti e procedure chiuse</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label></div>
   <div class="filter-toolbar">
    <details id="filter-panel" class="advanced-filters">
     <summary><svg aria-hidden="true"><use href="#i-settings"/></svg> Altri filtri <span id="filter-count" hidden></span></summary>
@@ -140,12 +140,12 @@
   <div class="scan-dialog-actions"><button type="button" id="scan-auth-cancel">Annulla</button><button type="submit" id="scan-auth-submit">Autorizza e avvia</button></div>
  </form>
 </dialog>
-<footer>PsicoAvvisi · Campania <span>Consulta sempre il documento ufficiale prima di candidarti.</span></footer>
+<footer>PsicoAvvisi · Campania · Lazio (scuole) <span>Consulta sempre il documento ufficiale prima di candidarti.</span></footer>
 <script src="feedback.js?v=056" defer></script>
-<script src="filters.js?v=056" defer></script>
+<script src="filters.js?v=057" defer></script>
 <script src="opportunities.js?v=071" defer></script>
 <script src="applications.js?v=002" defer></script>
-<script src="app.js?v=039" defer></script>
+<script src="app.js?v=040" defer></script>
 <script src="manual-scan.js?v=001" defer></script>
 </body>
 </html>

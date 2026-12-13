@@ -82,3 +82,13 @@ test('matching evidence stays with the same position and requires official excer
  ]}]);
  assert.deepEqual(filters.matchingEvidence(row,'','all','allowed',{education:'psychology'}),[]);
 });
+
+test('territory filter includes Lazio schools only and preserves Campania sectors',()=>{
+ const school={province:'Roma',sector:'Scuole'},health={province:'Roma',sector:'Sanità'},naples={province:'Napoli',sector:'Sanità'};
+ assert.equal(filters.territoryMatches(school,'region:lazio'),true);
+ assert.equal(filters.territoryMatches(school,'Roma'),true);
+ assert.equal(filters.territoryMatches(health,''),false);
+ assert.equal(filters.territoryMatches(health,'region:lazio'),false);
+ assert.equal(filters.territoryMatches(naples,'region:campania'),true);
+ assert.equal(filters.territoryMatches(naples,'region:lazio'),false);
+});

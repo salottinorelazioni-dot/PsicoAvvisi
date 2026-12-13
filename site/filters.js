@@ -1,6 +1,14 @@
 'use strict';
 
 const noticeFilters = (() => {
+ const lazio=new Set(['Lazio','Roma','Frosinone','Latina','Rieti','Viterbo']);
+ const campania=new Set(['Campania','Napoli','Caserta','Avellino','Benevento','Salerno']);
+ function territoryMatches(row,choice=''){
+  if(lazio.has(row.province)&&row.sector!=='Scuole')return false;
+  if(choice==='region:lazio')return lazio.has(row.province);
+  if(choice==='region:campania')return campania.has(row.province);
+  return !choice||row.province===choice;
+ }
  const profileKey='psicoavvisi-search-profile-v1';
  const profileFields=['q','province','sector','status','pay','access','min-pay','education','register-filter','specialty','experience','role-filter'];
  const normalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
@@ -92,7 +100,7 @@ const noticeFilters = (() => {
    return true;
   }catch{return false;}
  }
- return {words,score,matchingEvidence,matches:(...args)=>score(...args)>=0,readProfile,saveProfile,profileFields};
+ return {territoryMatches,words,score,matchingEvidence,matches:(...args)=>score(...args)>=0,readProfile,saveProfile,profileFields};
 })();
 
 if(typeof module!=='undefined')module.exports=noticeFilters;

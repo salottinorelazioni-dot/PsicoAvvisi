@@ -102,7 +102,7 @@ function render(){
   }};
  const scores=new Map();
  const rows=data.notices.filter(r=>{
-  if((tab==='saved'&&!isSaved(r))||(province&&r.province!==province)||(sector&&r.sector!==sector))return false;
+  if((tab==='saved'&&!isSaved(r))||!noticeFilters.territoryMatches(r,province)||(sector&&r.sector!==sector))return false;
   const score=noticeFilters.score(r,query,pay,access,criteria);
   if(score<0)return false;
   scores.set(r.id,score);
@@ -117,7 +117,7 @@ function render(){
    scores.get(b.id)-scores.get(a.id)|| (a.deadline||'9999').localeCompare(b.deadline||'9999'));
  const reviews=browsing&&status==='unknown'?(data.semantic_reviews||[]).filter(r=>
   noticeOpportunities.semanticReviewCurrent(r,today(),italyTime())&&
-  (!province||r.province===province)&&(!sector||r.sector===sector)&&
+  noticeFilters.territoryMatches(r,province)&&(!sector||r.sector===sector)&&
   noticeFilters.matches({...r,document_evidence:{passage:{value:r.passage}}},query,pay,access,{...criteria,acceptPosition:null})):[];
  const total=rows.length+reviews.length;
  $('result-count').textContent=total===1?'1 risultato':`${total} risultati`;
@@ -213,7 +213,7 @@ function renderUpdates(panel,forSaved=false){
  const seen=Array.isArray(stored)?stored:[];
  const events=noticeOpportunities.unread(data.notices,seen,{
   saved:row=>forSaved&&isSaved(row),
-  matched:(row,position)=>!forSaved&&(!profile.province||row.province===profile.province)&&
+  matched:(row,position)=>!forSaved&&noticeFilters.territoryMatches(row,profile.province)&&
    (!profile.sector||row.sector===profile.sector)&&
    noticeFilters.matches({...row,positions:[position]},term,profile.pay,profile.access,criteria),
   today:today(),clock:italyTime()
@@ -465,7 +465,7 @@ loadPublicJson('coverage.json').then(value=>{
 }).catch(()=>{});
 function refreshArchive(){return loadPublicJson('data.json').then(archive=>{
  data=archive;
- $('release').textContent=data.version?'Campania · '+data.version:'Campania';
+ $('release').textContent=data.version?'Campania · Lazio scuole · '+data.version:'Campania · Lazio scuole';
  const latest=[data.last_scan,data.last_institutional_scan].filter(Boolean).sort().at(-1);
  $('updated').textContent=latest?localScanDate(latest):'Prima scansione non ancora eseguita';
  const scans=[];
@@ -543,14 +543,15 @@ function renderSchoolCoverage(root,withDirectory){
  root.append(panel);
 }
 function renderSchools(root){
- const reg=data.school_registry||{};root.append(el('h2','Anagrafe scuole della Campania'));
+ const reg=data.school_registry||{};root.append(el('h2','Anagrafe scuole · Campania e Lazio'));
  renderSchoolCoverage(root,true);
  root.append(el('p',reg.fetched_at?'Fonte: MIM · '+(reg.datasets||[]).map(d=>d.kind+' '+d.year).join(' · ')+' · '+(reg.plessi||0)+' plessi censiti · '+(reg.groups||0)+' gruppi di pubblicazione':'Importazione anagrafe non ancora confermata.','meta'));
  if(reg.error||registry.error)root.append(el('p','Errore di aggiornamento dell’anagrafe: '+(reg.error||registry.error),'empty'));
  if(reg.ipa?.recovered_groups)root.append(el('p','Siti recuperati tramite Indice PA: '+reg.ipa.recovered_groups+' gruppi scolastici.','meta'));
  if(reg.ipa?.error)root.append(el('p','Indice PA: '+reg.ipa.error,'meta'));
+ if(!(data.school_scan_regions||[]).includes('LAZIO'))root.append(el('p','Lazio: prima scansione non ancora confermata.','meta'));
  const diag=new Map(data.sources.map(s=>[s.school_registry_id||s.id,s]));
- for(const p of ['Avellino','Benevento','Caserta','Napoli','Salerno']){
+ for(const p of ['Avellino','Benevento','Caserta','Napoli','Salerno','Frosinone','Latina','Rieti','Roma','Viterbo']){
   const rows=(registry.groups||[]).filter(s=>s.province===p);
   const section=el('details',null,'source');const total=rows.reduce((n,s)=>n+s.schools.length,0);const ok=rows.filter(s=>diag.get(s.id)?.status==='ok').length;
   section.append(el('summary',p+' · '+total+' plessi · '+rows.length+' gruppi · '+ok+' senza errori rilevati'));
