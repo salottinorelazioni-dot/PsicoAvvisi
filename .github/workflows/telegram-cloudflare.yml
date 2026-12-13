@@ -48,7 +48,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PSICO_GITHUB_ACTIONS_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
         run: python cloudflare_setup.py
-      # Collaudo con ripetizione idempotente per propagazione del nuovo Worker.
+      # Compatibilità Fetch: redirect manuale, nessun inoltro di credenziali.
       - name: Deploy e attivazione dopo verifica del Worker
         if: inputs.mode != 'rollback' && steps.cf-setup.outputs.ready == 'true'
         env:

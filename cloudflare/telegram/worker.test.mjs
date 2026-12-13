@@ -50,3 +50,14 @@ test('stale or ongoing scan never dispatches',async()=>{
  assert.match((await answer('/cerca',s,env,()=>assert.fail(),now,date-1801)).text,/non recente/);
  assert.match((await answer('/cerca',s,env,async()=>Response.json({workflow_runs:[{status:'queued'}]}),now,date)).text,/già in corso/);
 });
+
+test('outbound requests use supported manual redirect and reject redirects without forwarding credentials',async()=>{
+ const {request}=await import('./worker.mjs');
+ let calls=0;
+ const remote=async (url,options)=>{
+  calls++;assert.equal(options.redirect,'manual');
+  return new Response(null,{status:302,headers:{Location:'https://example.invalid/'}});
+ };
+ await assert.rejects(request(remote,'https://api.github.com/',{headers:{Authorization:'Bearer fake'}}),/remote failure/);
+ assert.equal(calls,1);
+});

@@ -31,7 +31,7 @@ function settings(p){
 }
 function commandOf(text){const c=(BUTTONS[text]||text).trim();return c.startsWith('/')?c.split(/\s/)[0].split('@')[0].toLowerCase():c;}
 async function request(fetcher,url,options={}){
- const response=await fetcher(url,{...options,redirect:'error',signal:AbortSignal.timeout(8000)});
+ const response=await fetcher(url,{...options,redirect:'manual',signal:AbortSignal.timeout(8000)});
  if(!response.ok)throw Error('remote failure');
  return response;
 }
@@ -104,7 +104,7 @@ async function answer(text,storage,env,fetcher,now,messageDate){
  return {text:'Comando non riconosciuto. Usa il menu.',keyboard:MENU};
 }
 export class TelegramState {
- constructor(ctx,env){this.storage=ctx.storage;this.env=env;this.fetcher=fetch;}
+ constructor(ctx,env){this.storage=ctx.storage;this.env=env;this.fetcher=(...args)=>globalThis.fetch(...args);}
  async fetch(req){
   const path=new URL(req.url).pathname,env=this.env,s=this.storage;
   try{
@@ -154,4 +154,4 @@ export default {async fetch(req,env){
  }
  return env.BOT_STATE.get(env.BOT_STATE.idFromName('owner-v1')).fetch(req);
 }};
-export {authorized,listing,validPrefs,commandOf,answer,local};
+export {authorized,listing,validPrefs,commandOf,answer,local,request};
