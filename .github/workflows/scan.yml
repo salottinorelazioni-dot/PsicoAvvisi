@@ -75,6 +75,9 @@ on:
   schedule:
     - cron: '13 8 * * *'
       timezone: 'Europe/Rome'
+    # The same daily guard skips a successful primary run or republishes its archive.
+    - cron: '17 9 * * *'
+      timezone: 'Europe/Rome'
 permissions:
   actions: read
   contents: write
