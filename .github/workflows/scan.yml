@@ -73,12 +73,7 @@ on:
           - publish_only
           - telegram_check
         default: scan
-  schedule:
-    - cron: '13 8 * * *'
-      timezone: 'Europe/Rome'
-    # The same daily guard skips a successful primary run or republishes its archive.
-    - cron: '17 9 * * *'
-      timezone: 'Europe/Rome'
+  # Scheduled starts arrive as scheduled_scan dispatches from Cloudflare.
 permissions:
   actions: read
   contents: write
@@ -105,7 +100,6 @@ jobs:
           EVENT: ${{ github.event_name }}
           REQUESTED_MODE: ${{ inputs.mode }}
           BEFORE: ${{ github.event.before }}
-          CONFIGURED_CRON: ${{ github.event.schedule }}
           TRIGGER_SHA: ${{ github.sha }}
         run: |
           mode=publish_only
