@@ -67,6 +67,7 @@ on:
         type: choice
         options:
           - scan
+          - scheduled_scan
           - force_scan
           - institutions
           - publish_only
@@ -104,6 +105,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           REQUESTED_MODE: ${{ inputs.mode }}
           BEFORE: ${{ github.event.before }}
+          CONFIGURED_CRON: ${{ github.event.schedule }}
           TRIGGER_SHA: ${{ github.sha }}
         run: |
           mode=publish_only
@@ -113,7 +115,7 @@ jobs:
           if [[ "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == force_scan ]]; then
             mode=scan
             echo "Nuova scansione regionale richiesta manualmente da un gestore."
-          elif [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == scan ) ]]; then
+          elif [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && ( "$REQUESTED_MODE" == scan || "$REQUESTED_MODE" == scheduled_scan ) ) ]]; then
             mode=scan
             if python3 schedule_guard.py site/data.json && python3 -c 'import json; d=json.load(open("site/data.json")); assert "LAZIO" in d.get("school_scan_regions", [])' ; then
               mode=publish_only

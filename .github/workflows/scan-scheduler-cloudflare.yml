@@ -1,0 +1,72 @@
+name: PsicoAvvisi - programma la scansione su Cloudflare
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scan-scheduler-cloudflare.yml'
+      - 'cloudflare/scheduler/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: psicoavvisi-cloudflare-scheduler-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'salottinorelazioni-dot/PsicoAvvisi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test cloudflare/scheduler/worker.test.mjs
+      - run: python -m pip install 'requests>=2.32,<3'
+      - name: Deploy e verifica dei due orari su Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PSICO_GITHUB_ACTIONS_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          secrets_file=$(mktemp)
+          export secrets_file
+          trap 'rm -f "$secrets_file"' EXIT
+          CLOUDFLARE_ACCOUNT_ID=$(python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from cloudflare_setup import discover
+          token = os.environ.get('PSICO_GITHUB_ACTIONS_TOKEN', '')
+          if not re.fullmatch(r'github_pat_[A-Za-z0-9_]{20,250}', token):
+              raise SystemExit('Credenziale GitHub mancante o non compatibile')
+          Path(os.environ['secrets_file']).write_text(json.dumps({'GITHUB_ACTIONS_TOKEN': token}))
+          print(discover(os.environ['CLOUDFLARE_API_TOKEN'], os.environ['CLOUDFLARE_ACCOUNT_ID']))
+          PY
+          )
+          echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
+          export CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4.173.1 deploy --config cloudflare/scheduler/wrangler.toml --secrets-file "$secrets_file"
+          python - <<'PY'
+          import os, time
+          from cloudflare_setup import call
+          account = os.environ['CLOUDFLARE_ACCOUNT_ID']
+          expected = {'13 6,7 * * *', '17 7,8 * * *'}
+          for _ in range(8):
+              status, result = call(os.environ['CLOUDFLARE_API_TOKEN'], 'GET',
+                  f'/accounts/{account}/workers/scripts/psicoavvisi-scheduler/schedules')
+              rows = (result.get('result') or {}).get('schedules', [])
+              if status == 200 and result.get('success') and {r.get('cron') for r in rows} == expected:
+                  print('Cloudflare conferma entrambi i trigger del Worker indipendente.')
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit('Trigger Cloudflare non confermati.')
+          PY
