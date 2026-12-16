@@ -58,15 +58,23 @@ jobs:
           import os, time
           from cloudflare_setup import call
           account = os.environ['CLOUDFLARE_ACCOUNT_ID']
-          expected = {'13 6,7 * * *', '17 7,8 * * *'}
+          expected = {'13,17 6-8 * * *'}
           for _ in range(8):
               status, result = call(os.environ['CLOUDFLARE_API_TOKEN'], 'GET',
                   f'/accounts/{account}/workers/scripts/psicoavvisi-scheduler/schedules')
               rows = (result.get('result') or {}).get('schedules', [])
               if status == 200 and result.get('success') and {r.get('cron') for r in rows} == expected:
-                  print('Cloudflare conferma entrambi i trigger del Worker indipendente.')
+                  print('Cloudflare conferma la pianificazione del Worker indipendente.')
                   break
               time.sleep(5)
           else:
               raise SystemExit('Trigger Cloudflare non confermati.')
           PY
+      - name: Recupero una tantum del 16 dicembre, solo se ancora necessario
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT_SHA: ${{ github.sha }}
+          PSICO_GITHUB_ACTIONS_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
+        run: |
+          python cloudflare/scheduler/recover-20261216.py

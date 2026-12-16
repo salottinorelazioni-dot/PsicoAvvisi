@@ -11,9 +11,8 @@ function local(ts) {
 export async function run(controller, env, fetcher = fetch, now = Date.now()) {
   const scheduled = controller.scheduledTime;
   const [day, slot] = local(scheduled);
-  const primary = slot === '08:13' && controller.cron === '13 6,7 * * *';
-  const fallback = slot === '09:17' && controller.cron === '17 7,8 * * *';
-  if (!(primary || fallback)) return 'skip_dst';
+  // Match the intended time, not Cloudflare's serialized cron text.
+  if (slot !== '08:13' && slot !== '09:17') return 'skip_dst';
   if (now < scheduled || now - scheduled > 5 * 60_000) return 'skip_outside_window';
   try {
     const res = await fetcher(COVERAGE + '?at=' + scheduled, {
@@ -44,7 +43,14 @@ export async function run(controller, env, fetcher = fetch, now = Date.now()) {
 }
 export default {
   async scheduled(controller, env) {
-    const result = await run(controller, env);
-    console.log(JSON.stringify({scheduled: new Date(controller.scheduledTime).toISOString(), result}));
+    const scheduled = new Date(controller.scheduledTime).toISOString();
+    try {
+      const result = await run(controller, env);
+      console.log(JSON.stringify({scheduled, result}));
+    } catch (error) {
+      // Never log a request, response body, or credentials.
+      console.error(JSON.stringify({scheduled, result: 'dispatch_failed', reason: /^GitHub (dispatch failed: HTTP [0-9]+|credential unavailable)$/.test(error?.message ?? '') ? error.message : 'network_or_runtime'}));
+      throw new Error('Scheduled scan dispatch failed');
+    }
   },
 };

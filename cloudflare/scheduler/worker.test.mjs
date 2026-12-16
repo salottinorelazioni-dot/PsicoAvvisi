@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {run} from './worker.mjs';
-const a = '13 6,7 * * *', b = '17 7,8 * * *';
+const a = '13,17 6-8 * * *', b = '13,17 6-8 * * *';
 const env = {GITHUB_ACTIONS_TOKEN:'test-token'};
 const check = (stamp, cron, fetcher, delta = 50) => {
   const t = Date.parse(stamp);
@@ -39,4 +39,10 @@ test('unavailable Pages uses guarded CI, and dispatch failures surface',async()=
     return new Response(null,{status:++calls===1?503:403});
   }),/HTTP 403/);
   assert.equal(calls,2);
+});
+
+test('valid local time does not depend on cron text formatting',async()=>{
+  assert.equal(await check('2026-12-17T07:13:00Z','13,17 6,7,8 * * *',async()=>{
+    return Response.json({last_scan:'2026-12-17T07:00:00Z',school_regions:{Lazio:{scanned:1}}});
+  }),'skip_fresh');
 });

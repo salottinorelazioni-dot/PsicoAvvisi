@@ -68,6 +68,7 @@ on:
         options:
           - scan
           - scheduled_scan
+          - recovery_scan
           - force_scan
           - institutions
           - publish_only
@@ -109,7 +110,7 @@ jobs:
           if [[ "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == force_scan ]]; then
             mode=scan
             echo "Nuova scansione regionale richiesta manualmente da un gestore."
-          elif [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && ( "$REQUESTED_MODE" == scan || "$REQUESTED_MODE" == scheduled_scan ) ) ]]; then
+          elif [[ "$EVENT" == schedule || ( "$EVENT" == workflow_dispatch && ( "$REQUESTED_MODE" == scan || "$REQUESTED_MODE" == scheduled_scan || "$REQUESTED_MODE" == recovery_scan ) ) ]]; then
             mode=scan
             if python3 schedule_guard.py site/data.json && python3 -c 'import json; d=json.load(open("site/data.json")); assert "LAZIO" in d.get("school_scan_regions", [])' ; then
               mode=publish_only
@@ -359,10 +360,13 @@ jobs:
           PSICO_TELEGRAM_BOT_TOKEN: ${{ secrets.PSICO_TELEGRAM_BOT_TOKEN }}
           PSICO_TELEGRAM_CHAT_ID: ${{ secrets.PSICO_TELEGRAM_CHAT_ID }}
           PSICO_GITHUB_TOKEN: ${{ github.token }}
+          RECOVERY_MODE: ${{ inputs.mode }}
         run: |
           args=()
           if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            args+=(--send)
+            if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch || "$RECOVERY_MODE" != recovery_scan ]]; then
+              args+=(--send)
+            fi
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           fi
