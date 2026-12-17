@@ -46,3 +46,19 @@ test('valid local time does not depend on cron text formatting',async()=>{
     return Response.json({last_scan:'2026-12-17T07:00:00Z',school_regions:{Lazio:{scanned:1}}});
   }),'skip_fresh');
 });
+
+test('never follows redirect responses or forwards GitHub credentials',async()=>{
+  let calls=0;
+  await assert.rejects(check('2026-12-17T07:13:00Z',a,async(url,params)=>{
+    assert.equal(params.redirect,'manual');
+    if (++calls===1) {
+      assert.match(url,/coverage\.json/);
+      assert.equal(params.headers?.Authorization,undefined);
+    } else {
+      assert.match(url,/^https:\/\/api\.github\.com\//);
+      assert.equal(params.headers.Authorization,'Bearer test-token');
+    }
+    return new Response(null,{status:307,headers:{Location:'https://example.invalid/'}});
+  }),/HTTP 307/);
+  assert.equal(calls,2);
+});

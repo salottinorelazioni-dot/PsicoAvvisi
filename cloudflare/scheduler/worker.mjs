@@ -1,5 +1,7 @@
 const COVERAGE = 'https://salottinorelazioni-dot.github.io/PsicoAvvisi/coverage.json';
 const DISPATCH = 'https://api.github.com/repos/salottinorelazioni-dot/PsicoAvvisi/actions/workflows/scan.yml/dispatches';
+// Workers compatibility date 2026-12-01 does not support redirect: 'error'.
+// Manual mode never follows redirects; 3xx is rejected by the response checks.
 const rome = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -16,7 +18,7 @@ export async function run(controller, env, fetcher = fetch, now = Date.now()) {
   if (now < scheduled || now - scheduled > 5 * 60_000) return 'skip_outside_window';
   try {
     const res = await fetcher(COVERAGE + '?at=' + scheduled, {
-      redirect: 'error', cf: {cacheTtl: 0}, signal: AbortSignal.timeout(6000),
+      redirect: 'manual', cf: {cacheTtl: 0}, signal: AbortSignal.timeout(6000),
     });
     if (res.ok) {
       const data = await res.json();
@@ -30,7 +32,7 @@ export async function run(controller, env, fetcher = fetch, now = Date.now()) {
   }
   if (!env.GITHUB_ACTIONS_TOKEN) throw new Error('GitHub credential unavailable');
   const response = await fetcher(DISPATCH, {
-    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
     headers: {
       Authorization: 'Bearer ' + env.GITHUB_ACTIONS_TOKEN, Accept: 'application/vnd.github+json',
       'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28',
