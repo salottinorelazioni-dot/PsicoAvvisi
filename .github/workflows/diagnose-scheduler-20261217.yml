@@ -1,0 +1,80 @@
+name: PsicoAvvisi - diagnosi Cloudflare in sola lettura
+on:
+  push:
+    branches: [diagnose-scheduler-20261217]
+    paths: ['.github/workflows/diagnose-scheduler-20261217.yml']
+permissions: {}
+jobs:
+  diagnose:
+    if: github.repository == 'salottinorelazioni-dot/PsicoAvvisi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read scheduler configuration and morning events
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DISPATCH_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, re, urllib.request, urllib.error
+          from datetime import datetime
+          def req(url, token, body=None):
+              if not token:
+                  return 0, {}
+              r = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), headers={
+                  'Authorization':'Bearer '+token, 'Content-Type':'application/json', 'Accept':'application/json', 'User-Agent':'PsicoAvvisi-Scheduler-Diagnostics'})
+              try:
+                  with urllib.request.urlopen(r, timeout=12) as res:
+                      return res.status, json.load(res)
+              except urllib.error.HTTPError as ex:
+                  try:
+                      return ex.code, json.load(ex)
+                  except ValueError:
+                      return ex.code, {}
+              except (OSError, ValueError):
+                  return 0, {}
+          base='https://api.cloudflare.com/client/v4'
+          gh='https://api.github.com'
+          token=os.environ['CF_TOKEN']
+          account=os.environ['CF_ACCOUNT'].strip()
+          code,_=req(gh+'/user',os.environ['DISPATCH_TOKEN'])
+          print('Configured GitHub dispatch credential /user HTTP',code)
+          if not re.fullmatch('[a-fA-F0-9]{32}',account):
+              code,body=req(base+'/accounts?per_page=50',token)
+              accounts=body.get('result') or []
+              if code!=200 or len(accounts)!=1:
+                  print('Could not identify unique Cloudflare account, HTTP',code)
+                  raise SystemExit(1)
+              account=accounts[0]['id']
+          worker=base+'/accounts/'+account+'/workers/scripts/psicoavvisi-scheduler'
+          def failure(label,code,b):
+              print(label,'HTTP',code,'success',b.get('success'),'error_codes',[e.get('code') for e in b.get('errors',[])])
+          code,b=req(worker+'/schedules',token)
+          failure('Schedules',code,b)
+          print('Configured schedules',[s.get('cron') for s in (b.get('result') or {}).get('schedules',[])])
+          code,b=req(worker+'/settings',token)
+          failure('Settings',code,b)
+          o=(b.get('result') or {}).get('observability') or {}
+          print('Observability enabled:',o.get('enabled'),'invocation logs:',(o.get('logs') or {}).get('invocation_logs'))
+          def ts(s):
+              return int(datetime.fromisoformat(s+'+00:00').timestamp()*1000)
+          lo='2026-12-17T05:55:00'; hi='2026-12-17T09:00:00'
+          query={'queryId':'psico-scheduler-20261217','view':'events','dry':True,'limit':100,
+              'timeframe':{'from':ts(lo),'to':ts(hi)},'parameters':{'filters':[{'key':'$workers.scriptName','operation':'eq','type':'string','value':'psicoavvisi-scheduler'}]}}
+          code,b=req(base+'/accounts/'+account+'/workers/observability/telemetry/query',token,query)
+          failure('Observability',code,b)
+          events=((b.get('result') or {}).get('events') or {}).get('events') or []
+          print('Scheduler events:',len(events))
+          for e in events:
+              w=e.get('$workers') or {}; m=e.get('$metadata') or {}
+              raw=e.get('message') or m.get('message') or ''
+              raw=raw if isinstance(raw,str) else ''
+              # Report only codes emitted by the scheduler, not raw platform messages.
+              matches=re.findall(r'skip_fresh|skip_outside_window|skip_dst|dispatch_failed|dispatched|network_or_runtime|HTTP [0-9]{3}|credential unavailable',raw)
+              print('event',e.get('timestamp'),w.get('eventType'),w.get('outcome'),matches)
+          gql={'query':'query($id:string,$start:string,$end:string){viewer{accounts(filter:{accountTag:$id}){workersInvocationsAdaptive(limit:100,filter:{scriptName:"psicoavvisi-scheduler",datetime_geq:$start,datetime_lt:$end}){sum{requests errors} dimensions{datetime status}}}}}','variables':{'id':account,'start':lo+'Z','end':hi+'Z'}}
+          code,b=req('https://api.cloudflare.com/client/v4/graphql',token,gql)
+          accounts=((b.get('data') or {}).get('viewer') or {}).get('accounts') or []
+          print('GraphQL HTTP',code,'errors',bool(b.get('errors')),'invocations',[r for a in accounts for r in a.get('workersInvocationsAdaptive',[])])
+          PY
