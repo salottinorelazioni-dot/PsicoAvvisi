@@ -1,0 +1,47 @@
+name: PsicoAvvisi - recupero del 17 dicembre
+on:
+  push:
+    branches: [diagnose-scheduler-20261217]
+    paths: ['.github/workflows/recover-scan-20261217.yml']
+permissions: {}
+concurrency:
+  group: psicoavvisi-recovery-20261217
+  cancel-in-progress: false
+jobs:
+  recovery:
+    if: github.repository == 'salottinorelazioni-dot/PsicoAvvisi' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request one ordinary recovery without Telegram
+        env:
+          PSICO_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          today='2026-12-17'
+          if datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()!=today:
+              raise SystemExit('Not the authorized recovery date')
+          token=os.environ['PSICO_TOKEN']
+          if not token:
+              raise SystemExit('Configured GitHub dispatch token unavailable')
+          root='https://api.github.com/repos/salottinorelazioni-dot/PsicoAvvisi/actions/workflows/scan.yml'
+          def call(url, data=None):
+              req=urllib.request.Request(url,data=data,headers={'Accept':'application/vnd.github+json','Content-Type':'application/json','Authorization':'Bearer '+token,'User-Agent':'PsicoAvvisi-Recovery'})
+              try:
+                  return urllib.request.urlopen(req,timeout=15)
+              except urllib.error.HTTPError as ex:
+                  raise SystemExit(f'GitHub HTTP {ex.code}') from None
+          with call(root+'/runs?branch=main&per_page=30') as res:
+              runs=json.load(res)['workflow_runs']
+          if any(x['event'] in ('workflow_dispatch','schedule') and x['status']!='completed' for x in runs):
+              print('A scan is already pending; no extra dispatch')
+              raise SystemExit(0)
+          body=json.dumps({'ref':'main','inputs':{'mode':'recovery_scan'}}).encode()
+          with call(root+'/dispatches',body) as res:
+              if res.status not in (200,201,202,204):
+                  raise SystemExit(f'Dispatch not accepted: HTTP {res.status}')
+              print('GitHub accepted recovery_scan; regular freshness guard applies and Telegram is suppressed.')
+          PY
