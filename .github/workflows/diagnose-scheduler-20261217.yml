@@ -78,3 +78,70 @@ jobs:
           accounts=((b.get('data') or {}).get('viewer') or {}).get('accounts') or []
           print('GraphQL HTTP',code,'errors',bool(b.get('errors')),'invocations',[r for a in accounts for r in a.get('workersInvocationsAdaptive',[])])
           PY
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the Worker in a temporary Cloudflare preview without dispatching
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DISPATCH_TOKEN: ${{ secrets.PSICO_GITHUB_ACTIONS_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          temp=$(mktemp -d)
+          pid=
+          trap '[[ -z "${pid:-}" ]] || kill "$pid" 2>/dev/null || true; rm -rf "$temp"' EXIT
+          cp cloudflare/scheduler/worker.mjs "$temp/"
+          cd "$temp"
+          cat > wrangler.toml <<'EOF'
+          name = "psicoavvisi-scheduler-preview"
+          main = "probe.mjs"
+          compatibility_date = "2026-12-01"
+          workers_dev = false
+          preview_urls = false
+          EOF
+          umask 077
+          printf 'GITHUB_ACTIONS_TOKEN=%s\n' "$DISPATCH_TOKEN" > .dev.vars
+          unset DISPATCH_TOKEN
+          cat > probe.mjs <<'EOF'
+          import {run} from './worker.mjs';
+          export default {async fetch(_request, env) {
+            const results=[];
+            const time=Date.parse('2026-12-17T07:13:00Z');
+            const fetcher=async (url, opts) => {
+              const step=opts.method==='POST'?'github':'coverage';
+              try {
+                if(step==='github') {
+                  // A deliberately non-existent ref can NEVER start any workflow.
+                  opts={...opts,body:JSON.stringify({ref:'no-such-psico-diagnostic-56e189c2709c413a90be4eaa4cf52d71',inputs:{mode:'scheduled_scan'}})};
+                }
+                const res=await fetch(url,opts);
+                results.push({step,http:res.status});
+                if(step==='github' && res.status===422) {
+                  const value=await res.clone().json().catch(()=>({}));
+                  results.push({invalid_ref:/ref/i.test(value.message||'')});
+                }
+                return res;
+              } catch(e) {
+                results.push({step,name:e.name,timeout:/timeout|abort/i.test(e.message),redirect:/redirect/i.test(e.message)});
+                throw e;
+              }
+            };
+            try { await run({scheduledTime:time},env,fetcher,time+1000); }
+            catch(e) { results.push({credentials_missing:/credential unavailable/.test(e.message),name:e.name}); }
+            return Response.json(results);
+          }};
+          EOF
+          npx --yes wrangler@4.173.1 dev --remote --local-protocol http --ip 127.0.0.1 --port 8789 > "$temp/wrangler.log" 2>&1 &
+          pid=$!
+          for attempt in $(seq 1 36); do
+            if ! kill -0 "$pid" 2>/dev/null; then break; fi
+            if curl -fsS --max-time 12 http://127.0.0.1:8789/ -o "$temp/output.json" 2>/dev/null && jq -e 'type == "array"' "$temp/output.json" >/dev/null; then
+              cat "$temp/output.json"
+              exit 0
+            fi
+            sleep 2
+          done
+          grep -Ei 'error|ready|not support|invalid|unauthorized' "$temp/wrangler.log" | cut -c1-220 | tail -15 || true
+          exit 1
