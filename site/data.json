@@ -1,5 +1,5 @@
 {
-  "version": "0.6.6",
+  "version": "0.6.7",
   "last_scan": "2026-12-18T07:14:53.026447+00:00",
   "requests": 17919,
   "sources": [
@@ -16764,8 +16764,8 @@
       "id": "school-05e40feed75f5d6b",
       "name": "DON GNOCCHI MADDALONI",
       "url": "https://www.liceodongnocchi.it/",
-      "status": "error",
-      "pages": 0,
+      "status": "partial",
+      "pages": 7,
       "details": 0,
       "documents": 0,
       "matches": 0,
@@ -16774,30 +16774,48 @@
           "stage": "listing",
           "url": "https://www.liceodongnocchi.it/",
           "error": "robots.txt redirect non verificabile"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.albipretorionline.com/SG28221",
+          "error": "robots.txt HTTP 200"
+        },
+        {
+          "url": "https://www.liceodongnocchi.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 106,
         "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "adaptive_pagination_queued": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Caserta",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 10,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
-        "document_extraction_seconds": 0.0,
+        "payload_bytes": 1784307,
+        "document_extraction_seconds": 0.001,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.liceodongnocchi.edu.it/",
+        "institution_code": "CEPM07000X",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-3a1bded8581a236c",
@@ -19367,9 +19385,9 @@
       "id": "school-05caaa19de40cee0",
       "name": "I.A.C.\"GAGLIONE\" -CAPODRISE-",
       "url": "https://istcomprensivocapodrise.it/",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
+      "status": "partial",
+      "pages": 7,
+      "details": 1,
       "documents": 0,
       "matches": 0,
       "errors": [
@@ -19377,30 +19395,53 @@
           "stage": "listing",
           "url": "https://istcomprensivocapodrise.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='istcomprensivocapodrise.it', port=443): Max retries exceeded with url: /ro"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.trasparenzascuole.it/Public/APDPublic_ExtV2.aspx?CF=80103200616",
+          "error": "403 Client Error: Forbidden for url: https://www.trasparenzascuole.it/Public/APDPublic_ExtV2.aspx?CF=80103200616"
+        },
+        {
+          "url": "https://istcomprensivocapodrise.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 248,
         "documents_read": 0,
         "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "details_read": 1,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 1,
+        "adaptive_pagination_queued": 2,
+        "acquisition_http_403": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Caserta",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 12,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
-        "document_extraction_seconds": 0.0,
+        "payload_bytes": 1533791,
+        "document_extraction_seconds": 0.001,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.icgaglionecapodrise.edu.it/",
+        "institution_code": "CEIC83000V",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-c687b02a909b6fb1",
@@ -31040,8 +31081,8 @@
       "id": "school-1426d5a2efb5e296",
       "name": "\"PIETROBONO\" ALATRI",
       "url": "https://www.liceopietrobono.it/",
-      "status": "error",
-      "pages": 0,
+      "status": "partial",
+      "pages": 7,
       "details": 0,
       "documents": 0,
       "matches": 0,
@@ -31050,30 +31091,48 @@
           "stage": "listing",
           "url": "https://www.liceopietrobono.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.liceopietrobono.it', port=443): Max retries exceeded with url: /robots"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SS17081",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "url": "https://www.liceopietrobono.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 112,
         "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "adaptive_pagination_queued": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Frosinone",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 10,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
+        "payload_bytes": 1005216,
         "document_extraction_seconds": 0.0,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://liceoalatri.edu.it/",
+        "institution_code": "FRPM08000L",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-925f11391e055e2c",
@@ -51962,43 +52021,65 @@
       "id": "school-0efa024e9f146498",
       "name": "CASORIA 3 IC CARDUCCI-KING",
       "url": "https://www.iccarducciking.it/",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
-      "documents": 0,
+      "status": "partial",
+      "pages": 7,
+      "details": 1,
+      "documents": 1,
       "matches": 0,
       "errors": [
         {
           "stage": "listing",
           "url": "https://www.iccarducciking.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.iccarducciking.it', port=443): Max retries exceeded with url: /robots."
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.albipretorionline.com/SC27630",
+          "error": "robots.txt HTTP 200"
+        },
+        {
+          "url": "https://www.iccarducciking.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
-        "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "links": 132,
+        "documents_read": 1,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "adaptive_section_queued": 1,
+        "details_read": 1,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Napoli",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 11,
       "resources": {
-        "robots_requests": 1,
-        "robots_avoided_requests": 0,
-        "payload_bytes": 0,
-        "document_extraction_seconds": 0.0,
+        "robots_requests": 2,
+        "robots_avoided_requests": 1,
+        "payload_bytes": 1992343,
+        "document_extraction_seconds": 0.064,
         "ocr_calls": 0
       },
       "burc_reference_codes": [
         "NAIC8EM009"
       ],
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.casoria3carducciking.edu.it/",
+        "institution_code": "NAIC8EM009",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-b3737f9288148c99",
@@ -68997,8 +69078,8 @@
       "id": "school-10bd445d48a29401",
       "name": "IC 1 DE LUCA PICIONE-GIORDANO",
       "url": "https://www.icdelucapicionecaravita.it/",
-      "status": "error",
-      "pages": 0,
+      "status": "partial",
+      "pages": 7,
       "details": 0,
       "documents": 0,
       "matches": 0,
@@ -69007,30 +69088,48 @@
           "stage": "listing",
           "url": "https://www.icdelucapicionecaravita.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.icdelucapicionecaravita.it', port=443): Max retries exceeded with url:"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SC27297",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "url": "https://www.icdelucapicionecaravita.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 287,
         "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "adaptive_section_queued": 2,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Napoli",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 10,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
-        "document_extraction_seconds": 0.0,
+        "payload_bytes": 460674,
+        "document_extraction_seconds": 0.001,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.icdelucapicionegiordano.edu.it/",
+        "institution_code": "NAIC8C600Q",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-73a7001ea5d9e419",
@@ -78877,8 +78976,8 @@
       "id": "school-211402b06cdf904f",
       "name": "L.CL.\"G.DE BOTTIS\"",
       "url": "https://www.liceoclassicodebottis.it/",
-      "status": "error",
-      "pages": 0,
+      "status": "partial",
+      "pages": 7,
       "details": 0,
       "documents": 0,
       "matches": 0,
@@ -78887,30 +78986,42 @@
           "stage": "listing",
           "url": "https://www.liceoclassicodebottis.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.liceoclassicodebottis.it', port=443): Max retries exceeded with url: /"
+        },
+        {
+          "url": "https://www.liceoclassicodebottis.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 247,
         "documents_read": 0,
         "acquisition_robots_unavailable": 1,
         "listing_errors": 1,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Napoli",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 9,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 2,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
+        "payload_bytes": 550516,
         "document_extraction_seconds": 0.0,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.liceoclassicodebottis.edu.it/",
+        "institution_code": "NAPC060003",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-d5f015bd5440329e",
@@ -106795,40 +106906,72 @@
       "id": "school-1f8b4b36fb487cb3",
       "name": "CAETANI",
       "url": "https://www.liceocaetani.edu.it/",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
-      "documents": 0,
+      "status": "partial",
+      "pages": 7,
+      "details": 1,
+      "documents": 3,
       "matches": 0,
       "errors": [
         {
           "stage": "listing",
           "url": "https://www.liceocaetani.edu.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.liceocaetani.edu.it', port=443): Max retries exceeded with url: /robot"
+        },
+        {
+          "stage": "listing",
+          "url": "https://web.spaggiari.eu/sdg/app/default/albo_pretorio.php?sede_codice=RMIM0001",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "stage": "listing",
+          "url": "https://web.spaggiari.eu/sdg/app/default/trasparenza.php?sede_codice=RMIM0001",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "stage": "listing",
+          "url": "https://web.spaggiari.eu/sdg2/Trasparenza/RMIM0001",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "url": "https://www.liceocaetani.edu.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
-        "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
-        "generic_queued": 0,
+        "links": 123,
+        "documents_read": 3,
+        "acquisition_robots_unavailable": 4,
+        "listing_errors": 4,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "adaptive_pagination_queued": 2,
+        "generic_queued": 1,
         "generic_deferred_budget": 0,
+        "generic_read": 1,
+        "details_read": 1,
+        "smart_discovery_attempts": 1,
+        "smart_discovery_recovered": 1,
         "verified_cancellations": 0
       },
       "province": "Roma",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 14,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
-        "document_extraction_seconds": 0.0,
+        "payload_bytes": 2663541,
+        "document_extraction_seconds": 0.08,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.liceogcaetani.edu.it/",
+        "institution_code": "RMPM040001",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-778ea2ded2ecf74d",
@@ -119387,9 +119530,9 @@
       "id": "school-04e991e320caf58f",
       "name": "I.I.S. GIOSUE' CARDUCCI",
       "url": "https://www.iisviaasmara28.it/",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
+      "status": "partial",
+      "pages": 5,
+      "details": 1,
       "documents": 0,
       "matches": 0,
       "errors": [
@@ -119397,30 +119540,73 @@
           "stage": "listing",
           "url": "https://www.iisviaasmara28.it/",
           "error": "robots.txt redirect non verificabile"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.iisviaasmara28.edu.it/albo-online",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.iisviaasmara28.edu.it/archivio-news?tipo=archivio-news&page=2",
+          "error": "509 Server Error:  for url: https://www.iisviaasmara28.edu.it/archivio-news?tipo=archivio-news&page=2"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.iisviaasmara28.edu.it/amministrazione-trasparente?categoria=3&cerca=&storico=&aoo=",
+          "error": "509 Server Error:  for url: https://www.iisviaasmara28.edu.it/amministrazione-trasparente?categoria=3&cerca=&storico=&aoo="
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.iisviaasmara28.edu.it/amministrazione-trasparente?categoria=30101&cerca=&storico=&aoo=",
+          "error": "509 Server Error:  for url: https://www.iisviaasmara28.edu.it/amministrazione-trasparente?categoria=30101&cerca=&storico=&aoo="
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.iisviaasmara28.edu.it/amministrazione-trasparente?tipo=amministrazione-trasparente&cerca=&categoria=&storico=&aoo=&page=2",
+          "error": "509 Server Error:  for url: https://www.iisviaasmara28.edu.it/amministrazione-trasparente?tipo=amministrazione-trasparente&cerca=&categoria=&storico=&aoo=&page=2"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.iisviaasmara28.edu.it/pagine/sportello-psicologico-di-ascolto",
+          "error": "509 Server Error:  for url: https://www.iisviaasmara28.edu.it/pagine/sportello-psicologico-di-ascolto"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 474,
         "documents_read": 0,
         "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
-        "generic_queued": 0,
+        "listing_errors": 6,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "acquisition_robots_denied": 1,
+        "acquisition_http_509": 5,
+        "generic_queued": 1,
         "generic_deferred_budget": 0,
+        "generic_read": 1,
+        "detail_errors": 1,
+        "smart_discovery_recovered": 0,
         "verified_cancellations": 0
       },
       "province": "Roma",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 12,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 2,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
+        "payload_bytes": 450401,
         "document_extraction_seconds": 0.0,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.iisviaasmara28.edu.it/",
+        "institution_code": "RMIS027004",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-8da930090763f56b",
@@ -137617,6 +137803,11 @@
           "stage": "listing",
           "url": "https://www.liceocicerone.edu.it/",
           "error": "robots.txt HTTP 403"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.liceocicerone.it/",
+          "error": "robots.txt: HTTPSConnectionPool(host='www.liceocicerone.it', port=443): Max retries exceeded with url: /robots.t"
         }
       ],
       "navigation_profile": "school",
@@ -137624,23 +137815,30 @@
       "acquisition": {
         "links": 0,
         "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Roma",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 2,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 2,
         "robots_avoided_requests": 0,
         "payload_bytes": 0,
         "document_extraction_seconds": 0.0,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.liceocicerone.it/",
+        "institution_code": "RMPC29000G",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-02edefb33ade945b",
@@ -140773,9 +140971,9 @@
       "id": "school-1d0d3895bea48877",
       "name": "PIAZZA RESISTENZA 1",
       "url": "https://www.ispiazzaresistenza.it/",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
+      "status": "partial",
+      "pages": 7,
+      "details": 4,
       "documents": 0,
       "matches": 0,
       "errors": [
@@ -140783,30 +140981,141 @@
           "stage": "listing",
           "url": "https://www.ispiazzaresistenza.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.ispiazzaresistenza.it', port=443): Max retries exceeded with url: /rob"
+        },
+        {
+          "stage": "listing",
+          "url": "https://web.spaggiari.eu/sdg/app/default/albo_pretorio.php?sede_codice=RMII0038",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/cerca?tag=circolari",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-74---campus-residenziale---avviso-di-reclutamento",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-74---campus-residenziale---avviso-di-reclutamento"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=5&cerca=&storico=&aoo=",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=5&cerca=&storico=&aoo="
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=501&cerca=&storico=&aoo=",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=501&cerca=&storico=&aoo="
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/panoramica/Novit%C3%A0?source=111",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/panoramica/Novit%C3%A0?source=111"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/archivio-news?tipo=archivio-news&page=2",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/archivio-news?tipo=archivio-news&page=2"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-229-utilizzo-aule-pnrr-classroom",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-229-utilizzo-aule-pnrr-classroom"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n196-corso-utilizzo-ipad-aule-pnrr-classroom",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n196-corso-utilizzo-ipad-aule-pnrr-classroom"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-10-formazione-pnrr-come-da-piano-formazione-docenti",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-10-formazione-pnrr-come-da-piano-formazione-docenti"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-255-soppressione-corsi-di-recupero-competenze-base-pnrr2",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-255-soppressione-corsi-di-recupero-competenze-base-pnrr2"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-183-formazione-pnrr-come-da-piano-formazione-docenti-abbinamenti-docenti-corsi",
+          "error": "403 Client Error: Forbidden for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-183-formazione-pnrr-come-da-piano-formazione-docenti-abbinamenti-docenti-corsi"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-49-formazione-pnrr-come-da-piano-formazione-docenti-abbinamenti-docenti-corsi",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-49-formazione-pnrr-come-da-piano-formazione-docenti-abbinamenti-docenti-corsi"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-41-formazione-pnrr-come-da-piano-formazione-docenti",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-41-formazione-pnrr-come-da-piano-formazione-docenti"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n110-riunione-team-di-dirigenza-team-pnrr",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n110-riunione-team-di-dirigenza-team-pnrr"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=3&cerca=&storico=&aoo=",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=3&cerca=&storico=&aoo="
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=30101&cerca=&storico=&aoo=",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/amministrazione-trasparente?categoria=30101&cerca=&storico=&aoo="
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-298-chiusura-dei-progetti-sportello-dascolto-e-mentoring",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-298-chiusura-dei-progetti-sportello-dascolto-e-mentoring"
+        },
+        {
+          "stage": "detail",
+          "url": "https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-237-incremento-date-sportello-dascolto",
+          "error": "509 Server Error:  for url: https://www.ispiazzaresistenza.edu.it/pagine/circolare-n-237-incremento-date-sportello-dascolto"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 1723,
         "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
-        "generic_queued": 0,
-        "generic_deferred_budget": 0,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 17,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "acquisition_robots_denied": 1,
+        "acquisition_http_509": 17,
+        "detail_errors": 4,
+        "smart_discovery_recovered": 0,
+        "discarded": 1,
+        "acquisition_http_403": 1,
+        "adaptive_pagination_queued": 1,
+        "generic_queued": 5,
+        "generic_deferred_budget": 2,
+        "generic_read": 3,
         "verified_cancellations": 0
       },
       "province": "Roma",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 28,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
+        "payload_bytes": 985550,
         "document_extraction_seconds": 0.0,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.ispiazzaresistenza.edu.it/",
+        "institution_code": "RMIS049001",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-12751b3c59e05888",
@@ -160315,40 +160624,62 @@
       "id": "school-0bfa6185e1370d95",
       "name": "\"PERITO - LEVI\" - EBOLI",
       "url": "https://www.iisperitolevi.it/",
-      "status": "error",
-      "pages": 0,
-      "details": 0,
-      "documents": 0,
+      "status": "partial",
+      "pages": 7,
+      "details": 1,
+      "documents": 1,
       "matches": 0,
       "errors": [
         {
           "stage": "listing",
           "url": "https://www.iisperitolevi.it/",
           "error": "robots.txt: HTTPSConnectionPool(host='www.iisperitolevi.it', port=443): Max retries exceeded with url: /robots.t"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SG27702",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "url": "https://www.iisperitolevi.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
-        "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "links": 109,
+        "documents_read": 1,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
+        "adaptive_pagination_queued": 2,
+        "details_read": 1,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Salerno",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 12,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
-        "document_extraction_seconds": 0.0,
+        "payload_bytes": 3388004,
+        "document_extraction_seconds": 0.474,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.iisperitolevi.edu.it/",
+        "institution_code": "SAIS059003",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-9b5d0241a869cf57",
@@ -178443,8 +178774,8 @@
       "id": "school-09ceacf2d72e07bf",
       "name": "IIS BASSANO ROMANO",
       "url": "https://www.iisbassanoromano.it/",
-      "status": "error",
-      "pages": 0,
+      "status": "partial",
+      "pages": 7,
       "details": 0,
       "documents": 0,
       "matches": 0,
@@ -178453,30 +178784,47 @@
           "stage": "listing",
           "url": "https://www.iisbassanoromano.it/",
           "error": "robots.txt redirect non verificabile"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.portaleargo.it/albopretorio/online/#/?customerCode=SG29289",
+          "error": "robots.txt HTTP 403"
+        },
+        {
+          "url": "https://www.iisbassanoromano.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "school",
       "amendments": [],
       "acquisition": {
-        "links": 0,
+        "links": 184,
         "documents_read": 0,
-        "acquisition_robots_unavailable": 1,
-        "listing_errors": 1,
+        "acquisition_robots_unavailable": 2,
+        "listing_errors": 2,
+        "ipa_route_attempted": 1,
+        "ipa_route_reached": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0,
         "verified_cancellations": 0
       },
       "province": "Viterbo",
       "sector": "Scuole",
-      "requests": 1,
+      "requests": 11,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 4,
         "robots_avoided_requests": 0,
-        "payload_bytes": 0,
+        "payload_bytes": 626724,
         "document_extraction_seconds": 0.0,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "ipa_recovery": {
+        "url": "https://www.iisgiustiniani.edu.it/",
+        "institution_code": "VTIS01700G",
+        "source": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
+        "kind": "alternate"
+      },
+      "last_scan": "2026-12-18T13:40:28.164578+00:00"
     },
     {
       "id": "school-760babea82afc191",
@@ -194014,7 +194362,7 @@
     "positive_signal": 0,
     "to_review": 9,
     "error": null,
-    "generic_reads": 0,
+    "generic_reads": 5,
     "generic_matches": 0,
     "hybrid": {
       "policy": "hybrid-1",
@@ -194024,6 +194372,24 @@
       "e5_errors": 0,
       "e5_available": true,
       "catalog_authority": false
+    }
+  },
+  "school_recovery": {
+    "Campania": {
+      "configured": 69,
+      "restored_urls": 0,
+      "attempted": 6,
+      "reached": 6,
+      "source_recovered": 6,
+      "source_matches": 0
+    },
+    "Lazio": {
+      "configured": 54,
+      "restored_urls": 0,
+      "attempted": 6,
+      "reached": 5,
+      "source_recovered": 5,
+      "source_matches": 0
     }
   },
   "regional_resources": {
@@ -194038,18 +194404,18 @@
     "elapsed_seconds": 2731.9
   },
   "institutional_resources": {
-    "robots_requests": 1,
-    "robots_avoided_requests": 0,
-    "payload_bytes": 308271,
-    "document_extraction_seconds": 0.0,
+    "robots_requests": 33,
+    "robots_avoided_requests": 1,
+    "payload_bytes": 15441067,
+    "document_extraction_seconds": 0.621,
     "ocr_calls": 0,
-    "source_requests": 4,
+    "source_requests": 141,
     "shared_robots": true,
-    "source_count": 1,
-    "elapsed_seconds": 8.9
+    "source_count": 12,
+    "elapsed_seconds": 31.1
   },
   "regional_elapsed_seconds": 2731.9,
-  "institutional_elapsed_seconds": 8.9,
-  "last_institutional_scan": "2026-12-18T13:28:54.699803+00:00",
-  "institutional_requests": 4
+  "institutional_elapsed_seconds": 31.1,
+  "last_institutional_scan": "2026-12-18T13:40:28.164578+00:00",
+  "institutional_requests": 141
 }
