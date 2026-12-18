@@ -428,6 +428,13 @@
       "records": {},
       "version": 1
     },
+    "coop-la-martina": {
+      "config": "edf19f0eeb73acb64adbd099e7fd4cbaf889922b5fcd4b860bc57c6072b163a1",
+      "last_status": "ok",
+      "profile": "default",
+      "records": {},
+      "version": 1
+    },
     "coop-terzo-millennio": {
       "config": "add85c3a120b73d377c55cdabb9bb195ca8c5387b8ffe64acf7a0c210d031f72",
       "last_status": "ok",

@@ -1,5 +1,5 @@
 {
-  "version": "0.6.7",
+  "version": "0.6.8",
   "last_scan": "2026-12-18T07:14:53.026447+00:00",
   "requests": 17919,
   "sources": [
@@ -11497,6 +11497,39 @@
         "ocr_calls": 0
       },
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
+    },
+    {
+      "id": "coop-la-martina",
+      "name": "Cooperativa Sociale La Martina",
+      "url": "https://www.coopsocialelamartina.it/lavora-con-noi/",
+      "status": "ok",
+      "pages": 1,
+      "details": 2,
+      "documents": 0,
+      "matches": 0,
+      "errors": [],
+      "navigation_profile": "default",
+      "amendments": [],
+      "acquisition": {
+        "links": 10,
+        "documents_read": 0,
+        "primary_route_reached": 1,
+        "details_read": 2,
+        "career_unconfirmed": 2,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Campania",
+      "sector": "Terzo settore",
+      "requests": 4,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 256509,
+        "document_extraction_seconds": 0.0,
+        "ocr_calls": 0
+      },
+      "last_scan": "2026-12-18T13:52:13.572945+00:00"
     },
     {
       "id": "gazzetta",
@@ -194362,7 +194395,7 @@
     "positive_signal": 0,
     "to_review": 9,
     "error": null,
-    "generic_reads": 5,
+    "generic_reads": 0,
     "generic_matches": 0,
     "hybrid": {
       "policy": "hybrid-1",
@@ -194404,18 +194437,18 @@
     "elapsed_seconds": 2731.9
   },
   "institutional_resources": {
-    "robots_requests": 33,
-    "robots_avoided_requests": 1,
-    "payload_bytes": 15441067,
-    "document_extraction_seconds": 0.621,
+    "robots_requests": 1,
+    "robots_avoided_requests": 0,
+    "payload_bytes": 256509,
+    "document_extraction_seconds": 0.0,
     "ocr_calls": 0,
-    "source_requests": 141,
+    "source_requests": 4,
     "shared_robots": true,
-    "source_count": 12,
-    "elapsed_seconds": 31.1
+    "source_count": 1,
+    "elapsed_seconds": 5.1
   },
   "regional_elapsed_seconds": 2731.9,
-  "institutional_elapsed_seconds": 31.1,
-  "last_institutional_scan": "2026-12-18T13:40:28.164578+00:00",
-  "institutional_requests": 141
+  "institutional_elapsed_seconds": 5.1,
+  "last_institutional_scan": "2026-12-18T13:52:13.572945+00:00",
+  "institutional_requests": 4
 }
