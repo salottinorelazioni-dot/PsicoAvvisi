@@ -352,3 +352,17 @@ queste ultime non entrano nel conteggio dei verificati o nelle
 notifiche Telegram. Il portale di riferimento resta sempre consultabile.
 Campania (tutti i settori), Lazio (solo scuole), stessa scansione
 automatica giornaliera, budget e vincoli robots invariati.
+
+## 0.6.4 — Fonti di lavoro non concorsuali, territorialmente verificate
+
+La ricerca del 18 dicembre ha individuato a Cava de' Tirreni un
+incarico di psicologia in libera professione sulla pagina ufficiale
+dell'Associazione La Nostra Famiglia, non un concorso inPA.
+La fonte è ora registrata nel settore Sanità; un parser separato legge
+i collegamenti pubblicati nell'elenco "Lavora con noi", ammettendo solo
+le pagine dell'ente con sede locale dichiarata, ruolo pertinente,
+effettiva ricerca di un professionista e istruzioni di candidatura.
+Il titolo o lo slug consentono la scoperta, non la pubblicazione.
+Un contesto nazionale non implica che l'opportunità sia campana.
+Scadenza, compenso e requisiti provengono dal testo ufficiale.
+Non vengono importati dati né riprodotte schede del portale degli Ordini.

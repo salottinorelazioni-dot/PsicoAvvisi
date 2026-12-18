@@ -569,5 +569,16 @@
     "read_generic_notices": true,
     "semantic_pilot": true,
     "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "la-nostra-famiglia-cava",
+    "name": "Associazione La Nostra Famiglia – Cava de’ Tirreni",
+    "province": "Salerno",
+    "sector": "Sanità",
+    "url": "https://lanostrafamiglia.it/chi-siamo/lavora-con-noi",
+    "career_locations": {
+      "Cava de' Tirreni": "Salerno"
+    },
+    "career_article_path": "/lavora-con-noi/\\d+-[a-z0-9-]+/?"
   }
 ]

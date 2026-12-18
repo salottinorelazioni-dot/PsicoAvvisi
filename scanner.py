@@ -32,6 +32,7 @@ from institutional_portals import (
 from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
 from institutional_priority import rank as institutional_rank, rank_lead, reason_for
+from institutional_careers import candidate as career_candidate, assessment as career_assessment
 
 ROOT=Path(__file__).parent
 UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
@@ -517,6 +518,9 @@ class Crawler:
                     content=soup.select_one('article, main, [role=main], #content, .entry-content')
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
+                if content and getattr(self,'career_mode',False):
+                    heading=content.select_one('h1') or content.select_one('h2')
+                    if heading:self.career_headings[url]=clean(heading.get_text(' ',strip=True))
                 if content and content.select_one('h1') and title_route(content.select_one('h1').get_text(' ',strip=True)):
                     hosted={}
                     for anchor in content.select('a[href]'):
@@ -537,6 +541,8 @@ class Crawler:
             self.cache[url]=obj; return obj
     def scan(self,src,previous=None,progress=None):
         self.school_mode=src.get("sector")=="Scuole"
+        self.career_mode=bool(src.get("career_locations"))
+        self.career_headings={}
         previous=previous or {}
         archived_aliases={alias:row for row in previous.values()
                           if row.get('source_id')==src['id'] and row.get('status')=='scaduto'
@@ -607,10 +613,19 @@ class Crawler:
             trusted_body=' '.join(text for source,text in pay_parts if source in authority)
             classification_body=trusted_body if exploratory or needs_recruitment_proof(title) else body
             intent=recruitment_signal(title,trusted_body or classification_body)
+            private_job=career_assessment(title,trusted_body,src) if src.get('career_locations') else None
+            if src.get('career_locations') and not private_job:
+                metrics['career_unconfirmed']+=1
+                return
+            if private_job:
+                metadata['province']=private_job[0]
+                intent={'kind':'document','evidence':private_job[1]}
             if (needs_recruitment_proof(title) or hit(SERVICE_COMMUNICATION,trusted_body)) and not intent and not academic and scope is None:
                 metrics['discarded']+=1
                 return
             decision=classify_detail(title,classification_body) if scope is None else None
+            if private_job and not rejected(title) and not hit(EXCLUSIVE_INTERNAL,trusted_body) and not MANDATORY_INTERNAL.search(trusted_body):
+                decision=('alta','Psicologia','Ricerca di personale dalla pagina di candidatura dell’ente')
             if scope is not None and scope[0] and not rejected(title) and hit(RECRUIT,title):
                 decision=('alta','Psicologia','Profilo o requisito individuato nella sezione del singolo incarico')
             if academic and not rejected(title):
@@ -942,6 +957,23 @@ class Crawler:
             if not obj: continue
             pages+=1; kind,body,links,actual=obj
             observed.update(links if kind=='inpa_sitemap' else (target for _,target in links))
+            if self.career_mode:
+                # The national careers page is not regional evidence. Follow
+                # only article links whose own title/slug identifies a local job.
+                for label,target in links:
+                    heading=career_candidate(label,target,src)
+                    if heading and target not in detail and len(detail)<detail_limit:
+                        detail.add(target)
+                        item=get(target,stage='detail')
+                        if item and item[0]=='html':
+                            _,passage,_,final=item
+                            actual_heading=self.career_headings.get(final,'')
+                            if career_candidate(actual_heading,final,src) and career_assessment(actual_heading,passage,src):
+                                add(actual_heading,target,passage,[],[(target,passage)],official_article=final)
+                                metrics['career_read']+=1
+                            else:metrics['career_unconfirmed']+=1
+                reads_official_listing=True
+                continue
             if src.get('source_type')=='unisa_teaching' and actual in self.unisa_entries:
                 reads_official_listing=True
                 for link,entry in self.unisa_entries[actual].items():
