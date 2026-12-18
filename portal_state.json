@@ -1,36 +1,134 @@
 {
   "__inpa_acquisition_version__": 2,
   "__source_memory_v1__": {
+    "ambito-a04": {
+      "config": "65bdcb5edbfa5cbbbfbe1c6863b576933caff26be2cc84c5f0c8eb83960659a3",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
     "ambito-a1": {
-      "config": "034fc56f839505489f8fea412ba5ce9e893bbd00cab2e06fe2faa0fd09bc5e49",
+      "config": "d720bbf2536bf1bf028de48d8ceebb1f8a5b5880a40bdbc43c56efb8d35e6f97",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-a3": {
+      "config": "eb3be3aab02e39ce9a278c5ee8e9cf32bc59484a8a60dabb56ebb6e8518a17bd",
       "last_status": "partial",
       "profile": "local",
       "records": {},
       "version": 1
     },
     "ambito-a5": {
-      "config": "4b2abb82c0aed87bc140df0fe164e1b122cde9b1888e2d42d42d1bfc5683e663",
+      "config": "da396a58b95aa66a8fe287b8a32ad208b120c4a5475236718f10e8e8fd6bba4f",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-b2": {
+      "config": "4935219e8bc36cd88cd60a884ea51f425db75c2f92d95fc428e84bd17e833495",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-b4": {
+      "config": "bc86df266a63034abf15a9c74df379e4aab746aee1264e323dcc25ca8abe0dd5",
       "last_status": "partial",
       "profile": "local",
       "records": {},
       "version": 1
     },
     "ambito-c08": {
-      "config": "bf51d0de8559f59f004cc1ea13192f5ceaec88c14f7bed9503c9e0be67a8fd9e",
+      "config": "6f8b141c7dc752d504956d703242245c6a7d79a0fa3abdee50c3e3d1785f6933",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-c2": {
+      "config": "ba09f4355c0c4b257287e3852751b9c0ab47cb661066abcf0431658da8a26632",
+      "last_status": "error",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-n16": {
+      "config": "9ea0920fde4ed28f2030d7399c386d015756da3176449705f5062c4f69fe631a",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-n17": {
+      "config": "92b2a2c7661b1e6d6aaffe86635d3d65cdd121c4653ba259e3c728f6d74f56c1",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-n19": {
+      "config": "a2ee646826909e5d7ea493ae4d489aec9b1f428702bc54db6b92045e21bdfd5a",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-n23": {
+      "config": "7dd9b4c6c2317be98c742699136ab0ab5c297f6d27f7a2c93f3104d9a263aa21",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-n33": {
+      "config": "3afb429e65d16b1a1728e7059f3613d3f6c889db3a8fd24dbf40de526f50c76b",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-s01-2": {
+      "config": "c47b3a2218de2fb6b5cbc02fd0e2784375ef71a7073e15ece52e8e1d803d8e2a",
+      "last_status": "partial",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-s01-3": {
+      "config": "fc729583ac2dfde120e6189fe74146a0b65bf7354175981247433f474a029ffc",
+      "last_status": "ok",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-s02": {
+      "config": "24922b8363bddf0b454c8ab9538eebb8ff36568171a58f388641eec617ac0f66",
+      "last_status": "ok",
+      "profile": "local",
+      "records": {},
+      "version": 1
+    },
+    "ambito-s05": {
+      "config": "094554238af808a0670999f8cda5f53feb59ad1f1138d57be19cc26596f3b92f",
       "last_status": "partial",
       "profile": "local",
       "records": {},
       "version": 1
     },
     "ambito-s10": {
-      "config": "9af9dcf4eb43da0243f7b9d6600075c0188518a2593592861bb2604781bc489b",
+      "config": "4984cc20252da58b3f7c5aee72961fa45b5d1b025d40cc3a34d50372e8212b80",
       "last_status": "partial",
       "profile": "local",
       "records": {},
       "version": 1
     },
     "ambito-s6": {
-      "config": "1ac9d266d226fb7df1e10931268e9c51163b014264e51efcf6db5b261e77d845",
+      "config": "0bea517b38cdf1a67337b632c0228483beab360fe7db1fe4ca1ff9c8892b9d7c",
       "last_status": "partial",
       "profile": "local",
       "records": {},
@@ -338,7 +436,7 @@
       "version": 1
     },
     "inpa": {
-      "config": "bdd864b3eb339294607ca75f8f4f7030af82bb610770846a72c339c099e0a862",
+      "config": "f0bd1e72e5a85fb8c003d53c1a8d690c2e0d358eb6a4e8ba2026574db24ee7dd",
       "last_status": "partial",
       "profile": "special",
       "records": {},
@@ -19300,7 +19398,7 @@
       "version": 1
     },
     "sele-inclusione": {
-      "config": "287ee5c51745e58e043ffa7563b66567aa29b003aa798bdfaa9cfa9403b86804",
+      "config": "4690186cc9acd5b5d25155248f2fb695e0f591d29b489b6b1bf2ede2d56386e4",
       "last_status": "partial",
       "profile": "local",
       "records": {},
@@ -19386,6 +19484,31 @@
       "failures": 0,
       "revision": "2025-01-28T23:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0151a580db5d408192762928b4af8e05": {
+      "failures": 1,
+      "review": {
+        "closing": "14 Gennaio 2027 23:59",
+        "deadline": "2027-01-14",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/cfa29687-b6e4-4269-acf9-d71595d05973"
+        ],
+        "entity": "Comune di Torre Annunziata",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "COMUNE DI TORRE ANNUNZIATA-AVVISO DI MANIFESTAZIONE DI INTERESSE, NELL’AMBITO DELLA PROCEDURA DI MOBILITÀ ex ART. 30 c.1 D.LGS.N.165/2001.PROCEDURA DI RECLUTAMENTO, A TEMPO INDETERMINATO E PIENO DI N. 2 (DUE) POSTI Di ISTRUTTORE AMMINISTRATIVO AREA DEGLI ISTRUTTORI CCNL FUNZIONI LOCALI”.",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0151a580db5d408192762928b4af8e05"
+      },
+      "revision": "2026-12-15T19:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=01d2d5ebb595425bbc286503467523d7": {
+      "failures": 0,
+      "revision": "2026-12-17T15:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=01d6d743e85242e798bb9d439d2ed768": {
       "failures": 0,
       "revision": "2026-12-14T19:35:00Z"
@@ -19394,19 +19517,53 @@
       "failures": 0,
       "revision": "2026-12-11T14:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=051aac799450453f8eb32272c06ee525": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=05e3b4cf5b704fe1a455cac13dad597f": {
+      "failures": 1,
+      "review": {
+        "closing": "09 Gennaio 2027 23:59",
+        "deadline": "2027-01-09",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/19e11e88-c886-4fb2-bf9e-8075e0179fd2"
+        ],
+        "entity": "Comune di Torre del Greco",
+        "issuer_url": "https://comune.torredelgreco.na.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "Avviso pubblico per mobilità volontaria ex art. 30, comma 1, del D. Lgs. n. 165/2001 per la copertura di n. 1 posto vacante in dotazione organica dell’Area dei Funzionari e dell’E.Q. con profilo professionale di Funzionario Avvocato a tempo pieno e indeterminato, programmato con il piano dei fabbisogni di personale 2026/2028 ex art. 6 del D.Lgs. n. 165/2001.",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=05e3b4cf5b704fe1a455cac13dad597f"
+      },
+      "revision": "2026-12-10T23:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0980be81e172488db9b34f3d08d26723": {
       "failures": 0,
       "revision": "2026-12-17T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fd1eb7c26a4d029d31e88a5c5a6a28": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "24 Dicembre 2026 23:59",
+        "deadline": "2026-12-24",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/cf67812f-10e2-4399-8317-f7c6271b419f"
         ],
         "entity": "Comune di Capua",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://servizi.comune.capua.ce.it/openweb/pratiche/bando_trasparenza.php?sezione=concorsi&id=11458&CSRF=efd95b2b6c1423994757c97db061d85f",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "COMUNE DI CAPUA – BANDO DI CONCORSO PUBBLICO PER SOLI ESAMI PER LA COPERTURA DI N.1 POSTO DI “ISTRUTTORE AMMINISTRATIVO ” A TEMPO PIENO E INDETERMINATO – AREA DEGLI ISTRUTTORI, EX CAT. C, DA DESTINARE AL SETTORE AMMINISTRATIVO",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fd1eb7c26a4d029d31e88a5c5a6a28"
       },
@@ -19421,32 +19578,52 @@
       "revision": "2026-12-15T21:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d30cd9c8da942f38376180880fc57d3": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "20 Dicembre 2026 12:00",
+        "deadline": "2026-12-20",
+        "deadline_time": "12:00",
         "documents": [
           "https://portale.inpa.gov.it/api/media/8430d965-a8d8-48a4-812a-1b045e7172d6"
         ],
         "entity": "Comune di Nocera Inferiore",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://comune.nocera-inferiore.sa.it/it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "AVVISO DI MOBILITA’ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001 PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO PART-TIME (12 ORE) PRESSO IL COMUNE DI NOCERA INFERIORE",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d30cd9c8da942f38376180880fc57d3"
       },
       "revision": "2026-11-19T17:15:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0dff553ee3f2480bbb407a6e4540232d": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0f24bf2f70ec40d8bf12b9ea3f751028": {
       "failures": 0,
       "revision": "2026-12-07T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "29 Dicembre 2026 23:59",
+        "deadline": "2026-12-29",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/6669fb0a-380e-4833-9649-645863f05a8f",
           "https://portale.inpa.gov.it/api/media/0628ced9-1e5e-4b48-bd1d-cd6d3db2e2d6"
         ],
         "entity": "Comune di Sant’Anastasia",
+        "issuer_url": "https://www.comune.santanastasia.na.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Più allegati principali plausibili",
         "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 1 OPERATORE ESPERTO APPARTENENTE ALL’AREA DEGLI OPERATORI ESPERTI – UFFICIO DI STAFF DEL SNDACO, EX ART. 90 D. Lgs. N. 267/2000.",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c"
@@ -19457,6 +19634,73 @@
       "failures": 0,
       "revision": "2026-12-17T16:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13855a1a87204e82944349b4ad46dc0d": {
+      "failures": 1,
+      "review": {
+        "closing": "14 Gennaio 2027 23:59",
+        "deadline": "2027-01-14",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/9a2d759e-1dcf-4ae6-ada6-bc2a5fea8e44"
+        ],
+        "entity": "Comune di Torre Annunziata",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "COMUNE DI TORRE ANNUNZIATA-AVVISO DI MANIFESTAZIONE DI INTERESSE, NELL’AMBITO DELLA PROCEDURA DI MOBILITÀ ex ART. 30 c.1 D.LGS.N.165/2001.PROCEDURA DI RECLUTAMENTO, A TEMPO INDETERMINATO E PIENO DI N. 2 (DUE) POSTI DA FUNZIONARIO AMMINISTRATIVO AREA DEI FUNZIONARI ED E.Q. CCNL FUNZIONI LOCALI”.",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13855a1a87204e82944349b4ad46dc0d"
+      },
+      "revision": "2026-12-15T19:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13f44fa06aab4f0ba74afef2c51a9b4a": {
+      "failures": 1,
+      "review": {
+        "closing": "01 Febbraio 2027 23:59",
+        "deadline": "2027-02-01",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/3663b0ea-4892-4e4a-9d49-3f7b331d2601"
+        ],
+        "entity": "Comune di Pozzuoli",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "Avviso pubblico costituzione di un elenco/short list di professionisti esperti, tramite costituzione di elenco su Portale inPA, per il conferimento din. 4 incarichi individuali finalizzati allo svolgimento delle attività di supervisione professionale degli assistenti sociali in servizio pressoi Servizi di Protezione Sociale dell’Ambito N12, finanziate dal Fondo Nazionale Politiche Sociali (FNPS) –",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13f44fa06aab4f0ba74afef2c51a9b4a"
+      },
+      "revision": "2026-12-17T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=152921feaf2e4aa78c2f766a1e61f68d": {
+      "failures": 1,
+      "review": {
+        "closing": "16 Gennaio 2027 23:59",
+        "deadline": "2027-01-16",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/fa8c8327-4694-4164-a024-417a811908b7"
+        ],
+        "entity": "Comune di Pontecagnano Faiano",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "CONCORSO PUBBLICO, PER ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E IMPIEGO A TEMPO PIENO DI N.1 POSTO DI ISTRUTTORE AREA AMMINISTRATIVA E CONTABILE, AREA DEGLI ISTRUTTORI DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=152921feaf2e4aa78c2f766a1e61f68d"
+      },
+      "revision": "2026-12-17T15:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=15c2944f0645446eac7c69dde05259e2": {
+      "failures": 0,
+      "revision": "2025-03-05T11:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=16c930ac82e04b8684261038ad0cac2d": {
       "failures": 0,
       "revision": "2026-12-17T23:00:00Z"
@@ -19465,19 +19709,30 @@
       "failures": 0,
       "revision": "2026-11-25T14:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1a0bd8fcc04e4671951290767177c384": {
+      "failures": 0,
+      "revision": "2026-12-04T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1aa84c5aabc74605896335a554797f89": {
       "failures": 0,
       "revision": "2024-10-31T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
+        "deadline": "2026-12-27",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b"
         ],
         "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-        "reason": "Documento principale non acquisibile",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "Concorso pubblico per esami, per la copertura di n. 1 posto a tempo parziale (18 ore) e indeterminato nel profilo professionale di Funzionario Contabile – Area dei Funzionari E.Q.– CCNL Comparto Funzioni Locali",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821"
       },
@@ -19488,27 +19743,42 @@
       "revision": "2026-12-02T14:18:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "25 Dicembre 2026 23:59",
+        "deadline": "2026-12-25",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/4b0ba3a4-c22c-4f69-ac67-019ca59f30b3"
         ],
         "entity": "Comune di Giffoni Sei Casali",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://albopretorio.comune.giffoniseicasali.sa.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "AVVISO MOBILITA’ ESTERNA N. 1 ISTRUTTORE CONTABILE A TEMPO PIENO ED INDETERMINATO",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f"
       },
       "revision": "2026-11-25T07:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=218e216035f94716b799f8237df2dde3": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "20 Dicembre 2026 23:59",
+        "deadline": "2026-12-20",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/c5f9121b-5422-4e84-86f9-c124d7648cfb"
         ],
         "entity": "Comune di Piano di Sorrento",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Istruttore Amm",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=218e216035f94716b799f8237df2dde3"
@@ -19519,16 +19789,94 @@
       "failures": 0,
       "revision": "2026-12-17T16:26:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2729a550dae94a8b94831637e1b7415f": {
+      "failures": 0,
+      "revision": "2026-12-09T10:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2831a23c0a65465ebf8114090a5ee224": {
       "failures": 1,
       "review": {
+        "closing": "04 Gennaio 2027 12:00",
+        "deadline": "2027-01-04",
+        "deadline_time": "12:00",
+        "documents": [],
+        "entity": "Universita’ degli Studi di Salerno",
+        "issuer_url": "https://www.unisa.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Collegamento al documento principale non riconosciuto",
+        "title": "AVVISO PUBBLICO DI SELEZIONE, PER TITOLI, PER L’AFFIDAMENTO DI N. 1 INCARICO DI LAVORO AUTONOMO, PER LO SVOLGIMENTO DI ATTIVITA’ DI SUPPORTO AL PROGETTO DI RICERCA",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2831a23c0a65465ebf8114090a5ee224"
+      },
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2fbce0e9035a4cce8a0ce5fede76cffc": {
+      "failures": 0,
+      "revision": "2026-12-17T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2fe796b07cfd490b927a59e87d949183": {
+      "failures": 1,
+      "review": {
+        "closing": "14 Gennaio 2027 12:00",
+        "deadline": "2027-01-14",
+        "deadline_time": "12:00",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/c3cf0ae3-ccf6-455b-8997-5d5ead3b36f5"
+        ],
+        "entity": "Agenzia Nazionale per L’Amministrazione e La Destinazione Dei Beni Sequestrati e Confiscati alla Criminalita’ Organizzata",
+        "issuer_url": "https://www.benisequestraticonfiscati.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "ANBSC-Concorso per esami riservato alle persone disabili e alle cat. protette di cui agli artt.1,3 e 18,co 2 della L.68/99 per il reclutamento a tempo pieno e indeterminato di n.16 unità di personale",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2fe796b07cfd490b927a59e87d949183"
+      },
+      "revision": "2026-12-15T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2ff7cd7f080142a88e192f93a36aea56": {
+      "failures": 1,
+      "review": {
+        "closing": "14 Gennaio 2027 14:00",
+        "deadline": "2027-01-14",
+        "deadline_time": "14:00",
+        "documents": [],
+        "entity": "Universita’ degli Studi di Napoli Federico II",
+        "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Collegamento al documento principale non riconosciuto",
+        "title": "Avviso di mobilità volontaria, ai sensi dell’art. 30 del d.lgs. 30 marzo 2001 n. 165 e ss.mm.ii., per la copertura di n. 2 posti a tempo pieno nell’Area dei Collaboratori, settore amministrativo, per le esigenze delle Strutture di Ateneo",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2ff7cd7f080142a88e192f93a36aea56"
+      },
+      "revision": "2026-12-15T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926": {
+      "failures": 2,
+      "review": {
         "closing": "28 Dicembre 2026 23:59",
+        "deadline": "2026-12-28",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/88bc20c9-d0fe-456f-b437-50505505f706",
           "https://portale.inpa.gov.it/api/media/bfb5d14b-0d07-427b-b21f-5caa6b132487"
         ],
         "entity": "Comune di San Marzano sul Sarno",
-        "reason": "Più allegati principali plausibili",
+        "issuer_url": "https://www.comune.sanmarzanosulsarno.sa.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI ISTRUTTORE AMMINISTRATIVO – AREA DEGLI ISTRUTTORI",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926"
       },
@@ -19542,33 +19890,99 @@
       "failures": 0,
       "revision": "2026-12-17T15:02:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=32a6bbbf14c34c7eac87e0aed44a4ad5": {
+      "failures": 0,
+      "revision": "2026-12-16T09:19:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3375281ec4d04a769ed42013950d95e9": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "24 Dicembre 2026 23:59",
+        "deadline": "2026-12-24",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/191ace13-2f8c-43c1-bcea-2bcea09f0207",
           "https://portale.inpa.gov.it/api/media/cefe9219-1c28-425d-aae0-cae0f30e6a6b"
         ],
         "entity": "Comune di Pollena Trocchia",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Più allegati principali plausibili",
         "title": "Avviso Pubblico per conferimento incarico a tempo determinato, part-time al 50% ai sensi ex art.110 comma 2 del dec lgs 267/2000 per espletamento delle funzioni di Istruttore Direttivo Tecnico – Area FEQ",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3375281ec4d04a769ed42013950d95e9"
       },
       "revision": "2026-12-09T17:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3762f13e317a49b3a26009a79c07be3e": {
+      "failures": 0,
+      "revision": "2026-12-15T22:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=399cccbf344c46cab7b378b335b47ec6": {
+      "failures": 1,
+      "review": {
+        "closing": "04 Gennaio 2027 23:59",
+        "deadline": "2027-01-04",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/5f4ba980-6e68-4d68-941e-53a0527ff620"
+        ],
+        "entity": "Comune di Sant’Arpino",
+        "issuer_url": "https://www.comune.santarpino.ce.it/it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "AVVISO DI MOBILITÀ VOLONTARIA PER LA COPERTURA, MEDIANTE PASSAGGIO DIRETTO DI PERSONALE IN SERVIZIO A TEMPO INDETERMINATO PRESSO ALTRE PUBBLICHE AMMINISTRAZIONI, AI SENSI DELL’ART. 30 DEL D.LGS. 165/2001, DI N. 1 POSTO A TEMPO INDETERMINATO E PIENO 36 ORE SETTIMANALI DI “FUNZIONARIO SPECIALISTA CONTABILE” – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE (EX CAT. D), PRESSO COMUNE DI SANT’ARPINO",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=399cccbf344c46cab7b378b335b47ec6"
+      },
+      "revision": "2026-11-12T16:30:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3b402a239de54f5395187034df331b9c": {
       "failures": 0,
       "revision": "2026-12-17T23:00:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057": {
       "failures": 1,
       "review": {
+        "closing": "04 Gennaio 2027 23:59",
+        "deadline": "2027-01-04",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/3d2fbdcc-1978-4465-a24a-ec676f36ba07"
+        ],
+        "entity": "Comune di Ercolano",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "CONCORSO PUBBLICO, PER ESAMI, PER L’ASSUNZIONE A TEMPO INDETERMINATO E PIENO DI N. 2 ISTRUTTORI AMMINISTRATIVI",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057"
+      },
+      "revision": "2026-12-15T15:15:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e": {
+      "failures": 2,
+      "review": {
         "closing": "28 Dicembre 2026 23:59",
+        "deadline": "2026-12-28",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/2edfba3a-8dba-43af-a325-82f47c414905"
         ],
         "entity": "Universita’ degli Studi di Napoli ‘Parthenope’",
+        "issuer_url": "https://amministrazionetrasparente.uniparthenope.it/page/5/bandi-di-concorso.html",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "Bando di Concorso pubblico, per esami, per la copertura di n.1 posto dell’area dei Funzionari, settore professionale amministrativo-gestionale, con contratto di lavoro subordinato a tempo indeterminato e atempo pieno, per le esigenze dei procesi amministrativi e contabili inerenti all’Area Organizzativa Edilizia, Legale, Gare e Contratti e, in particolare, all’Ufficio Economato e Patrimonio di Ate",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e"
@@ -19576,27 +19990,49 @@
       "revision": "2026-11-25T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ff3f65f08ab4678969a7fb2dccb0db2": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
+        "deadline": "2026-12-27",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/7910d330-8af6-4a85-b40f-ed3383548e11"
         ],
         "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-        "reason": "Documento principale non acquisibile",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "Concorso pubblico per esami, riservato esclusivamente alle categorie protette di cui all’art. 1, comma 1, della Legge n. 68/1999, per la copertura di n. 1 posto a tempo pieno e indeterminato nel profilo professionale di Istruttore Amministrativo Contabile – Area degli Istruttori – CCNL Comparto Funzioni Locali.",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ff3f65f08ab4678969a7fb2dccb0db2"
       },
       "revision": "2026-11-27T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=401c8ae2491c478288dea7a4fc768d56": {
+      "failures": 0,
+      "revision": "2026-12-16T09:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=414b3276eadf48b2978e91daa3e24b04": {
+      "failures": 0,
+      "revision": "2026-12-17T14:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
+        "deadline": "2026-12-27",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
         ],
         "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 1,
+        "priority_reason": "Selezione in un contesto pertinente",
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "AVVISO PUBBLICO DI SELEZIONE PER ESAMI PER L’ASSUNZIONE DI N. 4 UNITÀ DI PERSONALE CON CONTRATTO DI LAVORO A TEMPO PARZIALE (18 ore) E DETERMINATO (36 MESI), DA DESTINARE AL CENTRO FAMIGLIA, INQUADRATE NELL’AREA DEI FUNZIONARI DEL CCNL COMPARTO FUNZIONI LOCALI.",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb"
@@ -19607,9 +20043,39 @@
       "failures": 0,
       "revision": "2026-12-03T22:59:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=43d712ed137f4d9293cda522be063675": {
+      "failures": 0,
+      "revision": "2026-12-04T11:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=43e0e026835d49a7ad2a2a35f4f5cd82": {
       "failures": 0,
       "revision": "2026-12-15T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4494e8e8285a423c87045bf836e2fcb0": {
+      "failures": 1,
+      "review": {
+        "closing": "04 Gennaio 2027 23:59",
+        "deadline": "2027-01-04",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/806daa66-ebaa-446d-99ef-da59bbd83426"
+        ],
+        "entity": "Comune di Sant’Arpino",
+        "issuer_url": "https://www.comune.santarpino.ce.it/it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "AVVISO DI MOBILITÀ VOLONTARIA PER LA COPERTURA, MEDIANTE PASSAGGIO DIRETTO DI PERSONALE IN SERVIZIO A TEMPO INDETERMINATO PRESSO ALTRE PUBBLICHE AMMINISTRAZIONI, AI SENSI DELL’ART. 30 DEL D.LGS. 165/2001, DI N. 1 POSTO A TEMPO INDETERMINATO E PIENO 36 ORE SETTIMANALI DI “FUNZIONARIO SPECIALISTA TECNICO” – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE (EX CAT. D), PRESSO COMUNE DI SANT’ARPINO.",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4494e8e8285a423c87045bf836e2fcb0"
+      },
+      "revision": "2026-11-12T14:25:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=45e260885be24c23a12fe524649d789c": {
+      "failures": 0,
+      "revision": "2026-12-04T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ccc1d072c6c4f6da93dcd15622be16a": {
       "failures": 0,
@@ -19620,33 +20086,120 @@
       "revision": "2026-12-11T15:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4df79e7254124454a1e292bd68745e43": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "23 Dicembre 2026 17:00",
+        "deadline": "2026-12-23",
+        "deadline_time": "17:00",
         "documents": [
           "https://portale.inpa.gov.it/api/media/39bda6e7-f689-4954-abe4-2be6b6deea42",
           "https://portale.inpa.gov.it/api/media/edacf507-0cb0-40f3-9978-09aaf855c2ec"
         ],
         "entity": "Comune di Ercolano",
-        "reason": "Più allegati principali plausibili",
+        "issuer_url": "https://cliclavoro.regione.campania.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "COMUNE ERCOLANO -AVVIAMENTO NUMERICO A SELEZIONE RISERVATO ALLE PERSONE CON DISABILITÀ DI CUI ALL’ART.1 L. N. 68/99 PER N. 3 COLLABORATORI TECNICI",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4df79e7254124454a1e292bd68745e43"
       },
       "revision": "2026-10-08T09:15:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=50fd9f685a894ad58ae052257e6f6e4a": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f": {
       "failures": 1,
       "review": {
+        "closing": "07 Gennaio 2027 12:00",
+        "deadline": "2027-01-07",
+        "deadline_time": "12:00",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/3df94b7e-5eae-4968-bb2e-49cc682c4cbc"
+        ],
+        "entity": "Provincia di Avellino",
+        "issuer_url": "https://www.provincia.avellino.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "Avviso di mobilità volontaria (art. 30 d. lgs. 165/2001) per la copertura di numero 1 posto a tempo indeterminato e pieno Area dei Funzionari ed E.Q.- profilo professionale Funzionario tecnico esperto ambientale C.C.N.L. Funzioni Locali",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f"
+      },
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4fe29b4b6ace4ef6b4fa0c49d6d0d6ef": {
+      "failures": 1,
+      "review": {
+        "closing": "14 Gennaio 2027 14:00",
+        "deadline": "2027-01-14",
+        "deadline_time": "14:00",
+        "documents": [],
+        "entity": "Universita’ degli Studi di Napoli Federico II",
+        "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Collegamento al documento principale non riconosciuto",
+        "title": "Avviso di mobilità, ai sensi dell’art. 30 del d.lgs. 30 marzo 2001 n. 165 e ss.mm.ii., per la copertura di n. 1 posto a tempo pieno nell’Area dei Collaboratori, settore amministrativo, per le esigenze dell’Ufficio stipendi dell’Università degli Studi di Napoli Federico II",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4fe29b4b6ace4ef6b4fa0c49d6d0d6ef"
+      },
+      "revision": "2026-12-15T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5093929c5c144f55a78b11850735dbfd": {
+      "failures": 0,
+      "revision": "2026-12-10T17:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=50fd9f685a894ad58ae052257e6f6e4a": {
+      "failures": 2,
+      "review": {
         "closing": "23 Dicembre 2026 23:59",
+        "deadline": "2026-12-23",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/f39ac273-e120-4c6f-a729-b002fa80ead1"
         ],
         "entity": "Comune di Castellammare di Stabia",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://comune.castellammare-di-stabia.napoli.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "COMUNE DI CASTELLAMMARE DI STABIA – AVVISO PUBBLICO DI MOBILITÀ VOLONTARIA ESTERNA, AI SENSI DELL’ART. 30, C. 1, DEL D.LGS. N. 165/2001, MEDIANTE SELEZIONE PER TITOLI E COLLOQUIO, PER LA COPERTURA, A TEMPO PIENO E INDETERMINATO, DI N. 1 POSTO DI ISTRUTTORE INFORMATICO, AREA DEGLI ISTRUTTORI, CCNL COMPARTO FUNZIONI LOCALI",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=50fd9f685a894ad58ae052257e6f6e4a"
       },
       "revision": "2026-11-23T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=51328b5ffa1340d89258dc4f43a0c006": {
+      "failures": 0,
+      "revision": "2026-12-04T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=528c9023e3584dfbad91f90b3b1acc07": {
+      "failures": 1,
+      "review": {
+        "closing": "05 Gennaio 2027 23:59",
+        "deadline": "2027-01-05",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/bb258273-89d4-4980-8eab-b3e6fb5c2a3b"
+        ],
+        "entity": "Comune di Pozzuoli",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "AVVISO PUBBLICO PER L’ACQUISIZIONE DI MANIFESTAZIONI DI INTERESSE PER LA SELEZIONE DEI COMPONENTI DELL’ORGANISMO INDIPENDENTE DI VALUTAZIONE PER IL TRIENNIO 2027/2029",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=528c9023e3584dfbad91f90b3b1acc07"
+      },
+      "revision": "2026-12-17T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=53bb89a2abc1453382b6df96218a8436": {
       "failures": 0,
@@ -19656,19 +20209,47 @@
       "failures": 0,
       "revision": "2026-12-09T22:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5b8a302d30a641fb923437b15389685a": {
+      "failures": 1,
+      "review": {
+        "closing": "15 Gennaio 2027 23:59",
+        "deadline": "2027-01-15",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/754094c5-3679-40fd-952a-8cc1b8ef6380"
+        ],
+        "entity": "Comunita’ Montana Vallo di Diano",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "SELEZIONE PER TITOLI ED ESAMI PER LA COSTITUZIONE DI UN ELENCO DI IDONEITA’ FINALIZZATO ALL’ASSUNZIONE DI OPERAI IDRAULICO-FORESTALI A TEMPO DETERMINATO (OTD) DA INQUADRARE NEL III° LIVELLO – OPERAIO QUALIFICATO SUPER (PARTE OPERAI) DEL CCNL PER I LAVORI DI SISTEMAZIONE IDRAULICO-FORESTALE E IDRAULICO-AGRARIA 2025-2028, DA IMPIEGARE PER I LAVORI DI FORESTAZIONE E BONIFICA MONTANA DELLA COMUNITA’ M",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5b8a302d30a641fb923437b15389685a"
+      },
+      "revision": "2026-12-15T11:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=606a5362925641a993d3c2d477487ae9": {
       "failures": 0,
       "revision": "2026-12-09T15:37:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6412d05d2539448ca5674d6d9e1021dd": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
+        "deadline": "2026-12-28",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/5eece6d4-6172-4de3-8842-7af5a045ee22"
         ],
         "entity": "Comune di Torre Annunziata",
-        "reason": "Documento principale non acquisibile",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "COMUNE DI TORRE ANNUNZIATA-AVVISO DI MANIFESTAZIONE DI INTERESSE,NELL’AMBITO DELLA PROCEDURA DI MOBILITÀ ex 30 c.1 D.LGS.N.165/2001,Procedura di reclutamento, a tempo indeterminato e pieno di n. 2 (due) posti da Dirigente Tecnico Area Funzioni Locali",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6412d05d2539448ca5674d6d9e1021dd"
       },
@@ -19678,9 +20259,42 @@
       "failures": 0,
       "revision": "2026-12-17T17:35:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ed2e6944d104533b3c50baf171f6e5f": {
+      "failures": 1,
+      "review": {
+        "closing": "04 Gennaio 2027 23:59",
+        "deadline": "2027-01-04",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/a7e96fd0-dad9-4b95-b5a4-1fd7b98860f4"
+        ],
+        "entity": "Stazione Zoologica",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "10/2026 – CONCORSO PUBBLICO PER TITOLI ED ESAMI PER L’ASSUNZIONE CON CONTRATTO A TEMPO PIENO E INDETERMINATO DI UNA UNITÀ DI PERSONALE PROFILO COLLABORATORE TECNICO ENTI DI RICERCA, VI LIVELLO PROFESSIONALE, RISERVATO ALLE CATEGORIE PROTETTE DI CUI ALLA LEGGE 68/1999, ART. 1 ISCRITTI NEGLI ELENCHI TENUTI DAI SERVIZI PER IL COLLOCAMENTO MIRATO DI CUI ALLA MEDESIMA LEGGE, PRESSO LA STAZIONE ZOOLOGIC",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ed2e6944d104533b3c50baf171f6e5f"
+      },
+      "revision": "2026-12-03T14:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=70a4ccf48d304de69693ef7177b588e9": {
+      "failures": 0,
+      "revision": "2026-12-17T15:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=728bfbc448db437489f5bf22607e985b": {
+      "failures": 0,
+      "revision": "2026-12-17T15:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7328d4ac6f1f49c7a63085a4ad7210be": {
       "failures": 0,
       "revision": "2026-12-17T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=73a0cc6250ce40b3b7d5fcc33ab84ee5": {
+      "failures": 0,
+      "revision": "2026-12-04T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=743db8fa46e643309001fd7f5946f966": {
       "failures": 0,
@@ -19693,6 +20307,28 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=74c4e5329d514b04a211a073f376376c": {
       "failures": 0,
       "revision": "2026-11-30T09:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=75764cf69cf54a958602e6e5fff2bd77": {
+      "failures": 1,
+      "review": {
+        "closing": "15 Gennaio 2027 23:59",
+        "deadline": "2027-01-15",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/f036baff-7883-43f7-a252-649e4b195d94"
+        ],
+        "entity": "Comune di Castel San Giorgio",
+        "issuer_url": "https://www.comune.castelsangiorgio.sa.it/sito/trasparenza/5056/bandi-di-concorso",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "Comune di Castel San Giorgio – Avviso Pubblico di mobilità volontaria per la copertura a tempo pieno ed indeterminato di n. 1 posto con profilo professionale di Istruttore di Vigilanza",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=75764cf69cf54a958602e6e5fff2bd77"
+      },
+      "revision": "2026-12-16T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=761d28a9b53042928e7bd7f2fc4df1fb": {
       "failures": 0,
@@ -19710,6 +20346,10 @@
       "failures": 0,
       "revision": "2026-12-17T15:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7b454fb35bf249e38b949c8747e2db7f": {
+      "failures": 0,
+      "revision": "2026-12-17T11:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01": {
       "failures": 1,
       "review": {
@@ -19723,6 +20363,10 @@
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01"
       },
       "revision": "2026-11-27T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7d7947fe5a324d248891e256b63a51b6": {
+      "failures": 0,
+      "revision": "2026-12-14T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436": {
       "failures": 1,
@@ -19738,6 +20382,52 @@
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436"
       },
       "revision": "2026-11-26T10:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=81f20d85f9d548edb162aa5824ab9468": {
+      "failures": 1,
+      "review": {
+        "closing": "14 Gennaio 2027 14:00",
+        "deadline": "2027-01-14",
+        "deadline_time": "14:00",
+        "documents": [],
+        "entity": "Universita’ degli Studi di Napoli Federico II",
+        "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Collegamento al documento principale non riconosciuto",
+        "title": "Avviso di mobilità, ai sensi dell’art. 30 del d.lgs. 30 marzo 2001 n. 165 e ss.mm.ii., per la copertura di n. 1 posto a tempo pieno nell’Area dei Funzionari, settore amministrativo-gestionale, per le esigenze dell’Ufficio stipendi dell’Università degli Studi di Napoli Federico II",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=81f20d85f9d548edb162aa5824ab9468"
+      },
+      "revision": "2026-12-15T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=829b0d82901d4a9c91dfb35f218d89c2": {
+      "failures": 0,
+      "revision": "2025-05-08T16:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86c51f477a8546eda7072ecaa0b70e0e": {
+      "failures": 1,
+      "review": {
+        "closing": "08 Gennaio 2027 23:59",
+        "deadline": "2027-01-08",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/79df09af-8b9f-49f2-98e1-a7d4b15154f5",
+          "https://portale.inpa.gov.it/api/media/ac09a2f4-0c8b-437a-aa66-2a95fa526ce4"
+        ],
+        "entity": "Comune di Pollena Trocchia",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "Avviso di mobilità volontaria ex art. 30, comma 1, del D.lgs. n.165/2001 per la copertura di n.1 posto a tempo indeterminato e full time di Istruttore Amministrativo, Area Istruttori (ex cat.C), da assegnare al I° Settore Amministrativo Socio Culturale",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86c51f477a8546eda7072ecaa0b70e0e"
+      },
+      "revision": "2026-12-09T17:40:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521": {
       "failures": 1,
@@ -19766,19 +20456,47 @@
       "failures": 0,
       "revision": "2026-12-17T23:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8ba5571dd0594427bcb20f2162b58517": {
+      "failures": 0,
+      "revision": "2026-12-03T22:30:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8cc95b9fa30a41ca89cb2a23a42af5dc": {
       "failures": 0,
       "revision": "2026-12-02T12:10:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8d12b7925b814473a60d8028edefcde2": {
+      "failures": 0,
+      "revision": "2026-12-17T13:45:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8de0042405104c17ab00ed69fa56629c": {
+      "failures": 0,
+      "revision": "2026-12-17T15:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8de031105b514092b7eb4d4b3cc3b9a3": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8e2b3510addc4571a66d98dae9b296c4": {
+      "failures": 0,
+      "revision": "2026-12-17T14:45:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8fe22542c6a0494797bc9f1f8ee28cd9": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "19 Dicembre 2026 23:59",
+        "deadline": "2026-12-19",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/bc6827db-7f73-452a-854a-1a53b89a0b9f"
         ],
         "entity": "Cooperazione e Rinascita Srl",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://www.cooperazionerinascita.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "AVVISO DI SELEZIONE PUBBLICA , PER TITOLI E COLLOQUIO, CON EVENTUALE PRESELEZIONE, PER LA COPERTURA, A TEMPO INDETERMINATO E PARZIALE (30 H SETTIMANALI), DI N. 1 POSTO DI IMPIEGATO AMMINISTRATIVO, PRESSO LA CUC DI COOPERAZIONE & RINASCITA SRL, SOCIETA’ IN HOUSE DEL COMUNE DI BELLIZZI (SA).",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8fe22542c6a0494797bc9f1f8ee28cd9"
       },
@@ -19788,28 +20506,69 @@
       "failures": 0,
       "revision": "2026-12-09T13:45:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=927aabc4c0f54d16b65281a84e84d964": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=936f58c27eb44ed5906657218cc7a7ae": {
       "failures": 1,
       "review": {
+        "closing": "08 Gennaio 2027 18:00",
+        "deadline": "2027-01-08",
+        "deadline_time": "18:00",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/bc490383-96cf-488e-8148-e016f4d1cc22"
+        ],
+        "entity": "Consiglio Nazionale delle Ricerche – CNR",
+        "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=331.11%20RIC%20IPCB",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "BANDO CNR N. 331.11 RIC IPCB",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=936f58c27eb44ed5906657218cc7a7ae"
+      },
+      "revision": "2026-12-09T17:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0": {
+      "failures": 2,
+      "review": {
         "closing": "29 Dicembre 2026 12:00",
+        "deadline": "2026-12-29",
+        "deadline_time": "12:00",
         "documents": [
           "https://portale.inpa.gov.it/api/media/ec28ee28-9401-413e-9295-91de9198ec25"
         ],
         "entity": "Comune di Sant’Arsenio",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://www.comune.santarsenio.sa.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Budget documentale da recuperare",
         "title": "avviso pubblico per la stabilizzazione, ai sensi dell’art. 3, comma 5, del D.L. 22 aprile 2023, n. 44, convertito con modificazioni dalla Legge 21 giugno 2023, n. 74, di n. 2 unità di personale, già assunte con contratto di lavoro subordinato a tempo determinato nell’ambito del PNRR (art. 31-bis del D.L. n. 152/2021), da inquadrare nell’Area degli Istruttori (profilo professionale di Istruttore Te",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0"
       },
       "revision": "2026-12-07T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=979243308a3446228069a57566a1913b": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "23 Dicembre 2026 23:59",
+        "deadline": "2026-12-23",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/391b8b33-9f00-4cf6-9716-8511c3cf73d9"
         ],
         "entity": "Comune di Mugnano di Napoli",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "Avviso pubblico per la copertura di n. 6 unità di personale ex art. 90 del d. lgs. 267/2000, di cui 5 al 50% e 1 al 100% – dell’ufficio di staff degli organi di direzione politica inquadramento area dei Funzionari ed istruttori del ccnl funzioni locali 2022/2024 da incaricare ai sensi dell’art. 90 d. lgs. 267/2000 nell’ufficio di staff a supporto degli organi politici.",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=979243308a3446228069a57566a1913b"
@@ -19819,6 +20578,28 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=98cf3e58bfce47c591cd080e071b32d5": {
       "failures": 0,
       "revision": "2026-12-11T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=990ac6313dd94bf7b73e950b4d99544d": {
+      "failures": 1,
+      "review": {
+        "closing": "14 Gennaio 2027 23:59",
+        "deadline": "2027-01-14",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/143a02c1-751c-4cc5-8f7e-e5469d3cc592"
+        ],
+        "entity": "Comune di Castel San Giorgio",
+        "issuer_url": "https://www.comune.castelsangiorgio.sa.it/sito/trasparenza/5056/bandi-di-concorso",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "Comune di Castel San Giorgio – Avviso Pubblico di mobilità volontaria per la copertura a tempo pieno ed indeterminato di n. 1 posto con profilo professionale di Istruttore Tecnico",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=990ac6313dd94bf7b73e950b4d99544d"
+      },
+      "revision": "2026-12-15T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=99d10d46424d4f9a9e7a7d3dbe063d8d": {
       "failures": 0,
@@ -19842,72 +20623,178 @@
       "failures": 0,
       "revision": "2026-12-17T23:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9eb72fe3df784c23860d91d8f5013062": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9ef6c3e1d4574af19d7c5b2e63f6ade3": {
       "failures": 0,
       "revision": "2026-11-21T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9fae75b23d07472e96ee7058d94ef895": {
+      "failures": 1,
+      "review": {
+        "closing": "13 Gennaio 2027 23:59",
+        "deadline": "2027-01-13",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/5f77a065-be4e-4d9d-8fd9-1daf0abec226"
+        ],
+        "entity": "Ministero dell’Interno – Dipartimento dei Vigili del Fuoco – DCAFFGEN Area I – Concorsi d’accesso",
+        "issuer_url": "https://www.vigilfuoco.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "Ministero dell’Interno – Dipartimento dei Vigili del fuoco del soccorso pubblico e della difesa civile – Concorso pubblico, per esami, a 15 posti nella qualifica di ispettore antincendi del Corpo nazionale dei vigili del fuoco.",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9fae75b23d07472e96ee7058d94ef895"
+      },
+      "revision": "2026-12-14T10:30:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a0fa74fd526548e6a606afe47cd509e3": {
       "failures": 0,
       "revision": "2026-12-02T11:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a14cdbbccabc4dc8be92b88ae2e3679d": {
+      "failures": 0,
+      "revision": "2026-12-17T15:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a82b5cce62cb4510bb82501daebc18a9": {
       "failures": 0,
       "revision": "2026-12-17T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a8de6d93eeb84fb88d18fed762cfad03": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "21 Dicembre 2026 12:00",
+        "deadline": "2026-12-21",
+        "deadline_time": "12:00",
         "documents": [
           "https://portale.inpa.gov.it/api/media/2fb2fac6-f620-4cd1-bd36-49abff2e5127"
         ],
         "entity": "Comune di Sant’Angelo a Cupolo",
+        "issuer_url": "https://comune.santangeloacupolo.bn.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "COMUNE DI SANT’ANGELO A CUPOLO – AVVISO NOMINA OIV MONOCRATICO",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a8de6d93eeb84fb88d18fed762cfad03"
       },
       "revision": "2026-12-11T09:01:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa429a4ecbe346e59932cf0b2f4fd1cb": {
       "failures": 1,
       "review": {
+        "closing": "16 Gennaio 2027 23:59",
+        "deadline": "2027-01-16",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/977bce47-ca7f-4758-bd0d-c2f9f0e9e99e"
+        ],
+        "entity": "Comune di Pontecagnano Faiano",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "CONCORSO PUBBLICO, PER ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E IMPIEGO A TEMPO PIENO DI N.2 POSTI DI SPECIALISTA IN ATTIVITÀ TECNICHE, AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa429a4ecbe346e59932cf0b2f4fd1cb"
+      },
+      "revision": "2026-12-17T15:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50": {
+      "failures": 2,
+      "review": {
         "closing": "30 Dicembre 2026 23:59",
+        "deadline": "2026-12-30",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/7c7a4628-a256-47c3-917c-3cbd61f4a8fe"
         ],
         "entity": "Comune di San Gennaro Vesuviano",
-        "reason": "Documento principale non acquisibile",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Budget documentale da recuperare",
         "title": "AVVISO PUBBLICO PER IL CONFERIMENTO DI UN INCARICO, A TEMPO PIENO E DETERMINATO, DI ELEVATA QUALIFICAZIONE NELL’AMBITO DEL SERVIZIO BILANCIO E PROGRAMMAZIONE, CON FUNZIONI GESTIONALI, AI SENSI DELL’ART. 110 CO. 1 DEL D.LGS. 267/2000",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50"
       },
       "revision": "2026-12-15T12:28:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b16bfea1510f462b85c55b19971ba9d3": {
       "failures": 1,
       "review": {
+        "closing": "06 Gennaio 2027 20:29",
+        "deadline": "2027-01-06",
+        "deadline_time": "20:29",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/9168bcb5-23db-4313-adbe-cc9be4583109"
+        ],
+        "entity": "Comune di Camposano",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "Concorso per n° 1 posto di istruttore vigili urbani",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b16bfea1510f462b85c55b19971ba9d3"
+      },
+      "revision": "2026-12-07T19:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57": {
+      "failures": 2,
+      "review": {
         "closing": "31 Dicembre 2026 23:59",
+        "deadline": "2026-12-31",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/6e188d57-7b09-468f-aa3b-0b2fd8b43581"
         ],
         "entity": "Comune di Mondragone",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://www.comune.mondragone.ce.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Budget documentale da recuperare",
         "title": "AVVISO PUBBLICO il conferimento di incarichi legali per la rappresentanza e la difesa in giudizio dell’Ente attraverso l’istituzione di una Short List di professionisti",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57"
       },
       "revision": "2026-09-03T07:20:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b525ca1ab3e64bea91e95ca3577ef501": {
+      "failures": 0,
+      "revision": "2025-03-20T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b54ad83f3fde43dcb3ad4c30e5bbf1a1": {
       "failures": 0,
       "revision": "2026-12-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b611668cf2ff489c9ec9cf61339aa9f6": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "20 Dicembre 2026 23:59",
+        "deadline": "2026-12-20",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/953bb7ec-8304-4dbe-8d35-8fe6c2a927f0"
         ],
         "entity": "Comune di Piano di Sorrento",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Collaboratore ",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b611668cf2ff489c9ec9cf61339aa9f6"
@@ -19922,18 +20809,34 @@
       "failures": 0,
       "revision": "2024-12-23T23:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b89320436883428d854fa6d5f2f16d41": {
+      "failures": 0,
+      "revision": "2026-12-04T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b8bffd85ceb94053b302a32809856971": {
       "failures": 0,
       "revision": "2026-12-17T23:01:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bb1ed37e350c4377af97e226675aecf0": {
+      "failures": 0,
+      "revision": "2025-05-09T12:11:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc9c3229889449bfb93ceda8e0dd9b52": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
+        "deadline": "2026-12-27",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/9a93c44a-dc9d-47f9-853f-11fb722241e6"
         ],
         "entity": "Comune di Pietramelara",
+        "issuer_url": "https://servizionline.comune.pietramelara.ce.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=wt00032544&NodoSel=23",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "CONCORSO PUBBLICO, PER SOLI ESAMI, PER IL RECLUTAMENTO A TEMPO PARZIALE (18H) E INDETERMINATO DI N. 1 UNITA’ – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE – PROFILO PROFESSIONALE “ISTRUTTORE DIRETTIVO TECNICO”",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc9c3229889449bfb93ceda8e0dd9b52"
@@ -19948,6 +20851,36 @@
       "failures": 0,
       "revision": "2026-12-17T15:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bf78c042123449bcb88216e5faf4d67b": {
+      "failures": 0,
+      "revision": "2025-03-19T09:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c00a493abbb443309c139de05d77c267": {
+      "failures": 0,
+      "revision": "2026-12-16T22:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c5eec527ae9a459bab90d3d3d7ba6459": {
+      "failures": 1,
+      "review": {
+        "closing": "07 Gennaio 2027 12:00",
+        "deadline": "2027-01-07",
+        "deadline_time": "12:00",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/bac506ad-bc6e-4e34-9045-450c18b59ed5"
+        ],
+        "entity": "Comune di Castellabate",
+        "issuer_url": "https://www.comune.castellabate.sa.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "Concorso pubblico per titoli ed esami per n.1 funzionario beni culturali a tempo indeterminato e parziale al 33,33% area dei funzionari ed E.Q.",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c5eec527ae9a459bab90d3d3d7ba6459"
+      },
+      "revision": "2026-12-07T11:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c7d0d16ddd5540c3a76c0652d33e531d": {
       "failures": 0,
       "revision": "2023-09-20T22:00:00Z"
@@ -19955,6 +20888,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cb06e02c72184265a03a8169c134e076": {
       "failures": 0,
       "revision": "2026-04-28T13:15:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cb1618929d214d07bea06bb666258bc6": {
+      "failures": 0,
+      "revision": "2026-12-17T14:50:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cbc3e13f95f249a1abec67c45a8300ce": {
       "failures": 1,
@@ -19970,37 +20907,103 @@
       },
       "revision": "2026-12-16T14:00:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ce851cc37f2c45b7a7471e8671860ece": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cd8f22af942e4406a8660b1374d65618": {
       "failures": 1,
       "review": {
+        "closing": "08 Gennaio 2027 18:00",
+        "deadline": "2027-01-08",
+        "deadline_time": "18:00",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/370dcaa8-d383-4f9f-8fb8-03e3c4ac2743"
+        ],
+        "entity": "Consiglio Nazionale delle Ricerche – CNR",
+        "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=332.4%20RIC%20IPCB",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "BANDO CNR N. 332.4 RIC IPCB",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cd8f22af942e4406a8660b1374d65618"
+      },
+      "revision": "2026-12-09T17:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ce851cc37f2c45b7a7471e8671860ece": {
+      "failures": 2,
+      "review": {
         "closing": "28 Dicembre 2026 12:31",
+        "deadline": "2026-12-28",
+        "deadline_time": "12:31",
         "documents": [
           "https://portale.inpa.gov.it/api/media/49ef4918-f2d1-4aa9-b066-bb9c799d9591"
         ],
         "entity": "Comune di Calitri",
-        "reason": "Documento principale non acquisibile",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Budget documentale da recuperare",
         "title": "COMUNE DI CALITRI Avviso pubblico per la copertura, con rapporto a tempo pieno e indeterminato, di n. 1 posto di “Istruttore dei servizi amministrativi””",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ce851cc37f2c45b7a7471e8671860ece"
       },
       "revision": "2026-11-25T11:31:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d2f0cc738d844f77a903c1aadeb938d1": {
+      "failures": 0,
+      "revision": "2026-12-17T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d63f73557c3d417dbafea37dbb984544": {
       "failures": 0,
       "revision": "2026-12-09T13:35:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d7474b7765bc4896b324d246d099b68c": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "18 Dicembre 2026 23:59",
+        "deadline": "2026-12-18",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd"
         ],
         "entity": "Comune di Pontecagnano Faiano",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Documento principale non acquisibile",
         "title": "SELEZIONE PUBBLICA, PER TITOLI ED ESAMI, PER L’ASSUNZIONE DI N.2 SPECIALISTI IN ATTIVITÀ TECNICHE, AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI, CON RAPPORTO DI LAVORO A TEMPO DETERMINATO E IMPIEGO A TEMPO PARZIALE (18 ORE SETTIMANALI), DA ASSEGNARE AL SETTORE URBANISTICA ED EDILIZIA",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d7474b7765bc4896b324d246d099b68c"
       },
       "revision": "2026-06-19T10:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db707b860d204df1b4b5af5b0767fcb2": {
+      "failures": 1,
+      "review": {
+        "closing": "02 Gennaio 2027 11:00",
+        "deadline": "2027-01-02",
+        "deadline_time": "11:00",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/102811be-ec21-4271-9d22-8be74c14a284"
+        ],
+        "entity": "Comune di Marzano di Nola",
+        "issuer_url": "https://www.comune.marzanodinola.av.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "Avviso pubblico per l’assunzione a tempo indeterminato e parziale (18 ore settimanali) di n°2 unità di personale con profilo di istruttore amministrativo ex cat. C da inquadrare nell’ Area degli istruttori presso il Comune di Marzano di Nola",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db707b860d204df1b4b5af5b0767fcb2"
+      },
+      "revision": "2026-12-03T09:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=dbb6c382099d40f9bbb12bd9d746d5d0": {
+      "failures": 0,
+      "revision": "2025-03-05T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ded510cb300f4433b6fe915cfa77d915": {
       "failures": 1,
@@ -20032,6 +21035,31 @@
       "failures": 0,
       "revision": "2026-12-04T17:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eeaaf1fefcf14d71a781035a0ae27fcc": {
+      "failures": 0,
+      "revision": "2025-05-12T06:07:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef91c7bfcb434736807b6e6919985f93": {
+      "failures": 1,
+      "review": {
+        "closing": "04 Gennaio 2027 23:59",
+        "deadline": "2027-01-04",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/89f85116-c3d6-4e20-8455-3d6d562ad043"
+        ],
+        "entity": "Stazione Zoologica",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Documento principale non acquisibile",
+        "title": "11/2026 – CONCORSO PUBBLICO, PER TITOLI ED ESAMI, PER L’ASSUNZIONE A TEMPO INDETERMINATO DI 2 COLLABORATORI DI AMMINISTRAZIONE (VII LIVELLO) PRESSO LA STAZIONE ZOOLOGICA ANTON DOHRN – SEDE DI NAPOLI, DI CUI 1 POSTO RISERVATO AI DISABILI (ART. 1, L. 68/1999) E 1 POSTO RISERVATO ALLE CATEGORIE PROTETTE (ART. 18, COMMA 2, L. 68/1999 E EQUIPARATE) ISCRITTI NEGLI ELENCHI DEL COLLOCAMENTO MIRATO",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef91c7bfcb434736807b6e6919985f93"
+      },
+      "revision": "2026-12-03T14:15:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f1783bc97c2d4086858dfb11919c2e67": {
       "failures": 0,
       "revision": "2026-12-17T16:44:00Z"
@@ -20039,6 +21067,36 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f3b019fe599b49a28b96fc8aa22948db": {
       "failures": 0,
       "revision": "2025-01-16T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121": {
+      "failures": 1,
+      "review": {
+        "closing": "07 Gennaio 2027 12:00",
+        "deadline": "2027-01-07",
+        "deadline_time": "12:00",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/032bc1e1-5ccf-4b81-a11a-937b1f63fd41"
+        ],
+        "entity": "Provincia di Avellino",
+        "issuer_url": "https://www.provincia.avellino.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "Avviso di mobilità volontaria (art. 30 d. lgs. 165/2001) per la copertura di numero 2 posti a tempo indeterminato e pieno Area dei Funzionari ed E.Q.- profilo professionale Funzionario tecnico C.C.N.L. Funzioni Locali.",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121"
+      },
+      "revision": "2026-12-07T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4eca8245a394532aad72392acf90c1d": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f506b6a6433f4c96bd80dd9851806cc3": {
+      "failures": 0,
+      "revision": "2026-12-03T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549": {
       "failures": 1,
@@ -20056,20 +21114,31 @@
       "revision": "2026-12-14T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f8ce2bee70d248738d266df76e625edd": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "30 Dicembre 2026 10:00",
+        "deadline": "2026-12-30",
+        "deadline_time": "10:00",
         "documents": [
           "https://portale.inpa.gov.it/api/media/3ebad8c2-beb6-4b9f-8f1f-36aee3ed7591",
           "https://portale.inpa.gov.it/api/media/de370d71-14b4-42a2-82d9-33fb9c5bf77e",
           "https://portale.inpa.gov.it/api/media/5bf14dcb-0747-40da-a737-21af383d44bd"
         ],
         "entity": "Comune di Roccadaspide",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 3,
+        "priority_reason": null,
+        "province": "Campania",
         "reason": "Più allegati principali plausibili",
         "title": "BANDO DI CONCORSO PUBBLICO, PER TITOLI ED ESAMI, PER L’ASSUNZIONE DI N. 4 OPERATORI ESPERTI – PRIFILO TECNICO -, DA ASSEGNARE AL III° SETTORE (TECNICO/MANUTENTIVO) CON CONTRATTO DI LAVORO A TEMPO DETERMINATO E PARZIALE",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f8ce2bee70d248738d266df76e625edd"
       },
       "revision": "2026-12-15T09:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f91522355f4c48f4ba510703d860b7a4": {
+      "failures": 0,
+      "revision": "2025-03-21T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fa939e96caf4407fb6db34d5c2c5c913": {
       "failures": 0,
@@ -20086,6 +21155,27 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fd206dc37242492aa967cacea2053327": {
       "failures": 0,
       "revision": "2026-12-17T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf": {
+      "failures": 1,
+      "review": {
+        "closing": "07 Gennaio 2027 23:59",
+        "deadline": "2027-01-07",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/1e8b43c8-767c-41f4-b282-78e8554c5683"
+        ],
+        "entity": "Comune di Saviano",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
+        "title": "COMUNE DI SAVIANO: CONCORSO PUBBLICO, PER TITOLI ED ESAMI, PER LA COPERTURA DI N. 1 POSTO A TEMPO PIENO E INDETERMINATO CON PROFILO PROFESSIONALE “FUNZIONARIO TECNICO”, AREA DEI FUNZIONARI E DELL’ ELEVATA QUALIFICAZIONE (EX CAT. D1)",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf"
+      },
+      "revision": "2026-12-07T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff6559b82f1d42f3ab12ff626322924e": {
       "failures": 0,

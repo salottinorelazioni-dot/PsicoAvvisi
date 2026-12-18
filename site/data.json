@@ -1,5 +1,5 @@
 {
-  "version": "0.6.2",
+  "version": "0.6.3",
   "last_scan": "2026-12-18T07:14:53.026447+00:00",
   "requests": 17919,
   "sources": [
@@ -701,15 +701,17 @@
         "ocr_calls": 0
       },
       "pilot": true,
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "ambito-a5",
       "name": "Ambito territoriale A5 – Consorzio dei Servizi Sociali",
       "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
       "status": "partial",
-      "pages": 4,
-      "details": 6,
+      "pages": 6,
+      "details": 12,
       "documents": 16,
       "matches": 0,
       "errors": [
@@ -740,13 +742,13 @@
         },
         {
           "stage": "listing",
-          "url": "https://halleyweb.com/cssaa6/zf/index.php/trasparenza/index/index",
-          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+          "url": "https://www.halleyweb.com/cssaa6/mc/mc_p_ricerca.php",
+          "error": "robots.txt: accesso non consentito"
         },
         {
           "stage": "listing",
-          "url": "https://www.halleyweb.com/cssaa6/mc/mc_p_ricerca.php",
-          "error": "robots.txt: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+          "url": "https://halleyweb.com/cssaa6/mc/mc_p_ricerca.php",
+          "error": "robots.txt: accesso non consentito"
         },
         {
           "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
@@ -756,31 +758,89 @@
       "navigation_profile": "local",
       "amendments": [],
       "acquisition": {
-        "links": 120,
+        "links": 271,
         "documents_read": 11,
-        "details_read": 6,
+        "details_read": 12,
         "acquisition_unreadable_document": 5,
         "document_errors": 5,
         "smart_discovery_attempts": 0,
         "smart_discovery_recovered": 0,
-        "discarded": 6,
-        "acquisition_robots_unavailable": 2,
+        "discarded": 12,
+        "acquisition_robots_denied": 2,
         "listing_errors": 2,
-        "generic_queued": 0,
-        "generic_deferred_budget": 0
+        "generic_queued": 3,
+        "generic_deferred_budget": 0,
+        "generic_read": 3
       },
       "province": "Avellino",
       "sector": "Enti pubblici",
-      "requests": 29,
+      "requests": 37,
       "resources": {
         "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 8768112,
-        "document_extraction_seconds": 71.222,
+        "payload_bytes": 9524450,
+        "document_extraction_seconds": 57.584,
         "ocr_calls": 2
       },
       "pilot": true,
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
+      "id": "ambito-a04",
+      "name": "Azienda Speciale Consortile A04",
+      "url": "https://www.halleyweb.com/azspcon/zf/index.php/bandi-di-concorso",
+      "status": "partial",
+      "pages": 7,
+      "details": 12,
+      "documents": 16,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.halleyweb.com/azspcon/mc/mc_p_ricerca.php",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
+          "url": "https://servizi.ambitoa04.it/kweb/at/avellinoambitoa04",
+          "error": "robots.txt: HTTPSConnectionPool(host='servizi.ambitoa04.it', port=443): Max retries exceeded with url: /robots.t"
+        },
+        {
+          "url": "https://www.halleyweb.com/azspcon/zf/index.php/bandi-di-concorso",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 451,
+        "documents_read": 16,
+        "details_read": 12,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 12,
+        "acquisition_robots_denied": 1,
+        "listing_errors": 2,
+        "acquisition_robots_unavailable": 1,
+        "generic_queued": 4,
+        "generic_deferred_budget": 1,
+        "generic_read": 3
+      },
+      "province": "Avellino",
+      "sector": "Enti pubblici",
+      "requests": 42,
+      "resources": {
+        "robots_requests": 4,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 5657817,
+        "document_extraction_seconds": 2.855,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "school-0f9ee2b5e4250587",
@@ -1125,6 +1185,56 @@
         "ocr_calls": 0
       },
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
+    },
+    {
+      "id": "ambito-a3",
+      "name": "Consorzio dei Servizi Sociali Alta Irpinia – A03",
+      "url": "https://consorzioaltairpinia.it/zf/index.php/bandi-di-concorso",
+      "status": "partial",
+      "pages": 7,
+      "details": 8,
+      "documents": 16,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://consorzioaltairpinia.it/mc/mc_p_ricerca.php",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "url": "https://consorzioaltairpinia.it/zf/index.php/bandi-di-concorso",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 384,
+        "documents_read": 16,
+        "acquisition_robots_denied": 1,
+        "listing_errors": 1,
+        "details_read": 8,
+        "smart_discovery_recovered": 0,
+        "discarded": 8,
+        "adaptive_pagination_queued": 1,
+        "generic_queued": 3,
+        "generic_deferred_budget": 0,
+        "generic_read": 3,
+        "smart_discovery_attempts": 0
+      },
+      "province": "Avellino",
+      "sector": "Enti pubblici",
+      "requests": 32,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 9697509,
+        "document_extraction_seconds": 4.596,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "colletta-avellino",
@@ -7225,6 +7335,56 @@
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
     },
     {
+      "id": "ambito-b2",
+      "name": "Azienda Speciale Consortile B02",
+      "url": "https://www.aziendaservizisocialib2.it/category/avvisi/",
+      "status": "partial",
+      "pages": 7,
+      "details": 16,
+      "documents": 16,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "http://www.halleyweb.com/cascbpgs/index.php?servizio=304",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "url": "https://www.aziendaservizisocialib2.it/category/avvisi/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 249,
+        "documents_read": 16,
+        "details_read": 16,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 16,
+        "adaptive_pagination_queued": 3,
+        "acquisition_robots_denied": 1,
+        "listing_errors": 1,
+        "generic_queued": 8,
+        "generic_deferred_budget": 5,
+        "generic_read": 3
+      },
+      "province": "Benevento",
+      "sector": "Enti pubblici",
+      "requests": 44,
+      "resources": {
+        "robots_requests": 2,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 8165605,
+        "document_extraction_seconds": 57.672,
+        "ocr_calls": 2
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
       "id": "school-c256557c91d21232",
       "name": "BENEVENTO",
       "url": "",
@@ -7471,6 +7631,105 @@
       },
       "pilot": true,
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
+    },
+    {
+      "id": "ambito-b4",
+      "name": "Consorzio Ambito B4",
+      "url": "https://consorzioambitob4.it/",
+      "status": "partial",
+      "pages": 7,
+      "details": 11,
+      "documents": 16,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/12/Avviso-SADA-e-all.-A-Domanda.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/11/AVVISO-CHIARIMENTI.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/06/Avviso-Manifestazione-Interesse.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/06/ISTANZA-DI-PARTECIPAZIONE-ALL-A.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/06/AVVISO-PUBBLICO-Azione-A-signed.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/06/AVVISO-PUBBLICO-Azione-B-e-C-signed.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/06/ALLEGATO-A-Istanza-Azione-A.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/06/ALLEGATO-B-Istanza-Azione-B.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/06/ALLEGATO-C-Istanza-Azione-C.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/05/Avviso-raccolta-istanze-Centri-estivi-2026_Marcato.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://consorzioambitob4.it/wp-content/uploads/2026/05/All-A-Modulo-Adesione.pdf",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "url": "https://consorzioambitob4.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 202,
+        "documents_read": 5,
+        "details_read": 11,
+        "acquisition_robots_denied": 11,
+        "document_errors": 11,
+        "smart_discovery_attempts": 6,
+        "smart_discovery_recovered": 0,
+        "discarded": 11,
+        "generic_queued": 3,
+        "generic_deferred_budget": 0,
+        "generic_read": 3
+      },
+      "province": "Benevento",
+      "sector": "Enti pubblici",
+      "requests": 25,
+      "resources": {
+        "robots_requests": 2,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 1887953,
+        "document_extraction_seconds": 0.186,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "school-f67cea88c92643de",
@@ -11390,42 +11649,12 @@
         },
         {
           "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd",
+          "url": "https://portale.inpa.gov.it/api/media/102811be-ec21-4271-9d22-8be74c14a284",
           "error": "robots.txt: accesso non consentito"
         },
         {
           "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/bc6827db-7f73-452a-854a-1a53b89a0b9f",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/8430d965-a8d8-48a4-812a-1b045e7172d6",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/c5f9121b-5422-4e84-86f9-c124d7648cfb",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/311c9ab8-51a4-4f95-8073-410987b82d30",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/953bb7ec-8304-4dbe-8d35-8fe6c2a927f0",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/2fb2fac6-f620-4cd1-bd36-49abff2e5127",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/f39ac273-e120-4c6f-a729-b002fa80ead1",
+          "url": "https://portale.inpa.gov.it/api/media/c3cf0ae3-ccf6-455b-8997-5d5ead3b36f5",
           "error": "robots.txt: accesso non consentito"
         },
         {
@@ -11435,52 +11664,82 @@
         },
         {
           "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/cf67812f-10e2-4399-8317-f7c6271b419f",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/4b0ba3a4-c22c-4f69-ac67-019ca59f30b3",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/65866f1b-cbdd-46c1-b063-f9d0863f4063",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/7910d330-8af6-4a85-b40f-ed3383548e11",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/9a93c44a-dc9d-47f9-853f-11fb722241e6",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/49ef4918-f2d1-4aa9-b066-bb9c799d9591",
-          "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
           "url": "https://portale.inpa.gov.it/api/media/2edfba3a-8dba-43af-a325-82f47c414905",
           "error": "robots.txt: accesso non consentito"
         },
         {
           "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/5eece6d4-6172-4de3-8842-7af5a045ee22",
+          "url": "https://portale.inpa.gov.it/api/media/5f4ba980-6e68-4d68-941e-53a0527ff620",
           "error": "robots.txt: accesso non consentito"
         },
         {
           "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/9de16b59-8dfb-46a4-b3ff-f004978e0825",
+          "url": "https://portale.inpa.gov.it/api/media/806daa66-ebaa-446d-99ef-da59bbd83426",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/89f85116-c3d6-4e20-8455-3d6d562ad043",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/bb258273-89d4-4980-8eab-b3e6fb5c2a3b",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/bac506ad-bc6e-4e34-9045-450c18b59ed5",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/bc490383-96cf-488e-8148-e016f4d1cc22",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/370dcaa8-d383-4f9f-8fb8-03e3c4ac2743",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/19e11e88-c886-4fb2-bf9e-8075e0179fd2",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/5f77a065-be4e-4d9d-8fd9-1daf0abec226",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/f036baff-7883-43f7-a252-649e4b195d94",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/fa8c8327-4694-4164-a024-417a811908b7",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/977bce47-ca7f-4758-bd0d-c2f9f0e9e99e",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/3663b0ea-4892-4e4a-9d49-3f7b331d2601",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/9168bcb5-23db-4313-adbe-cc9be4583109",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd",
           "error": "robots.txt: accesso non consentito"
         }
       ],
@@ -11492,16 +11751,22 @@
         "inpa_feed_regional_leads": 111,
         "inpa_detail_limit": 96,
         "inpa_feed_priority": 63,
-        "reused": 0,
+        "inpa_feed_relevant_priority": 8,
+        "reused": 64,
         "active_rechecked": 1,
         "details_read": 96,
+        "inpa_priority_1": 1,
         "acquisition_robots_denied": 24,
         "document_errors": 24,
         "discarded": 96,
         "inpa_reviewed_rechecked": 1,
-        "inpa_document_pending": 32,
+        "inpa_document_pending": 55,
         "inpa_profile_matches": 1,
-        "pending": 1544,
+        "inpa_priority_2": 8,
+        "inpa_priority_3": 35,
+        "inpa_priority_4": 29,
+        "inpa_document_low_priority": 2,
+        "pending": 1503,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
@@ -11514,98 +11779,14 @@
           "documents": [
             "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
           ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d7474b7765bc4896b324d246d099b68c",
-          "title": "SELEZIONE PUBBLICA, PER TITOLI ED ESAMI, PER L’ASSUNZIONE DI N.2 SPECIALISTI IN ATTIVITÀ TECNICHE, AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI, CON RAPPORTO DI LAVORO A TEMPO DETERMINATO E IMPIEGO A TEMPO PARZIALE (18 ORE SETTIMANALI), DA ASSEGNARE AL SETTORE URBANISTICA ED EDILIZIA",
-          "entity": "Comune di Pontecagnano Faiano",
-          "closing": "18 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8fe22542c6a0494797bc9f1f8ee28cd9",
-          "title": "AVVISO DI SELEZIONE PUBBLICA , PER TITOLI E COLLOQUIO, CON EVENTUALE PRESELEZIONE, PER LA COPERTURA, A TEMPO INDETERMINATO E PARZIALE (30 H SETTIMANALI), DI N. 1 POSTO DI IMPIEGATO AMMINISTRATIVO, PRESSO LA CUC DI COOPERAZIONE & RINASCITA SRL, SOCIETA’ IN HOUSE DEL COMUNE DI BELLIZZI (SA).",
-          "entity": "Cooperazione e Rinascita Srl",
-          "closing": "19 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/bc6827db-7f73-452a-854a-1a53b89a0b9f"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d30cd9c8da942f38376180880fc57d3",
-          "title": "AVVISO DI MOBILITA’ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001 PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO PART-TIME (12 ORE) PRESSO IL COMUNE DI NOCERA INFERIORE",
-          "entity": "Comune di Nocera Inferiore",
-          "closing": "20 Dicembre 2026 12:00",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/8430d965-a8d8-48a4-812a-1b045e7172d6"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=218e216035f94716b799f8237df2dde3",
-          "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Istruttore Amm",
-          "entity": "Comune di Piano di Sorrento",
-          "closing": "20 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/c5f9121b-5422-4e84-86f9-c124d7648cfb"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9cbec445718d4b989fd5253f2ea097f4",
-          "title": "Ente Idrico Campano – AVVISO PUBBLICO DI SELEZIONE PER L’ASSUNZIONE, CON CONTRATTO DI LAVORO SUBORDINATO A TEMPO DETERMINATO FINO A SCADENZA DEL MANDATO DEL PRESIDENTE DELL’ENTE IDRICO CAMPANO E CON ORARIO DI LAVORO A TEMPO PIENO (36 ORE SETTIMANALI), EX ART. 90 TUEL, DI UNA FIGURA DI ISTRUTTORE AMMINISTRATIVO, APPARTENENTE ALL’AREA DEGLI ISTRUTTORI, DA DESTINARE ALL’UFFICIO DI STAFF DEL PRESIDENT",
-          "entity": "Ente Idrico Campano",
-          "closing": "20 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/311c9ab8-51a4-4f95-8073-410987b82d30"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b611668cf2ff489c9ec9cf61339aa9f6",
-          "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Collaboratore ",
-          "entity": "Comune di Piano di Sorrento",
-          "closing": "20 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/953bb7ec-8304-4dbe-8d35-8fe6c2a927f0"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a8de6d93eeb84fb88d18fed762cfad03",
-          "title": "COMUNE DI SANT’ANGELO A CUPOLO – AVVISO NOMINA OIV MONOCRATICO",
-          "entity": "Comune di Sant’Angelo a Cupolo",
-          "closing": "21 Dicembre 2026 12:00",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/2fb2fac6-f620-4cd1-bd36-49abff2e5127"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4df79e7254124454a1e292bd68745e43",
-          "title": "COMUNE ERCOLANO -AVVIAMENTO NUMERICO A SELEZIONE RISERVATO ALLE PERSONE CON DISABILITÀ DI CUI ALL’ART.1 L. N. 68/99 PER N. 3 COLLABORATORI TECNICI",
-          "entity": "Comune di Ercolano",
-          "closing": "23 Dicembre 2026 17:00",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/39bda6e7-f689-4954-abe4-2be6b6deea42",
-            "https://portale.inpa.gov.it/api/media/edacf507-0cb0-40f3-9978-09aaf855c2ec"
-          ],
-          "reason": "Più allegati principali plausibili"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=50fd9f685a894ad58ae052257e6f6e4a",
-          "title": "COMUNE DI CASTELLAMMARE DI STABIA – AVVISO PUBBLICO DI MOBILITÀ VOLONTARIA ESTERNA, AI SENSI DELL’ART. 30, C. 1, DEL D.LGS. N. 165/2001, MEDIANTE SELEZIONE PER TITOLI E COLLOQUIO, PER LA COPERTURA, A TEMPO PIENO E INDETERMINATO, DI N. 1 POSTO DI ISTRUTTORE INFORMATICO, AREA DEGLI ISTRUTTORI, CCNL COMPARTO FUNZIONI LOCALI",
-          "entity": "Comune di Castellammare di Stabia",
-          "closing": "23 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/f39ac273-e120-4c6f-a729-b002fa80ead1"
-          ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Documento principale non acquisibile",
+          "priority": 1,
+          "priority_reason": "Selezione in un contesto pertinente",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-27",
+          "deadline_time": "23:59"
         },
         {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=979243308a3446228069a57566a1913b",
@@ -11615,17 +11796,167 @@
           "documents": [
             "https://portale.inpa.gov.it/api/media/391b8b33-9f00-4cf6-9716-8511c3cf73d9"
           ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Documento principale non acquisibile",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-23",
+          "deadline_time": "23:59"
         },
         {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fd1eb7c26a4d029d31e88a5c5a6a28",
-          "title": "COMUNE DI CAPUA – BANDO DI CONCORSO PUBBLICO PER SOLI ESAMI PER LA COPERTURA DI N.1 POSTO DI “ISTRUTTORE AMMINISTRATIVO ” A TEMPO PIENO E INDETERMINATO – AREA DEGLI ISTRUTTORI, EX CAT. C, DA DESTINARE AL SETTORE AMMINISTRATIVO",
-          "entity": "Comune di Capua",
-          "closing": "24 Dicembre 2026 23:59",
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e",
+          "title": "Bando di Concorso pubblico, per esami, per la copertura di n.1 posto dell’area dei Funzionari, settore professionale amministrativo-gestionale, con contratto di lavoro subordinato a tempo indeterminato e atempo pieno, per le esigenze dei procesi amministrativi e contabili inerenti all’Area Organizzativa Edilizia, Legale, Gare e Contratti e, in particolare, all’Ufficio Economato e Patrimonio di Ate",
+          "entity": "Universita’ degli Studi di Napoli ‘Parthenope’",
+          "closing": "28 Dicembre 2026 23:59",
           "documents": [
-            "https://portale.inpa.gov.it/api/media/cf67812f-10e2-4399-8317-f7c6271b419f"
+            "https://portale.inpa.gov.it/api/media/2edfba3a-8dba-43af-a325-82f47c414905"
           ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Documento principale non acquisibile",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-28",
+          "deadline_time": "23:59",
+          "issuer_url": "https://amministrazionetrasparente.uniparthenope.it/page/5/bandi-di-concorso.html"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db707b860d204df1b4b5af5b0767fcb2",
+          "title": "Avviso pubblico per l’assunzione a tempo indeterminato e parziale (18 ore settimanali) di n°2 unità di personale con profilo di istruttore amministrativo ex cat. C da inquadrare nell’ Area degli istruttori presso il Comune di Marzano di Nola",
+          "entity": "Comune di Marzano di Nola",
+          "closing": "02 Gennaio 2027 11:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/102811be-ec21-4271-9d22-8be74c14a284"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-02",
+          "deadline_time": "11:00",
+          "issuer_url": "https://www.comune.marzanodinola.av.it/"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2831a23c0a65465ebf8114090a5ee224",
+          "title": "AVVISO PUBBLICO DI SELEZIONE, PER TITOLI, PER L’AFFIDAMENTO DI N. 1 INCARICO DI LAVORO AUTONOMO, PER LO SVOLGIMENTO DI ATTIVITA’ DI SUPPORTO AL PROGETTO DI RICERCA",
+          "entity": "Universita’ degli Studi di Salerno",
+          "closing": "04 Gennaio 2027 12:00",
+          "documents": [],
+          "reason": "Collegamento al documento principale non riconosciuto",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-04",
+          "deadline_time": "12:00",
+          "issuer_url": "https://www.unisa.it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2fe796b07cfd490b927a59e87d949183",
+          "title": "ANBSC-Concorso per esami riservato alle persone disabili e alle cat. protette di cui agli artt.1,3 e 18,co 2 della L.68/99 per il reclutamento a tempo pieno e indeterminato di n.16 unità di personale",
+          "entity": "Agenzia Nazionale per L’Amministrazione e La Destinazione Dei Beni Sequestrati e Confiscati alla Criminalita’ Organizzata",
+          "closing": "14 Gennaio 2027 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/c3cf0ae3-ccf6-455b-8997-5d5ead3b36f5"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-14",
+          "deadline_time": "12:00",
+          "issuer_url": "https://www.benisequestraticonfiscati.it/"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2ff7cd7f080142a88e192f93a36aea56",
+          "title": "Avviso di mobilità volontaria, ai sensi dell’art. 30 del d.lgs. 30 marzo 2001 n. 165 e ss.mm.ii., per la copertura di n. 2 posti a tempo pieno nell’Area dei Collaboratori, settore amministrativo, per le esigenze delle Strutture di Ateneo",
+          "entity": "Universita’ degli Studi di Napoli Federico II",
+          "closing": "14 Gennaio 2027 14:00",
+          "documents": [],
+          "reason": "Collegamento al documento principale non riconosciuto",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-14",
+          "deadline_time": "14:00",
+          "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4fe29b4b6ace4ef6b4fa0c49d6d0d6ef",
+          "title": "Avviso di mobilità, ai sensi dell’art. 30 del d.lgs. 30 marzo 2001 n. 165 e ss.mm.ii., per la copertura di n. 1 posto a tempo pieno nell’Area dei Collaboratori, settore amministrativo, per le esigenze dell’Ufficio stipendi dell’Università degli Studi di Napoli Federico II",
+          "entity": "Universita’ degli Studi di Napoli Federico II",
+          "closing": "14 Gennaio 2027 14:00",
+          "documents": [],
+          "reason": "Collegamento al documento principale non riconosciuto",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-14",
+          "deadline_time": "14:00",
+          "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=81f20d85f9d548edb162aa5824ab9468",
+          "title": "Avviso di mobilità, ai sensi dell’art. 30 del d.lgs. 30 marzo 2001 n. 165 e ss.mm.ii., per la copertura di n. 1 posto a tempo pieno nell’Area dei Funzionari, settore amministrativo-gestionale, per le esigenze dell’Ufficio stipendi dell’Università degli Studi di Napoli Federico II",
+          "entity": "Universita’ degli Studi di Napoli Federico II",
+          "closing": "14 Gennaio 2027 14:00",
+          "documents": [],
+          "reason": "Collegamento al documento principale non riconosciuto",
+          "priority": 2,
+          "priority_reason": "Selezione generica o multiprofilo da approfondire",
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-14",
+          "deadline_time": "14:00",
+          "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d7474b7765bc4896b324d246d099b68c",
+          "title": "SELEZIONE PUBBLICA, PER TITOLI ED ESAMI, PER L’ASSUNZIONE DI N.2 SPECIALISTI IN ATTIVITÀ TECNICHE, AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI, CON RAPPORTO DI LAVORO A TEMPO DETERMINATO E IMPIEGO A TEMPO PARZIALE (18 ORE SETTIMANALI), DA ASSEGNARE AL SETTORE URBANISTICA ED EDILIZIA",
+          "entity": "Comune di Pontecagnano Faiano",
+          "closing": "18 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-18",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a8de6d93eeb84fb88d18fed762cfad03",
+          "title": "COMUNE DI SANT’ANGELO A CUPOLO – AVVISO NOMINA OIV MONOCRATICO",
+          "entity": "Comune di Sant’Angelo a Cupolo",
+          "closing": "21 Dicembre 2026 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/2fb2fac6-f620-4cd1-bd36-49abff2e5127"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-21",
+          "deadline_time": "12:00",
+          "issuer_url": "https://comune.santangeloacupolo.bn.it/"
         },
         {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3375281ec4d04a769ed42013950d95e9",
@@ -11636,47 +11967,14 @@
             "https://portale.inpa.gov.it/api/media/191ace13-2f8c-43c1-bcea-2bcea09f0207",
             "https://portale.inpa.gov.it/api/media/cefe9219-1c28-425d-aae0-cae0f30e6a6b"
           ],
-          "reason": "Più allegati principali plausibili"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f",
-          "title": "AVVISO MOBILITA’ ESTERNA N. 1 ISTRUTTORE CONTABILE A TEMPO PIENO ED INDETERMINATO",
-          "entity": "Comune di Giffoni Sei Casali",
-          "closing": "25 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/4b0ba3a4-c22c-4f69-ac67-019ca59f30b3"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ded510cb300f4433b6fe915cfa77d915",
-          "title": "AVVISO PUBBLICO, PER TITOLI E COLLOQUIO, PER IL CONFERIMENTO DI UN INCARICO DI COLLABORAZIONE PROFESSIONALE, A TEMPO DETERMINATO, AI SENSI DELL’ART. 7, COMMA 6 E 6BIS DEL D. LGS. N. 165/2001 E SS.MM.II., A UN MEDICO CHIRURGO SPECIALISTA IN ORTOPEDIA E TRAUMATOLOGIA NEL TRATTAMENTO CHIRURGICO DELLE DEFORMITÀ VERTEBRALI",
-          "entity": "Azienda Ospedaliera Santobono Pausilipon",
-          "closing": "26 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/65866f1b-cbdd-46c1-b063-f9d0863f4063"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821",
-          "title": "Concorso pubblico per esami, per la copertura di n. 1 posto a tempo parziale (18 ore) e indeterminato nel profilo professionale di Funzionario Contabile – Area dei Funzionari E.Q.– CCNL Comparto Funzioni Locali",
-          "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-          "closing": "27 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ff3f65f08ab4678969a7fb2dccb0db2",
-          "title": "Concorso pubblico per esami, riservato esclusivamente alle categorie protette di cui all’art. 1, comma 1, della Legge n. 68/1999, per la copertura di n. 1 posto a tempo pieno e indeterminato nel profilo professionale di Istruttore Amministrativo Contabile – Area degli Istruttori – CCNL Comparto Funzioni Locali.",
-          "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-          "closing": "27 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/7910d330-8af6-4a85-b40f-ed3383548e11"
-          ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Più allegati principali plausibili",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-24",
+          "deadline_time": "23:59"
         },
         {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc9c3229889449bfb93ceda8e0dd9b52",
@@ -11686,7 +11984,15 @@
           "documents": [
             "https://portale.inpa.gov.it/api/media/9a93c44a-dc9d-47f9-853f-11fb722241e6"
           ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-27",
+          "deadline_time": "23:59",
+          "issuer_url": "https://servizionline.comune.pietramelara.ce.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=wt00032544&NodoSel=23"
         },
         {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ce851cc37f2c45b7a7471e8671860ece",
@@ -11696,79 +12002,14 @@
           "documents": [
             "https://portale.inpa.gov.it/api/media/49ef4918-f2d1-4aa9-b066-bb9c799d9591"
           ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926",
-          "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI ISTRUTTORE AMMINISTRATIVO – AREA DEGLI ISTRUTTORI",
-          "entity": "Comune di San Marzano sul Sarno",
-          "closing": "28 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/88bc20c9-d0fe-456f-b437-50505505f706",
-            "https://portale.inpa.gov.it/api/media/bfb5d14b-0d07-427b-b21f-5caa6b132487"
-          ],
-          "reason": "Più allegati principali plausibili"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e",
-          "title": "Bando di Concorso pubblico, per esami, per la copertura di n.1 posto dell’area dei Funzionari, settore professionale amministrativo-gestionale, con contratto di lavoro subordinato a tempo indeterminato e atempo pieno, per le esigenze dei procesi amministrativi e contabili inerenti all’Area Organizzativa Edilizia, Legale, Gare e Contratti e, in particolare, all’Ufficio Economato e Patrimonio di Ate",
-          "entity": "Universita’ degli Studi di Napoli ‘Parthenope’",
-          "closing": "28 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/2edfba3a-8dba-43af-a325-82f47c414905"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6412d05d2539448ca5674d6d9e1021dd",
-          "title": "COMUNE DI TORRE ANNUNZIATA-AVVISO DI MANIFESTAZIONE DI INTERESSE,NELL’AMBITO DELLA PROCEDURA DI MOBILITÀ ex 30 c.1 D.LGS.N.165/2001,Procedura di reclutamento, a tempo indeterminato e pieno di n. 2 (due) posti da Dirigente Tecnico Area Funzioni Locali",
-          "entity": "Comune di Torre Annunziata",
-          "closing": "28 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/5eece6d4-6172-4de3-8842-7af5a045ee22"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01",
-          "title": "AVVISO DI MOBILITÀ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001, PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO-FINANZIARIO A TEMPO PIENO",
-          "entity": "Ente D’Ambito NA1 – Ufficio per la transizione al Digitale",
-          "closing": "28 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/9de16b59-8dfb-46a4-b3ff-f004978e0825"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436",
-          "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI FUNZIONARIO TECNICO – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE",
-          "entity": "Comune di San Marzano sul Sarno",
-          "closing": "28 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/a65ce2e6-0cd3-4f45-a28b-1ba7cba45c2a",
-            "https://portale.inpa.gov.it/api/media/5fd80330-4e09-49ed-8d41-6c400644a217"
-          ],
-          "reason": "Più allegati principali plausibili"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cbc3e13f95f249a1abec67c45a8300ce",
-          "title": "Comune di Benevento – Avviso di Mobilità obbligatoria per l’assunzione di n. 1 Istruttore Amministrativo",
-          "entity": "Comune di Benevento",
-          "closing": "28 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/edbd688b-9d1b-4d94-9f4f-a6a31bae6f22"
-          ],
-          "reason": "Documento principale non acquisibile"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0",
-          "title": "avviso pubblico per la stabilizzazione, ai sensi dell’art. 3, comma 5, del D.L. 22 aprile 2023, n. 44, convertito con modificazioni dalla Legge 21 giugno 2023, n. 74, di n. 2 unità di personale, già assunte con contratto di lavoro subordinato a tempo determinato nell’ambito del PNRR (art. 31-bis del D.L. n. 152/2021), da inquadrare nell’Area degli Istruttori (profilo professionale di Istruttore Te",
-          "entity": "Comune di Sant’Arsenio",
-          "closing": "29 Dicembre 2026 12:00",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/ec28ee28-9401-413e-9295-91de9198ec25"
-          ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Budget documentale da recuperare",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-28",
+          "deadline_time": "12:31"
         },
         {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c",
@@ -11779,29 +12020,50 @@
             "https://portale.inpa.gov.it/api/media/6669fb0a-380e-4833-9649-645863f05a8f",
             "https://portale.inpa.gov.it/api/media/0628ced9-1e5e-4b48-bd1d-cd6d3db2e2d6"
           ],
-          "reason": "Più allegati principali plausibili"
+          "reason": "Più allegati principali plausibili",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-29",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.comune.santanastasia.na.it"
         },
         {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521",
-          "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 3 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
-          "entity": "Comune di Sant’Anastasia",
-          "closing": "29 Dicembre 2026 23:59",
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0",
+          "title": "avviso pubblico per la stabilizzazione, ai sensi dell’art. 3, comma 5, del D.L. 22 aprile 2023, n. 44, convertito con modificazioni dalla Legge 21 giugno 2023, n. 74, di n. 2 unità di personale, già assunte con contratto di lavoro subordinato a tempo determinato nell’ambito del PNRR (art. 31-bis del D.L. n. 152/2021), da inquadrare nell’Area degli Istruttori (profilo professionale di Istruttore Te",
+          "entity": "Comune di Sant’Arsenio",
+          "closing": "29 Dicembre 2026 12:00",
           "documents": [
-            "https://portale.inpa.gov.it/api/media/feeb1b02-d568-413c-b930-9baf7bdb0101",
-            "https://portale.inpa.gov.it/api/media/6521eb83-8289-4839-8c2a-a5dca0e261ea"
+            "https://portale.inpa.gov.it/api/media/ec28ee28-9401-413e-9295-91de9198ec25"
           ],
-          "reason": "Più allegati principali plausibili"
+          "reason": "Budget documentale da recuperare",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-29",
+          "deadline_time": "12:00",
+          "issuer_url": "https://www.comune.santarsenio.sa.it"
         },
         {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549",
-          "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 2 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
-          "entity": "Comune di Sant’Anastasia",
-          "closing": "29 Dicembre 2026 23:59",
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50",
+          "title": "AVVISO PUBBLICO PER IL CONFERIMENTO DI UN INCARICO, A TEMPO PIENO E DETERMINATO, DI ELEVATA QUALIFICAZIONE NELL’AMBITO DEL SERVIZIO BILANCIO E PROGRAMMAZIONE, CON FUNZIONI GESTIONALI, AI SENSI DELL’ART. 110 CO. 1 DEL D.LGS. 267/2000",
+          "entity": "Comune di San Gennaro Vesuviano",
+          "closing": "30 Dicembre 2026 23:59",
           "documents": [
-            "https://portale.inpa.gov.it/api/media/bcebf2b3-f11b-44b9-94bc-9ff9a981e991",
-            "https://portale.inpa.gov.it/api/media/06d71993-4cc1-45fa-9949-1f12f60a6b25"
+            "https://portale.inpa.gov.it/api/media/7c7a4628-a256-47c3-917c-3cbd61f4a8fe"
           ],
-          "reason": "Più allegati principali plausibili"
+          "reason": "Budget documentale da recuperare",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-30",
+          "deadline_time": "23:59"
         },
         {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f8ce2bee70d248738d266df76e625edd",
@@ -11813,17 +12075,14 @@
             "https://portale.inpa.gov.it/api/media/de370d71-14b4-42a2-82d9-33fb9c5bf77e",
             "https://portale.inpa.gov.it/api/media/5bf14dcb-0747-40da-a737-21af383d44bd"
           ],
-          "reason": "Più allegati principali plausibili"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50",
-          "title": "AVVISO PUBBLICO PER IL CONFERIMENTO DI UN INCARICO, A TEMPO PIENO E DETERMINATO, DI ELEVATA QUALIFICAZIONE NELL’AMBITO DEL SERVIZIO BILANCIO E PROGRAMMAZIONE, CON FUNZIONI GESTIONALI, AI SENSI DELL’ART. 110 CO. 1 DEL D.LGS. 267/2000",
-          "entity": "Comune di San Gennaro Vesuviano",
-          "closing": "30 Dicembre 2026 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/7c7a4628-a256-47c3-917c-3cbd61f4a8fe"
-          ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Più allegati principali plausibili",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-30",
+          "deadline_time": "10:00"
         },
         {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57",
@@ -11833,7 +12092,561 @@
           "documents": [
             "https://portale.inpa.gov.it/api/media/6e188d57-7b09-468f-aa3b-0b2fd8b43581"
           ],
-          "reason": "Documento principale non acquisibile"
+          "reason": "Budget documentale da recuperare",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-31",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.comune.mondragone.ce.it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=399cccbf344c46cab7b378b335b47ec6",
+          "title": "AVVISO DI MOBILITÀ VOLONTARIA PER LA COPERTURA, MEDIANTE PASSAGGIO DIRETTO DI PERSONALE IN SERVIZIO A TEMPO INDETERMINATO PRESSO ALTRE PUBBLICHE AMMINISTRAZIONI, AI SENSI DELL’ART. 30 DEL D.LGS. 165/2001, DI N. 1 POSTO A TEMPO INDETERMINATO E PIENO 36 ORE SETTIMANALI DI “FUNZIONARIO SPECIALISTA CONTABILE” – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE (EX CAT. D), PRESSO COMUNE DI SANT’ARPINO",
+          "entity": "Comune di Sant’Arpino",
+          "closing": "04 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/5f4ba980-6e68-4d68-941e-53a0527ff620"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-04",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.comune.santarpino.ce.it/it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4494e8e8285a423c87045bf836e2fcb0",
+          "title": "AVVISO DI MOBILITÀ VOLONTARIA PER LA COPERTURA, MEDIANTE PASSAGGIO DIRETTO DI PERSONALE IN SERVIZIO A TEMPO INDETERMINATO PRESSO ALTRE PUBBLICHE AMMINISTRAZIONI, AI SENSI DELL’ART. 30 DEL D.LGS. 165/2001, DI N. 1 POSTO A TEMPO INDETERMINATO E PIENO 36 ORE SETTIMANALI DI “FUNZIONARIO SPECIALISTA TECNICO” – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE (EX CAT. D), PRESSO COMUNE DI SANT’ARPINO.",
+          "entity": "Comune di Sant’Arpino",
+          "closing": "04 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/806daa66-ebaa-446d-99ef-da59bbd83426"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-04",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.comune.santarpino.ce.it/it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef91c7bfcb434736807b6e6919985f93",
+          "title": "11/2026 – CONCORSO PUBBLICO, PER TITOLI ED ESAMI, PER L’ASSUNZIONE A TEMPO INDETERMINATO DI 2 COLLABORATORI DI AMMINISTRAZIONE (VII LIVELLO) PRESSO LA STAZIONE ZOOLOGICA ANTON DOHRN – SEDE DI NAPOLI, DI CUI 1 POSTO RISERVATO AI DISABILI (ART. 1, L. 68/1999) E 1 POSTO RISERVATO ALLE CATEGORIE PROTETTE (ART. 18, COMMA 2, L. 68/1999 E EQUIPARATE) ISCRITTI NEGLI ELENCHI DEL COLLOCAMENTO MIRATO",
+          "entity": "Stazione Zoologica",
+          "closing": "04 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/89f85116-c3d6-4e20-8455-3d6d562ad043"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-04",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=528c9023e3584dfbad91f90b3b1acc07",
+          "title": "AVVISO PUBBLICO PER L’ACQUISIZIONE DI MANIFESTAZIONI DI INTERESSE PER LA SELEZIONE DEI COMPONENTI DELL’ORGANISMO INDIPENDENTE DI VALUTAZIONE PER IL TRIENNIO 2027/2029",
+          "entity": "Comune di Pozzuoli",
+          "closing": "05 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/bb258273-89d4-4980-8eab-b3e6fb5c2a3b"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-05",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b16bfea1510f462b85c55b19971ba9d3",
+          "title": "Concorso per n° 1 posto di istruttore vigili urbani",
+          "entity": "Comune di Camposano",
+          "closing": "06 Gennaio 2027 20:29",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/9168bcb5-23db-4313-adbe-cc9be4583109"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-06",
+          "deadline_time": "20:29"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c5eec527ae9a459bab90d3d3d7ba6459",
+          "title": "Concorso pubblico per titoli ed esami per n.1 funzionario beni culturali a tempo indeterminato e parziale al 33,33% area dei funzionari ed E.Q.",
+          "entity": "Comune di Castellabate",
+          "closing": "07 Gennaio 2027 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/bac506ad-bc6e-4e34-9045-450c18b59ed5"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-07",
+          "deadline_time": "12:00",
+          "issuer_url": "https://www.comune.castellabate.sa.it/"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=936f58c27eb44ed5906657218cc7a7ae",
+          "title": "BANDO CNR N. 331.11 RIC IPCB",
+          "entity": "Consiglio Nazionale delle Ricerche – CNR",
+          "closing": "08 Gennaio 2027 18:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/bc490383-96cf-488e-8148-e016f4d1cc22"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-08",
+          "deadline_time": "18:00",
+          "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=331.11%20RIC%20IPCB"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cd8f22af942e4406a8660b1374d65618",
+          "title": "BANDO CNR N. 332.4 RIC IPCB",
+          "entity": "Consiglio Nazionale delle Ricerche – CNR",
+          "closing": "08 Gennaio 2027 18:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/370dcaa8-d383-4f9f-8fb8-03e3c4ac2743"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-08",
+          "deadline_time": "18:00",
+          "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=332.4%20RIC%20IPCB"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=05e3b4cf5b704fe1a455cac13dad597f",
+          "title": "Avviso pubblico per mobilità volontaria ex art. 30, comma 1, del D. Lgs. n. 165/2001 per la copertura di n. 1 posto vacante in dotazione organica dell’Area dei Funzionari e dell’E.Q. con profilo professionale di Funzionario Avvocato a tempo pieno e indeterminato, programmato con il piano dei fabbisogni di personale 2026/2028 ex art. 6 del D.Lgs. n. 165/2001.",
+          "entity": "Comune di Torre del Greco",
+          "closing": "09 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/19e11e88-c886-4fb2-bf9e-8075e0179fd2"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-09",
+          "deadline_time": "23:59",
+          "issuer_url": "https://comune.torredelgreco.na.it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9fae75b23d07472e96ee7058d94ef895",
+          "title": "Ministero dell’Interno – Dipartimento dei Vigili del fuoco del soccorso pubblico e della difesa civile – Concorso pubblico, per esami, a 15 posti nella qualifica di ispettore antincendi del Corpo nazionale dei vigili del fuoco.",
+          "entity": "Ministero dell’Interno – Dipartimento dei Vigili del Fuoco – DCAFFGEN Area I – Concorsi d’accesso",
+          "closing": "13 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/5f77a065-be4e-4d9d-8fd9-1daf0abec226"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-13",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.vigilfuoco.it/"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=75764cf69cf54a958602e6e5fff2bd77",
+          "title": "Comune di Castel San Giorgio – Avviso Pubblico di mobilità volontaria per la copertura a tempo pieno ed indeterminato di n. 1 posto con profilo professionale di Istruttore di Vigilanza",
+          "entity": "Comune di Castel San Giorgio",
+          "closing": "15 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/f036baff-7883-43f7-a252-649e4b195d94"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-15",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.comune.castelsangiorgio.sa.it/sito/trasparenza/5056/bandi-di-concorso"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=152921feaf2e4aa78c2f766a1e61f68d",
+          "title": "CONCORSO PUBBLICO, PER ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E IMPIEGO A TEMPO PIENO DI N.1 POSTO DI ISTRUTTORE AREA AMMINISTRATIVA E CONTABILE, AREA DEGLI ISTRUTTORI DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI",
+          "entity": "Comune di Pontecagnano Faiano",
+          "closing": "16 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/fa8c8327-4694-4164-a024-417a811908b7"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-16",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa429a4ecbe346e59932cf0b2f4fd1cb",
+          "title": "CONCORSO PUBBLICO, PER ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E IMPIEGO A TEMPO PIENO DI N.2 POSTI DI SPECIALISTA IN ATTIVITÀ TECNICHE, AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI",
+          "entity": "Comune di Pontecagnano Faiano",
+          "closing": "16 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/977bce47-ca7f-4758-bd0d-c2f9f0e9e99e"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-16",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13f44fa06aab4f0ba74afef2c51a9b4a",
+          "title": "Avviso pubblico costituzione di un elenco/short list di professionisti esperti, tramite costituzione di elenco su Portale inPA, per il conferimento din. 4 incarichi individuali finalizzati allo svolgimento delle attività di supervisione professionale degli assistenti sociali in servizio pressoi Servizi di Protezione Sociale dell’Ambito N12, finanziate dal Fondo Nazionale Politiche Sociali (FNPS) –",
+          "entity": "Comune di Pozzuoli",
+          "closing": "01 Febbraio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/3663b0ea-4892-4e4a-9d49-3f7b331d2601"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 3,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-02-01",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8fe22542c6a0494797bc9f1f8ee28cd9",
+          "title": "AVVISO DI SELEZIONE PUBBLICA , PER TITOLI E COLLOQUIO, CON EVENTUALE PRESELEZIONE, PER LA COPERTURA, A TEMPO INDETERMINATO E PARZIALE (30 H SETTIMANALI), DI N. 1 POSTO DI IMPIEGATO AMMINISTRATIVO, PRESSO LA CUC DI COOPERAZIONE & RINASCITA SRL, SOCIETA’ IN HOUSE DEL COMUNE DI BELLIZZI (SA).",
+          "entity": "Cooperazione e Rinascita Srl",
+          "closing": "19 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/bc6827db-7f73-452a-854a-1a53b89a0b9f"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-19",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.cooperazionerinascita.it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d30cd9c8da942f38376180880fc57d3",
+          "title": "AVVISO DI MOBILITA’ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001 PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO PART-TIME (12 ORE) PRESSO IL COMUNE DI NOCERA INFERIORE",
+          "entity": "Comune di Nocera Inferiore",
+          "closing": "20 Dicembre 2026 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/8430d965-a8d8-48a4-812a-1b045e7172d6"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-20",
+          "deadline_time": "12:00",
+          "issuer_url": "https://comune.nocera-inferiore.sa.it/it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=218e216035f94716b799f8237df2dde3",
+          "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Istruttore Amm",
+          "entity": "Comune di Piano di Sorrento",
+          "closing": "20 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/c5f9121b-5422-4e84-86f9-c124d7648cfb"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-20",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b611668cf2ff489c9ec9cf61339aa9f6",
+          "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Collaboratore ",
+          "entity": "Comune di Piano di Sorrento",
+          "closing": "20 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/953bb7ec-8304-4dbe-8d35-8fe6c2a927f0"
+          ],
+          "reason": "Documento principale non acquisibile",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-20",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4df79e7254124454a1e292bd68745e43",
+          "title": "COMUNE ERCOLANO -AVVIAMENTO NUMERICO A SELEZIONE RISERVATO ALLE PERSONE CON DISABILITÀ DI CUI ALL’ART.1 L. N. 68/99 PER N. 3 COLLABORATORI TECNICI",
+          "entity": "Comune di Ercolano",
+          "closing": "23 Dicembre 2026 17:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/39bda6e7-f689-4954-abe4-2be6b6deea42",
+            "https://portale.inpa.gov.it/api/media/edacf507-0cb0-40f3-9978-09aaf855c2ec"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-23",
+          "deadline_time": "17:00",
+          "issuer_url": "https://cliclavoro.regione.campania.it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=50fd9f685a894ad58ae052257e6f6e4a",
+          "title": "COMUNE DI CASTELLAMMARE DI STABIA – AVVISO PUBBLICO DI MOBILITÀ VOLONTARIA ESTERNA, AI SENSI DELL’ART. 30, C. 1, DEL D.LGS. N. 165/2001, MEDIANTE SELEZIONE PER TITOLI E COLLOQUIO, PER LA COPERTURA, A TEMPO PIENO E INDETERMINATO, DI N. 1 POSTO DI ISTRUTTORE INFORMATICO, AREA DEGLI ISTRUTTORI, CCNL COMPARTO FUNZIONI LOCALI",
+          "entity": "Comune di Castellammare di Stabia",
+          "closing": "23 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/f39ac273-e120-4c6f-a729-b002fa80ead1"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-23",
+          "deadline_time": "23:59",
+          "issuer_url": "https://comune.castellammare-di-stabia.napoli.it/"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fd1eb7c26a4d029d31e88a5c5a6a28",
+          "title": "COMUNE DI CAPUA – BANDO DI CONCORSO PUBBLICO PER SOLI ESAMI PER LA COPERTURA DI N.1 POSTO DI “ISTRUTTORE AMMINISTRATIVO ” A TEMPO PIENO E INDETERMINATO – AREA DEGLI ISTRUTTORI, EX CAT. C, DA DESTINARE AL SETTORE AMMINISTRATIVO",
+          "entity": "Comune di Capua",
+          "closing": "24 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/cf67812f-10e2-4399-8317-f7c6271b419f"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-24",
+          "deadline_time": "23:59",
+          "issuer_url": "https://servizi.comune.capua.ce.it/openweb/pratiche/bando_trasparenza.php?sezione=concorsi&id=11458&CSRF=efd95b2b6c1423994757c97db061d85f"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f",
+          "title": "AVVISO MOBILITA’ ESTERNA N. 1 ISTRUTTORE CONTABILE A TEMPO PIENO ED INDETERMINATO",
+          "entity": "Comune di Giffoni Sei Casali",
+          "closing": "25 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/4b0ba3a4-c22c-4f69-ac67-019ca59f30b3"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-25",
+          "deadline_time": "23:59",
+          "issuer_url": "https://albopretorio.comune.giffoniseicasali.sa.it/"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821",
+          "title": "Concorso pubblico per esami, per la copertura di n. 1 posto a tempo parziale (18 ore) e indeterminato nel profilo professionale di Funzionario Contabile – Area dei Funzionari E.Q.– CCNL Comparto Funzioni Locali",
+          "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
+          "closing": "27 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-27",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ff3f65f08ab4678969a7fb2dccb0db2",
+          "title": "Concorso pubblico per esami, riservato esclusivamente alle categorie protette di cui all’art. 1, comma 1, della Legge n. 68/1999, per la copertura di n. 1 posto a tempo pieno e indeterminato nel profilo professionale di Istruttore Amministrativo Contabile – Area degli Istruttori – CCNL Comparto Funzioni Locali.",
+          "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
+          "closing": "27 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/7910d330-8af6-4a85-b40f-ed3383548e11"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-27",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926",
+          "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI ISTRUTTORE AMMINISTRATIVO – AREA DEGLI ISTRUTTORI",
+          "entity": "Comune di San Marzano sul Sarno",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/88bc20c9-d0fe-456f-b437-50505505f706",
+            "https://portale.inpa.gov.it/api/media/bfb5d14b-0d07-427b-b21f-5caa6b132487"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-28",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.comune.sanmarzanosulsarno.sa.it/"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6412d05d2539448ca5674d6d9e1021dd",
+          "title": "COMUNE DI TORRE ANNUNZIATA-AVVISO DI MANIFESTAZIONE DI INTERESSE,NELL’AMBITO DELLA PROCEDURA DI MOBILITÀ ex 30 c.1 D.LGS.N.165/2001,Procedura di reclutamento, a tempo indeterminato e pieno di n. 2 (due) posti da Dirigente Tecnico Area Funzioni Locali",
+          "entity": "Comune di Torre Annunziata",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/5eece6d4-6172-4de3-8842-7af5a045ee22"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-28",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057",
+          "title": "CONCORSO PUBBLICO, PER ESAMI, PER L’ASSUNZIONE A TEMPO INDETERMINATO E PIENO DI N. 2 ISTRUTTORI AMMINISTRATIVI",
+          "entity": "Comune di Ercolano",
+          "closing": "04 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/3d2fbdcc-1978-4465-a24a-ec676f36ba07"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-04",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ed2e6944d104533b3c50baf171f6e5f",
+          "title": "10/2026 – CONCORSO PUBBLICO PER TITOLI ED ESAMI PER L’ASSUNZIONE CON CONTRATTO A TEMPO PIENO E INDETERMINATO DI UNA UNITÀ DI PERSONALE PROFILO COLLABORATORE TECNICO ENTI DI RICERCA, VI LIVELLO PROFESSIONALE, RISERVATO ALLE CATEGORIE PROTETTE DI CUI ALLA LEGGE 68/1999, ART. 1 ISCRITTI NEGLI ELENCHI TENUTI DAI SERVIZI PER IL COLLOCAMENTO MIRATO DI CUI ALLA MEDESIMA LEGGE, PRESSO LA STAZIONE ZOOLOGIC",
+          "entity": "Stazione Zoologica",
+          "closing": "04 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/a7e96fd0-dad9-4b95-b5a4-1fd7b98860f4"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-04",
+          "deadline_time": "23:59"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f",
+          "title": "Avviso di mobilità volontaria (art. 30 d. lgs. 165/2001) per la copertura di numero 1 posto a tempo indeterminato e pieno Area dei Funzionari ed E.Q.- profilo professionale Funzionario tecnico esperto ambientale C.C.N.L. Funzioni Locali",
+          "entity": "Provincia di Avellino",
+          "closing": "07 Gennaio 2027 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/3df94b7e-5eae-4968-bb2e-49cc682c4cbc"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-07",
+          "deadline_time": "12:00",
+          "issuer_url": "https://www.provincia.avellino.it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121",
+          "title": "Avviso di mobilità volontaria (art. 30 d. lgs. 165/2001) per la copertura di numero 2 posti a tempo indeterminato e pieno Area dei Funzionari ed E.Q.- profilo professionale Funzionario tecnico C.C.N.L. Funzioni Locali.",
+          "entity": "Provincia di Avellino",
+          "closing": "07 Gennaio 2027 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/032bc1e1-5ccf-4b81-a11a-937b1f63fd41"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-07",
+          "deadline_time": "12:00",
+          "issuer_url": "https://www.provincia.avellino.it"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf",
+          "title": "COMUNE DI SAVIANO: CONCORSO PUBBLICO, PER TITOLI ED ESAMI, PER LA COPERTURA DI N. 1 POSTO A TEMPO PIENO E INDETERMINATO CON PROFILO PROFESSIONALE “FUNZIONARIO TECNICO”, AREA DEI FUNZIONARI E DELL’ ELEVATA QUALIFICAZIONE (EX CAT. D1)",
+          "entity": "Comune di Saviano",
+          "closing": "07 Gennaio 2027 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/1e8b43c8-767c-41f4-b282-78e8554c5683"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2027-01-07",
+          "deadline_time": "23:59"
         }
       ],
       "discovery_attribution": {
@@ -11846,11 +12659,11 @@
       "resources": {
         "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 11659278,
-        "document_extraction_seconds": 0.006,
+        "payload_bytes": 11689818,
+        "document_extraction_seconds": 0.008,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T12:19:30.490812+00:00"
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "school-4ffa8ae030800079",
@@ -13069,12 +13882,52 @@
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
     },
     {
+      "id": "ambito-c2",
+      "name": "Ambito territoriale C02 – Maddaloni",
+      "url": "https://www.ambitoc2.it/",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.ambitoc2.it/",
+          "error": "robots.txt: HTTPSConnectionPool(host='www.ambitoc2.it', port=443): Max retries exceeded with url: /robots.txt (C"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "acquisition_robots_unavailable": 1,
+        "listing_errors": 1,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Caserta",
+      "sector": "Enti pubblici",
+      "requests": 1,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 0,
+        "document_extraction_seconds": 0.0,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
       "id": "ambito-c08",
       "name": "Ambito territoriale C08 – Consorzio dei servizi sociali e sociosanitari",
       "url": "https://www.ambitoterritorialec8.it/it-it/informazioni-/avvisi",
       "status": "partial",
       "pages": 2,
-      "details": 13,
+      "details": 14,
       "documents": 16,
       "matches": 0,
       "errors": [
@@ -13098,27 +13951,30 @@
       "acquisition": {
         "links": 107,
         "documents_read": 16,
-        "details_read": 13,
+        "details_read": 14,
         "smart_discovery_attempts": 17,
         "smart_discovery_recovered": 4,
-        "discarded": 13,
+        "discarded": 14,
         "acquisition_robots_denied": 2,
         "listing_errors": 2,
-        "generic_queued": 0,
-        "generic_deferred_budget": 0
+        "generic_queued": 3,
+        "generic_deferred_budget": 0,
+        "generic_read": 3
       },
       "province": "Caserta",
       "sector": "Enti pubblici",
-      "requests": 35,
+      "requests": 36,
       "resources": {
         "robots_requests": 4,
         "robots_avoided_requests": 0,
-        "payload_bytes": 5554907,
-        "document_extraction_seconds": 65.811,
-        "ocr_calls": 0
+        "payload_bytes": 7004762,
+        "document_extraction_seconds": 58.164,
+        "ocr_calls": 1
       },
       "pilot": true,
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "ao-caserta",
@@ -48029,6 +48885,52 @@
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
     },
     {
+      "id": "ambito-n23",
+      "name": "Ambito territoriale N23 – Nola",
+      "url": "https://ambitosocialen23.it/",
+      "status": "partial",
+      "pages": 5,
+      "details": 2,
+      "documents": 2,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://web.comune.nola.na.it/webnola/ap/nola",
+          "error": "robots.txt: HTTPSConnectionPool(host='web.comune.nola.na.it', port=443): Max retries exceeded with url: /robots."
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 132,
+        "documents_read": 2,
+        "adaptive_section_queued": 1,
+        "details_read": 2,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 2,
+        "acquisition_robots_unavailable": 1,
+        "listing_errors": 1,
+        "adaptive_navigation_attempts": 1,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "requests": 11,
+      "resources": {
+        "robots_requests": 2,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 1641923,
+        "document_extraction_seconds": 1.421,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
       "id": "school-f3f3e65be52016a0",
       "name": "Associazione Voler Volare",
       "url": "",
@@ -48054,6 +48956,78 @@
         "ocr_calls": 0
       },
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
+    },
+    {
+      "id": "ambito-n19",
+      "name": "Azienda Consortile A.C.C.C. N19",
+      "url": "https://www.aziendaconsortilen19.it/?page_id=16057",
+      "status": "partial",
+      "pages": 5,
+      "details": 8,
+      "documents": 16,
+      "matches": 1,
+      "errors": [
+        {
+          "stage": "document",
+          "url": "https://www.aziendaconsortilen19.it/?p=26685&download=26689",
+          "error": "ZIP non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "document",
+          "url": "https://www.aziendaconsortilen19.it/wp-content/uploads/2026/12/Allegato-A_-Modulo-di-domanda.doc",
+          "error": "ZIP non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "listing",
+          "url": "https://servizi.aziendaconsortilen19.it/sito/albo-pretorio",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
+          "url": "https://servizi.aziendaconsortilen19.it/sito/trasparenza",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
+          "url": "https://translate.wordpress.org/projects/wp-plugins/amministrazione-trasparente",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "url": "https://www.aziendaconsortilen19.it/?page_id=16057",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 221,
+        "documents_read": 11,
+        "details_read": 8,
+        "acquisition_unreadable_document": 2,
+        "document_errors": 2,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "missing_deadline": 1,
+        "discarded": 7,
+        "acquisition_robots_denied": 3,
+        "listing_errors": 3,
+        "generic_queued": 5,
+        "generic_deferred_budget": 2,
+        "generic_read": 3
+      },
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "requests": 38,
+      "resources": {
+        "robots_requests": 6,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 4333752,
+        "document_extraction_seconds": 1.9,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "ao-cardarelli",
@@ -48248,6 +49222,168 @@
       },
       "pilot": true,
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
+    },
+    {
+      "id": "ambito-n17",
+      "name": "Azienda Speciale Consortile Ambito N17",
+      "url": "https://www.aziendaspecialen17.it/casile17/zf/index.php/bandi-di-concorso",
+      "status": "partial",
+      "pages": 7,
+      "details": 4,
+      "documents": 1,
+      "matches": 1,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://www.aziendaspecialen17.it/mc/mc_p_ricerca.php",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
+          "url": "https://www.aziendaspecialen17.it/casile17/mc/mc_p_ricerca.php",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "url": "https://www.aziendaspecialen17.it/casile17/zf/index.php/bandi-di-concorso",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 310,
+        "documents_read": 2,
+        "acquisition_robots_denied": 2,
+        "listing_errors": 2,
+        "details_read": 4,
+        "smart_discovery_recovered": 0,
+        "missing_deadline": 1,
+        "generic_queued": 8,
+        "generic_deferred_budget": 5,
+        "generic_read": 3,
+        "smart_discovery_attempts": 0,
+        "discarded": 3
+      },
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "requests": 13,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 1798273,
+        "document_extraction_seconds": 0.392,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
+      "id": "ambito-n33",
+      "name": "Azienda Speciale Consortile Penisola Sorrentina – N33",
+      "url": "https://www.aspspenisolasorrentina.it/",
+      "status": "partial",
+      "pages": 6,
+      "details": 6,
+      "documents": 16,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "http://cloud.urbi.it/urbi/progs/urp/ur1ME002.sto?DB_NAME=n1222901",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
+          "url": "https://cloud.urbi.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=n1222901",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "url": "https://www.aspspenisolasorrentina.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 195,
+        "documents_read": 16,
+        "details_read": 6,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 6,
+        "acquisition_robots_denied": 2,
+        "listing_errors": 2,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "requests": 31,
+      "resources": {
+        "robots_requests": 4,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 9044723,
+        "document_extraction_seconds": 3.791,
+        "ocr_calls": 2
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
+      "id": "ambito-n16",
+      "name": "Azienda Speciale Consortile SOL.A.R.I.S. – N16",
+      "url": "https://www.aziendaspecialesolarisambiton16.it/it-it/atti-pubblicazioni-",
+      "status": "partial",
+      "pages": 2,
+      "details": 4,
+      "documents": 16,
+      "matches": 1,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://cloud.urbi.it/urbi/progs/urp/ur1ME001.sto?DB_NAME=n1244042&w3cbt=S",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "listing",
+          "url": "https://cloud.urbi.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=n1244042&w3cbt=S",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "url": "https://www.aziendaspecialesolarisambiton16.it/it-it/atti-pubblicazioni-",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 82,
+        "documents_read": 16,
+        "details_read": 4,
+        "smart_discovery_attempts": 9,
+        "smart_discovery_recovered": 8,
+        "missing_deadline": 1,
+        "discarded": 3,
+        "acquisition_robots_denied": 2,
+        "listing_errors": 2,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "requests": 25,
+      "resources": {
+        "robots_requests": 3,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 9339189,
+        "document_extraction_seconds": 21.376,
+        "ocr_calls": 2
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "school-c4f841364e66f064",
@@ -161013,9 +162149,9 @@
       "name": "Ambito territoriale S10 – Consorzio Sociale Agorà",
       "url": "https://www.agoras10.it/",
       "status": "partial",
-      "pages": 1,
-      "details": 2,
-      "documents": 4,
+      "pages": 5,
+      "details": 18,
+      "documents": 16,
       "matches": 0,
       "errors": [
         {
@@ -161029,38 +162165,40 @@
           "error": "robots.txt HTTP 403"
         },
         {
-          "stage": "listing",
-          "url": "https://www.agoras10.it/category/notizie/",
-          "error": "HTTPSConnectionPool(host='www.agoras10.it', port=443): Read timed out. (read timeout=12)"
+          "url": "https://www.agoras10.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
         }
       ],
       "navigation_profile": "local",
       "amendments": [],
       "acquisition": {
-        "links": 52,
-        "documents_read": 4,
-        "details_read": 2,
+        "links": 85,
+        "documents_read": 16,
+        "details_read": 18,
         "smart_discovery_attempts": 0,
         "smart_discovery_recovered": 0,
-        "discarded": 2,
+        "discarded": 18,
         "acquisition_robots_unavailable": 2,
-        "listing_errors": 3,
-        "acquisition_timeout": 1,
+        "listing_errors": 2,
+        "adaptive_pagination_queued": 2,
+        "adaptive_navigation_attempts": 2,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "requests": 10,
+      "requests": 41,
       "resources": {
         "robots_requests": 2,
         "robots_avoided_requests": 0,
-        "payload_bytes": 1849675,
-        "document_extraction_seconds": 23.54,
+        "payload_bytes": 8009041,
+        "document_extraction_seconds": 24.229,
         "ocr_calls": 0
       },
       "pilot": true,
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "ambito-s6",
@@ -161068,28 +162206,18 @@
       "url": "https://consorziovalleirnos6.it/",
       "status": "partial",
       "pages": 6,
-      "details": 18,
+      "details": 21,
       "documents": 16,
       "matches": 0,
       "errors": [
         {
           "stage": "document",
+          "url": "https://consorziovalleirnos6.it/wp-content/uploads/2020/03/Statuto-consorzio.pdf",
+          "error": "PDF non leggibile o senza testo estraibile"
+        },
+        {
+          "stage": "document",
           "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/12/Errata-corrige-Allegato-A-1.pdf",
-          "error": "PDF non leggibile o senza testo estraibile"
-        },
-        {
-          "stage": "document",
-          "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/12/Errata-corrige.pdf",
-          "error": "PDF non leggibile o senza testo estraibile"
-        },
-        {
-          "stage": "document",
-          "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/10/Allegato-B.pdf",
-          "error": "PDF non leggibile o senza testo estraibile"
-        },
-        {
-          "stage": "document",
-          "url": "https://consorziovalleirnos6.it/wp-content/uploads/2026/10/Allegato-A.pdf",
           "error": "PDF non leggibile o senza testo estraibile"
         },
         {
@@ -161111,32 +162239,151 @@
       "amendments": [],
       "acquisition": {
         "links": 217,
-        "documents_read": 11,
-        "details_read": 18,
-        "acquisition_unreadable_document": 4,
-        "document_errors": 4,
-        "smart_discovery_attempts": 0,
+        "documents_read": 13,
+        "details_read": 21,
+        "acquisition_unreadable_document": 2,
+        "document_errors": 2,
+        "smart_discovery_attempts": 6,
         "smart_discovery_recovered": 0,
-        "discarded": 18,
+        "discarded": 21,
+        "semantic_read": 1,
         "adaptive_pagination_queued": 2,
         "acquisition_robots_unavailable": 2,
         "listing_errors": 2,
         "adaptive_navigation_attempts": 2,
+        "generic_queued": 22,
+        "generic_deferred_budget": 19,
+        "generic_read": 3
+      },
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "requests": 45,
+      "resources": {
+        "robots_requests": 3,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 11381517,
+        "document_extraction_seconds": 66.752,
+        "ocr_calls": 2
+      },
+      "pilot": true,
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
+      "id": "ambito-s01-3",
+      "name": "Azienda Consortile Agro Solidale – S01_3",
+      "url": "https://agrosolidale.it/",
+      "status": "ok",
+      "pages": 6,
+      "details": 6,
+      "documents": 9,
+      "matches": 0,
+      "errors": [],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 101,
+        "documents_read": 10,
+        "details_read": 6,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 6,
+        "generic_queued": 3,
+        "generic_deferred_budget": 0,
+        "generic_read": 3
+      },
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "requests": 22,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 4854696,
+        "document_extraction_seconds": 4.539,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
+      "id": "ambito-s02",
+      "name": "Azienda Speciale Consortile Cava Costa Amalfi – S02",
+      "url": "https://www.pianodizonas2.it/bandi/avvisi-e-bandi/",
+      "status": "ok",
+      "pages": 2,
+      "details": 2,
+      "documents": 5,
+      "matches": 0,
+      "errors": [],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 54,
+        "documents_read": 5,
+        "details_read": 2,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 2,
+        "semantic_read": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "requests": 42,
+      "requests": 10,
       "resources": {
-        "robots_requests": 3,
+        "robots_requests": 1,
         "robots_avoided_requests": 0,
-        "payload_bytes": 9853096,
-        "document_extraction_seconds": 117.476,
-        "ocr_calls": 2
+        "payload_bytes": 1768343,
+        "document_extraction_seconds": 1.767,
+        "ocr_calls": 0
       },
-      "pilot": true,
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
+      "id": "ambito-s01-2",
+      "name": "Azienda Speciale Consortile Comunità Sensibile – S01_2",
+      "url": "https://www.comunitasensibile.it/index.php",
+      "status": "partial",
+      "pages": 7,
+      "details": 2,
+      "documents": 4,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.comunitasensibile.it/index.php",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 87,
+        "documents_read": 4,
+        "details_read": 2,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 2,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "requests": 14,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 4556424,
+        "document_extraction_seconds": 1.199,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "sele-inclusione",
@@ -161144,18 +162391,13 @@
       "url": "https://www.seleinclusione.it/category/avvisi-e-bandi/",
       "status": "partial",
       "pages": 7,
-      "details": 10,
+      "details": 9,
       "documents": 16,
       "matches": 0,
       "errors": [
         {
           "stage": "document",
           "url": "https://seleinclusione.soluzionipa.it/openweb/pratiche/bando_trasparenza.php?sezione=concorsi&id=407&CSRF=725c1398fa0f5b3d3a13ef1b1120d5a6",
-          "error": "robots.txt HTTP 403"
-        },
-        {
-          "stage": "document",
-          "url": "https://seleinclusione.soluzionipa.it/openweb/pratiche/bando_trasparenza.php?sezione=concorsi&id=406&CSRF=5a52fe761873501519d193498ff0a729",
           "error": "robots.txt HTTP 403"
         },
         {
@@ -161169,28 +162411,30 @@
         "links": 96,
         "documents_read": 16,
         "adaptive_section_queued": 1,
-        "details_read": 10,
-        "smart_discovery_attempts": 0,
+        "details_read": 9,
+        "smart_discovery_attempts": 2,
         "smart_discovery_recovered": 0,
-        "discarded": 10,
-        "generic_queued": 3,
-        "generic_deferred_budget": 0,
+        "discarded": 9,
+        "generic_queued": 4,
+        "generic_deferred_budget": 1,
         "generic_read": 3,
-        "acquisition_robots_unavailable": 2,
-        "document_errors": 2
+        "acquisition_robots_unavailable": 1,
+        "document_errors": 1
       },
       "province": "Salerno",
       "sector": "Enti pubblici",
-      "requests": 34,
+      "requests": 33,
       "resources": {
         "robots_requests": 2,
         "robots_avoided_requests": 0,
-        "payload_bytes": 10179968,
-        "document_extraction_seconds": 50.789,
+        "payload_bytes": 7810007,
+        "document_extraction_seconds": 31.442,
         "ocr_calls": 1
       },
       "pilot": true,
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
       "id": "school-6f2448ed016aad82",
@@ -170986,6 +172230,47 @@
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
     },
     {
+      "id": "ambito-s05",
+      "name": "Piano Sociale di Zona S05 – Salerno",
+      "url": "https://www.pianosociales5.it/",
+      "status": "partial",
+      "pages": 7,
+      "details": 1,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "url": "https://www.pianosociales5.it/",
+          "error": "Raggiunto un limite di scansione; copertura non completa"
+        }
+      ],
+      "navigation_profile": "local",
+      "amendments": [],
+      "acquisition": {
+        "links": 342,
+        "documents_read": 0,
+        "details_read": 1,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 1,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "requests": 12,
+      "resources": {
+        "robots_requests": 3,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 691392,
+        "document_extraction_seconds": 0.0,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
       "id": "school-134f16367ec7b897",
       "name": "Piccoli Passi",
       "url": "",
@@ -178284,7 +179569,7 @@
       "compensation_checked": true,
       "primary_hashes": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18T12:19:30.490812+00:00",
+      "last_seen": "2026-12-18T12:44:08.598108+00:00",
       "manual_review": {
         "manual_outcome": "open",
         "reviewed_on": "2026-12-18",
@@ -178300,6 +179585,191 @@
       "inpa_revision": "2026-11-27T13:00:00Z",
       "inpa_portal_rechecked": "2026-12-18",
       "related_key": "single:dae6ddd6324d00c9f779"
+    },
+    {
+      "id": "cfeea8af630673024b65",
+      "title": "AVVISO DI SELEZIONE PUBBLICA AI SENSI DELL’ART. 7 COMMA 6 DEL D.LGS 165/2001 MEDIANTE PROCEDURA COMPARATIVA PER IL CONFERIMENTO DI N.1 INCARICO DI COLLABORATORE PROFESSIONALE IN QUALITA’ DI COORDINATORE TECNICO ALL’INTERNO DEL PROGETTO “DesTEENazione – Desideri in azione”.",
+      "entity": "Azienda Consortile A.C.C.C. N19",
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "url": "https://www.aziendaconsortilen19.it/?p=26685",
+      "documents": [
+        "https://www.aziendaconsortilen19.it/?p=26685&download=26687",
+        "https://www.aziendaconsortilen19.it/?p=26685&download=26688",
+        "https://www.aziendaconsortilen19.it/wp-content/uploads/2026/12/All.B_Dichiarazione_conflitti_interesse_Incarichi_consulenze.docx"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "f610da657dd2177fb0a8f2266a8858b4e046a6156df74a351decb46a4aa240da"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null,
+        "months": [
+          {
+            "months": 36,
+            "source": "https://www.aziendaconsortilen19.it/wp-content/uploads/2026/12/Avviso-di-selezione_incarico-di-coordinatore-tecnico-1.pdf",
+            "evidence": "durata di 36 mesi"
+          }
+        ]
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ambito-n19",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "title",
+        "evidence": "selezione"
+      },
+      "primary_document_url": "https://www.aziendaconsortilen19.it/?p=26685&download=26688",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero professionista",
+          "source": "https://www.aziendaconsortilen19.it/?p=26685&download=26688"
+        },
+        "positions": {
+          "value": 1,
+          "evidence": "N.1 INCARICO",
+          "source": "https://www.aziendaconsortilen19.it/?p=26685&download=26688"
+        }
+      },
+      "smart_validator_version": 7,
+      "smart_validation": {
+        "version": 7,
+        "scored_mentions": [
+          {
+            "value": "scored",
+            "evidence": "laurea magistrale (MAX 5 punti",
+            "source": "https://www.aziendaconsortilen19.it/?p=26685&download=26688"
+          },
+          {
+            "value": "scored",
+            "evidence": "laurea vecchio ordinamento (Max 5 punti",
+            "source": "https://www.aziendaconsortilen19.it/?p=26685&download=26688"
+          },
+          {
+            "value": "scored",
+            "evidence": "Esperienza lavorativa documentata, a vario titolo, in Aziende in ambito sociale, 2 punti",
+            "source": "https://www.aziendaconsortilen19.it/?p=26685&download=26688"
+          },
+          {
+            "value": "scored",
+            "evidence": "Esperienza lavorativa documentata in attività di coordinamento di servizi in Ambito sociale, fino ad un max di punti 5",
+            "source": "https://www.aziendaconsortilen19.it/?p=26685&download=26688"
+          }
+        ]
+      },
+      "first_seen": "2026-12-18T12:44:08.598108+00:00",
+      "last_seen": "2026-12-18T12:44:08.598108+00:00",
+      "related_key": "single:cfeea8af630673024b65",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "cc1f3b2d7efb7b1d444d",
+      "title": "Avviso Pubblico per la selezione di vari Profili Professionali",
+      "entity": "Azienda Speciale Consortile SOL.A.R.I.S. – N16",
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "url": "https://www.aziendaspecialesolarisambiton16.it/en-us/informazioni-/avvisi/2026/avviso-pubblico-per-la-selezione-di-vari-profili-professionali-381116-1-eacc607a211c6b907a58a2cbc11b705b",
+      "documents": [
+        "https://www.aziendaspecialesolarisambiton16.it/en-us/download/bando-di-selezione-pubblica-465050-4-20069-ba410eb3e47e0cf5a9ed7f28b8266944",
+        "https://www.aziendaspecialesolarisambiton16.it/en-us/download/chiarimenti-avviso-pubblico-467484-4-20069-75ecfa4e2bb17ec9df9a80a72d28d675",
+        "https://www.aziendaspecialesolarisambiton16.it/en-us/download/determina-n-50-del-03-03-2026-465052-4-20069-cc7de3f9613342456bfd55112f0a7108",
+        "https://www.aziendaspecialesolarisambiton16.it/en-us/download/errata-corrige-465523-4-20069-78b3413078405db4ab94d46187fdf286"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null,
+        "months": [
+          {
+            "months": 24,
+            "source": "https://www.aziendaspecialesolarisambiton16.it/en-us/download/bando-di-selezione-pubblica-465050-4-20069-ba410eb3e47e0cf5a9ed7f28b8266944",
+            "evidence": "durata di 24 mesi"
+          }
+        ]
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ambito-n16",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "title",
+        "evidence": "selezione"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-18T12:44:08.598108+00:00",
+      "last_seen": "2026-12-18T12:44:08.598108+00:00",
+      "related_key": "single:cc1f3b2d7efb7b1d444d",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "5f49a203a0fa5305aa54",
+      "title": "MANIFESTAZIONE D?INTERESSEFINALIZZATO ALLA PREDISPOSIZIONE DI UN ELENCO DI FIGURE PROFESSIONALI ESPERTE, DA IMPIEGARE NEL PROGETTO ?RAFFORZAMENTO DEI SERVIZI SOCIALI E PREVENZIONE DEL FENOMENO DI BURNOUT TRA GLI OPERATORI SOCIALI ? ? AVVISO 1/2022 MLPS PNRR Missione 5 - Componente 2 - Investimento 1 - Sostegno alle persone vulnerabili e prevenzione dell'istituzionalizzazione- Sub investimento 1.1.",
+      "entity": "Azienda Speciale Consortile Ambito N17",
+      "province": "Napoli",
+      "sector": "Enti pubblici",
+      "url": "https://www.aziendaspecialen17.it/zf/index.php/trasparenza/index/visualizza-documento-generico/categoria/219/documento/87",
+      "documents": [
+        "https://www.aziendaspecialen17.it/zf/index.php/trasparenza/index/visualizza-documento-generico/categoria/219/documento/87"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Profilo o attività associati a una selezione nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "67a81c02b31dc73d4194153945feb84c566b3ab7808a4db8229133fab99967f5"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "ambito-n17",
+      "positions_version": 1,
+      "primary_document_url": "https://www.aziendaspecialen17.it/zf/index.php/trasparenza/index/visualizza-documento-generico/categoria/219/documento/87",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "Psicologa",
+          "evidence": "Psicologa",
+          "source": "https://www.aziendaspecialen17.it/zf/index.php/trasparenza/index/visualizza-documento-generico/categoria/219/documento/87"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-18T12:44:08.598108+00:00",
+      "last_seen": "2026-12-18T12:44:08.598108+00:00",
+      "related_key": "single:5f49a203a0fa5305aa54",
+      "status": "scadenza da verificare"
     },
     {
       "id": "fee51b9744fd6410dd23",
@@ -192010,6 +193480,64 @@
       "observed_at": "2026-12-18T07:14:53.026447+00:00"
     },
     {
+      "id": "8edc840b64c2580901a6",
+      "url": "https://consorziovalleirnos6.it/approvazione-avviso-pubblico-e-relativo-modello-di-domanda-progetto-h-o-p-e-helping-opportunities-for-people-through-education-azione-a-servizi-innovativi-di-sostegno-a-nuclei-familiari-multi/",
+      "title": "APPROVAZIONE AVVISO PUBBLICO E RELATIVO MODELLO DI DOMANDA PROGETTO ‘H.O.P.E.’ (HELPING OPPORTUNITIES FOR PEOPLE THROUGH EDUCATION) AZIONE A – SERVIZI INNOVATIVI DI SOSTEGNO A NUCLEI FAMILIARI MULTIPROBLEMATICI’ FINANZIATO A VALERE SULLE AZIONI 3.H.2 CAMPANIA WELFARE- PR CAMPANIA FSE+ 2021-2027, OBIETTIVO SPECIFICO ESO 4.8. CUP: B41F24001070009 CIG: BD1E72AAA6 – SURF: 2715224036AP000000026",
+      "entity": "Ambito territoriale S6 – Consorzio Valle dell’Irno",
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "source_id": "ambito-s6",
+      "source": "https://consorziovalleirnos6.it/wp-content/uploads/2026/11/Avviso-Azione-A-signed.pdf",
+      "deadline_document_read": true,
+      "margin": 0.014,
+      "passage": "professionale e dallo psicologo dell’Ambito territoriale, che potranno attribuire un punteggio aggiuntivo di massimo 6 punti, derivante dalla della documentazione disponibile presso il",
+      "review_recommended": true,
+      "hybrid": {
+        "policy": "hybrid-1",
+        "nb_vote": "positive",
+        "e5_vote": "neutral",
+        "conflict": false,
+        "review_recommended": true,
+        "nb": {
+          "margin": 0.803673,
+          "coverage": 0.316832,
+          "matched": 32
+        },
+        "e5_margin": 0.014,
+        "catalog_authority": false
+      },
+      "observed_at": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
+      "id": "d1f70daac6487cd11f49",
+      "url": "https://www.pianodizonas2.it/bando/avviso-manifestazione-di-interesse-per-la-costituzione-di-un-elenco-di-professionisti-per-lattuazione-accreditati-per-la-realizzazione-delle-prestazioni-integrative-del-progetto-home-care/",
+      "title": "Avviso Manifestazione di interesse per la costituzione di un elenco di professionisti per la, realizzazione delle prestazioni integrative del Progetto “Home Care Premium 2025-2028”",
+      "entity": "Azienda Speciale Consortile Cava Costa Amalfi – S02",
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "source_id": "ambito-s02",
+      "source": "https://www.pianodizonas2.it/files/2025/05/avviso-definitivo.pdf",
+      "deadline_document_read": true,
+      "margin": 0.0113,
+      "passage": "c) servizi professionali di psicologia e psicoterapia. d) servizi professionali di fisioterapia. e) servizi professionali di logopedia. f) servizi professionali di biologia nutrizionale. g)",
+      "review_recommended": true,
+      "hybrid": {
+        "policy": "hybrid-1",
+        "nb_vote": "positive",
+        "e5_vote": "neutral",
+        "conflict": false,
+        "review_recommended": true,
+        "nb": {
+          "margin": 0.569773,
+          "coverage": 0.453608,
+          "matched": 44
+        },
+        "e5_margin": 0.0113,
+        "catalog_authority": false
+      },
+      "observed_at": "2026-12-18T12:44:08.598108+00:00"
+    },
+    {
       "id": "4c720be4c64356dff869",
       "url": "https://www.iccastellabate.edu.it/front/1842/Bando_-_DM_19",
       "title": "Bandi PNRR - DM 19",
@@ -192161,11 +193689,11 @@
   ],
   "semantic": {
     "model": "hybrid-1",
-    "documents": 0,
-    "positive_signal": 0,
-    "to_review": 7,
+    "documents": 2,
+    "positive_signal": 2,
+    "to_review": 9,
     "error": null,
-    "generic_reads": 0,
+    "generic_reads": 33,
     "generic_matches": 0,
     "hybrid": {
       "policy": "hybrid-1",
@@ -192189,18 +193717,18 @@
     "elapsed_seconds": 2731.9
   },
   "institutional_resources": {
-    "robots_requests": 3,
+    "robots_requests": 51,
     "robots_avoided_requests": 0,
-    "payload_bytes": 11659278,
-    "document_extraction_seconds": 0.006,
-    "ocr_calls": 0,
-    "source_requests": 101,
+    "payload_bytes": 120545755,
+    "document_extraction_seconds": 339.875,
+    "ocr_calls": 12,
+    "source_requests": 640,
     "shared_robots": true,
-    "source_count": 1,
-    "elapsed_seconds": 100.4
+    "source_count": 21,
+    "elapsed_seconds": 645.1
   },
   "regional_elapsed_seconds": 2731.9,
-  "institutional_elapsed_seconds": 100.4,
-  "last_institutional_scan": "2026-12-18T12:19:30.490812+00:00",
-  "institutional_requests": 101
+  "institutional_elapsed_seconds": 645.1,
+  "last_institutional_scan": "2026-12-18T12:44:08.598108+00:00",
+  "institutional_requests": 640
 }
