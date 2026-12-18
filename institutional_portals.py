@@ -213,10 +213,15 @@ def inpa_metadata(soup, *, include_other_regions=False):
     if not heading:
         return None
     labels = {}
+    issuer_link = ''
     for label in article.select('.concorso-label'):
         value = label.find_next_sibling(class_='concorso-content')
         if value:
-            labels[text(label).lower().rstrip(':')] = text(value)
+            key=text(label).lower().rstrip(':')
+            labels[key] = text(value)
+            if key=='link al sito della pa':
+                anchor=value.select_one('a[href]')
+                issuer_link=anchor['href'].strip() if anchor else text(value)
     status = article.select_one('.concorso-status')
     state = re.fullmatch(r'(chius[oa]|sospes[oa]|revocat[oa]|annullat[oa])',text(status),re.I) if status else None
     portal_status = state[0].lower()[:-1]+'o' if state else None
@@ -235,7 +240,7 @@ def inpa_metadata(soup, *, include_other_regions=False):
         'closed':bool(portal_status),
         'portal_status':portal_status,
         'open':bool(status and text(status).casefold()=='aperto'),
-        'issuer_url':labels.get('link al sito della pa',''),
+        'issuer_url':issuer_link,
     }
 
 

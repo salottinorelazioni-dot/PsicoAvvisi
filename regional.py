@@ -133,7 +133,12 @@ def build_sources(manual, directory, references=None):
             continue
         scan_sources.append(source)
     result=apply_school_references(scan_sources,directory,references) if references is not None else scan_sources
-    return [s for s in result if in_scope(s)]
+    result=[s for s in result if in_scope(s)]
+    for source in result:
+        if source['id']=='inpa' and source.get('issuer_recovery'):
+            source['issuer_registry']=[{key:item[key] for key in ('name','url','alternate_start_urls','issuer_board_hosts') if key in item}
+                for item in manual if item.get('url') and item['sector'] not in ('Scuole','Terzo settore') and item['id'] not in ('inpa','burc','gazzetta','anac','oprc') and in_scope(item)]
+    return result
 
 
 def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=None,source_memory_enabled=False,robots_cache=None):

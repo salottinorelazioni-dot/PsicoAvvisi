@@ -95,7 +95,8 @@
     "province": "Campania",
     "sector": "Enti pubblici",
     "url": "https://www.inpa.gov.it/bandi-e-avvisi/",
-    "discovery_policy": "regional-priority-v2"
+    "discovery_policy": "regional-multiroute-v3",
+    "issuer_recovery": true
   },
   {
     "id": "burc",
@@ -405,7 +406,10 @@
     "semantic_pilot": true,
     "social_source": true,
     "read_generic_notices": true,
-    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+    "issuer_board_hosts": [
+      "seleinclusione.soluzionipa.it"
+    ]
   },
   {
     "id": "ambito-a3",
@@ -580,5 +584,35 @@
       "Cava de' Tirreni": "Salerno"
     },
     "career_article_path": "/lavora-con-noi/\\d+-[a-z0-9-]+/?"
+  },
+  {
+    "id": "less-impresa-sociale",
+    "name": "LESS Impresa Sociale ETS",
+    "province": "Napoli",
+    "sector": "Terzo settore",
+    "url": "https://www.lessimpresasociale.it/category/avvisi-pubblici/",
+    "source_type": "employer_vacancies",
+    "vacancy_article_path": "/20\\d{2}/\\d{2}/\\d{2}/[a-z0-9-]+/?",
+    "alternate_start_urls": [
+      "https://www.lessimpresasociale.it/"
+    ]
+  },
+  {
+    "id": "citta-della-luna",
+    "name": "Cooperativa Sociale La Città della Luna",
+    "province": "Salerno",
+    "sector": "Terzo settore",
+    "url": "https://www.cittadellaluna.it/avvisi.xhtml",
+    "read_generic_notices": true,
+    "social_source": true
+  },
+  {
+    "id": "coop-terzo-millennio",
+    "name": "Cooperativa Sociale Terzo Millennio",
+    "province": "Benevento",
+    "sector": "Terzo settore",
+    "url": "https://www.coopterzomillennio.it/category/bandi-e-avvisi/",
+    "read_generic_notices": true,
+    "social_source": true
   }
 ]

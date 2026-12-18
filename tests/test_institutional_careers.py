@@ -36,3 +36,27 @@ class CareerTests(TestCase):
         self.assertEqual(rows[0]['province'],'Salerno')
         self.assertEqual(rows[0]['deadline'],'2099-12-31')
         self.assertEqual(rows[0]['recruitment_evidence']['kind'],'document')
+
+class StructuredVacancyTests(TestCase):
+    def test_scoped_table_and_integration(self):
+        from institutional_careers import vacancy_table
+        from bs4 import BeautifulSoup
+        src={'id':'less-test','name':'Ente','province':'Napoli','sector':'Enti pubblici','url':'https://www.less.example/category/avvisi/','vacancy_article_path':r'/20\d{2}/\d{2}/\d{2}/[a-z0-9-]+/?'}
+        url='https://www.less.example/2099/12/16/selezione-psicologo/'
+        title='Selezione comparativa per il conferimento di un incarico di Psicologo/a per il progetto Genitori'
+        html='<article><h1>'+title+'</h1><table><tr><th>Ruolo</th><td>Psicologa/o</td></tr><tr><th>Sede di lavoro</th><td>Giugliano in Campania (NA)</td></tr><tr><th>Contratto di lavoro</th><td>Contratto di collaborazione autonoma professionale</td></tr><tr><th>Costo orario</th><td>25,00 euro l’ora</td></tr><tr><th>Scadenza candidature</th><td>30/12/2099</td></tr></table><h2>Modalità di presentazione della domanda</h2><p>Per candidarsi inviare il curriculum vitae. Laurea Magistrale in Psicologia (LM-51).</p></article>'
+        entry=vacancy_table(BeautifulSoup(html,'html.parser').article,url,src)
+        self.assertEqual(entry['province'],'Napoli')
+        for invalid in (html.replace('(NA)','(RM)'),html.replace('30/12/2099','31/02/2099'),html.replace('Psicologa/o','Educatore'),html.replace('Scadenza candidature','Fine progetto')):
+            self.assertIsNone(vacancy_table(BeautifulSoup(invalid,'html.parser').article,url,src))
+        c=Crawler();self.addCleanup(c.session.close)
+        def fake(target,**options):
+            if target==src['url']:return ('html','Archivio',[(title,url)],target)
+            self.assertEqual(target,url)
+            c.vacancy_entries[url]=entry
+            return ('html',' '.join(BeautifulSoup(html,'html.parser').stripped_strings),[],url)
+        with patch.object(c,'get',side_effect=fake):rows,diag=c.scan(src)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['deadline'],'2099-12-30')
+        self.assertTrue(any(x['amount']==25 for x in rows[0]['hourly_rates']))
+        self.assertEqual(rows[0]['province'],'Napoli')

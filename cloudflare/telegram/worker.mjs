@@ -4,7 +4,7 @@ const WORKFLOW='https://api.github.com/repos/salottinorelazioni-dot/PsicoAvvisi/
 const DEFAULT={province:'Tutte',sector:'Tutti',paused:false,reminders:true};
 const LAZIO=['Lazio','Frosinone','Latina','Rieti','Roma','Viterbo'];
 const PROVINCES=['Tutte','Avellino','Benevento','Caserta','Napoli','Salerno','Campania',...LAZIO];
-const SECTORS=['Tutti','Scuole','Sanità','Enti pubblici','Ordine professionale'];
+const SECTORS=['Tutti','Scuole','Sanità','Enti pubblici','Ordine professionale','Terzo settore'];
 const BUTTONS={'Bandi aperti':'/bandi','Nuovi bandi':'/nuovi','Scuole':'/scuole','Sanità':'/sanita',
  Napoli:'/napoli','Lazio (scuole)':'/lazio',Scadenze:'/scadenze','Nuova ricerca':'/cerca','Stato ricerca':'/stato',Impostazioni:'/impostazioni',Menu:'/start'};
 const MENU={keyboard:[['Bandi aperti','Nuovi bandi'],['Scuole','Sanità'],['Napoli','Lazio (scuole)'],['Scadenze','Stato ricerca'],['Nuova ricerca','Impostazioni']],resize_keyboard:true,is_persistent:true};

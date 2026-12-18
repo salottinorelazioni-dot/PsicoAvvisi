@@ -39,7 +39,7 @@ def rank_lead(lead):
 
 def reason_for(priority):
     return {
-        0:'Profilo o titolo di studio psicologico nel titolo',
+        0:'Profilo o titolo di studio psicologico nel titolo o nei metadati di ricerca',
         1:'Selezione in un contesto pertinente',
         2:'Selezione generica o multiprofilo da approfondire',
     }.get(priority)

@@ -32,7 +32,8 @@ from institutional_portals import (
 from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
 from institutional_priority import rank as institutional_rank, rank_lead, reason_for
-from institutional_careers import candidate as career_candidate, assessment as career_assessment
+from institutional_recovery import recover_principal
+from institutional_careers import candidate as career_candidate, assessment as career_assessment, vacancy_table
 
 ROOT=Path(__file__).parent
 UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
@@ -532,6 +533,9 @@ class Crawler:
                             hosted[target]=None
                     if len(hosted)==1:
                         self.notice_page_primary[url]=next(iter(hosted))
+                if getattr(self,'vacancy_source',None):
+                    entry=vacancy_table(content,url,self.vacancy_source)
+                    if entry:self.vacancy_entries[url]=entry
                 resolution_base=document_base(soup,url,canonical)
                 self.discovery_bases[url]=resolution_base!=url
                 self.discovery_links[url]=scoped_links(content,url,canonical,resolution_base=resolution_base)
@@ -543,6 +547,8 @@ class Crawler:
         self.school_mode=src.get("sector")=="Scuole"
         self.career_mode=bool(src.get("career_locations"))
         self.career_headings={}
+        self.vacancy_source=src if src.get('vacancy_article_path') else None
+        self.vacancy_entries={}
         previous=previous or {}
         archived_aliases={alias:row for row in previous.values()
                           if row.get('source_id')==src['id'] and row.get('status')=='scaduto'
@@ -577,7 +583,11 @@ class Crawler:
                 category='source_memory_retry_after' if isinstance(e,MemoryDeferred) else failure_category(e)
                 self.discovery_failures[url]=category
                 metrics['acquisition_'+category]+=1
-                problem(stage,url,str(e)[:180])
+                if stage=='issuer_recovery':
+                    p=urlsplit(url)
+                    problem(stage,urlunsplit((p.scheme,p.netloc,p.path,'','')),category)
+                else:
+                    problem(stage,url,str(e)[:180])
                 return None
             if result[0] in ('pdf','docx','zip','gazette_pdf'):
                 documents_read.add(result[3])
@@ -957,6 +967,36 @@ class Crawler:
             if not obj: continue
             pages+=1; kind,body,links,actual=obj
             observed.update(links if kind=='inpa_sitemap' else (target for _,target in links))
+            if self.vacancy_source:
+                # A scoped, explicit individual job table, never spontaneous
+                # applications or a generic employer's list of profiles.
+                for label,target in links:
+                    if (target in detail or len(detail)>=detail_limit or not hit(DIRECT,label)
+                            or not hit(RECRUIT,label) or rejected(label)
+                            or urlsplit(target).hostname!=urlsplit(src['url']).hostname
+                            or not re.fullmatch(src['vacancy_article_path'],urlsplit(target).path)):
+                        continue
+                    detail.add(target)
+                    item=get(target,stage='detail')
+                    entry=self.vacancy_entries.get(item[3]) if item else None
+                    if not entry or rejected(entry['title']):
+                        metrics['vacancy_unconfirmed']+=1
+                        continue
+                    final=item[3]
+                    # Structured labelled field from the same official article.
+                    closing='Data chiusura candidature: '+entry['closing']
+                    parts=[(final,item[1]),(final,closing)]
+                    if entry['rate']:parts.append((final,'Costo orario: '+entry['rate']))
+                    before=len(notices)
+                    add(entry['title'],final,item[1],[],parts,{'province':entry['province']},official_article=final)
+                    for row in notices[before:]:
+                        place=re.sub(r'\s*\([A-Za-z]{2}\)\s*$','',entry['location'])
+                        place=re.sub(r'^Comune di\s+','',place,flags=re.I)
+                        row.setdefault('document_evidence',{})['municipality']={'value':place,'source':final,'evidence':'Sede di lavoro: '+entry['location']}
+                        row['contract_type']=entry['contract']
+                    metrics['vacancy_read']+=1
+                reads_official_listing=True
+                continue
             if self.career_mode:
                 # The national careers page is not regional evidence. Follow
                 # only article links whose own title/slug identifies a local job.
@@ -1079,7 +1119,7 @@ class Crawler:
                         pay_parts.append((final,evidence))
                     title=metadata['title']
                     candidates=inpa_principal_candidates(sub)
-                    candidate_rank=institutional_rank(title,metadata['name'])
+                    candidate_rank=institutional_rank(title,metadata['name'],feed_leads.get(link,{}).get('professions',''))
                     metrics['inpa_priority_'+str(candidate_rank)]+=1
                     # No merging of distinct principal documents. A candidate is
                     # read only through get(), with the same robots and budgets.
@@ -1107,6 +1147,26 @@ class Crawler:
                                 unresolved='Documento principale non acquisibile'
                     if not candidates and not rejected(title) and candidate_rank in (1,2) and hit(RECRUIT,title):
                         unresolved='Collegamento al documento principale non riconosciuto'
+                    if (not primary and src.get('issuer_recovery') and candidate_rank<=2
+                            and metadata.get('open') and not rejected(title) and hit(RECRUIT,title)
+                            and metrics['inpa_issuer_attempts']<3 and metrics['inpa_issuer_reads']<12
+                            and self.count<self.max_requests-2 and len(docs)<INPA_DOCUMENT_LIMIT):
+                        metrics['inpa_issuer_attempts']+=1
+                        def issuer_get(target):
+                            metrics['inpa_issuer_reads']+=1
+                            return get(target,stage='issuer_recovery')
+                        recovered=recover_principal(metadata,src.get('issuer_registry',[]),issuer_get,
+                            limit=min(7,12-metrics['inpa_issuer_reads']),
+                            available=lambda:self.count<self.max_requests-1)
+                        if recovered and not application_form_only(recovered[1]):
+                            primary=recovered[3]
+                            docs.add(primary)
+                            pay_parts.append((primary,recovered[1]))
+                            passage+=' '+recovered[1]
+                            metrics['inpa_issuer_recovered']+=1
+                            unresolved=None
+                        else:
+                            metrics['inpa_issuer_unresolved']+=1
                     before=len(notices)
                     add(title,link,passage,[primary] if primary else [],pay_parts,metadata,primary_url=primary)
                     prior=previous.get(notice_id(src['id'],link),{})

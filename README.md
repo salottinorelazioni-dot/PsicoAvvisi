@@ -366,3 +366,26 @@ Il titolo o lo slug consentono la scoperta, non la pubblicazione.
 Un contesto nazionale non implica che l'opportunità sia campana.
 Scadenza, compenso e requisiti provengono dal testo ufficiale.
 Non vengono importati dati né riprodotte schede del portale degli Ordini.
+
+## 0.6.5 — Ricerca multicanale e avvisi del terzo settore
+
+- Per le schede inPA aperte e prioritarie prive di documento principale,
+  il motore tenta una seconda via pubblica: sito dichiarato dall'ente e
+  sezioni di bando già registrate. Il parser segue i link pubblicati,
+  anche verso un albo esterno espressamente associato all'ente; non
+  aggira robots.txt o controlli di accesso. Il PDF recuperato deve
+  contenere titolo coerente, numeri identificativi e scadenza verificata
+  indipendentemente. Massimo tre tentativi e dodici letture aggiuntive per
+  scansione inPA, entro il budget complessivo. I casi incerti restano lead.
+- Fonti dirette aggiunte: LESS Impresa Sociale (Napoli), Cooperativa La
+  Città della Luna (Salerno), Cooperativa Terzo Millennio (Benevento).
+  La scheda LESS del 16/12/2026 è un caso di sviluppo: ruolo, sede di lavoro,
+  contratto, tariffa e scadenza sono nella tabella dell'avviso originale.
+  Il nuovo lettore richiede una singola tabella con ruolo psicologico,
+  sede campana esplicita, data valida e modalità di candidatura;
+  non promuove candidature spontanee o pagine generiche. Il settore
+  Terzo settore è distinto dagli enti pubblici anche nei filtri.
+- I portali di riferimento sono osservati come benchmark funzionale,
+  non acquisiti come fonti del catalogo. Il test di regressione del nuovo
+  percorso usa fixture sintetiche e non è una stima del recall reale.
+  Restano invariati aggiornamento giornaliero e copertura geografica.

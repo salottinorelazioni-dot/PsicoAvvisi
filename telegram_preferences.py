@@ -8,7 +8,7 @@ API='https://api.github.com/repos/'+REPOSITORY
 BRANCH='telegram-settings'
 PATH='telegram_preferences.enc'
 PROVINCES=('Tutte','Avellino','Benevento','Caserta','Napoli','Salerno','Campania','Lazio',*LAZIO)
-SECTORS=('Tutti','Scuole','Sanità','Enti pubblici','Ordine professionale')
+SECTORS=('Tutti','Scuole','Sanità','Enti pubblici','Ordine professionale','Terzo settore')
 DEFAULT={'province':'Tutte','sector':'Tutti','paused':False,'reminders':True}
 
 class ConfigurationError(RuntimeError):pass

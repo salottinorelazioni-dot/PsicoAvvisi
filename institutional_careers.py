@@ -43,3 +43,45 @@ def assessment(title,body,source):
             or not CALL.search(norm(title)) or not application or OUTCOME.search(normalized[:1500])):
         return None
     return province,application[0]
+
+# Publisher-specific structured vacancy format. The province must refer to the
+# job location itself, not the employer's legal seat/menu/footer.
+VACANCY_PROVINCES={'na':'Napoli','sa':'Salerno','ce':'Caserta','av':'Avellino','bn':'Benevento'}
+
+
+def vacancy_table(content, url, source):
+    if content is None or urlsplit(url).hostname!=urlsplit(source['url']).hostname:
+        return None
+    if not re.fullmatch(source['vacancy_article_path'],urlsplit(url).path):return None
+    heading=content.select_one('h1') or content.select_one('h2')
+    if heading is None:return None
+    title=' '.join(heading.stripped_strings)
+    if not ROLE.search(norm(title)) or not CALL.search(norm(title)):return None
+    from datetime import date
+    tables=[]
+    for table in content.select('table'):
+        fields={}
+        for row in table.select('tr'):
+            cells=row.find_all(['td','th'],recursive=False)
+            if len(cells)==2:
+                key=norm(' '.join(cells[0].stripped_strings)).rstrip(':')
+                value=' '.join(cells[1].stripped_strings).strip()
+                if key in fields:fields[key]=None
+                else:fields[key]=value
+        required=('ruolo','sede di lavoro','contratto di lavoro','scadenza candidature')
+        if all(fields.get(k) for k in required):tables.append(fields)
+    if len(tables)!=1:return None
+    fields=tables[0]
+    if not re.fullmatch(r'psicolog[oa](?:\s*[/–-]\s*[oa])?|psicoterapeut[ae](?:\s*[/–-]\s*[ae])?',norm(fields['ruolo'])):return None
+    place=fields['sede di lavoro']
+    region=re.findall(r'\(([A-Za-z]{2})\)',place)
+    if len(region)!=1 or region[0].lower() not in VACANCY_PROVINCES:return None
+    closing=re.fullmatch(r'(\d{1,2})/(\d{1,2})/(20\d{2})',fields['scadenza candidature'])
+    if not closing:return None
+    try:date(int(closing[3]),int(closing[2]),int(closing[1]))
+    except ValueError:return None
+    body=' '.join(content.stripped_strings)
+    if not re.search(r'\b(?:modalita di presentazione della domanda|per candidarsi|modalita di candidatura)\b',norm(body)) or OUTCOME.search(norm(body[:1500])):return None
+    return {'title':title,'province':VACANCY_PROVINCES[region[0].lower()], 'location':place,
+            'closing':fields['scadenza candidature'],'contract':fields['contratto di lavoro'],
+            'rate':fields.get('costo orario') or ''}
