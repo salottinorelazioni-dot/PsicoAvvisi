@@ -532,16 +532,16 @@ class Crawler:
                             and any(attachment_names_principal(label) for label in (
                                 tag.get('title',''),tag.get('download',''),tag.get_text(' ',strip=True)))
                         }
-                if content:
-                    for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
                 if content and getattr(self,'career_mode',False):
                     if getattr(self,'career_local_issuer',False):
                         articles=soup.select('main article')
-                        if len(articles)==1:
-                            content=articles[0]
-                            for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'):el.decompose()
+                        if len(articles)==1:content=articles[0]
+                    # WordPress themes may put the official post title inside
+                    # the article's own header. Save it before removing chrome.
                     heading=content.select_one('h1') or content.select_one('h2')
                     if heading:self.career_headings[url]=clean(heading.get_text(' ',strip=True))
+                if content:
+                    for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
                 if content and (vacancy_heading or content.select_one('h1')) and title_route((vacancy_heading or content.select_one('h1')).get_text(' ',strip=True)):
                     hosted={}
                     for anchor in content.select('a[href]'):

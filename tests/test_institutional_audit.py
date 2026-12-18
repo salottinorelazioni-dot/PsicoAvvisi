@@ -1,6 +1,6 @@
 from datetime import date
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 from institutional_audit import audit,load_audit
 from institutional_careers import candidate,assessment
 from scanner import Crawler
@@ -50,3 +50,15 @@ class AuditTests(TestCase):
         snapshot=load_audit();item=snapshot['observations'][2]
         data={'sources':[{'id':item['source_id'],'pages':0,'acquisition':{'acquisition_robots_denied':1}}]}
         self.assertEqual(audit(data,snapshot,date(2026,12,18))[1],[])
+
+    def test_wordpress_title_inside_article_header_survives_cleanup(self):
+        c=Crawler();self.addCleanup(c.session.close);c.career_mode=True;c.career_local_issuer=True;c.career_headings={}
+        html=f'<main><header><h1>{TITLE}</h1></header><article><header><h2>{TITLE}</h2></header><p>{BODY}</p><aside>Altra selezione</aside></article></main>'
+        response=Mock();response.status_code=200;response.is_redirect=False
+        response.headers={'Content-Type':'text/html'};response.iter_content.return_value=[html.encode()]
+        response.__enter__=lambda self:self;response.__exit__=lambda self,*args:None
+        with patch.object(c,'allowed',return_value=True),patch.object(c,'wait_for_host',return_value=True),patch.object(c.session,'get',return_value=response):
+            kind,body,links,actual=c.get(URL)
+        self.assertEqual(c.career_headings[URL],TITLE)
+        self.assertNotIn('Altra selezione',body)
+        self.assertTrue(assessment(c.career_headings[URL],body,SRC))

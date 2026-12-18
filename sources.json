@@ -625,6 +625,6 @@
     "career_local_issuer": true,
     "career_article_path": "/avviso-selezione-personale(?:-[a-z0-9-]+)?/?",
     "registry_reference": "https://www.coopsocialelamartina.it/",
-    "discovery_policy": "local-employer-generic-heading-v1"
+    "discovery_policy": "local-employer-generic-heading-v2"
   }
 ]
