@@ -1,11 +1,12 @@
 {
+  "monitor_version": 2,
   "observed_on": "2026-12-18",
   "reports": [
     {
       "portal": "Filo di Arianna",
       "region": "Campania",
-      "status": "risultati_non_leggibili",
-      "links_read": 0,
+      "status": "ok",
+      "links_read": 2,
       "detail_errors": 0
     },
     {
@@ -18,8 +19,8 @@
     {
       "portal": "Filo di Arianna",
       "region": "Lazio",
-      "status": "risultati_non_leggibili",
-      "links_read": 0,
+      "status": "ok",
+      "links_read": 5,
       "detail_errors": 0
     },
     {
@@ -31,8 +32,15 @@
     },
     {
       "portal": "PsiGo – proposte di lavoro",
-      "region": "Campania/Lazio",
-      "status": "richiede_filtro_interattivo",
+      "region": "Campania",
+      "status": "risultati_non_leggibili",
+      "links_read": 0,
+      "detail_errors": 0
+    },
+    {
+      "portal": "PsiGo – proposte di lavoro",
+      "region": "Lazio",
+      "status": "risultati_non_leggibili",
       "links_read": 0,
       "detail_errors": 0
     }
@@ -44,9 +52,19 @@
       "issuer_listing": false,
       "region": "Campania",
       "observed_in": [
+        "Filo di Arianna",
         "PsiGo"
+      ]
+    },
+    {
+      "url": "https://lanostrafamiglia.it/lavora-con-noi/1689-ricerca-di-una-psicologa-uno-psicologo-sede-di-cava-de-tirreni",
+      "source_id": "la-nostra-famiglia-cava",
+      "issuer_listing": false,
+      "region": "Campania",
+      "observed_in": [
+        "Filo di Arianna"
       ]
     }
   ],
-  "requests": 8
+  "requests": 38
 }
