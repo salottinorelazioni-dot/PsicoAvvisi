@@ -595,7 +595,8 @@
     "vacancy_article_path": "/20\\d{2}/\\d{2}/\\d{2}/[a-z0-9-]+/?",
     "alternate_start_urls": [
       "https://www.lessimpresasociale.it/"
-    ]
+    ],
+    "discovery_policy": "elementor-single-post-v2"
   },
   {
     "id": "citta-della-luna",

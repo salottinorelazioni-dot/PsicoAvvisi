@@ -33,7 +33,7 @@ from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
 from institutional_priority import rank as institutional_rank, rank_lead, reason_for
 from institutional_recovery import recover_principal
-from institutional_careers import candidate as career_candidate, assessment as career_assessment, vacancy_table
+from institutional_careers import candidate as career_candidate, assessment as career_assessment, vacancy_table, vacancy_scope
 
 ROOT=Path(__file__).parent
 UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
@@ -517,6 +517,9 @@ class Crawler:
                 content=soup.select_one('.dettaglio_atto_testo pre') if hostname==GOV_HOST else None
                 if content is None:
                     content=soup.select_one('article, main, [role=main], #content, .entry-content')
+                vacancy_heading=None
+                if getattr(self,'vacancy_source',None):
+                    content,vacancy_heading=vacancy_scope(soup,content)
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
                 if content and getattr(self,'career_mode',False):
@@ -534,7 +537,7 @@ class Crawler:
                     if len(hosted)==1:
                         self.notice_page_primary[url]=next(iter(hosted))
                 if getattr(self,'vacancy_source',None):
-                    entry=vacancy_table(content,url,self.vacancy_source)
+                    entry=vacancy_table(content,url,self.vacancy_source,vacancy_heading)
                     if entry:self.vacancy_entries[url]=entry
                 resolution_base=document_base(soup,url,canonical)
                 self.discovery_bases[url]=resolution_base!=url

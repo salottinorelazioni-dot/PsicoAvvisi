@@ -49,11 +49,25 @@ def assessment(title,body,source):
 VACANCY_PROVINCES={'na':'Napoli','sa':'Salerno','ce':'Caserta','av':'Avellino','bn':'Benevento'}
 
 
-def vacancy_table(content, url, source):
+def vacancy_scope(soup, fallback):
+    """Elementor single-post templates can put the *related notices* in the
+    first article tag while the real notice has its own post-content widget.
+    Only pair a unique title and post-content from the same single-post root.
+    """
+    roots=soup.select('.elementor-location-single')
+    if len(roots)==1:
+        headings=roots[0].select('.elementor-widget-theme-post-title h1')
+        bodies=roots[0].select('.elementor-widget-theme-post-content')
+        if len(headings)==len(bodies)==1:
+            return bodies[0],headings[0]
+    return fallback,None
+
+
+def vacancy_table(content, url, source, heading=None):
     if content is None or urlsplit(url).hostname!=urlsplit(source['url']).hostname:
         return None
     if not re.fullmatch(source['vacancy_article_path'],urlsplit(url).path):return None
-    heading=content.select_one('h1') or content.select_one('h2')
+    heading=heading or content.select_one('h1') or content.select_one('h2')
     if heading is None:return None
     title=' '.join(heading.stripped_strings)
     if not ROLE.search(norm(title)) or not CALL.search(norm(title)):return None

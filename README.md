@@ -389,3 +389,11 @@ Non vengono importati dati né riprodotte schede del portale degli Ordini.
   non acquisiti come fonti del catalogo. Il test di regressione del nuovo
   percorso usa fixture sintetiche e non è una stima del recall reale.
   Restano invariati aggiornamento giornaliero e copertura geografica.
+
+## 0.6.6 — Correzione lettore Elementor
+
+La prima scansione reale di LESS ha individuato il collegamento ma non la
+scheda: il template Elementor usa il primo elemento `article` per gli avvisi
+correlati. Il lettore ora associa il titolo e il contenuto univoci dello
+stesso template single-post ed esclude il pannello laterale. Test di
+regressione aggiunto per questa struttura reale.
