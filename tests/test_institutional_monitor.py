@@ -1,0 +1,42 @@
+from unittest import TestCase
+from institutional_monitor import collect, compare, links, scoped, detail_urls, DETAIL, ARI, PSI
+
+INPA='https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1234567890123456'
+SCHOOL='https://www.istitutotest.edu.it/avviso/'
+JOB='https://www.cooperativa.example/lavora-con-noi/'
+DETAIL_URL=PSI+'/bandi/concorso/81ee4bb7-2690-489a-b4ec-1c1ba1e7d1f3'
+REG=[{'id':'coop','url':JOB,'province':'Campania','sector':'Terzo settore'}]
+def card(url,title='Psicologo',place='Salerno',label='Fonte ufficiale'):
+    return f'<article><h3>{title}</h3><span>{place}</span><a href="{url}">{label}</a></article>'
+
+class Reader:
+    requests=0
+    def get(self,url):
+        self.requests+=1
+        if url==ARI+'/?region=Campania':return card(INPA)+card(JOB)+card('https://example.net/fuori/',place='Milano')
+        if url==ARI+'/?region=Lazio':return card(SCHOOL,place='Roma')+card('https://universita.example/avviso/',place='Roma')
+        if url==PSI+'/bandi/campania':return f'<a href="{DETAIL_URL}">Vedi dettagli</a>'
+        if url==DETAIL_URL:return '<main><h1>Psicologo</h1><p>Campania</p><a href="'+INPA+'">Vai al bando ufficiale</a></main>'
+        raise RuntimeError('robots_non_consentito')
+
+class MonitorTests(TestCase):
+    def test_collection_exact_links_and_scope(self):
+        result=collect(Reader(),REG,'2026-12-18')
+        rows={r['url']:r for r in result['observations']}
+        self.assertEqual(set(rows),{INPA,JOB,SCHOOL})
+        self.assertEqual(rows[INPA]['observed_in'],['Filo di Arianna','PsiGo'])
+        self.assertTrue(rows[JOB]['issuer_listing'])
+        self.assertEqual(result['reports'][3]['status'],'robots_non_consentito')
+    def test_comparison_uses_exact_link_and_never_promotes_listing(self):
+        snapshot=collect(Reader(),REG,'2026-12-18')
+        data={'notices':[{'url':'https://example.net/other','alternate_urls':[INPA],
+              'deadline':'2026-12-27','status':'scadenza rilevata','deadline_document_read':True},
+              {'url':JOB,'deadline':'2026-12-27','status':'scadenza rilevata','deadline_document_read':True}]}
+        result=compare(data,snapshot,'2026-12-18')
+        self.assertEqual((result['matched'],result['missing'],result['issuer_only']),(1,1,1))
+        self.assertEqual(data['notices'][0]['url'],'https://example.net/other')
+    def test_scope_and_links(self):
+        self.assertFalse(scoped('https://universita.example/avviso','Università Roma','Lazio',REG))
+        self.assertFalse(scoped('https://other.example/','Milano','Campania',REG))
+        self.assertEqual(list(links(card('https://psigo.it/bandi/abc'),ARI)),[])
+        self.assertEqual(detail_urls(f'<a href="{DETAIL_URL}">x</a><a href="https://else.example/bandi/concorso/81ee4bb7-2690-489a-b4ec-1c1ba1e7d1f3">x</a>',PSI,DETAIL),[DETAIL_URL])

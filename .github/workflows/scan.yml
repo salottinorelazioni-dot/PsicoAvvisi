@@ -316,6 +316,15 @@ jobs:
       - name: Genera indice compatto per Telegram
         if: steps.scan-mode.outputs.mode != 'skip'
         run: python telegram_index.py site/data.json site/telegram-index.json
+      - name: Confronto automatico delle fonti pubbliche
+        if: steps.scan-mode.outputs.mode != 'skip' && steps.scan-mode.outputs.mode != 'telegram_check'
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          python institutional_monitor.py
+          if [[ -f monitoring/competition-latest.json ]]; then
+            bash scripts/save_scan_archive.sh 'Aggiorna controllo automatico delle fonti' monitoring/competition-latest.json
+          fi
       - name: Genera catalogo leggero per la navigazione
         if: steps.scan-mode.outputs.mode != 'skip'
         run: python institutional_catalog.py

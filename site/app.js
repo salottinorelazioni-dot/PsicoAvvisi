@@ -550,6 +550,19 @@ function renderSchoolCoverage(root,withDirectory){
  panel.append(stats);
  const comparison=data.competition_audit;
  if(comparison)panel.append(el('p','Confronto puntuale del '+fmt(comparison.observed_on)+': '+comparison.present+'/'+comparison.sample_size+' riferimenti presenti, '+comparison.verified+' con scadenza verificata. Campione datato, non misura della copertura complessiva.','meta'));
+ const monitoring=data.competition_monitor;
+ if(monitoring){
+   panel.append(el('h3','Controllo periodico delle opportunità'));
+   panel.append(el('p','Controllo del '+fmt(monitoring.observed_on)+': '+monitoring.matched+' corrispondenze esatte · '+monitoring.missing+' riferimenti da approfondire · '+monitoring.issuer_only+' pagine generiche. Non è una misura della copertura complessiva.','meta'));
+   const labels={ok:'letto',risultati_non_leggibili:'risultati non leggibili',robots_non_consentito:'non consentito da robots.txt',robots_non_accessibile:'robots.txt non accessibile',parziale_limite:'parziale (limite richieste)',parziale_dettagli:'dettagli parziali',richiede_filtro_interattivo:'filtro interattivo non automatizzato',errore_rete:'errore di rete'};
+   for(const report of monitoring.reports||[])panel.append(el('p',report.portal+' · '+report.region+': '+(labels[report.status]||'lettura non completata')+' ('+report.links_read+' collegamenti letti)','meta'));
+   for(const item of monitoring.observations||[]){
+     if(item.state!=='mancante')continue;
+     const row=el('p',null,'meta'),link=el('a','Consulta riferimento originale');
+     link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+     row.append(document.createTextNode(item.region+' · '+item.observed_in.join(', ')+' · '),link);panel.append(row);
+   }
+ }
  const meter=el('progress');meter.max=coverage.reference_count||1;meter.value=coverage.linked_references||0;meter.setAttribute('aria-label','Riferimenti BURC associati');panel.append(meter);
  for(const [region,count] of Object.entries(coverage.school_regions||{})){
    if(!Number.isFinite(count.reached))continue;

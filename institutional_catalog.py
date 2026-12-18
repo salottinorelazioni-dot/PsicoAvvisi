@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from dedup import url_key
 from institutional_audit import audit,load_audit
+from institutional_monitor import latest as latest_monitor,compare as compare_monitor
 
 def _iso_day(value):
     try:return date.fromisoformat(value)
@@ -53,9 +54,11 @@ def catalog(data,today=None):
     sources=data.get('sources',[])
     today=today or datetime.now(ZoneInfo('Europe/Rome')).date()
     comparison,indexed=audit(data,load_audit(),today)
+    snapshot=latest_monitor()
+    monitoring=compare_monitor(data,snapshot,today.isoformat()) if snapshot else None
     return {**{k:v for k,v in data.items() if k not in ('sources','regional_resources','institutional_resources')},
             'sources':[], 'source_summary':{'total':len(sources),'ok':sum(s.get('status')=='ok' for s in sources)},
-            'institutional_summary':institution_summary(sources),'institutional_leads':review_leads(data,today)+indexed,'competition_audit':comparison}
+            'institutional_summary':institution_summary(sources),'institutional_leads':review_leads(data,today)+indexed,'competition_audit':comparison,'competition_monitor':monitoring}
 
 def main():
     directory=Path('site')

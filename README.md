@@ -397,3 +397,18 @@ scheda: il template Elementor usa il primo elemento `article` per gli avvisi
 correlati. Il lettore ora associa il titolo e il contenuto univoci dello
 stesso template single-post ed esclude il pannello laterale. Test di
 regressione aggiunto per questa struttura reale.
+
+### Confronto periodico delle opportunità pubbliche (0.6.10)
+
+Dopo la scansione, anche durante una pubblicazione, il controllo dei collegamenti
+pubblici tenta un aggiornamento al massimo una volta al giorno. Conserva solo
+URL originali e diagnosi, non descrizioni o scadenze dei portali di confronto.
+Il monitor rispetta robots.txt, i limiti di richiesta e le risposte di accesso;
+assenza di HTML leggibile, errori o liste troncate sono dichiarati esplicitamente.
+Le proposte private di PsiGo richiedono un filtro interattivo e al momento non
+sono raccolte dal lettore HTTP. Il Lazio resta limitato alle scuole.
+Il confronto per URL non stima la copertura complessiva: una pagina generica
+dell'ente non conferma la presenza di un bando e un riferimento mancante è
+un'indicazione di verifica, non un avviso automaticamente importato.
+Il risultato è persistito in monitoring/competition-latest.json e rivalutato
+rispetto al catalogo pubblicato nelle impostazioni di copertura.
