@@ -1,5 +1,5 @@
 {
-  "version": "0.6.4",
+  "version": "0.6.5",
   "last_scan": "2026-12-18T07:14:53.026447+00:00",
   "requests": 17919,
   "sources": [
@@ -7732,6 +7732,44 @@
       "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
+      "id": "coop-terzo-millennio",
+      "name": "Cooperativa Sociale Terzo Millennio",
+      "url": "https://www.coopterzomillennio.it/category/bandi-e-avvisi/",
+      "status": "ok",
+      "pages": 3,
+      "details": 5,
+      "documents": 8,
+      "matches": 1,
+      "errors": [],
+      "navigation_profile": "default",
+      "amendments": [],
+      "acquisition": {
+        "links": 39,
+        "documents_read": 8,
+        "details_read": 5,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "discarded": 4,
+        "missing_deadline": 1,
+        "generic_queued": 4,
+        "generic_deferred_budget": 1,
+        "generic_read": 3
+      },
+      "province": "Benevento",
+      "sector": "Terzo settore",
+      "requests": 17,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 3170708,
+        "document_extraction_seconds": 1.029,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": null,
+      "last_scan": "2026-12-18T13:22:18.993497+00:00"
+    },
+    {
       "id": "school-f67cea88c92643de",
       "name": "ENTE RELIGIOSO SCUOLA DELL'INFANZI \"SAN VINCENZO DE' PAOLI\"",
       "url": "",
@@ -11648,6 +11686,11 @@
           "error": "robots.txt: accesso non consentito"
         },
         {
+          "stage": "issuer_recovery",
+          "url": "https://seleinclusione.soluzionipa.it/openweb/pratiche/bando_trasparenza.php",
+          "error": "robots_unavailable"
+        },
+        {
           "stage": "document",
           "url": "https://portale.inpa.gov.it/api/media/102811be-ec21-4271-9d22-8be74c14a284",
           "error": "robots.txt: accesso non consentito"
@@ -11736,11 +11779,6 @@
           "stage": "document",
           "url": "https://portale.inpa.gov.it/api/media/9168bcb5-23db-4313-adbe-cc9be4583109",
           "error": "robots.txt: accesso non consentito"
-        },
-        {
-          "stage": "document",
-          "url": "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd",
-          "error": "robots.txt: accesso non consentito"
         }
       ],
       "navigation_profile": "special",
@@ -11750,23 +11788,28 @@
         "documents_read": 0,
         "inpa_feed_regional_leads": 111,
         "inpa_detail_limit": 96,
-        "inpa_feed_priority": 63,
+        "inpa_feed_priority": 61,
         "inpa_feed_relevant_priority": 8,
-        "reused": 64,
+        "reused": 105,
         "active_rechecked": 1,
         "details_read": 96,
         "inpa_priority_1": 1,
         "acquisition_robots_denied": 24,
         "document_errors": 24,
+        "inpa_issuer_attempts": 3,
+        "inpa_issuer_reads": 9,
+        "acquisition_robots_unavailable": 1,
+        "issuer_recovery_errors": 1,
+        "inpa_issuer_unresolved": 3,
         "discarded": 96,
         "inpa_reviewed_rechecked": 1,
-        "inpa_document_pending": 55,
+        "inpa_document_pending": 62,
         "inpa_profile_matches": 1,
         "inpa_priority_2": 8,
-        "inpa_priority_3": 35,
+        "inpa_priority_3": 25,
         "inpa_priority_4": 29,
         "inpa_document_low_priority": 2,
-        "pending": 1503,
+        "pending": 1469,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
@@ -12402,6 +12445,24 @@
           "deadline_time": "23:59"
         },
         {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9cbec445718d4b989fd5253f2ea097f4",
+          "title": "Ente Idrico Campano – AVVISO PUBBLICO DI SELEZIONE PER L’ASSUNZIONE, CON CONTRATTO DI LAVORO SUBORDINATO A TEMPO DETERMINATO FINO A SCADENZA DEL MANDATO DEL PRESIDENTE DELL’ENTE IDRICO CAMPANO E CON ORARIO DI LAVORO A TEMPO PIENO (36 ORE SETTIMANALI), EX ART. 90 TUEL, DI UNA FIGURA DI ISTRUTTORE AMMINISTRATIVO, APPARTENENTE ALL’AREA DEGLI ISTRUTTORI, DA DESTINARE ALL’UFFICIO DI STAFF DEL PRESIDENT",
+          "entity": "Ente Idrico Campano",
+          "closing": "20 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/311c9ab8-51a4-4f95-8073-410987b82d30"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-20",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.enteidricocampano.it/amministrazione-trasparente/bandi-di-concorso/"
+        },
+        {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b611668cf2ff489c9ec9cf61339aa9f6",
           "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Collaboratore ",
           "entity": "Comune di Piano di Sorrento",
@@ -12492,6 +12553,23 @@
           "issuer_url": "https://albopretorio.comune.giffoniseicasali.sa.it/"
         },
         {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ded510cb300f4433b6fe915cfa77d915",
+          "title": "AVVISO PUBBLICO, PER TITOLI E COLLOQUIO, PER IL CONFERIMENTO DI UN INCARICO DI COLLABORAZIONE PROFESSIONALE, A TEMPO DETERMINATO, AI SENSI DELL’ART. 7, COMMA 6 E 6BIS DEL D. LGS. N. 165/2001 E SS.MM.II., A UN MEDICO CHIRURGO SPECIALISTA IN ORTOPEDIA E TRAUMATOLOGIA NEL TRATTAMENTO CHIRURGICO DELLE DEFORMITÀ VERTEBRALI",
+          "entity": "Azienda Ospedaliera Santobono Pausilipon",
+          "closing": "26 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/65866f1b-cbdd-46c1-b063-f9d0863f4063"
+          ],
+          "reason": "Lettura di un profilo non prioritario rinviata",
+          "priority": 4,
+          "priority_reason": null,
+          "province": "Campania",
+          "last_checked": "2026-12-18",
+          "portal_open": true,
+          "deadline": "2026-12-26",
+          "deadline_time": "23:59"
+        },
+        {
           "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821",
           "title": "Concorso pubblico per esami, per la copertura di n. 1 posto a tempo parziale (18 ore) e indeterminato nel profilo professionale di Funzionario Contabile – Area dei Funzionari E.Q.– CCNL Comparto Funzioni Locali",
           "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
@@ -12562,12 +12640,12 @@
           "deadline_time": "23:59"
         },
         {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057",
-          "title": "CONCORSO PUBBLICO, PER ESAMI, PER L’ASSUNZIONE A TEMPO INDETERMINATO E PIENO DI N. 2 ISTRUTTORI AMMINISTRATIVI",
-          "entity": "Comune di Ercolano",
-          "closing": "04 Gennaio 2027 23:59",
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01",
+          "title": "AVVISO DI MOBILITÀ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001, PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO-FINANZIARIO A TEMPO PIENO",
+          "entity": "Ente D’Ambito NA1 – Ufficio per la transizione al Digitale",
+          "closing": "28 Dicembre 2026 23:59",
           "documents": [
-            "https://portale.inpa.gov.it/api/media/3d2fbdcc-1978-4465-a24a-ec676f36ba07"
+            "https://portale.inpa.gov.it/api/media/9de16b59-8dfb-46a4-b3ff-f004978e0825"
           ],
           "reason": "Lettura di un profilo non prioritario rinviata",
           "priority": 4,
@@ -12575,16 +12653,18 @@
           "province": "Campania",
           "last_checked": "2026-12-18",
           "portal_open": true,
-          "deadline": "2027-01-04",
-          "deadline_time": "23:59"
+          "deadline": "2026-12-28",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.atonapoli1.it/"
         },
         {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ed2e6944d104533b3c50baf171f6e5f",
-          "title": "10/2026 – CONCORSO PUBBLICO PER TITOLI ED ESAMI PER L’ASSUNZIONE CON CONTRATTO A TEMPO PIENO E INDETERMINATO DI UNA UNITÀ DI PERSONALE PROFILO COLLABORATORE TECNICO ENTI DI RICERCA, VI LIVELLO PROFESSIONALE, RISERVATO ALLE CATEGORIE PROTETTE DI CUI ALLA LEGGE 68/1999, ART. 1 ISCRITTI NEGLI ELENCHI TENUTI DAI SERVIZI PER IL COLLOCAMENTO MIRATO DI CUI ALLA MEDESIMA LEGGE, PRESSO LA STAZIONE ZOOLOGIC",
-          "entity": "Stazione Zoologica",
-          "closing": "04 Gennaio 2027 23:59",
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436",
+          "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI FUNZIONARIO TECNICO – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE",
+          "entity": "Comune di San Marzano sul Sarno",
+          "closing": "28 Dicembre 2026 23:59",
           "documents": [
-            "https://portale.inpa.gov.it/api/media/a7e96fd0-dad9-4b95-b5a4-1fd7b98860f4"
+            "https://portale.inpa.gov.it/api/media/a65ce2e6-0cd3-4f45-a28b-1ba7cba45c2a",
+            "https://portale.inpa.gov.it/api/media/5fd80330-4e09-49ed-8d41-6c400644a217"
           ],
           "reason": "Lettura di un profilo non prioritario rinviata",
           "priority": 4,
@@ -12592,16 +12672,17 @@
           "province": "Campania",
           "last_checked": "2026-12-18",
           "portal_open": true,
-          "deadline": "2027-01-04",
-          "deadline_time": "23:59"
+          "deadline": "2026-12-28",
+          "deadline_time": "23:59",
+          "issuer_url": "https://www.comune.sanmarzanosulsarno.sa.it/"
         },
         {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f",
-          "title": "Avviso di mobilità volontaria (art. 30 d. lgs. 165/2001) per la copertura di numero 1 posto a tempo indeterminato e pieno Area dei Funzionari ed E.Q.- profilo professionale Funzionario tecnico esperto ambientale C.C.N.L. Funzioni Locali",
-          "entity": "Provincia di Avellino",
-          "closing": "07 Gennaio 2027 12:00",
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cbc3e13f95f249a1abec67c45a8300ce",
+          "title": "Comune di Benevento – Avviso di Mobilità obbligatoria per l’assunzione di n. 1 Istruttore Amministrativo",
+          "entity": "Comune di Benevento",
+          "closing": "28 Dicembre 2026 23:59",
           "documents": [
-            "https://portale.inpa.gov.it/api/media/3df94b7e-5eae-4968-bb2e-49cc682c4cbc"
+            "https://portale.inpa.gov.it/api/media/edbd688b-9d1b-4d94-9f4f-a6a31bae6f22"
           ],
           "reason": "Lettura di un profilo non prioritario rinviata",
           "priority": 4,
@@ -12609,43 +12690,7 @@
           "province": "Campania",
           "last_checked": "2026-12-18",
           "portal_open": true,
-          "deadline": "2027-01-07",
-          "deadline_time": "12:00",
-          "issuer_url": "https://www.provincia.avellino.it"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121",
-          "title": "Avviso di mobilità volontaria (art. 30 d. lgs. 165/2001) per la copertura di numero 2 posti a tempo indeterminato e pieno Area dei Funzionari ed E.Q.- profilo professionale Funzionario tecnico C.C.N.L. Funzioni Locali.",
-          "entity": "Provincia di Avellino",
-          "closing": "07 Gennaio 2027 12:00",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/032bc1e1-5ccf-4b81-a11a-937b1f63fd41"
-          ],
-          "reason": "Lettura di un profilo non prioritario rinviata",
-          "priority": 4,
-          "priority_reason": null,
-          "province": "Campania",
-          "last_checked": "2026-12-18",
-          "portal_open": true,
-          "deadline": "2027-01-07",
-          "deadline_time": "12:00",
-          "issuer_url": "https://www.provincia.avellino.it"
-        },
-        {
-          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf",
-          "title": "COMUNE DI SAVIANO: CONCORSO PUBBLICO, PER TITOLI ED ESAMI, PER LA COPERTURA DI N. 1 POSTO A TEMPO PIENO E INDETERMINATO CON PROFILO PROFESSIONALE “FUNZIONARIO TECNICO”, AREA DEI FUNZIONARI E DELL’ ELEVATA QUALIFICAZIONE (EX CAT. D1)",
-          "entity": "Comune di Saviano",
-          "closing": "07 Gennaio 2027 23:59",
-          "documents": [
-            "https://portale.inpa.gov.it/api/media/1e8b43c8-767c-41f4-b282-78e8554c5683"
-          ],
-          "reason": "Lettura di un profilo non prioritario rinviata",
-          "priority": 4,
-          "priority_reason": null,
-          "province": "Campania",
-          "last_checked": "2026-12-18",
-          "portal_open": true,
-          "deadline": "2027-01-07",
+          "deadline": "2026-12-28",
           "deadline_time": "23:59"
         }
       ],
@@ -12655,15 +12700,15 @@
       },
       "province": "Campania",
       "sector": "Enti pubblici",
-      "requests": 101,
+      "requests": 116,
       "resources": {
-        "robots_requests": 3,
+        "robots_requests": 9,
         "robots_avoided_requests": 0,
-        "payload_bytes": 11689818,
-        "document_extraction_seconds": 0.008,
+        "payload_bytes": 12697770,
+        "document_extraction_seconds": 0.007,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+      "last_scan": "2026-12-18T13:22:18.993497+00:00"
     },
     {
       "id": "school-4ffa8ae030800079",
@@ -81475,6 +81520,38 @@
         "ocr_calls": 0
       },
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
+    },
+    {
+      "id": "less-impresa-sociale",
+      "name": "LESS Impresa Sociale ETS",
+      "url": "https://www.lessimpresasociale.it/category/avvisi-pubblici/",
+      "status": "ok",
+      "pages": 2,
+      "details": 1,
+      "documents": 0,
+      "matches": 0,
+      "errors": [],
+      "navigation_profile": "default",
+      "amendments": [],
+      "acquisition": {
+        "links": 37,
+        "documents_read": 0,
+        "details_read": 1,
+        "vacancy_unconfirmed": 1,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Napoli",
+      "sector": "Terzo settore",
+      "requests": 4,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 308271,
+        "document_extraction_seconds": 0.0,
+        "ocr_calls": 0
+      },
+      "last_scan": "2026-12-18T13:22:18.993497+00:00"
     },
     {
       "id": "school-84e6f5c8867b1a79",
@@ -162466,13 +162543,13 @@
         "robots_requests": 2,
         "robots_avoided_requests": 0,
         "payload_bytes": 7810007,
-        "document_extraction_seconds": 31.442,
+        "document_extraction_seconds": 4.583,
         "ocr_calls": 1
       },
       "pilot": true,
       "social_source": true,
       "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
-      "last_scan": "2026-12-18T12:44:08.598108+00:00"
+      "last_scan": "2026-12-18T13:22:18.993497+00:00"
     },
     {
       "id": "school-6f2448ed016aad82",
@@ -162902,6 +162979,43 @@
       },
       "pilot": true,
       "last_scan": "2026-12-18T07:14:53.026447+00:00"
+    },
+    {
+      "id": "citta-della-luna",
+      "name": "Cooperativa Sociale La Città della Luna",
+      "url": "https://www.cittadellaluna.it/avvisi.xhtml",
+      "status": "ok",
+      "pages": 1,
+      "details": 2,
+      "documents": 0,
+      "matches": 1,
+      "errors": [],
+      "navigation_profile": "default",
+      "amendments": [],
+      "acquisition": {
+        "links": 53,
+        "documents_read": 0,
+        "details_read": 2,
+        "smart_discovery_attempts": 0,
+        "smart_discovery_recovered": 0,
+        "missing_deadline": 1,
+        "discarded": 1,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Salerno",
+      "sector": "Terzo settore",
+      "requests": 4,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 147170,
+        "document_extraction_seconds": 0.0,
+        "ocr_calls": 0
+      },
+      "social_source": true,
+      "registry_reference": null,
+      "last_scan": "2026-12-18T13:22:18.993497+00:00"
     },
     {
       "id": "school-9d9ea289e1084210",
@@ -179607,7 +179721,7 @@
       "compensation_checked": true,
       "primary_hashes": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18T12:44:08.598108+00:00",
+      "last_seen": "2026-12-18T13:22:18.993497+00:00",
       "manual_review": {
         "manual_outcome": "open",
         "reviewed_on": "2026-12-18",
@@ -179623,6 +179737,100 @@
       "inpa_revision": "2026-11-27T13:00:00Z",
       "inpa_portal_rechecked": "2026-12-18",
       "related_key": "single:dae6ddd6324d00c9f779"
+    },
+    {
+      "id": "f018ba743baaef113ce2",
+      "title": "Avviso pubblico avente per oggetto la formazione di un elenco di figure professionali dal quale i partner di progetto selezioneranno mediante curriculum e colloqui, il personale da utilizzare ai fini della realizzazione delle attività di cui al progetto R.E.T.I. per il Sannio",
+      "entity": "Cooperativa Sociale Terzo Millennio",
+      "province": "Benevento",
+      "sector": "Terzo settore",
+      "url": "https://www.coopterzomillennio.it/avviso-pubblico-avente-per-oggetto-la-formazione-di-un-elenco-di-figure-professionali-dal-quale-i-partner-di-progetto-selezioneranno-mediante-curriculum-e-colloqui-il-personale-da-utilizzare-ai-fini/",
+      "documents": [
+        "https://www.coopterzomillennio.it/wp-content/uploads/2022/05/Avviso-di-selezione.pdf"
+      ],
+      "relevance": "da verificare",
+      "category": "Psicologia",
+      "match_reason": "Requisito di psicologia rilevato nel documento",
+      "filter_version": 2,
+      "primary_hashes": [
+        "1fb8eb2a4e448ff38ea772a67a437e67d3cfc71489ff49794e01effdfde38158"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "coop-terzo-millennio",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "title",
+        "evidence": "selezioneranno"
+      },
+      "primary_document_url": "https://www.coopterzomillennio.it/wp-content/uploads/2022/05/Avviso-di-selezione.pdf",
+      "validity_version": 2,
+      "publication_year_hint": 2022,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "Psicologi",
+          "evidence": "Psicologi",
+          "source": "https://www.coopterzomillennio.it/wp-content/uploads/2022/05/Avviso-di-selezione.pdf"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "esperti esterni",
+          "source": "https://www.coopterzomillennio.it/wp-content/uploads/2022/05/Avviso-di-selezione.pdf",
+          "page": 4
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-18T13:22:18.993497+00:00",
+      "last_seen": "2026-12-18T13:22:18.993497+00:00",
+      "related_key": "single:f018ba743baaef113ce2",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "45d15c24f1e0cfc19f93",
+      "title": "28 June 2024 Selezione per il progetto DEMETRA l presente avviso è finalizzato all'individuazione, previo espletamento della relativa procedura comparativa, di N. 1 Psicologo/a.",
+      "entity": "Cooperativa Sociale La Città della Luna",
+      "province": "Salerno",
+      "sector": "Terzo settore",
+      "url": "https://www.cittadellaluna.it/avvisi/selezione-per-il-progetto-demetra_145.xhtml",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": false,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "citta-della-luna",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "title",
+        "evidence": "selezione"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": false,
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-18T13:22:18.993497+00:00",
+      "last_seen": "2026-12-18T13:22:18.993497+00:00",
+      "related_key": "single:45d15c24f1e0cfc19f93",
+      "status": "documento da acquisire"
     },
     {
       "id": "cfeea8af630673024b65",
@@ -193731,7 +193939,7 @@
     "positive_signal": 0,
     "to_review": 9,
     "error": null,
-    "generic_reads": 0,
+    "generic_reads": 6,
     "generic_matches": 0,
     "hybrid": {
       "policy": "hybrid-1",
@@ -193755,18 +193963,18 @@
     "elapsed_seconds": 2731.9
   },
   "institutional_resources": {
-    "robots_requests": 1,
+    "robots_requests": 14,
     "robots_avoided_requests": 0,
-    "payload_bytes": 0,
-    "document_extraction_seconds": 0.0,
-    "ocr_calls": 0,
-    "source_requests": 1,
+    "payload_bytes": 24133926,
+    "document_extraction_seconds": 5.619,
+    "ocr_calls": 1,
+    "source_requests": 174,
     "shared_robots": true,
-    "source_count": 1,
-    "elapsed_seconds": 1.7
+    "source_count": 5,
+    "elapsed_seconds": 110.7
   },
   "regional_elapsed_seconds": 2731.9,
-  "institutional_elapsed_seconds": 1.7,
-  "last_institutional_scan": "2026-12-18T12:55:56.145674+00:00",
-  "institutional_requests": 1
+  "institutional_elapsed_seconds": 110.7,
+  "last_institutional_scan": "2026-12-18T13:22:18.993497+00:00",
+  "institutional_requests": 174
 }

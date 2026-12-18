@@ -386,6 +386,13 @@
       "records": {},
       "version": 1
     },
+    "citta-della-luna": {
+      "config": "a37cfed308008bc289671196ace1764bb0d36b06c7561b8f77fc337b40470913",
+      "last_status": "ok",
+      "profile": "default",
+      "records": {},
+      "version": 1
+    },
     "colletta-avellino": {
       "config": "643d9e030279552d154b2254f39faf8121573d2c0d71f86916f95060f0417028",
       "last_status": "partial",
@@ -421,6 +428,13 @@
       "records": {},
       "version": 1
     },
+    "coop-terzo-millennio": {
+      "config": "add85c3a120b73d377c55cdabb9bb195ca8c5387b8ffe64acf7a0c210d031f72",
+      "last_status": "ok",
+      "profile": "default",
+      "records": {},
+      "version": 1
+    },
     "durante": {
       "config": "720f0e42650d127c5ec4a1cda5c14833e629b0a3bbf552088b387d6f6a338222",
       "last_status": "partial",
@@ -436,7 +450,7 @@
       "version": 1
     },
     "inpa": {
-      "config": "f0bd1e72e5a85fb8c003d53c1a8d690c2e0d358eb6a4e8ba2026574db24ee7dd",
+      "config": "3c191d6a25079fba0b50d59dbe123e6eb61b4f86ab105cba2f4d50968061725f",
       "last_status": "partial",
       "profile": "special",
       "records": {},
@@ -453,6 +467,13 @@
       "config": "1292fd0bb9556a567b5a4936f600e97ad374e1b72cacbb05ca741cd59e5d8452",
       "last_status": "error",
       "profile": "health",
+      "records": {},
+      "version": 1
+    },
+    "less-impresa-sociale": {
+      "config": "58ada686b6b6a853aead335d19210bdb1a7d781728b882874bd7e9cab86ed687",
+      "last_status": "ok",
+      "profile": "default",
       "records": {},
       "version": 1
     },
@@ -19405,7 +19426,7 @@
       "version": 1
     },
     "sele-inclusione": {
-      "config": "4690186cc9acd5b5d25155248f2fb695e0f591d29b489b6b1bf2ede2d56386e4",
+      "config": "39b962e99205193270a2e97fe951fdc39880a216d9fe88fbb6503ba410dae1a0",
       "last_status": "partial",
       "profile": "local",
       "records": {},
@@ -19492,7 +19513,7 @@
       "revision": "2025-01-28T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0151a580db5d408192762928b4af8e05": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -19529,7 +19550,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=05e3b4cf5b704fe1a455cac13dad597f": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "09 Gennaio 2027 23:59",
         "deadline": "2027-01-09",
@@ -19555,7 +19576,7 @@
       "revision": "2026-12-17T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fd1eb7c26a4d029d31e88a5c5a6a28": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "24 Dicembre 2026 23:59",
         "deadline": "2026-12-24",
@@ -19585,7 +19606,7 @@
       "revision": "2026-12-15T21:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d30cd9c8da942f38376180880fc57d3": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "20 Dicembre 2026 12:00",
         "deadline": "2026-12-20",
@@ -19615,7 +19636,7 @@
       "revision": "2026-12-07T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "29 Dicembre 2026 23:59",
         "deadline": "2026-12-29",
@@ -19642,7 +19663,7 @@
       "revision": "2026-12-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13855a1a87204e82944349b4ad46dc0d": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -19663,7 +19684,7 @@
       "revision": "2026-12-15T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13f44fa06aab4f0ba74afef2c51a9b4a": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "01 Febbraio 2027 23:59",
         "deadline": "2027-02-01",
@@ -19684,7 +19705,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=152921feaf2e4aa78c2f766a1e61f68d": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "16 Gennaio 2027 23:59",
         "deadline": "2027-01-16",
@@ -19716,6 +19737,10 @@
       "failures": 0,
       "revision": "2026-11-25T14:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1951a5d320864910a29fcfd9cce1720e": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1a0bd8fcc04e4671951290767177c384": {
       "failures": 0,
       "revision": "2026-12-04T13:00:00Z"
@@ -19725,7 +19750,7 @@
       "revision": "2024-10-31T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
         "deadline": "2026-12-27",
@@ -19750,7 +19775,7 @@
       "revision": "2026-12-02T14:18:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "25 Dicembre 2026 23:59",
         "deadline": "2026-12-25",
@@ -19772,7 +19797,7 @@
       "revision": "2026-11-25T07:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=218e216035f94716b799f8237df2dde3": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "20 Dicembre 2026 23:59",
         "deadline": "2026-12-20",
@@ -19792,6 +19817,14 @@
       },
       "revision": "2026-12-10T10:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=252239c09fcb4e6f97c72d3e63fcebab": {
+      "failures": 0,
+      "revision": "2026-12-17T11:25:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=26c22390e75443e0aa78140fbbc6876f": {
+      "failures": 0,
+      "revision": "2025-05-19T12:15:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=26d50e80f9024cca8d4f5e5964305d95": {
       "failures": 0,
       "revision": "2026-12-17T16:26:00Z"
@@ -19801,7 +19834,7 @@
       "revision": "2026-12-09T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2831a23c0a65465ebf8114090a5ee224": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "04 Gennaio 2027 12:00",
         "deadline": "2027-01-04",
@@ -19825,7 +19858,7 @@
       "revision": "2026-12-17T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2fe796b07cfd490b927a59e87d949183": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "14 Gennaio 2027 12:00",
         "deadline": "2027-01-14",
@@ -19847,7 +19880,7 @@
       "revision": "2026-12-15T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2ff7cd7f080142a88e192f93a36aea56": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -19867,7 +19900,7 @@
       "revision": "2026-12-15T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -19893,6 +19926,10 @@
       "failures": 0,
       "revision": "2026-12-07T16:40:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=323bc209e1f6404c8ff83019e61d95fc": {
+      "failures": 0,
+      "revision": "2025-05-16T11:37:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3270c5fb9f4841ac82c0f383a7cb5974": {
       "failures": 0,
       "revision": "2026-12-17T15:02:00Z"
@@ -19901,8 +19938,12 @@
       "failures": 0,
       "revision": "2026-12-16T09:19:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=32e73b3614fa4ba28e09c9eff762c575": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3375281ec4d04a769ed42013950d95e9": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "24 Dicembre 2026 23:59",
         "deadline": "2026-12-24",
@@ -19928,7 +19969,7 @@
       "revision": "2026-12-15T22:59:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=399cccbf344c46cab7b378b335b47ec6": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -19954,7 +19995,7 @@
       "revision": "2026-12-17T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -19974,8 +20015,12 @@
       },
       "revision": "2026-12-15T15:15:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3db7107e48054b93bf1c58669f2d67d6": {
+      "failures": 0,
+      "revision": "2025-06-22T22:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -19996,8 +20041,12 @@
       },
       "revision": "2026-11-25T11:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3f7e81ff41ac4dd8b10f184d11c19d81": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ff3f65f08ab4678969a7fb2dccb0db2": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
         "deadline": "2026-12-27",
@@ -20026,7 +20075,7 @@
       "revision": "2026-12-17T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
         "deadline": "2026-12-27",
@@ -20059,7 +20108,7 @@
       "revision": "2026-12-15T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4494e8e8285a423c87045bf836e2fcb0": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20084,6 +20133,10 @@
       "failures": 0,
       "revision": "2026-12-04T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=49b1272fc8614734a0dd08b7a7d3607f": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ccc1d072c6c4f6da93dcd15622be16a": {
       "failures": 0,
       "revision": "2026-11-23T10:54:00Z"
@@ -20093,7 +20146,7 @@
       "revision": "2026-12-11T15:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4df79e7254124454a1e292bd68745e43": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "23 Dicembre 2026 17:00",
         "deadline": "2026-12-23",
@@ -20116,7 +20169,7 @@
       "revision": "2026-10-08T09:15:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -20138,7 +20191,7 @@
       "revision": "2026-12-07T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4fe29b4b6ace4ef6b4fa0c49d6d0d6ef": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20162,7 +20215,7 @@
       "revision": "2026-12-10T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=50fd9f685a894ad58ae052257e6f6e4a": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "23 Dicembre 2026 23:59",
         "deadline": "2026-12-23",
@@ -20188,7 +20241,7 @@
       "revision": "2026-12-04T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=528c9023e3584dfbad91f90b3b1acc07": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "05 Gennaio 2027 23:59",
         "deadline": "2027-01-05",
@@ -20212,12 +20265,16 @@
       "failures": 0,
       "revision": "2026-11-25T11:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=53dd76c745274aeb9d50b3933ab2ee1b": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=57da2681b4c140dbae1eb6dfcc4d1b82": {
       "failures": 0,
       "revision": "2026-12-09T22:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5b8a302d30a641fb923437b15389685a": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "15 Gennaio 2027 23:59",
         "deadline": "2027-01-15",
@@ -20242,7 +20299,7 @@
       "revision": "2026-12-09T15:37:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6412d05d2539448ca5674d6d9e1021dd": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -20267,7 +20324,7 @@
       "revision": "2026-12-17T17:35:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ed2e6944d104533b3c50baf171f6e5f": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20316,7 +20373,7 @@
       "revision": "2026-11-30T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=75764cf69cf54a958602e6e5fff2bd77": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "15 Gennaio 2027 23:59",
         "deadline": "2027-01-15",
@@ -20353,19 +20410,31 @@
       "failures": 0,
       "revision": "2026-12-17T15:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7b432beecd364bfdbf0051a1d048dc4b": {
+      "failures": 0,
+      "revision": "2025-05-16T11:27:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7b454fb35bf249e38b949c8747e2db7f": {
       "failures": 0,
       "revision": "2026-12-17T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
+        "deadline": "2026-12-28",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/9de16b59-8dfb-46a4-b3ff-f004978e0825"
         ],
         "entity": "Ente D’Ambito NA1 – Ufficio per la transizione al Digitale",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://www.atonapoli1.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "AVVISO DI MOBILITÀ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001, PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO-FINANZIARIO A TEMPO PIENO",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01"
       },
@@ -20376,22 +20445,30 @@
       "revision": "2026-12-14T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
+        "deadline": "2026-12-28",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/a65ce2e6-0cd3-4f45-a28b-1ba7cba45c2a",
           "https://portale.inpa.gov.it/api/media/5fd80330-4e09-49ed-8d41-6c400644a217"
         ],
         "entity": "Comune di San Marzano sul Sarno",
-        "reason": "Più allegati principali plausibili",
+        "issuer_url": "https://www.comune.sanmarzanosulsarno.sa.it/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI FUNZIONARIO TECNICO – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436"
       },
       "revision": "2026-11-26T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=81f20d85f9d548edb162aa5824ab9468": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20414,8 +20491,16 @@
       "failures": 0,
       "revision": "2025-05-08T16:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=83e1a94d2c1f40208e41947aa9347ccf": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8448f6785ea64e76b51d860826baba8c": {
+      "failures": 0,
+      "revision": "2025-05-26T06:26:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86c51f477a8546eda7072ecaa0b70e0e": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "08 Gennaio 2027 23:59",
         "deadline": "2027-01-08",
@@ -20437,15 +20522,23 @@
       "revision": "2026-12-09T17:40:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "29 Dicembre 2026 23:59",
+        "deadline": "2026-12-29",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/feeb1b02-d568-413c-b930-9baf7bdb0101",
           "https://portale.inpa.gov.it/api/media/6521eb83-8289-4839-8c2a-a5dca0e261ea"
         ],
         "entity": "Comune di Sant’Anastasia",
-        "reason": "Più allegati principali plausibili",
+        "issuer_url": "https://www.comune.santanastasia.na.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 3 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521"
       },
@@ -20488,7 +20581,7 @@
       "revision": "2026-12-17T14:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8fe22542c6a0494797bc9f1f8ee28cd9": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "19 Dicembre 2026 23:59",
         "deadline": "2026-12-19",
@@ -20518,7 +20611,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=936f58c27eb44ed5906657218cc7a7ae": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "08 Gennaio 2027 18:00",
         "deadline": "2027-01-08",
@@ -20540,7 +20633,7 @@
       "revision": "2026-12-09T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "29 Dicembre 2026 12:00",
         "deadline": "2026-12-29",
@@ -20561,8 +20654,12 @@
       },
       "revision": "2026-12-07T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=96cf925e5f7942c6841671bfc67d8d99": {
+      "failures": 0,
+      "revision": "2026-12-17T11:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=979243308a3446228069a57566a1913b": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "23 Dicembre 2026 23:59",
         "deadline": "2026-12-23",
@@ -20587,7 +20684,7 @@
       "revision": "2026-12-11T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=990ac6313dd94bf7b73e950b4d99544d": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -20613,18 +20710,34 @@
       "revision": "2026-12-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9cbec445718d4b989fd5253f2ea097f4": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "20 Dicembre 2026 23:59",
+        "deadline": "2026-12-20",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/311c9ab8-51a4-4f95-8073-410987b82d30"
         ],
         "entity": "Ente Idrico Campano",
-        "reason": "Documento principale non acquisibile",
+        "issuer_url": "https://www.enteidricocampano.it/amministrazione-trasparente/bandi-di-concorso/",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "Ente Idrico Campano – AVVISO PUBBLICO DI SELEZIONE PER L’ASSUNZIONE, CON CONTRATTO DI LAVORO SUBORDINATO A TEMPO DETERMINATO FINO A SCADENZA DEL MANDATO DEL PRESIDENTE DELL’ENTE IDRICO CAMPANO E CON ORARIO DI LAVORO A TEMPO PIENO (36 ORE SETTIMANALI), EX ART. 90 TUEL, DI UNA FIGURA DI ISTRUTTORE AMMINISTRATIVO, APPARTENENTE ALL’AREA DEGLI ISTRUTTORI, DA DESTINARE ALL’UFFICIO DI STAFF DEL PRESIDENT",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9cbec445718d4b989fd5253f2ea097f4"
       },
       "revision": "2026-12-03T15:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9d3746e7754147d79c4500b87843e7fd": {
+      "failures": 0,
+      "revision": "2025-05-26T13:06:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9dd617181957437cb8f6b9809c69cb25": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9ea5ce283da947e18db7cfd1069761fa": {
       "failures": 0,
@@ -20639,7 +20752,7 @@
       "revision": "2026-11-21T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9fae75b23d07472e96ee7058d94ef895": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "13 Gennaio 2027 23:59",
         "deadline": "2027-01-13",
@@ -20668,12 +20781,32 @@
       "failures": 0,
       "revision": "2026-12-17T15:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a1511184338c48e9a5b83f35ff8b0b25": {
+      "failures": 0,
+      "revision": "2025-05-26T06:38:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a33cf91b3c3845c58e9249fbed1ed30d": {
+      "failures": 0,
+      "revision": "2026-12-17T12:10:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a5ae12bb5de8499b937217ce68cfe963": {
+      "failures": 0,
+      "revision": "2025-05-26T06:33:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a5d0a0832e3c4c9bb9da84d90d72eab6": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a82b5cce62cb4510bb82501daebc18a9": {
       "failures": 0,
       "revision": "2026-12-17T17:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a8410b20e96547d29d2bd4524f6f23c5": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a8de6d93eeb84fb88d18fed762cfad03": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "21 Dicembre 2026 12:00",
         "deadline": "2026-12-21",
@@ -20695,7 +20828,7 @@
       "revision": "2026-12-11T09:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa429a4ecbe346e59932cf0b2f4fd1cb": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "16 Gennaio 2027 23:59",
         "deadline": "2027-01-16",
@@ -20716,7 +20849,7 @@
       "revision": "2026-12-17T15:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "30 Dicembre 2026 23:59",
         "deadline": "2026-12-30",
@@ -20737,7 +20870,7 @@
       "revision": "2026-12-15T12:28:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b16bfea1510f462b85c55b19971ba9d3": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "06 Gennaio 2027 20:29",
         "deadline": "2027-01-06",
@@ -20757,8 +20890,12 @@
       },
       "revision": "2026-12-07T19:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b31fbb8c26a4413a8653ca102635763c": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "31 Dicembre 2026 23:59",
         "deadline": "2026-12-31",
@@ -20788,7 +20925,7 @@
       "revision": "2026-12-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b611668cf2ff489c9ec9cf61339aa9f6": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "20 Dicembre 2026 23:59",
         "deadline": "2026-12-20",
@@ -20808,9 +20945,17 @@
       },
       "revision": "2026-12-10T10:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b6285a3741b84b2783895576baaa6d68": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b64286a1537e4ed48f5a5f2408099474": {
       "failures": 0,
       "revision": "2025-02-05T14:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b6f4677d0c7c41f2bd0001cbd92ca7d2": {
+      "failures": 0,
+      "revision": "2025-05-19T12:04:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b7813b1283db47c0b6e2738034ca7428": {
       "failures": 0,
@@ -20820,16 +20965,24 @@
       "failures": 0,
       "revision": "2026-12-04T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b8a400d645f04474a8c06b0aa8436e94": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b8bffd85ceb94053b302a32809856971": {
       "failures": 0,
       "revision": "2026-12-17T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b9e63c8a6eb34382ba2b480c03b5a3a2": {
+      "failures": 0,
+      "revision": "2025-05-19T12:28:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bb1ed37e350c4377af97e226675aecf0": {
       "failures": 0,
       "revision": "2025-05-09T12:11:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc9c3229889449bfb93ceda8e0dd9b52": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
         "deadline": "2026-12-27",
@@ -20866,8 +21019,12 @@
       "failures": 0,
       "revision": "2026-12-16T22:59:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c3dda44f76fb4016a4e4e7d75c70d8c4": {
+      "failures": 0,
+      "revision": "2026-12-17T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c5eec527ae9a459bab90d3d3d7ba6459": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -20892,6 +21049,10 @@
       "failures": 0,
       "revision": "2023-09-20T22:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c94ac6ad0e8345dbb02c64854845cd1c": {
+      "failures": 0,
+      "revision": "2026-12-17T12:30:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cb06e02c72184265a03a8169c134e076": {
       "failures": 0,
       "revision": "2026-04-28T13:15:00Z"
@@ -20901,21 +21062,28 @@
       "revision": "2026-12-17T14:50:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cbc3e13f95f249a1abec67c45a8300ce": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
+        "deadline": "2026-12-28",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/edbd688b-9d1b-4d94-9f4f-a6a31bae6f22"
         ],
         "entity": "Comune di Benevento",
-        "reason": "Documento principale non acquisibile",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "Comune di Benevento – Avviso di Mobilità obbligatoria per l’assunzione di n. 1 Istruttore Amministrativo",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cbc3e13f95f249a1abec67c45a8300ce"
       },
       "revision": "2026-12-16T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cd8f22af942e4406a8660b1374d65618": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "08 Gennaio 2027 18:00",
         "deadline": "2027-01-08",
@@ -20937,7 +21105,7 @@
       "revision": "2026-12-09T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ce851cc37f2c45b7a7471e8671860ece": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "28 Dicembre 2026 12:31",
         "deadline": "2026-12-28",
@@ -20957,16 +21125,28 @@
       },
       "revision": "2026-11-25T11:31:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d1d504580314415fbc7daa5c683e54ae": {
+      "failures": 0,
+      "revision": "2025-05-12T10:46:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d2f0cc738d844f77a903c1aadeb938d1": {
       "failures": 0,
       "revision": "2026-12-17T14:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d4815746db7740b1890002060c9c112d": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d63f73557c3d417dbafea37dbb984544": {
       "failures": 0,
       "revision": "2026-12-09T13:35:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d7132bc861f14aae98557012c936119b": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d7474b7765bc4896b324d246d099b68c": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "18 Dicembre 2026 23:59",
         "deadline": "2026-12-18",
@@ -20987,7 +21167,7 @@
       "revision": "2026-06-19T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db707b860d204df1b4b5af5b0767fcb2": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "02 Gennaio 2027 11:00",
         "deadline": "2027-01-02",
@@ -21012,23 +21192,42 @@
       "failures": 0,
       "revision": "2025-03-05T11:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=dd65cf941f324839add8d3aadc20ad6e": {
+      "failures": 0,
+      "revision": "2026-12-17T11:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ded510cb300f4433b6fe915cfa77d915": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "26 Dicembre 2026 23:59",
+        "deadline": "2026-12-26",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/65866f1b-cbdd-46c1-b063-f9d0863f4063"
         ],
         "entity": "Azienda Ospedaliera Santobono Pausilipon",
-        "reason": "Documento principale non acquisibile",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "AVVISO PUBBLICO, PER TITOLI E COLLOQUIO, PER IL CONFERIMENTO DI UN INCARICO DI COLLABORAZIONE PROFESSIONALE, A TEMPO DETERMINATO, AI SENSI DELL’ART. 7, COMMA 6 E 6BIS DEL D. LGS. N. 165/2001 E SS.MM.II., A UN MEDICO CHIRURGO SPECIALISTA IN ORTOPEDIA E TRAUMATOLOGIA NEL TRATTAMENTO CHIRURGICO DELLE DEFORMITÀ VERTEBRALI",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ded510cb300f4433b6fe915cfa77d915"
       },
       "revision": "2026-12-11T23:01:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e033b7aa0ee6461b9f9a333099678060": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e1a2c64b23614dfb85be2a061c15a69b": {
       "failures": 0,
       "revision": "2026-12-16T15:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e79b2f24d4b24118b97a4b199cd9385c": {
+      "failures": 0,
+      "revision": "2026-12-17T11:10:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e7b9a2e48ff84b7ead7d9c996d21fa08": {
       "failures": 0,
@@ -21047,7 +21246,7 @@
       "revision": "2025-05-12T06:07:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef91c7bfcb434736807b6e6919985f93": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -21076,7 +21275,7 @@
       "revision": "2025-01-16T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -21106,22 +21305,30 @@
       "revision": "2026-12-03T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "29 Dicembre 2026 23:59",
+        "deadline": "2026-12-29",
+        "deadline_time": "23:59",
         "documents": [
           "https://portale.inpa.gov.it/api/media/bcebf2b3-f11b-44b9-94bc-9ff9a981e991",
           "https://portale.inpa.gov.it/api/media/06d71993-4cc1-45fa-9949-1f12f60a6b25"
         ],
         "entity": "Comune di Sant’Anastasia",
-        "reason": "Più allegati principali plausibili",
+        "issuer_url": "https://www.comune.santanastasia.na.it",
+        "last_checked": "2026-12-18",
+        "portal_open": true,
+        "priority": 4,
+        "priority_reason": null,
+        "province": "Campania",
+        "reason": "Lettura di un profilo non prioritario rinviata",
         "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 2 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549"
       },
       "revision": "2026-12-14T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f8ce2bee70d248738d266df76e625edd": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "30 Dicembre 2026 10:00",
         "deadline": "2026-12-30",
@@ -21147,6 +21354,10 @@
       "failures": 0,
       "revision": "2025-03-21T09:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fa5cb7bdeaa4468ca1aa5ce5f5da2163": {
+      "failures": 0,
+      "revision": "2026-12-17T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fa939e96caf4407fb6db34d5c2c5c913": {
       "failures": 0,
       "revision": "2026-11-19T13:30:00Z"
@@ -21164,7 +21375,7 @@
       "revision": "2026-12-17T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf": {
-      "failures": 1,
+      "failures": 2,
       "review": {
         "closing": "07 Gennaio 2027 23:59",
         "deadline": "2027-01-07",
