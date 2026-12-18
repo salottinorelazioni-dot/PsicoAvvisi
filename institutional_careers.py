@@ -13,7 +13,7 @@ def norm(text):
 
 ROLE=re.compile(r'\b(?:psicolog[oaie]|psicoterapeut[aei])\b')
 CALL=re.compile(r'\b(?:ricerca (?:di |per )?(?:una? |uno )?|cerc[ah]\w*|selezion\w*|reclut\w*|posizione aperta)\b')
-APPLICATION=re.compile(r'\b(?:inviar\w*|presentar\w*|trasmetter\w*|inoltrar\w*)\s+(?:la (?:propria )?|le (?:proprie )?|il (?:proprio )?|un )?(?:candidatur\w*|curriculum|cv)\b')
+APPLICATION=re.compile(r'\b(?:inviar\w*|invia|inviate|presentar\w*|trasmetter\w*|inoltrar\w*)\s+(?:la (?:propria )?|le (?:proprie )?|il (?:proprio )?|un )?(?:candidatur\w*|curriculum|cv)\b')
 OUTCOME=re.compile(r'\b(?:ricerca conclusa|selezione chiusa|posizione chiusa|annuncio scaduto|non piu attiv\w*)\b')
 
 def location(title,source):
@@ -28,7 +28,11 @@ def candidate(title,url,source):
     if (target.scheme!='https' or target.hostname!=origin.hostname or target.username or target.password
             or not re.fullmatch(source['career_article_path'],target.path)):
         return None
-    slug=unquote(target.path.rsplit('/',1)[-1]).replace('-',' ')
+    slug=unquote(target.path.rstrip('/').rsplit('/',1)[-1]).replace('-',' ')
+    if source.get('career_local_issuer'):
+        # Generic titles are valid discovery leads only on an explicitly
+        # configured employer's own recruitment article paths.
+        return title or slug if CALL.search(norm(title+' '+slug)) else None
     heading=title if ROLE.search(norm(title)) and location(title,source) else slug
     normalized=norm(heading)
     if ROLE.search(normalized) and CALL.search(normalized) and location(heading,source):
@@ -39,6 +43,17 @@ def assessment(title,body,source):
     province=location(title,source)
     normalized=norm(body)
     application=APPLICATION.search(normalized)
+    if source.get('career_local_issuer'):
+        # The employer belongs to the region; do not infer the job's municipality.
+        # An explicit relevant recruitment sentence, application instruction,
+        # and a psychology qualification are required, not the generic CV form.
+        role_call=re.search(r'\b(?:selezion\w*|ricerc\w*|cerc\w*|reclut\w*)\s+(?:un[ao]?\s+)?(?:psicolog[oaie]|psicoterapeut[aei])\b',normalized[:1800])
+        if (source.get('province')!='Campania' or not CALL.search(norm(title))
+                or not role_call or not application or OUTCOME.search(normalized[:1800])
+                or not re.search(r'\blaurea.{0,55}\bpsicologia\b',normalized)
+                or re.search(r'\b(?:solo|esclusivamente) candidature spontanee\b',normalized)):
+            return None
+        return 'Campania', application[0]
     if (not province or location(body[:1500],source)!=province or not ROLE.search(norm(title))
             or not CALL.search(norm(title)) or not application or OUTCOME.search(normalized[:1500])):
         return None

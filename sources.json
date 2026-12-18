@@ -615,5 +615,16 @@
     "url": "https://www.coopterzomillennio.it/category/bandi-e-avvisi/",
     "read_generic_notices": true,
     "social_source": true
+  },
+  {
+    "id": "coop-la-martina",
+    "name": "Cooperativa Sociale La Martina",
+    "province": "Campania",
+    "sector": "Terzo settore",
+    "url": "https://www.coopsocialelamartina.it/lavora-con-noi/",
+    "career_local_issuer": true,
+    "career_article_path": "/avviso-selezione-personale(?:-[a-z0-9-]+)?/?",
+    "registry_reference": "https://www.coopsocialelamartina.it/",
+    "discovery_policy": "local-employer-generic-heading-v1"
   }
 ]

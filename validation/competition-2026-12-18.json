@@ -1,0 +1,41 @@
+{
+  "observed_on": "2026-12-18",
+  "scope": "Campania tutti i settori; Lazio esclusivamente scuole. Confronto manuale di fonti pubbliche, non corpus indipendente di validazione né copia delle schede.",
+  "observations": [
+    {
+      "source_id": "inpa",
+      "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+      "title": "Sele Inclusione – due funzionari psicologi",
+      "entity": "Azienda Speciale Sele Inclusione",
+      "province": "Salerno", "sector": "Enti pubblici",
+      "deadline": "2026-12-27", "observed_in": ["PsicoAvvisi", "Filo di Arianna", "PsiGo"]
+    },
+    {
+      "source_id": "less-impresa-sociale",
+      "url": "https://www.lessimpresasociale.it/2026/12/16/selezione-comparativa-per-il-conferimento-di-un-incarico-di-psicologo-a-progetto-genitori-si-diventa-atelier-genitori-imparare-larte-del-prendersi-cura-pr-campania-f/",
+      "title": "LESS – Atelier Genitori",
+      "entity": "LESS Impresa Sociale ETS",
+      "province": "Napoli", "sector": "Terzo settore",
+      "deadline": "2026-12-30", "observed_in": ["PsicoAvvisi"]
+    },
+    {
+      "source_id": "la-nostra-famiglia-cava",
+      "url": "https://lanostrafamiglia.it/lavora-con-noi/1689-ricerca-di-una-psicologa-uno-psicologo-sede-di-cava-de-tirreni",
+      "title": "Ricerca psicologo per progetto Denver – Cava de’ Tirreni",
+      "entity": "Associazione La Nostra Famiglia",
+      "province": "Salerno", "sector": "Sanità",
+      "deadline": "2026-12-31", "observed_in": ["Filo di Arianna"],
+      "indexed_official": true,
+      "summary": "La pagina ufficiale indicizzata il 18 dicembre indica libera professione, 15 ore settimanali, 20 euro/ora, un anno e competenza Denver. La lettura diretta non è riuscita; verificare disponibilità e termini sul sito."
+    },
+    {
+      "source_id": "coop-la-martina",
+      "url": "https://www.coopsocialelamartina.it/avviso-selezione-personale-2/",
+      "title": "La Martina – ricerca psicologi e psicoterapeuti",
+      "entity": "Cooperativa Sociale La Martina",
+      "province": "Campania", "sector": "Terzo settore",
+      "deadline": null, "observed_in": ["PsiGo – proposte di lavoro"],
+      "summary": "Annuncio del 26 maggio 2026 ancora elencato nella sezione Posizioni aperte. Scadenza e sede lavorativa non indicate; disponibilità da riconfermare."
+    }
+  ]
+}

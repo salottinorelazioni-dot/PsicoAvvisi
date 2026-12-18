@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qs
 from dedup import url_key
+from institutional_audit import audit,load_audit
 
 def _iso_day(value):
     try:return date.fromisoformat(value)
@@ -51,13 +52,16 @@ def institution_summary(sources):
 def catalog(data,today=None):
     sources=data.get('sources',[])
     today=today or datetime.now(ZoneInfo('Europe/Rome')).date()
+    comparison,indexed=audit(data,load_audit(),today)
     return {**{k:v for k,v in data.items() if k not in ('sources','regional_resources','institutional_resources')},
             'sources':[], 'source_summary':{'total':len(sources),'ok':sum(s.get('status')=='ok' for s in sources)},
-            'institutional_summary':institution_summary(sources),'institutional_leads':review_leads(data,today)}
+            'institutional_summary':institution_summary(sources),'institutional_leads':review_leads(data,today)+indexed,'competition_audit':comparison}
 
 def main():
     directory=Path('site')
     data=json.loads((directory/'data.json').read_text(encoding='utf-8'))
-    (directory/'catalog.json').write_text(json.dumps(catalog(data),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+    compact=catalog(data)
+    (directory/'catalog.json').write_text(json.dumps(compact,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+    print('Confronto pubblico:',json.dumps(compact['competition_audit'],ensure_ascii=False))
 
 if __name__=='__main__':main()

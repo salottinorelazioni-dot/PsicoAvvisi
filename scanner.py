@@ -535,6 +535,11 @@ class Crawler:
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
                 if content and getattr(self,'career_mode',False):
+                    if getattr(self,'career_local_issuer',False):
+                        articles=soup.select('main article')
+                        if len(articles)==1:
+                            content=articles[0]
+                            for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'):el.decompose()
                     heading=content.select_one('h1') or content.select_one('h2')
                     if heading:self.career_headings[url]=clean(heading.get_text(' ',strip=True))
                 if content and (vacancy_heading or content.select_one('h1')) and title_route((vacancy_heading or content.select_one('h1')).get_text(' ',strip=True)):
@@ -562,7 +567,8 @@ class Crawler:
             self.cache[url]=obj; return obj
     def scan(self,src,previous=None,progress=None):
         self.school_mode=src.get("sector")=="Scuole"
-        self.career_mode=bool(src.get("career_locations"))
+        self.career_mode=bool(src.get('career_locations') or src.get('career_local_issuer'))
+        self.career_local_issuer=bool(src.get('career_local_issuer'))
         self.career_headings={}
         self.vacancy_source=src if src.get('vacancy_article_path') else None
         self.vacancy_entries={}
@@ -640,8 +646,8 @@ class Crawler:
             trusted_body=' '.join(text for source,text in pay_parts if source in authority)
             classification_body=trusted_body if exploratory or needs_recruitment_proof(title) else body
             intent=recruitment_signal(title,trusted_body or classification_body)
-            private_job=career_assessment(title,trusted_body,src) if src.get('career_locations') else None
-            if src.get('career_locations') and not private_job:
+            private_job=career_assessment(title,trusted_body,src) if self.career_mode else None
+            if self.career_mode and not private_job:
                 metrics['career_unconfirmed']+=1
                 return
             if private_job:
@@ -1035,7 +1041,14 @@ class Crawler:
                             _,passage,_,final=item
                             actual_heading=self.career_headings.get(final,'')
                             if career_candidate(actual_heading,final,src) and career_assessment(actual_heading,passage,src):
-                                add(actual_heading,target,passage,[],[(target,passage)],official_article=final)
+                                title=actual_heading
+                                if src.get('career_local_issuer') and not hit(DIRECT,title):
+                                    title+=' – Psicologo / psicoterapeuta (sede da confermare)'
+                                before=len(notices)
+                                add(title,target,passage,[],[(final,passage)],official_article=final)
+                                for row in notices[before:]:
+                                    if src.get('career_local_issuer'):
+                                        row['career_workplace_unconfirmed']=True
                                 metrics['career_read']+=1
                             else:metrics['career_unconfirmed']+=1
                 reads_official_listing=True

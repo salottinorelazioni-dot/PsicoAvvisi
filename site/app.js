@@ -171,8 +171,8 @@ function render(){
   const c=el('article',null,'notice pending-notice');
   c.append(el('span','Segnalazione non confermata','status-chip unknown'),el('h3',lead.title),
    el('p',lead.entity+' · '+lead.province,'entity-name'),
-   el('p','Termine riportato su inPA: '+fmt(lead.deadline)+(lead.deadline_time?' ore '+lead.deadline_time:''),'deadline-fact'),
-   el('p',lead.priority_reason+'. '+lead.reason+'. Profilo e requisiti non verificati nel bando integrale.','meta'));
+   el('p',(lead.kind==='indexed_official'?'Termine nella copia indicizzata: ':'Termine riportato su inPA: ')+fmt(lead.deadline)+(lead.deadline_time?' ore '+lead.deadline_time:''),'deadline-fact'),
+   el('p',lead.priority_reason+'. '+lead.reason+(lead.kind==='indexed_official'?'':'. Profilo e requisiti non verificati nel bando integrale.'),'meta'));
   const actions=el('div',null,'notice-actions');
   const source=link('Consulta scheda ufficiale',lead.url);source.className='view-notice';
   actions.append(source);
@@ -548,6 +548,8 @@ function renderSchoolCoverage(root,withDirectory){
     const cell=el('div',null,'coverage-stat');cell.append(el('strong',String(number)),el('span',label));stats.append(cell);
  }
  panel.append(stats);
+ const comparison=data.competition_audit;
+ if(comparison)panel.append(el('p','Confronto puntuale del '+fmt(comparison.observed_on)+': '+comparison.present+'/'+comparison.sample_size+' riferimenti presenti, '+comparison.verified+' con scadenza verificata. Campione datato, non misura della copertura complessiva.','meta'));
  const meter=el('progress');meter.max=coverage.reference_count||1;meter.value=coverage.linked_references||0;meter.setAttribute('aria-label','Riferimenti BURC associati');panel.append(meter);
  for(const [region,count] of Object.entries(coverage.school_regions||{})){
    if(!Number.isFinite(count.reached))continue;
