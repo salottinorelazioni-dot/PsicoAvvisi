@@ -318,9 +318,14 @@ jobs:
         run: python telegram_index.py site/data.json site/telegram-index.json
       - name: Confronto automatico delle fonti pubbliche
         if: steps.scan-mode.outputs.mode != 'skip' && steps.scan-mode.outputs.mode != 'telegram_check'
-        timeout-minutes: 3
+        timeout-minutes: 6
         continue-on-error: true
         run: |
+          if python -c 'from institutional_monitor import needs_update; import sys; sys.exit(0 if needs_update() else 1)'; then
+            if python -c 'from playwright.sync_api import sync_playwright' || pip install 'playwright>=1.55,<2'; then
+              if python -m playwright install chromium; then export COMPETITION_BROWSER=1; fi
+            fi
+          fi
           python institutional_monitor.py
           if [[ -f monitoring/competition-latest.json ]]; then
             bash scripts/save_scan_archive.sh 'Aggiorna controllo automatico delle fonti' monitoring/competition-latest.json

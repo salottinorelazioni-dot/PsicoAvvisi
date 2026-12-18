@@ -405,8 +405,10 @@ pubblici tenta un aggiornamento al massimo una volta al giorno. Conserva solo
 URL originali e diagnosi, non descrizioni o scadenze dei portali di confronto.
 Il monitor rispetta robots.txt, i limiti di richiesta e le risposte di accesso;
 assenza di HTML leggibile, errori o liste troncate sono dichiarati esplicitamente.
-Le proposte private di PsiGo richiedono un filtro interattivo e al momento non
-sono raccolte dal lettore HTTP. Il Lazio resta limitato alle scuole.
+Il rendering JavaScript pubblico tenta, ove consentito, anche il filtro
+regionale delle proposte private di PsiGo e i risultati dinamici di Arianna.
+Il browser non accede a host esterni o API private direttamente e i limiti
+di rete e robots.txt restano applicati anche alle richieste del browser. Il Lazio resta limitato alle scuole.
 Il confronto per URL non stima la copertura complessiva: una pagina generica
 dell'ente non conferma la presenza di un bando e un riferimento mancante è
 un'indicazione di verifica, non un avviso automaticamente importato.

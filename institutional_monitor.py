@@ -4,7 +4,7 @@ No competitor descriptions or deadlines are saved, no authentication, private AP
 or alternate route is used. A missing result is a diagnostic only. Robots errors
 and ambiguous/empty layouts are reported rather than interpreted as zero hits.
 """
-import json,re,time
+import json,re,time,os
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -28,6 +28,7 @@ JOB=re.compile(r'/lavoro-psicologi/[a-f0-9-]{36}/?\Z',re.I)
 LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
 AREAS={'Campania':(*CAMPANIA,'Campania'),'Lazio':(*LAZIO,'Lazio')}
 LIMIT=15
+MONITOR_VERSION=2
 
 def day():
     return datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
@@ -79,11 +80,11 @@ class PublicReader:
     def __init__(self):
         self.session=requests.Session()
         self.session.headers.update({'User-Agent':UA,'Accept':'text/html,application/xhtml+xml'})
-        self.policy={};self.last={};self.requests=0;self.blocked=set()
+        self.policy={};self.last={};self.requests=0;self.blocked=set();self.browser=os.environ.get('COMPETITION_BROWSER')=='1'
     def close(self):self.session.close()
-    def get(self,url):
+    def _reserve(self,url):
         parsed=urlsplit(url);base=f'{parsed.scheme}://{parsed.netloc}'
-        if base not in (ARI,PSI) or base in self.blocked or self.requests>=35:
+        if base not in (ARI,PSI) or base in self.blocked or self.requests>=85:
             raise RuntimeError('budget_o_accesso_sospeso')
         if base not in self.policy:
             rules,n,error=load_robots(self.session,base+'/robots.txt')
@@ -96,6 +97,27 @@ class PublicReader:
         if delay>6:raise RuntimeError('crawl_delay_superiore_al_budget')
         time.sleep(max(0,delay-(time.monotonic()-self.last.get(base,0))))
         self.requests+=1;self.last[base]=time.monotonic()
+        return True
+    def _browser_reserve(self,url):
+        try:return self._reserve(url)
+        except RuntimeError:return False
+    def _denied(self,url):
+        p=urlsplit(url);self.blocked.add(f"{p.scheme}://{p.netloc}")
+    def rendered(self,url):
+        if not self.browser:return ''
+        from institutional_browser import arianna
+        try:return arianna(url,UA,self._browser_reserve,self._denied) or ''
+        except Exception:return ''
+    def public_jobs(self,region):
+        if not self.browser:return None
+        from institutional_browser import jobs
+        # A normal robots check and public page read precede browser rendering.
+        self.get(PSI+'/lavoro-psicologi')
+        try:return jobs(PSI+'/lavoro-psicologi',UA,self._browser_reserve,region,self._denied)
+        except Exception:return None
+    def get(self,url):
+        self._reserve(url)
+        parsed=urlsplit(url);base=f'{parsed.scheme}://{parsed.netloc}'
         with self.session.get(url,timeout=(5,10),allow_redirects=False,stream=True) as resp:
             if resp.status_code!=200:
                 if resp.status_code in (401,403,429,503):self.blocked.add(base)
@@ -144,6 +166,8 @@ def collect(reader,registry,today):
                 if errors:status='parziale_dettagli'
             else:
                 rows=list(links(html,url))
+                if not rows and hasattr(reader,'rendered'):
+                    rows=list(links(reader.rendered(url),url))
                 if not rows:status='risultati_non_leggibili'
                 for original,context in rows[:LIMIT]:
                     record(original,context,region,label);found+=1
@@ -154,10 +178,25 @@ def collect(reader,registry,today):
     for region in ('Campania','Lazio'):
         report('Filo di Arianna',region,ARI+'/?region='+region)
         report('PsiGo',region,PSI+'/bandi/'+region.lower(),DETAIL)
-    # National private jobs are rendered as buttons without region in the URL.
-    # Do NOT infer geography, crawl the national catalogue, or guess detail IDs.
-    reports.append({'portal':'PsiGo – proposte di lavoro','region':'Campania/Lazio','status':'richiede_filtro_interattivo','links_read':0,'detail_errors':0})
-    return {'observed_on':today,'reports':reports,'observations':list(observations.values()),'requests':reader.requests}
+    # Private jobs: interact only with the public regional filter and visible cards.
+    for region in ('Campania','Lazio'):
+        status='richiede_filtro_interattivo';found=0;errors=0
+        if hasattr(reader,'public_jobs'):
+            try:
+                result=reader.public_jobs(region)
+                if result:
+                    details,truncated=result;status='parziale_limite' if truncated else 'ok'
+                    for target,html in details:
+                        rows=list(links(html,target))
+                        if not rows:errors+=1
+                        for original,context in rows:
+                            record(original,context,region,'PsiGo – proposte di lavoro');found+=1
+                    if errors:status='parziale_dettagli'
+                elif getattr(reader,'browser',False):status='risultati_non_leggibili'
+            except RuntimeError as exc:status=str(exc)
+            except Exception:status='errore_rete'
+        reports.append({'portal':'PsiGo – proposte di lavoro','region':region,'status':status,'links_read':found,'detail_errors':errors})
+    return {'monitor_version':MONITOR_VERSION,'observed_on':today,'reports':reports,'observations':list(observations.values()),'requests':reader.requests}
 
 def compare(data,snapshot,today=None):
     today=today or day()
@@ -183,9 +222,13 @@ def latest():
     try:return json.loads(STATE.read_text(encoding='utf-8'))
     except (OSError,ValueError):return None
 
+def needs_update():
+    previous=latest()
+    return not previous or previous.get('observed_on')!=day() or previous.get('monitor_version')!=MONITOR_VERSION
+
 def main():
-    today=day();previous=latest()
-    if previous and previous.get('observed_on')==today:
+    today=day()
+    if not needs_update():
         print('Confronto automatico: controllo già tentato oggi');return
     registry=json.loads((ROOT/'sources.json').read_text())
     reader=PublicReader()

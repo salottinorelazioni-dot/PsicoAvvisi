@@ -40,3 +40,20 @@ class MonitorTests(TestCase):
         self.assertFalse(scoped('https://other.example/','Milano','Campania',REG))
         self.assertEqual(list(links(card('https://psigo.it/bandi/abc'),ARI)),[])
         self.assertEqual(detail_urls(f'<a href="{DETAIL_URL}">x</a><a href="https://else.example/bandi/concorso/81ee4bb7-2690-489a-b4ec-1c1ba1e7d1f3">x</a>',PSI,DETAIL),[DETAIL_URL])
+
+    def test_rendered_fallback_only_for_unreadable_listing(self):
+        class Dynamic(Reader):
+            def get(self,url):
+                if url==ARI+'/?region=Campania':return '<main>Caricamento</main>'
+                return super().get(url)
+            def rendered(self,url):return card(INPA)
+            def public_jobs(self,region):
+                if region=='Campania':
+                    return [(PSI+'/lavoro-psicologi/0b0ff12c-e22f-4995-8803-49021dd6b8a7',
+                             card(JOB,place='Campania',label='Fonte ufficiale'))],False
+                return None
+        result=collect(Dynamic(),REG,'2026-12-18')
+        rows={r['url']:r for r in result['observations']}
+        self.assertIn('Filo di Arianna',rows[INPA]['observed_in'])
+        self.assertIn('PsiGo – proposte di lavoro',rows[JOB]['observed_in'])
+        self.assertTrue(rows[JOB]['issuer_listing'])
