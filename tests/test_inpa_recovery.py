@@ -5,7 +5,7 @@ from unittest.mock import patch
 from zoneinfo import ZoneInfo
 from dedup import notice_id
 from scanner import Crawler
-from institutional_portals import INPA_SITEMAP, inpa_principal_candidates, pending_entries
+from institutional_portals import INPA_SITEMAP, INPA_DISCOVERY_FEED, inpa_discovery_entries, inpa_principal_candidates, pending_entries
 from institutional_review import apply_reviewed_inpa
 from institutional_catalog import catalog
 from positions import counted_recruitment_scope
@@ -49,6 +49,39 @@ class RecoveryTests(TestCase):
             ('Domanda di partecipazione.pdf','https://portale.inpa.gov.it/api/media/'+'b'*36),
             ('Bando.pdf','https://unrelated.example/bando.pdf'),
         ]),[PDF])
+
+    def test_feed_validates_region_date_and_official_id(self):
+        import csv,io
+        buffer=io.StringIO()
+        out=csv.DictWriter(buffer,fieldnames=['id','titolo','regioni','scadenza','aggiornato_inpa','url_inpa'])
+        out.writeheader()
+        base={'id':URL.split('=')[-1],'titolo':TITLE,'regioni':'Campania','scadenza':'2099-12-27T23:59',
+              'aggiornato_inpa':'2026-12-18T12:00:00Z','url_inpa':URL}
+        out.writerow(base)
+        out.writerow({**base,'id':'1'*32,'url_inpa':URL})
+        out.writerow({**base,'url_inpa':'https://external.example/?concorso_id='+base['id']})
+        out.writerow({**base,'regioni':'Lazio'})
+        self.assertEqual(list(inpa_discovery_entries(buffer.getvalue().encode(),'2026-12-18')),[URL])
+
+    def test_feed_recovers_missing_sitemap_url_but_not_unverified_facts(self):
+        crawler=Crawler()
+        self.addCleanup(crawler.session.close)
+        crawler.inpa_metadata[URL]={'campania':True,'closed':False,'title':TITLE,'name':'Ente','province':'Salerno','closing':'27 Dicembre 2099 23:59'}
+        crawler.document_layout[PDF]=LAYOUT
+        crawler.pdf_hashes[PDF]='a'*64
+        calls=[]
+        def get(target,**options):
+            calls.append(target)
+            if target==INPA_SITEMAP:return ('inpa_sitemap','',{},target)
+            if target==INPA_DISCOVERY_FEED:return ('inpa_discovery','',{URL:{'title':TITLE,'closing':'2099-12-27','revision':'1'}},target)
+            if target==URL:return ('html',TITLE,[('Allegato A) Concorso centro famiglia.pdf',PDF)],target)
+            raise RuntimeError('robots.txt: accesso non consentito')
+        with patch.object(crawler,'get',side_effect=get):
+            rows,diag=crawler.scan({**SOURCE,'discovery_feed':INPA_DISCOVERY_FEED})
+        self.assertIn(URL,calls)
+        self.assertFalse(rows)
+        self.assertEqual(diag['inpa_unresolved'][0]['url'],URL)
+        self.assertEqual(diag['acquisition']['inpa_feed_regional_leads'],1)
 
     def test_oldest_entries_get_reserved_slots(self):
         entries={str(i):str(100-i) for i in range(100)}

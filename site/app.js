@@ -81,6 +81,7 @@ function render(){
    if(details.length)c.append(el('p',details.join(' · '),'meta'));
   }
   if(s.url)c.append(link('Fonte originale',s.url));
+  if(s.discovery_attribution)c.append(link(s.discovery_attribution.name,s.discovery_attribution.url));
   for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));
   for(const lead of s.inpa_unresolved||[]){c.append(el('p',lead.reason+' · '+lead.title,'meta'),link('Verifica scheda inPA',lead.url));}
   monitor.append(c);

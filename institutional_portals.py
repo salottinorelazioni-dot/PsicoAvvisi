@@ -1,6 +1,9 @@
 """Public entries from national and regional institutional portals."""
 from pathlib import Path
 import re
+import csv
+import io
+from datetime import date
 import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urljoin, urlsplit
@@ -11,6 +14,7 @@ BURC_HOST = 'burc.regione.campania.it'
 BURC_HOSTS = (BURC_HOST, 'www.'+BURC_HOST)
 INPA_HOSTS = ('inpa.gov.it', 'www.inpa.gov.it')
 INPA_SITEMAP = 'https://www.inpa.gov.it/sitemap-bandi.xml'
+INPA_DISCOVERY_FEED = 'https://ossian.cloud/concorsi/dati/concorsi-aperti.csv'
 INPA_DETAIL_LIMIT = 48
 BURC_ISSUE_LIMIT = 3
 UNISA_TEACHING = '/home/bandi/concorsi-selezioni/incarichi-di-insegnamento/dipartimenti'
@@ -144,6 +148,33 @@ def inpa_sitemap_entries(content):
             links[target] = max(stamp, links.get(target, ''))
     # This date is a crawl checkpoint and never a publication date.
     return dict(sorted(links.items(), key=lambda item: item[1], reverse=True))
+
+
+def inpa_discovery_entries(content, today):
+    """CC BY 3.0 public CSV: regional leads only, never catalogue evidence."""
+    records=csv.DictReader(io.StringIO(content.decode('utf-8-sig')))
+    required={'id','titolo','regioni','scadenza','aggiornato_inpa','url_inpa'}
+    if not required.issubset(records.fieldnames or []):
+        raise ValueError('Schema del feed inPA non riconosciuto')
+    leads={}
+    for i,row in enumerate(records):
+        if i>=10000:raise ValueError('Feed inPA oltre il limite di righe')
+        if 'campania' not in {v.strip().casefold() for v in (row['regioni'] or '').split('|')}:continue
+        identifier=row['id'] or ''
+        target=row['url_inpa'] or ''
+        p=urlsplit(target)
+        if (p.scheme!='https' or p.netloc not in INPA_HOSTS or p.path!='/bandi-e-avvisi/dettaglio-bando-avviso/'
+                or parse_qs(p.query).get('concorso_id')!=[identifier] or not re.fullmatch(r'[a-zA-Z0-9]{16,64}',identifier)):
+            continue
+        closing=(row['scadenza'] or '')[:10]
+        try:
+            if date.fromisoformat(closing)<date.fromisoformat(today):continue
+        except ValueError:continue
+        url=f'https://www.inpa.gov.it{p.path}?concorso_id={identifier}'
+        revision=(row['aggiornato_inpa'] or '')[:40]
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}(?:T[0-9:+.Z-]+)?',revision):revision=''
+        leads[url]={'title':(row['titolo'] or '')[:400],'closing':closing,'revision':revision}
+    return leads
 
 
 def pending_entries(entries, saved, limit, priority=(), *, fair=False):

@@ -25,9 +25,9 @@ from smart_validator import validate as smart_validate, validate_amendment, co_p
 from render_public import render_public
 from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
-    INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT, PROVINCES,
+    INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT, INPA_DISCOVERY_FEED, PROVINCES,
     gazzetta_page, inpa_sitemap_entries, inpa_metadata, burc_pdf, burc_links, burc_pages, burc_notices,
-    pending_entries, record_read, inpa_principal_candidates,
+    pending_entries, record_read, inpa_principal_candidates, inpa_discovery_entries,
 )
 from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
@@ -415,6 +415,8 @@ class Crawler:
                 obj=('gazette_pdf',burc_pages(data),[],url)
             elif urlsplit(url).hostname in INPA_HOSTS and urlsplit(url).path=='/sitemap-bandi.xml':
                 obj=('inpa_sitemap','',inpa_sitemap_entries(data),url)
+            elif url==INPA_DISCOVERY_FEED:
+                obj=('inpa_discovery','',inpa_discovery_entries(bytes(data),datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()),url)
             else:
                 content_type=r.headers.get('Content-Type','').lower()
                 fingerprint=hashlib.sha256(data).hexdigest()
@@ -967,6 +969,17 @@ class Crawler:
                 continue
             if kind=='inpa_sitemap':
                 reads_official_listing=True
+                # An optional open, licensed source supplies regional leads.
+                # All facts still come from the official inPA page and PDF.
+                feed_leads={}
+                if src.get('discovery_feed')==INPA_DISCOVERY_FEED:
+                    feed=get(INPA_DISCOVERY_FEED,stage='listing')
+                    if feed and feed[0]=='inpa_discovery':
+                        feed_leads=feed[2]
+                        metrics['inpa_feed_regional_leads']=len(feed_leads)
+                        for url,lead in feed_leads.items():
+                            links.setdefault(url,lead['revision'])
+                        observed.update(feed_leads)
                 active=[]
                 for url in links:
                     saved=previous.get(notice_id(src['id'],url),{})
@@ -980,7 +993,15 @@ class Crawler:
                 limit=min(INPA_BACKLOG_LIMIT if self.adaptive else INPA_DETAIL_LIMIT,
                           max(0,self.max_requests-self.count))
                 metrics['inpa_detail_limit']=limit
-                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=priority,fair=self.adaptive)
+                feed_priority=sorted((url for url,lead in feed_leads.items()
+                    if url not in priority and (not (progress or {}).get(url) or
+                        (progress or {})[url].get('revision')!=links[url] or
+                        (progress or {})[url].get('failures'))),
+                    key=lambda url:(not hit(DIRECT,feed_leads[url]['title']),
+                                    not hit(GENERIC_CONTEXT,feed_leads[url]['title']),feed_leads[url]['closing']))
+                feed_priority=feed_priority[:max(0,(limit-len(priority))*2//3)]
+                metrics['inpa_feed_priority']=len(feed_priority)
+                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=[*priority,*feed_priority],fair=self.adaptive)
                 metrics['reused']+=len(links)-pending
                 for link in batch:
                     if self.count>=self.max_requests:
@@ -1219,6 +1240,8 @@ class Crawler:
             diagnostic['semantic_reviews']=semantic_reviews
         if inpa_unresolved:
             diagnostic['inpa_unresolved']=inpa_unresolved[:50]
+        if is_inpa and src.get('discovery_feed')==INPA_DISCOVERY_FEED:
+            diagnostic['discovery_attribution']={'name':'inPA (Dipartimento della Funzione Pubblica), estratto Ossian · CC BY 3.0','url':INPA_DISCOVERY_FEED}
         return notices,diagnostic
 
 def main():

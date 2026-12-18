@@ -319,6 +319,9 @@ Il sito genera catalog.json durante il rilascio, senza la diagnostica delle
 fonti; data.json e schools.json sono consultati su richiesta. Il catalogo
 originale resta disponibile per Telegram, benchmark e controlli di integrità.
 Il layout presenta profilo, posti documentati, orario e scadenza con priorità.
-Restano da misurare la copertura live e l'efficacia delle fonti alternative:
-nessun aggregatore esterno è stato integrato senza una verifica dei dati e
-delle condizioni di riutilizzo.
+La fonte pubblica Ossian (https://ossian.cloud/concorsi/dati.html) offre
+un CSV aggiornato con contenuti inPA CC BY 3.0. È usata esclusivamente per
+dare priorità alle schede ufficiali della Campania, mai per attestarne
+professioni, posti, scadenze o candidabilità; se non accessibile, rimane
+operativa la sitemap inPA. Il catalogo riporta l'attribuzione. Restano da
+misurare la copertura live e l'effettivo incremento di bandi verificati.

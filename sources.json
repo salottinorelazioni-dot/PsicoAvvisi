@@ -87,6 +87,8 @@
   },
   {
     "id": "inpa",
+    "discovery_feed": "https://ossian.cloud/concorsi/dati/concorsi-aperti.csv",
+    "semantic_pilot": true,
     "active_recheck_limit": 6,
     "source_type": "inpa_sitemap",
     "name": "inPA – portale reclutamento",
