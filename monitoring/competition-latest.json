@@ -1,0 +1,52 @@
+{
+  "observed_on": "2026-12-18",
+  "reports": [
+    {
+      "portal": "Filo di Arianna",
+      "region": "Campania",
+      "status": "risultati_non_leggibili",
+      "links_read": 0,
+      "detail_errors": 0
+    },
+    {
+      "portal": "PsiGo",
+      "region": "Campania",
+      "status": "ok",
+      "links_read": 1,
+      "detail_errors": 0
+    },
+    {
+      "portal": "Filo di Arianna",
+      "region": "Lazio",
+      "status": "risultati_non_leggibili",
+      "links_read": 0,
+      "detail_errors": 0
+    },
+    {
+      "portal": "PsiGo",
+      "region": "Lazio",
+      "status": "ok",
+      "links_read": 1,
+      "detail_errors": 0
+    },
+    {
+      "portal": "PsiGo – proposte di lavoro",
+      "region": "Campania/Lazio",
+      "status": "richiede_filtro_interattivo",
+      "links_read": 0,
+      "detail_errors": 0
+    }
+  ],
+  "observations": [
+    {
+      "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+      "source_id": "inpa",
+      "issuer_listing": false,
+      "region": "Campania",
+      "observed_in": [
+        "PsiGo"
+      ]
+    }
+  ],
+  "requests": 8
+}
