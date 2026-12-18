@@ -179,6 +179,9 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
         diag.update(province=src['province'], sector=src['sector'], requests=requests,resources=resources)
         if src.get('pilot'):
             diag['pilot'] = True
+        if src.get('social_source'):
+            diag['social_source']=True
+            diag['registry_reference']=src.get('registry_reference')
         if src.get('school_registry_id'):
             diag['school_registry_id'] = src['school_registry_id']
         for key in ('burc_reference_codes','burc_verified_school_code','burc_site_evidence',

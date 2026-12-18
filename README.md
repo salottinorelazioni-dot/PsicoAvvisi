@@ -325,3 +325,30 @@ dare priorità alle schede ufficiali della Campania, mai per attestarne
 professioni, posti, scadenze o candidabilità; se non accessibile, rimane
 operativa la sitemap inPA. Il catalogo riporta l'attribuzione. Restano da
 misurare la copertura live e l'effettivo incremento di bandi verificati.
+
+## 0.6.3 — Copertura istituzionale e priorità documentale
+
+Ispirazione funzionale dal confronto con i servizi pubblici, senza
+riprodurne l'interfaccia, il codice, le schede o il database: le selezioni
+multiprofilo devono essere analizzate per singola figura professionale,
+anche quando il titolo non menziona la psicologia. Il registro degli
+ambiti territoriali della Regione Campania (Carta dei servizi per
+l'autismo, DGR 124/2024) permette di individuare ulteriori fonti sociali
+ufficiali, complementari a inPA, BURC, ASL, università e scuole.
+Il servizio istituzionale Filo di Arianna (https://oprc.it/news/online-filo-di-arianna-ricerca-bandi-psicologia/)
+dichiara più di 500 fonti nazionali e regole/parser automatici: è un
+riferimento comparativo pubblico, non una sorgente di dati incorporata.
+Non conosciamo gli algoritmi privati degli altri servizi.
+
+Il motore ordina le schede candidabili per segnali professionali,
+contesto, multiprofilo, natura dell'ente e profili esplicitamente
+non pertinenti. Questi segnali stabiliscono l'ordine di lettura,
+non l'ammissibilità; manteniamo quote di recupero per gli altri
+documenti e i controlli sulla fonte ufficiale. La diagnostica conta
+le fonti istituzionali e sociali realmente raggiunte, priorità e
+letture rinviate. Il nuovo catalogo distingue i bandi con scadenza
+rilevata dalle segnalazioni ufficiali recenti ancora da verificare:
+queste ultime non entrano nel conteggio dei verificati o nelle
+notifiche Telegram. Il portale di riferimento resta sempre consultabile.
+Campania (tutti i settori), Lazio (solo scuole), stessa scansione
+automatica giornaliera, budget e vincoli robots invariati.

@@ -173,7 +173,8 @@ def inpa_discovery_entries(content, today):
         url=f'https://www.inpa.gov.it{p.path}?concorso_id={identifier}'
         revision=(row['aggiornato_inpa'] or '')[:40]
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}(?:T[0-9:+.Z-]+)?',revision):revision=''
-        leads[url]={'title':(row['titolo'] or '')[:400],'closing':closing,'revision':revision}
+        leads[url]={'title':(row['titolo'] or '')[:400],'closing':closing,'revision':revision,
+                    'entity':(row.get('ente') or '')[:300],'professions':(row.get('professioni') or '')[:200]}
     return leads
 
 
@@ -233,6 +234,8 @@ def inpa_metadata(soup, *, include_other_regions=False):
         'closing': labels.get('data chiusura candidature', ''),
         'closed':bool(portal_status),
         'portal_status':portal_status,
+        'open':bool(status and text(status).casefold()=='aperto'),
+        'issuer_url':labels.get('link al sito della pa',''),
     }
 
 

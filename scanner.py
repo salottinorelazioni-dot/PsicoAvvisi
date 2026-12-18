@@ -31,6 +31,7 @@ from institutional_portals import (
 )
 from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
+from institutional_priority import rank as institutional_rank, rank_lead, reason_for
 
 ROOT=Path(__file__).parent
 UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
@@ -586,7 +587,7 @@ class Crawler:
             resolved=cached[3] if cached else primary
             scope=None
             if resolved in self.document_layout and not academic:
-                if src['id']=='inpa':
+                if src['sector']!='Scuole':
                     scope=counted_recruitment_scope(resolved,self.document_layout[resolved],[(u,b) for u,b in pay_parts if u==url])
                 if scope is None:
                     scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality'))
@@ -649,6 +650,8 @@ class Crawler:
             if url in self.document_etags:
                 row['document_etag']=self.document_etags[url]
             row.update(checked)
+            if src['id']=='inpa':
+                row['verification_level']='document' if resolved and resolved in self.pdf_hashes else 'official_listing'
             trusted={url,primary,official_article}
             evidence_parts=[(part_url,text) for part_url,text in parts if part_url in trusted]
             fields=extract_evidence(evidence_parts,src.get('municipality'))
@@ -997,10 +1000,11 @@ class Crawler:
                     if url not in priority and (not (progress or {}).get(url) or
                         (progress or {})[url].get('revision')!=links[url] or
                         (progress or {})[url].get('failures'))),
-                    key=lambda url:(not hit(DIRECT,feed_leads[url]['title']),
-                                    not hit(GENERIC_CONTEXT,feed_leads[url]['title']),feed_leads[url]['closing']))
+                    key=lambda url:(rank_lead(feed_leads[url]),
+                                    (progress or {}).get(url,{}).get('failures',0),feed_leads[url]['closing']))
                 feed_priority=feed_priority[:max(0,(limit-len(priority))*2//3)]
                 metrics['inpa_feed_priority']=len(feed_priority)
+                metrics['inpa_feed_relevant_priority']=sum(rank_lead(feed_leads[u])<=2 for u in feed_priority)
                 batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=[*priority,*feed_priority],fair=self.adaptive)
                 metrics['reused']+=len(links)-pending
                 for link in batch:
@@ -1043,18 +1047,24 @@ class Crawler:
                         pay_parts.append((final,evidence))
                     title=metadata['title']
                     candidates=inpa_principal_candidates(sub)
+                    candidate_rank=institutional_rank(title,metadata['name'])
+                    metrics['inpa_priority_'+str(candidate_rank)]+=1
                     # No merging of distinct principal documents. A candidate is
                     # read only through get(), with the same robots and budgets.
                     primary=None
                     unresolved=None
                     if candidates and not rejected(title) and hit(RECRUIT,title):
-                        if len(candidates)!=1:
+                        if (candidate_rank==4 and not hit(DIRECT,passage)
+                                and (metrics['inpa_document_low_priority']>=2 or len(docs)>=INPA_DOCUMENT_LIMIT-2)):
+                            unresolved='Lettura di un profilo non prioritario rinviata'
+                        elif len(candidates)!=1:
                             unresolved='Più allegati principali plausibili'
                         elif len(docs)>=INPA_DOCUMENT_LIMIT or self.count>=self.max_requests:
                             unresolved='Budget documentale da recuperare'
                         else:
                             candidate=candidates[0]
                             docs.add(candidate)
+                            if candidate_rank==4:metrics['inpa_document_low_priority']+=1
                             doc=get(candidate,stage='document')
                             if doc and doc[0]=='pdf' and doc[1]:
                                 primary=candidate
@@ -1063,7 +1073,7 @@ class Crawler:
                                 metrics['inpa_principal_read']+=1
                             else:
                                 unresolved='Documento principale non acquisibile'
-                    if not candidates and not rejected(title) and hit(GENERIC_CONTEXT,title):
+                    if not candidates and not rejected(title) and candidate_rank in (1,2) and hit(RECRUIT,title):
                         unresolved='Collegamento al documento principale non riconosciuto'
                     before=len(notices)
                     add(title,link,passage,[primary] if primary else [],pay_parts,metadata,primary_url=primary)
@@ -1089,12 +1099,18 @@ class Crawler:
                         record_read(checkpoint,link,links[link],False)
                         pending+=1
                         lead={'url':link,'title':title[:400],'entity':metadata['name'],
-                              'closing':closing,'documents':candidates[:3],'reason':unresolved}
+                              'closing':closing,'documents':candidates[:3],'reason':unresolved,
+                              'priority':candidate_rank,'priority_reason':reason_for(candidate_rank),
+                              'province':metadata['province'],'last_checked':today,
+                              'portal_open':metadata.get('open',False),'deadline':closing_day,'deadline_time':closing_time}
+                        issuer_url=metadata.get('issuer_url','')
+                        if public_http_url(issuer_url):lead['issuer_url']=issuer_url
                         checkpoint[link]['review']=lead
                         metrics['inpa_document_pending']+=1
                     if len(notices)>before:
                         metrics['inpa_profile_matches']+=1
-                inpa_unresolved.extend(row['review'] for row in checkpoint.values() if row.get('review'))
+                inpa_unresolved.extend(sorted((row['review'] for row in checkpoint.values() if row.get('review')),
+                    key=lambda lead:(lead.get('priority',9),lead.get('deadline') or '9999')))
                 metrics['pending']=pending
                 continue
             if kind=='gazette_pdf':
@@ -1138,7 +1154,7 @@ class Crawler:
                     for issue in batch:
                         queue.append((issue,depth+1))
                     continue
-            for title,link in sorted(links,key=lambda pair: (not bool(previous_pdf(*pair)),not is_specialty(*pair),not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]))):
+            for title,link in sorted(links,key=lambda pair: (not bool(previous_pdf(*pair)),not is_specialty(*pair),not bool(portal_kind(pair[1])),not hit(DIRECT,pair[0]),not hit(INDIRECT,pair[0]),institutional_rank(pair[0],src['name']) if src.get('social_source') else 0)):
                 if is_gazzetta and title=='Sommario Gazzetta':
                     queue.append((link,depth+1))
                     continue
@@ -1170,6 +1186,9 @@ class Crawler:
                 update=bool((ANNOUNCEMENT.search(title[:100]) or (self.smart_validator and school and CANCEL_ACT_TITLE.search(title[:150]))) and hit(NOTICE,title))
                 if link in detail: continue
                 route='regular' if update else title_route(title)
+                if (src.get('social_source') and not update and route=='regular'
+                        and institutional_rank(title,src['name'])==4 and not hit(DIRECT,title)):
+                    route='generic'
                 row_primary,row_files=self.institutional_attachments.get(actual,{}).get(link,(None,[]))
                 school_files=self.school_attachments.get(actual,{}).get(link,[])
                 explicit_principal=bool(row_primary or any(attachment_names_principal(urlsplit(target).path.rsplit('/',1)[-1]) for target in school_files))
@@ -1194,6 +1213,7 @@ class Crawler:
                 # Keep explicitly configured seeds first and preserve ties.
                 queue.sort(key=lambda q: -1 if q[1]==0 else school_ranks.get(q[0],4))
         ordered=sorted(deferred.items(),key=lambda item: (
+            institutional_rank(item[1][0],src['name']) if src.get('social_source') else 0,
             not hit(GENERIC_CONTEXT,item[1][0]), not bool(self.institutional_attachments.get(item[1][1],{}).get(item[0])),
         ))
         # Keep the original generic slots first; new contextual candidates

@@ -2,7 +2,7 @@
 
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {amendment,calendar,unread,verifiedDeadline}=require('../site/opportunities.js');
+const {amendment,calendar,unread,verifiedDeadline,institutionalLeadCurrent}=require('../site/opportunities.js');
 
 const url='https://ente.example.it/bandi/32';
 const base={id:'a',title:'Psicologo, centro famiglie',entity:'Comune',url,
@@ -89,4 +89,12 @@ test('SmartValidator discordance never creates a confirmed reminder or false exp
  assert.equal(isExpiredNotice(row,today,clock),false);
  const active={...base,smart_validation:{deadline_review_required:true}};
  assert.equal(verifiedDeadline(active,active,today,clock),null);
+});
+
+test('institutional leads expire separately from verified notices', () => {
+ const lead={priority:1,deadline:'2026-12-18',deadline_time:'12:00',last_checked:'2026-12-17'};
+ assert.equal(institutionalLeadCurrent(lead,'2026-12-18','11:59'),true);
+ assert.equal(institutionalLeadCurrent(lead,'2026-12-18','12:01'),false);
+ assert.equal(institutionalLeadCurrent({...lead,priority:2},'2026-12-18','11:59'),false);
+ assert.equal(institutionalLeadCurrent({...lead,last_checked:'2026-12-16'},'2026-12-18','11:59'),false);
 });

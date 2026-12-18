@@ -54,6 +54,14 @@ function render(){
   monitor.replaceChildren();
   if(data.source_summary&&!data.sources.length){monitor.append(el('p','Caricamento della diagnostica…','meta'));loadDiagnostics();return;}
   renderSchoolCoverage(monitor,false);
+ const institutional=data.institutional_summary;
+ if(institutional?.total){
+  const summary=el('section',null,'profile-panel');
+  summary.append(el('h3','Fonti istituzionali'),
+   el('p',`${institutional.reached} / ${institutional.total} raggiunte · ${institutional.without_errors} senza errori rilevati`,'meta'),
+   el('p',`Ambiti sociali: ${institutional.social_reached} / ${institutional.social_total} raggiunti · ${institutional.social_without_errors} senza errori rilevati`,'meta'));
+  monitor.append(summary);
+ }
  if(data.semantic?.documents>0)monitor.append(el('p','Analisi semantica sperimentale · '+data.semantic.documents+' documenti esaminati · '+data.semantic.to_review+' segnali da valutare.','meta'));
  if(data.semantic?.generic_reads)monitor.append(el('p',`Titoli generici analizzati: ${data.semantic.generic_reads} · Avvisi riconosciuti dalle regole: ${data.semantic.generic_matches}.`,'meta'));
  if(data.semantic?.error)monitor.append(el('p','Analisi semantica: '+data.semantic.error,'meta'));
@@ -76,7 +84,7 @@ function render(){
   const a=s.acquisition;
   c.append(el('p',a?`${s.pages} pagine · ${a.links} link rilevati · ${a.details_read||0} schede lette · ${a.documents_read} documenti letti · ${s.matches} corrispondenze`:`${s.pages} pagine · ${s.details} avvisi analizzati · ${s.matches} corrispondenze`,'meta'));
   if(a){
-   const steps=[['reverified_pdf','PDF verificati tramite impronta'],['active_rechecked','schede inPA attive ricontrollate'],['portal_closed','chiusure confermate dal portale'],['generic_read','titoli generici letti'],['generic_matches','avvisi recuperati dalle regole'],['semantic_read','documenti letti dal modello'],['listing_errors','errori nelle pagine'],['detail_errors','errori nelle schede'],['document_errors','errori nei documenti'],['discarded','avvisi esclusi'],['missing_deadline','senza scadenza verificata'],['reused','letture riutilizzate'],['pending','letture da recuperare']];
+   const steps=[['reverified_pdf','PDF verificati tramite impronta'],['active_rechecked','schede inPA attive ricontrollate'],['inpa_feed_regional_leads','segnalazioni regionali'],['inpa_feed_relevant_priority','schede prioritarie pertinenti o multiprofilo'],['inpa_document_low_priority','documenti non prioritari tentati'],['inpa_principal_read','documenti principali letti'],['portal_closed','chiusure confermate dal portale'],['generic_read','titoli generici letti'],['generic_matches','avvisi recuperati dalle regole'],['semantic_read','documenti letti dal modello'],['listing_errors','errori nelle pagine'],['detail_errors','errori nelle schede'],['document_errors','errori nei documenti'],['discarded','avvisi esclusi'],['missing_deadline','senza scadenza verificata'],['reused','letture riutilizzate'],['pending','letture da recuperare']];
    const details=steps.filter(([key])=>a[key]).map(([key,label])=>`${a[key]} ${label}`);
    if(details.length)c.append(el('p',details.join(' · '),'meta'));
   }
@@ -122,12 +130,22 @@ function render(){
   noticeOpportunities.semanticReviewCurrent(r,today(),italyTime())&&
   noticeFilters.territoryMatches(r,province)&&(!sector||r.sector===sector)&&
   noticeFilters.matches({...r,document_evidence:{passage:{value:r.passage}}},query,pay,access,{...criteria,acceptPosition:null})):[];
- const total=rows.length+reviews.length;
+ const pendingLeads=browsing?(data.institutional_leads||[]).filter(r=>
+  noticeOpportunities.institutionalLeadCurrent(r,today(),italyTime())&&
+  noticeFilters.territoryMatches(r,province)&&(!sector||r.sector===sector)&&
+  noticeFilters.matches(r,query,pay,access,{...criteria,acceptPosition:null})):[];
+ const shownLeads=status==='document'?pendingLeads:[];
+ const total=rows.length+reviews.length+shownLeads.length;
  $('result-count').textContent=total===1?'1 risultato':`${total} risultati`;
  $('results-title').textContent=tab==='saved'?'Opportunità salvate':query.length?'Risultati di ricerca':
   ({open:'Bandi aperti',recent:'Nuove opportunità',imminent:'Bandi in scadenza',expired:'Archivio storico',
     document:'Documenti da acquisire',unknown:'Opportunità da verificare',all:'Archivio completo'}[status]);
  renderActiveFilters();
+ if(browsing&&status!=='document'&&pendingLeads.length){
+  const button=el('button',pendingLeads.length===1?'1 segnalazione da verificare':pendingLeads.length+' segnalazioni da verificare','pending-shortcut');
+  button.type='button';button.onclick=()=>{$('status').value='document';updateFilters();};
+  root.append(button);
+ }
  if(!total){
   const empty=el('div',tab==='saved'?'Non hai ancora salvato bandi.':data.last_scan?'Nessun bando corrisponde ai filtri selezionati.':'Archivio in caricamento.','empty');
   if(browsing&&status==='open'&&data.notices.length){
@@ -148,6 +166,18 @@ function render(){
    el('blockquote',row.passage,'notice-summary'),link('Passaggio nella fonte ufficiale',row.source));
   if(row.url!==row.source)card.append(link('Vedi avviso',row.url));
   root.append(card);
+ }
+ for(const lead of shownLeads){
+  const c=el('article',null,'notice pending-notice');
+  c.append(el('span','Segnalazione non confermata','status-chip unknown'),el('h3',lead.title),
+   el('p',lead.entity+' · '+lead.province,'entity-name'),
+   el('p','Termine riportato su inPA: '+fmt(lead.deadline)+(lead.deadline_time?' ore '+lead.deadline_time:''),'deadline-fact'),
+   el('p',lead.priority_reason+'. '+lead.reason+'. Profilo e requisiti non verificati nel bando integrale.','meta'));
+  const actions=el('div',null,'notice-actions');
+  const source=link('Consulta scheda ufficiale',lead.url);source.className='view-notice';
+  actions.append(source);
+  if(lead.issuer_url)actions.append(link('Sito dell’ente',lead.issuer_url));
+  c.append(actions);root.append(c);
  }
 }
 const scrollPositions=new Map();
@@ -660,6 +690,7 @@ function renderNotice(r,matches=[]){
  const unread=r.documents?.length?'Allegato pubblicato · lettura automatica non disponibile':'Manca una fonte consultabile per la scadenza';
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
  facts.prepend(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):'')+(Number.isFinite(remains)?(remains===0?' · oggi':remains===1?' · 1 giorno':' · '+remains+' giorni'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:r.manual_review?.manual_outcome==='expired'?'Scaduto – verifica manuale, data esatta non disponibile':r.status==='storico da verificare'?'Documento datato – scadenza non verificata':'Scadenza da verificare','deadline-fact'));c.append(facts);
+ if(r.verification_level==='official_listing')c.append(el('p','Profilo e termine dalla scheda ufficiale · allegato da consultare','meta'));
  const access=r.document_evidence?.external_access;
  if(access?.source&&access.evidence&&matchAccess[access.value]){
   facts.append(el('span',matchAccess[access.value],'access-label'));

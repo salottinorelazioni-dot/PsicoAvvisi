@@ -371,3 +371,10 @@ body[data-tab=home] .directory,body[data-tab=saved] #results{grid-template-colum
 .notice:has(.status-chip.expired) .deadline-fact{background:var(--field);color:var(--muted)}
 .notice-actions .view-notice{min-height:48px;border-radius:12px}
 @media(max-width:600px){.notice{padding:16px}.facts{gap:10px 14px}.fact{min-width:0}.notice h3{letter-spacing:-.02em}}
+
+/* v42: unconfirmed discovery stays separate from verified opportunities. */
+.pending-shortcut{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:12px;color:var(--brand);font-weight:650;font-size:14px;cursor:pointer}
+.pending-shortcut::after{content:'›';font-size:21px;line-height:1}
+.pending-notice{border-left:4px solid var(--muted)}
+.pending-notice .deadline-fact{color:var(--text);margin:12px 0}
+.pending-notice .notice-actions{display:flex;flex-wrap:wrap;gap:8px}

@@ -94,7 +94,8 @@
     "name": "inPA – portale reclutamento",
     "province": "Campania",
     "sector": "Enti pubblici",
-    "url": "https://www.inpa.gov.it/bandi-e-avvisi/"
+    "url": "https://www.inpa.gov.it/bandi-e-avvisi/",
+    "discovery_policy": "regional-priority-v2"
   },
   {
     "id": "burc",
@@ -120,7 +121,9 @@
     "province": "Salerno",
     "sector": "Sanità",
     "url": "https://www.aslsalerno.it/pagina2536_delibere.html",
-    "alternate_start_urls": ["https://www.aslsalerno.it/pagina2518_avvisi-e-concorsi.html"],
+    "alternate_start_urls": [
+      "https://www.aslsalerno.it/pagina2518_avvisi-e-concorsi.html"
+    ],
     "pilot": true
   },
   {
@@ -193,7 +196,11 @@
     "province": "Avellino",
     "sector": "Enti pubblici",
     "url": "https://pianosociale-a1.it/it",
-    "pilot": true
+    "pilot": true,
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
   },
   {
     "id": "ambito-c08",
@@ -201,7 +208,11 @@
     "province": "Caserta",
     "sector": "Enti pubblici",
     "url": "https://www.ambitoterritorialec8.it/it-it/informazioni-/avvisi",
-    "pilot": true
+    "pilot": true,
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
   },
   {
     "id": "ambito-s10",
@@ -209,7 +220,11 @@
     "province": "Salerno",
     "sector": "Enti pubblici",
     "url": "https://www.agoras10.it/",
-    "pilot": true
+    "pilot": true,
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
   },
   {
     "id": "ambito-s6",
@@ -217,7 +232,11 @@
     "province": "Salerno",
     "sector": "Enti pubblici",
     "url": "https://consorziovalleirnos6.it/",
-    "pilot": true
+    "pilot": true,
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
   },
   {
     "id": "gazzetta",
@@ -344,7 +363,10 @@
     "province": "Avellino",
     "sector": "Enti pubblici",
     "url": "https://www.servizisocialia5.com/category/avvisi-bandi-e-concorsi/",
-    "pilot": true
+    "pilot": true,
+    "social_source": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
   },
   {
     "id": "liceo-rummo-benevento",
@@ -380,6 +402,172 @@
     "sector": "Enti pubblici",
     "url": "https://www.seleinclusione.it/category/avvisi-e-bandi/",
     "pilot": true,
-    "semantic_pilot": true
+    "semantic_pilot": true,
+    "social_source": true,
+    "read_generic_notices": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-a3",
+    "name": "Consorzio dei Servizi Sociali Alta Irpinia – A03",
+    "province": "Avellino",
+    "sector": "Enti pubblici",
+    "url": "https://consorzioaltairpinia.it/zf/index.php/bandi-di-concorso",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-a04",
+    "name": "Azienda Speciale Consortile A04",
+    "province": "Avellino",
+    "sector": "Enti pubblici",
+    "url": "https://www.halleyweb.com/azspcon/zf/index.php/bandi-di-concorso",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+    "alternate_start_urls": [
+      "https://www.ambitoa04.it/avvisi-e-bandi-di-gara/"
+    ]
+  },
+  {
+    "id": "ambito-b2",
+    "name": "Azienda Speciale Consortile B02",
+    "province": "Benevento",
+    "sector": "Enti pubblici",
+    "url": "https://www.aziendaservizisocialib2.it/category/avvisi/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-b4",
+    "name": "Consorzio Ambito B4",
+    "province": "Benevento",
+    "sector": "Enti pubblici",
+    "url": "https://consorzioambitob4.it/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-c2",
+    "name": "Ambito territoriale C02 – Maddaloni",
+    "province": "Caserta",
+    "sector": "Enti pubblici",
+    "url": "https://www.ambitoc2.it/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-n16",
+    "name": "Azienda Speciale Consortile SOL.A.R.I.S. – N16",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://www.aziendaspecialesolarisambiton16.it/it-it/atti-pubblicazioni-",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+    "alternate_start_urls": [
+      "https://www.aziendaspecialesolarisambiton16.it/en-us/informazioni-/avvisi"
+    ]
+  },
+  {
+    "id": "ambito-n17",
+    "name": "Azienda Speciale Consortile Ambito N17",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://www.aziendaspecialen17.it/casile17/zf/index.php/bandi-di-concorso",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-n19",
+    "name": "Azienda Consortile A.C.C.C. N19",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://www.aziendaconsortilen19.it/?page_id=16057",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16",
+    "alternate_start_urls": [
+      "https://www.aziendaconsortilen19.it/"
+    ]
+  },
+  {
+    "id": "ambito-n23",
+    "name": "Ambito territoriale N23 – Nola",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://ambitosocialen23.it/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-n33",
+    "name": "Azienda Speciale Consortile Penisola Sorrentina – N33",
+    "province": "Napoli",
+    "sector": "Enti pubblici",
+    "url": "https://www.aspspenisolasorrentina.it/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-s01-2",
+    "name": "Azienda Speciale Consortile Comunità Sensibile – S01_2",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://www.comunitasensibile.it/index.php",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-s01-3",
+    "name": "Azienda Consortile Agro Solidale – S01_3",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://agrosolidale.it/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-s02",
+    "name": "Azienda Speciale Consortile Cava Costa Amalfi – S02",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://www.pianodizonas2.it/bandi/avvisi-e-bandi/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
+  },
+  {
+    "id": "ambito-s05",
+    "name": "Piano Sociale di Zona S05 – Salerno",
+    "province": "Salerno",
+    "sector": "Enti pubblici",
+    "url": "https://www.pianosociales5.it/",
+    "social_source": true,
+    "read_generic_notices": true,
+    "semantic_pilot": true,
+    "registry_reference": "https://www.regione.campania.it/sites/default/assets/asset/documents/carta-dei-servizi-autismo-dgrc-124-2024.pdf#page=16"
   }
 ]

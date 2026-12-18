@@ -21,6 +21,11 @@ const noticeOpportunities = (() => {
   const positions=row.positions?.length?row.positions:[row];
   return positions.every(position=>!position.deadline_conflicts?.length&&deadlinePassed(position,today,clock));
  }
+ function institutionalLeadCurrent(lead,today,clock){
+  if(![0,1].includes(lead.priority)||!datePattern.test(lead.deadline||'')||!datePattern.test(lead.last_checked||''))return false;
+  const age=(Date.parse(today)-Date.parse(lead.last_checked))/86400000;
+  return age>=0&&age<=1&&!deadlinePassed({deadline:lead.deadline,notice_details:{deadline_time:lead.deadline_time}},today,clock);
+ }
  function semanticReviewCurrent(review,today,clock){
   if(review.deadline_document_read!==true||deadlinePassed(review,today,clock))return false;
   return !review.deadline_conflicts?.length||review.deadline_conflicts.some(item=>!deadlinePassed({deadline:item.date},today,clock));
@@ -102,7 +107,7 @@ const noticeOpportunities = (() => {
   }
   return events;
  }
- return {calendar,amendment,unread,verifiedDeadline,isExpiredNotice,semanticReviewCurrent};
+ return {calendar,amendment,unread,verifiedDeadline,isExpiredNotice,semanticReviewCurrent,institutionalLeadCurrent};
 })();
 
 if(typeof module!=='undefined')module.exports=noticeOpportunities;
