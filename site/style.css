@@ -357,3 +357,17 @@ body[data-tab=home] .directory,body[data-tab=saved] #results{grid-template-colum
 #scan-auth-error{color:var(--alert)!important}
 .scan-dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
 #scan-auth-submit{background:var(--brand);color:var(--on-brand);border-color:transparent;font-weight:650}
+
+/* v41: compact professional cards and a readable deadline strip. */
+.notice{padding:18px;border-radius:20px;box-shadow:0 6px 22px #242b5310;border-top:3px solid var(--brand)}
+.notice-top{gap:9px;margin-bottom:12px}
+.notice h3{font-size:clamp(20px,4.8vw,23px);line-height:1.25;font-weight:760}
+.notice .entity-name{font-weight:550;font-size:14px}
+.facts{background:transparent;padding:0;gap:12px 18px;margin:17px 0}
+.fact{align-items:center;color:var(--text);font-size:14px}
+.fact.positions-fact{font-weight:750;color:var(--brand)}
+.deadline-fact{background:var(--soft);border-radius:11px;padding:12px;color:var(--brand)}
+.notice:has(.status-chip.urgent) .deadline-fact{background:var(--urgent-bg);color:var(--urgent)}
+.notice:has(.status-chip.expired) .deadline-fact{background:var(--field);color:var(--muted)}
+.notice-actions .view-notice{min-height:48px;border-radius:12px}
+@media(max-width:600px){.notice{padding:16px}.facts{gap:10px 14px}.fact{min-width:0}.notice h3{letter-spacing:-.02em}}

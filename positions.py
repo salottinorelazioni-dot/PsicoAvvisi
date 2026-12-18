@@ -84,10 +84,79 @@ def apply_position_scope(row, scope):
     deadlines = {(p['deadline'],p['notice_details']['deadline_time']) for p in positions}
     if len(deadlines)==1 and next(iter(deadlines))[0]:
         first = positions[0]
-        row.update(deadline=first['deadline'],deadline_evidence=first['deadline_evidence'],deadline_source=first['source'])
+        row.update(deadline=first['deadline'],deadline_evidence=first['deadline_evidence'],deadline_source=first.get('deadline_source',first['source']))
         row['notice_details']['deadline_time'] = first['notice_details']['deadline_time']
     else:
         row.update(deadline=None,deadline_evidence=None,deadline_source=None)
     row.pop('deadline_conflicts',None)
     if representative and representative['deadline_conflicts']:
         row['deadline_conflicts'] = representative['deadline_conflicts']
+
+
+def counted_recruitment_scope(url, layout, portal_parts=()):
+    """Multi-profile competitions with explicit counts, not numbered ordinals.
+
+    Accept counts only when the announced total equals the sum of the distinct
+    roles, and each role has an authoritative section heading. Shared closing
+    evidence is kept distinct from profession-specific eligibility.
+    """
+    header=re.search(r'\b(?:n\.?\s*)?(\d{1,3})\s+unit[àa]\s+di\s+personale\b',layout,re.I)
+    if not header:
+        return None
+    headings=list(re.finditer(r'^\s*\d{1,2}\.\d{1,2}\s+(?P<role>FUNZIONARI[OA][^\n;:.]{3,80})\s*$',layout,re.I|re.M))
+    if len(headings)<2:
+        return None
+    intro=layout[header.start():headings[0].start()]
+    if not re.search(r'profil[oi]\s+professional',intro,re.I):
+        return None
+    def normalized(value): return ' '.join(value.casefold().split())
+    counts={}
+    for m in re.finditer(r'^\s*(\d{1,3})[.)]\s+(Funzionar[ioae][^\n;:.]{3,80})[;.]?\s*$',intro,re.I|re.M):
+        key=normalized(m[2])
+        if key in counts:return None
+        counts[key]=(int(m[1]),m[0].strip())
+    labels={normalized(h['role']) for h in headings}
+    if set(counts)!=labels or sum(c[0] for c in counts.values())!=int(header[1]) or not all(c[0]>0 for c in counts.values()):
+        return None
+    date_sources={d:(q,url) for d,q in deadline_candidates(layout).items()}
+    for source,body in portal_parts:
+        for d,q in deadline_candidates(body).items():date_sources.setdefault(d,(q,source))
+    day,(quote,deadline_source)=next(iter(date_sources.items())) if len(date_sources)==1 else (None,(None,None))
+    common=extract_evidence([(url,intro)])
+    if common.get('external_access',{}).get('value')=='restricted':return [],{}
+    common_details=extract_details([(url,intro)],quote)
+    match=re.search(r'tempo\s+determinato\s*\(\s*(\d{1,2})\s*mesi\s*\)',intro,re.I)
+    if match:
+        common_details['months']=[{'months':int(match[1]),'source':url,'evidence':match[0]}]
+    match=re.search(r'(?:tempo\s+)?parziale\s*\(\s*(\d{1,2})\s*(?:h|ore)\s*\)',intro,re.I)
+    if match:
+        common_details['weekly']=[{'hours':int(match[1]),'source':url,'minimum':False,'evidence':match[0]}]
+    if re.search(r'tempo\s+determinato',intro,re.I) and re.search(r'\bparziale\b',intro,re.I):
+        common_details['contract_type']='Tempo determinato part-time'
+    positions=[]
+    for i,heading in enumerate(headings):
+        label=' '.join(heading['role'].split())
+        if not RELEVANT.search(label):continue
+        end=headings[i+1].start() if i+1<len(headings) else len(layout)
+        # Match the requirements section independently; do not borrow requirements
+        # of an adjacent profession or the later examination-programme sections.
+        requirements=''
+        section=re.search(r'\bRequisiti specifici per ciascun profilo\b',layout,re.I)
+        if section:
+            segment=layout[section.end():]
+            group=re.search(r'^\s*[A-Z]\)\s*'+re.escape(label)+r'\s*$',segment,re.I|re.M)
+            if group:
+                requirements=re.split(r'^\s*(?:[A-Z]\)\s*FUNZIONARI|Art\.?\s*\d+)',segment[group.end():],maxsplit=1,flags=re.I|re.M)[0]
+        body=layout[heading.end():end]
+        if section and section.start()<end:body=body[:max(0,section.start()-heading.end())]
+        fields=extract_evidence([(url,requirements or body)])
+        if fields.get('external_access',{}).get('value')=='restricted':continue
+        quantity,proof=counts[normalized(label)]
+        fields['positions']={'value':quantity,'source':url,'evidence':proof}
+        fields['profession']={'value':label.capitalize(),'source':url,'evidence':label}
+        if 'external_access' in common and 'external_access' not in fields:fields['external_access']=common['external_access']
+        positions.append({'title':label.capitalize(),'source':url,'document_evidence':fields,
+                          'deadline':day,'deadline_evidence':quote,'deadline_source':deadline_source,
+                          'deadline_conflicts':[{'date':d,'evidence':q,'source':source} for d,(q,source) in sorted(date_sources.items())] if len(date_sources)>1 else [],
+                          'notice_details':dict(common_details),'hourly_rates':collect_hourly([(url,requirements or body)])})
+    return positions,{k:common[k] for k in ('publication','portal_publication') if k in common}

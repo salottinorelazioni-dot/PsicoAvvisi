@@ -1,2 +1,2 @@
-VERSION = '0.6.1'
-UI_REVISION = 'v40'
+VERSION = '0.6.2'
+UI_REVISION = 'v41'

@@ -146,7 +146,7 @@ def inpa_sitemap_entries(content):
     return dict(sorted(links.items(), key=lambda item: item[1], reverse=True))
 
 
-def pending_entries(entries, saved, limit, priority=()):
+def pending_entries(entries, saved, limit, priority=(), *, fair=False):
     """Prioritize unseen or changed records and reserve a share for failed reads."""
     checkpoint = {url: row for url, row in saved.items()
                   if url in entries and row['revision'] == entries[url]}
@@ -158,7 +158,14 @@ def pending_entries(entries, saved, limit, priority=()):
     next_retry = [url for url in retry if url not in first]
     remaining = limit-len(first)
     reserve = min(len(next_retry), max(1, remaining//4), remaining)
-    batch = first + fresh[:remaining-reserve] + next_retry[:max(reserve, remaining-len(fresh))]
+    fresh_slots = remaining-reserve
+    # Reserve one third of the fresh slots for the oldest still unseen entries.
+    # A constant influx of new national notices can otherwise starve the backlog.
+    oldest = min(len(fresh), fresh_slots // 3) if fair else 0
+    chosen = fresh[:fresh_slots-oldest]
+    if oldest:
+        chosen += [url for url in reversed(fresh) if url not in chosen][:oldest]
+    batch = first + chosen + next_retry[:max(reserve, remaining-len(chosen))]
     pending = sum(url not in checkpoint or bool(checkpoint[url]['failures']) for url in entries)
     return batch, checkpoint, pending
 
@@ -196,6 +203,27 @@ def inpa_metadata(soup, *, include_other_regions=False):
         'closed':bool(portal_status),
         'portal_status':portal_status,
     }
+
+
+def inpa_principal_candidates(links):
+    """Only labelled official attachments, no guessed endpoints or application forms."""
+    ranked = {}
+    for label, url in links:
+        p = urlsplit(url)
+        if p.scheme != 'https' or p.hostname not in (*INPA_HOSTS, 'portale.inpa.gov.it') or p.username or p.password:
+            continue
+        if not (re.search(r'\.pdf(?:\b|$)', label, re.I) or p.path.lower().endswith('.pdf')):
+            continue
+        if not (p.path.lower().endswith('.pdf') or re.fullmatch(r'/api/media/[0-9a-f-]{36}', p.path, re.I)):
+            continue
+        if re.search(r'determina|delibera|domanda|fac.?simile|modulo|graduatoria|convocazione|esito|rettifica|proroga|revoca|informativa|commissione', label, re.I):
+            continue
+        if re.search(r'\b(?:bando|avviso|concorso|selezione)\b', label, re.I):
+            ranked[url] = 0 if re.search(r'\b(?:bando|avviso)\b', label, re.I) else 1
+    if not ranked:
+        return []
+    best = min(ranked.values())
+    return [url for url, rank in ranked.items() if rank == best]
 
 
 def burc_pdf(url):

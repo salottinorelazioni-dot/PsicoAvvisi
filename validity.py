@@ -373,6 +373,7 @@ def set_status(row,today,seen):
     elif not d and row.get('health_review',{}).get('reference')=='14717c997ce733c9d62e': status='storico da verificare'
     elif not d and row.get('deadline_document_read') is False: status='documento da acquisire'
     elif row.get('validity_version')!=2 or not d or not row.get('deadline_source') or not row.get('deadline_evidence'): status='scadenza da verificare'
+    elif row.get('source_id')=='inpa' and row.get('manual_review',{}).get('manual_outcome')=='open' and row['manual_review'].get('reviewed_on')==today and row.get('deadline_document_read') is True: status='scadenza rilevata'
     elif row.get('last_seen')!=seen: status='da ricontrollare'
     else: status='scadenza rilevata'
     row['status']=status

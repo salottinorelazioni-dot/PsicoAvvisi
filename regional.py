@@ -19,6 +19,7 @@ from supervised_model import fit
 from schools import refresh, site_key
 from territory import in_scope, school_registry_complete, LAZIO, REGIONS
 from supervised_archive import apply_supervised_archive
+from institutional_review import apply_reviewed_inpa
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
 from source_memory import SourceMemory, STATE_KEY
@@ -151,10 +152,15 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
             if source_memory_enabled:
                 stored=(progress or {}).get(STATE_KEY,{})
                 memory=SourceMemory(src,stored.get(src['id']) if isinstance(stored,dict) else None)
-            request_limit=110 if src['id']=='inpa' else 70 if src['id']=='gazzetta' else 60
+            request_limit=136 if src['id']=='inpa' else 70 if src['id']=='gazzetta' else 60
             crawler = Crawler(request_limit,browser_budget,semantic,source_memory=memory,robots_cache=robots_cache)
             try:
-                found, diag = crawler.scan(src,previous,(progress or {}).get(src['id']))
+                portal_progress=(progress or {}).get(src['id'])
+                if src['id']=='inpa' and (progress or {}).get('__inpa_acquisition_version__')!=2:
+                    # Old successful reads did not inspect the attachments:
+                    # requeue them once, retaining the archived notices.
+                    portal_progress={}
+                found, diag = crawler.scan(src,previous,portal_progress)
                 rows.extend(row for row in found if in_scope(row))
             except Exception as exc:
                 diag = {'id':src['id'],'name':src['name'],'url':src['url'],'status':'error','pages':0,'details':0,
@@ -292,6 +298,7 @@ def main():
         checkpoint = diag.pop('portal_checkpoint',None)
         if checkpoint is not None:
             progress[diag['id']] = checkpoint
+            if diag['id']=='inpa':progress['__inpa_acquisition_version__']=2
     if args.institutions_only:
         replaced_schools={diag['school_registry_id'] for diag in diagnostics if diag.get('school_registry_id')}
         diagnostics.extend(diag for diag in previous.get('sources',[]) if diag['id'] not in completed|replaced_schools)
@@ -299,6 +306,7 @@ def main():
         if in_scope(row):found.setdefault(key,row)
     apply_amendments(found.values(),diagnostics)
     merged = [row for row in deduplicate(found.values()) if in_scope(row)]
+    apply_reviewed_inpa(merged,today)
     apply_reviewed_deadlines(merged,today,ROOT/'deadline_reviews.json')
     apply_supervised_archive(merged,today,ROOT/'supervised/reviews.json')
     if args.institutions_only:

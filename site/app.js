@@ -1,5 +1,5 @@
 'use strict';
-const $=id=>document.getElementById(id); let data={notices:[],sources:[],last_scan:null},tab='home', registry={groups:[]}, coverage=null;
+const $=id=>document.getElementById(id); let data={notices:[],sources:[],last_scan:null},tab='home', registry={groups:[]}, coverage=null, diagnosticsPromise=null, registryPromise=null;
 let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('psicoavvisi-saved')||'[]'))}catch{}
 let feedback=noticeFeedback.read({getItem:key=>localStorage.getItem(key)});
 let applications=noticeApplications.read(browserStorage());
@@ -49,9 +49,10 @@ function render(){
   renderUpdates($('profile-updates'));
   return;
  }
- if(tab==='schools'){schoolRoot.replaceChildren();renderSchools(schoolRoot);return;}
+ if(tab==='schools'){schoolRoot.replaceChildren();if(data.source_summary&&!data.sources.length){schoolRoot.append(el('p','Caricamento delle fonti…','meta'));loadDiagnostics();return;}loadSchools();renderSchools(schoolRoot);return;}
  if(tab==='monitor'){
   monitor.replaceChildren();
+  if(data.source_summary&&!data.sources.length){monitor.append(el('p','Caricamento della diagnostica…','meta'));loadDiagnostics();return;}
   renderSchoolCoverage(monitor,false);
  if(data.semantic?.documents>0)monitor.append(el('p','Analisi semantica sperimentale · '+data.semantic.documents+' documenti esaminati · '+data.semantic.to_review+' segnali da valutare.','meta'));
  if(data.semantic?.generic_reads)monitor.append(el('p',`Titoli generici analizzati: ${data.semantic.generic_reads} · Avvisi riconosciuti dalle regole: ${data.semantic.generic_matches}.`,'meta'));
@@ -81,6 +82,7 @@ function render(){
   }
   if(s.url)c.append(link('Fonte originale',s.url));
   for(const err of s.errors||[])c.append(el('p',err.error+' — '+err.url,'meta'));
+  for(const lead of s.inpa_unresolved||[]){c.append(el('p',lead.reason+' · '+lead.title,'meta'),link('Verifica scheda inPA',lead.url));}
   monitor.append(c);
  }return}
  root.replaceChildren();
@@ -463,8 +465,16 @@ loadPublicJson('coverage.json').then(value=>{
  if($('home-coverage-count'))$('home-coverage-count').textContent=value.linked_references+'/'+value.reference_count+' riferimenti BURC';
  if(tab==='monitor'||tab==='schools')render();
 }).catch(()=>{});
-function refreshArchive(){return loadPublicJson('data.json').then(archive=>{
- data=archive;
+function loadDiagnostics(){
+ if(diagnosticsPromise)return diagnosticsPromise;
+ diagnosticsPromise=loadPublicJson('data.json').then(full=>{
+  data.sources=full.sources||[];data.source_summary=null;
+  if(tab==='monitor'||tab==='schools')render();
+ }).catch(()=>{diagnosticsPromise=null;const root=tab==='monitor'?$('monitor-content'):$('schools');if(tab==='monitor'||tab==='schools')root.replaceChildren(el('p','Diagnostica non disponibile. Riprova riaprendo la sezione.','empty'));});
+ return diagnosticsPromise;
+}
+function refreshArchive(){return loadPublicJson('catalog.json').catch(()=>loadPublicJson('data.json')).then(archive=>{
+ data=archive;diagnosticsPromise=null;
  $('release').textContent=data.version?'Campania · Lazio scuole · '+data.version:'Campania · Lazio scuole';
  const latest=[data.last_scan,data.last_institutional_scan].filter(Boolean).sort().at(-1);
  $('updated').textContent=latest?localScanDate(latest):'Prima scansione non ancora eseguita';
@@ -474,7 +484,7 @@ function refreshArchive(){return loadPublicJson('data.json').then(archive=>{
  $('scan-stats').textContent=scans.join(' · ');
  $('total').textContent=data.notices.length;
  $('valid').textContent=data.notices.filter(verified).length;
- $('sources').textContent=data.sources.filter(s=>s.status==='ok').length+' / '+data.sources.length;
+ $('sources').textContent=(data.source_summary?.ok??data.sources.filter(s=>s.status==='ok').length)+' / '+(data.source_summary?.total??data.sources.length);
  render();
  return archive;
 });}
@@ -561,7 +571,7 @@ function renderSchools(root){
   });root.append(section)
  }
 }
-fetch('schools.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{registry=d;if(tab==='schools')render()}).catch(()=>{registry={groups:[],error:'Archivio non ancora disponibile'};if(tab==='schools')render()});
+function loadSchools(){if(registryPromise)return registryPromise;registryPromise=loadPublicJson('schools.json').then(d=>{registry=d;if(tab==='schools')render()}).catch(()=>{registry={groups:[],error:'Archivio non ancora disponibile'};if(tab==='schools')render()});return registryPromise;}
 
 const icons={pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1M10 21v-3h4v3"/>',euro:'<path d="M19 5a8 8 0 1 0 0 14M3 9h12M3 14h10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',dots:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>'};
 function ico(name){const span=el('span',null,'ico');span.setAttribute('aria-hidden','true');span.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';return span}
@@ -629,7 +639,7 @@ function renderNotice(r,matches=[]){
  const tone=expired(r)?'expired':status==='Aperto'?'active':status==='In scadenza'?'urgent':'unknown';
  const tag=el('span',status,'status-chip '+tone);
  const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(isSaved(r)));heart.onclick=()=>{toggleSaved(r);heart.setAttribute('aria-pressed',String(isSaved(r)));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render();};
- top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.title)));
+ top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.positions?.length===1?r.positions[0].title:r.title)));
  const place=r.document_evidence?.municipality?.value;
  const territory=place&&place!==r.province?`${place} (${r.province})`:r.province;
  c.append(el('p',r.entity,'entity-name'),infoRow('pin',territory,'location-strip'));
@@ -637,7 +647,12 @@ function renderNotice(r,matches=[]){
  const hourly=[...new Set(rates.map(x=>(x.kind==='massimo'?'fino a ':'')+money(x.amount)+'/ora'+(x.basis?' ('+x.basis+')':'')))];
  const totals=[...new Set([...(details.totals||[]).map(x=>money(x.amount)+'/incarico'),...(details.annual||[]).map(x=>money(x.amount)+'/anno')])];
  const calculated=(details.calculated_totals||[]).map(x=>(x.kind==='maximum'?'Max calcolato: ':'Calcolato: ')+money(x.amount));
- const pay=[...totals,...hourly,...calculated];if(pay.length)facts.append(infoRow('euro',pay.join(' · '),'pay-fact'));
+ const pay=[...totals,...hourly,...calculated];if(pay.length)facts.append(infoRow('euro',pay.join(' · '),'pay-fact'));else facts.append(infoRow('euro','Compenso non rilevato'));
+ const allocation=r.document_evidence?.positions;
+ if(allocation?.source&&allocation.evidence&&Number.isInteger(allocation.value)&&allocation.value>0)
+  facts.append(infoRow('building',allocation.value+(allocation.value===1?' posto / incarico':' posti / incarichi'),'positions-fact'));
+ const contract=r.contract_type||details.contract_type;
+ if(contract)facts.append(infoRow('building',contract));
  const durations=[...new Set([...(details.durations||[]).map(x=>x.hours+' ore'),...(details.months||[]).map(x=>x.months+' mesi'),...(details.weekly||[]).map(x=>(x.minimum?'Almeno ':'')+x.hours+' ore/settimana')])];
  if(details.compensation_conflicts?.length)facts.append(el('p','Compenso incoerente nel documento: '+details.compensation_conflicts.map(x=>money(x.declared)+' dichiarati / '+money(x.calculated)+' calcolati').join(' · '),'meta'));
  if(durations.length)facts.append(infoRow('clock',durations.join(' / ')));

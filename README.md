@@ -294,3 +294,31 @@ L'installazione Cloudflare scopre automaticamente l'Account ID se il token è li
 
 ### Estensione scolastica Lazio
 L'anagrafe MIM statale e paritaria comprende Campania e Lazio; Indice PA integra esclusivamente siti scolastici ufficiali. Il Lazio (Roma, Frosinone, Latina, Rieti, Viterbo) è limitato al settore Scuole; i settori e le fonti Campania restano invariati. L'importazione dell'anagrafe non certifica l'avvenuta scansione. Prima scansione Lazio alla successiva esecuzione giornaliera o manuale; nessuna seconda schedulazione. I riferimenti BURC e i benchmark storici restano campani. UI v40. Il bot mostra i bandi del Lazio nelle liste generali e scolastiche dopo la pubblicazione dell'indice; i filtri personali di provincia restano quelli esistenti.
+
+## 0.6.2 — Recupero dei bandi multiprofilo e catalogo leggero
+
+Le schede inPA della Campania vengono esaminate anche attraverso gli allegati
+principali PDF esplicitamente collegati, entro 24 documenti e 136 richieste
+complessive per scansione, mantenendo i controlli robots.txt, i limiti e le
+pause della fonte. Niente endpoint inventati o aggiramento di restrizioni.
+I titoli generici con documento non acquisibile rimangono nella coda e
+nella diagnostica, non sono validati in automatico. Una quota dei 96 slot
+viene destinata alle schede più vecchie ancora da leggere. Il primo ciclo
+riaccoda le schede precedentemente lette senza documenti; non altera la
+data della precedente scansione.
+
+Il bando Sele Inclusione del 27 novembre 2026 è registrato separatamente in
+institutional_reviews.json come verifica documentale del 18 dicembre,
+non come scoperta autonoma o campione di addestramento. Scadenza 27 dicembre,
+due posti per psicologi, fonte Allegato A su inPA. Le aperture successive
+richiedono conferma della scheda e identità del documento; le chiusure,
+variazioni e conflitti prevalgono sulla verifica storica. L'estrazione delle
+quantità multiprofilo controlla anche la somma dei posti dichiarati.
+
+Il sito genera catalog.json durante il rilascio, senza la diagnostica delle
+fonti; data.json e schools.json sono consultati su richiesta. Il catalogo
+originale resta disponibile per Telegram, benchmark e controlli di integrità.
+Il layout presenta profilo, posti documentati, orario e scadenza con priorità.
+Restano da misurare la copertura live e l'efficacia delle fonti alternative:
+nessun aggregatore esterno è stato integrato senza una verifica dei dati e
+delle condizioni di riutilizzo.

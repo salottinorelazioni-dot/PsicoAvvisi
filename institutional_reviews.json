@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+    "document": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+    "reviewed_on": "2026-12-18",
+    "deadline": "2026-12-27",
+    "deadline_evidence": "La domanda dovrà essere compilata e trasmessa entro il giorno 27 dicembre 2026, alle ore 23:59.",
+    "review_evidence": "Allegato A, pagine 1, 5 e 6: due posti di funzionario psicologo, requisiti e termine di candidatura.",
+    "row": {
+      "title": "Funzionario psicologo – Centro Famiglia (2 posti)",
+      "entity": "Azienda Speciale Sele Inclusione",
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "notice_details": {
+        "deadline_time": "23:59",
+        "totals": [],
+        "durations": [],
+        "months": [
+          {
+            "months": 36,
+            "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+            "evidence": "tempo determinato (36 mesi)"
+          }
+        ],
+        "weekly": [
+          {
+            "hours": 18,
+            "minimum": false,
+            "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+            "evidence": "tempo parziale (18h)"
+          }
+        ]
+      },
+      "document_evidence": {
+        "profession": {
+          "value": "Funzionario psicologo",
+          "evidence": "Funzionario psicologo",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "positions": {
+          "value": 2,
+          "evidence": "2. Funzionario psicologo;",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "degree": {
+          "value": "Laurea in Psicologia (LM-51, 58/S o equipollente)",
+          "evidence": "Laurea magistrale in Psicologia, classe LM-51",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "register": {
+          "value": "Albo degli Psicologi, sezione A",
+          "evidence": "iscrizione all’Albo professionale degli Psicologi, sezione A",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "portal_publication": {
+          "value": "2026-11-27",
+          "evidence": "Data apertura candidature: 27 Novembre 2026 14:00",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb"
+        }
+      },
+      "contract_type": "Tempo determinato part-time"
+    }
+  }
+]

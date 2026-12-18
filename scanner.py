@@ -9,7 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 from compensation import collect_hourly
 from notice_details import extract_details
-from positions import apply_position_scope, position_scope
+from positions import apply_position_scope, position_scope, counted_recruitment_scope
 from semantic import REVIEW_MARGIN
 from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
@@ -27,7 +27,7 @@ from institutional_portals import (
     GOV_HOST, BURC_HOSTS, MAX_BURC_BYTES, MAX_BURC_PAGES, BURC_ISSUE_LIMIT,
     INPA_HOSTS, INPA_SITEMAP, INPA_DETAIL_LIMIT, PROVINCES,
     gazzetta_page, inpa_sitemap_entries, inpa_metadata, burc_pdf, burc_links, burc_pages, burc_notices,
-    pending_entries, record_read,
+    pending_entries, record_read, inpa_principal_candidates,
 )
 from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
@@ -194,6 +194,7 @@ GENERIC_DISCOVERY=r'conferimento.*incaric|bors[ae] (?:di )?(?:studio|ricerca)|in
 THEMATIC_DISCOVERY=r'\b(?:educazione\s+affettiva|gestione\s+delle\s+emozioni|intelligenza\s+emotiva|psicologia\s+scolastica|sportell[oi].{0,30}ascolto|benessere\s+psicologico)\b'
 GENERIC_LIMIT=3
 INPA_BACKLOG_LIMIT=96
+INPA_DOCUMENT_LIMIT=24
 
 def thematic_attachment_candidate(title):
     """Read a bounded set of thematic pages, not an automatic job match."""
@@ -547,7 +548,7 @@ class Crawler:
         adaptive_queue=[]
         school_ranks={}
         profile=profile_for(src)
-        semantic_reviews=[]
+        semantic_reviews=[]; inpa_unresolved=[]
         today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
         def problem(stage,url,message):
             metrics[f'{stage}_errors']+=1
@@ -581,7 +582,12 @@ class Crawler:
             primary=primary_document({'url':url,'documents':attachments,'primary_document_url':primary_url})
             cached=self.cache.get(primary) if primary else None
             resolved=cached[3] if cached else primary
-            scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality')) if resolved in self.document_layout and not academic else None
+            scope=None
+            if resolved in self.document_layout and not academic:
+                if src['id']=='inpa':
+                    scope=counted_recruitment_scope(resolved,self.document_layout[resolved],[(u,b) for u,b in pay_parts if u==url])
+                if scope is None:
+                    scope=position_scope(resolved,self.document_layout[resolved],src.get('municipality'))
             listing=self.cache.get(url)
             authority={url,resolved,official_article,listing[3] if listing else None}
             checked={'url':url,'documents':attachments,'sector':src['sector']}
@@ -646,6 +652,8 @@ class Crawler:
             fields=extract_evidence(evidence_parts,src.get('municipality'))
             if academic:
                 fields['academic_subject']={'value':academic['subject'],'evidence':academic['subject'],'source':academic['source']}
+            if src['id']=='inpa' and not hit(ROLE,title) and scope is None:
+                fields.pop('positions',None)
             if fields:
                 row['document_evidence']=fields
             row['notice_details']=extract_details(pay_parts,row.get('deadline_evidence'))
@@ -972,13 +980,14 @@ class Crawler:
                 limit=min(INPA_BACKLOG_LIMIT if self.adaptive else INPA_DETAIL_LIMIT,
                           max(0,self.max_requests-self.count))
                 metrics['inpa_detail_limit']=limit
-                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=priority)
+                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=priority,fair=self.adaptive)
                 metrics['reused']+=len(links)-pending
                 for link in batch:
                     if self.count>=self.max_requests:
                         break
                     if link in priority:
                         metrics['active_rechecked']+=1
+                    prior_checkpoint=checkpoint.get(link,{})
                     needs_read=link not in checkpoint or bool(checkpoint[link]['failures'])
                     detail.add(link)
                     item=get(link,stage='detail')
@@ -993,7 +1002,7 @@ class Crawler:
                             break
                         continue
                     pending-=int(needs_read)
-                    _, passage, _, final=item
+                    _, passage, sub, final=item
                     if not metadata['campania']:
                         metrics['discarded']+=1
                         continue
@@ -1011,7 +1020,60 @@ class Crawler:
                     pay_parts=[(final,passage)] if passage else []
                     if evidence:
                         pay_parts.append((final,evidence))
-                    add(metadata['title'],link,passage,[],pay_parts,metadata)
+                    title=metadata['title']
+                    candidates=inpa_principal_candidates(sub)
+                    # No merging of distinct principal documents. A candidate is
+                    # read only through get(), with the same robots and budgets.
+                    primary=None
+                    unresolved=None
+                    if candidates and not rejected(title) and hit(RECRUIT,title):
+                        if len(candidates)!=1:
+                            unresolved='Più allegati principali plausibili'
+                        elif len(docs)>=INPA_DOCUMENT_LIMIT or self.count>=self.max_requests:
+                            unresolved='Budget documentale da recuperare'
+                        else:
+                            candidate=candidates[0]
+                            docs.add(candidate)
+                            doc=get(candidate,stage='document')
+                            if doc and doc[0]=='pdf' and doc[1]:
+                                primary=candidate
+                                pay_parts.append((doc[3],doc[1]))
+                                passage+=' '+doc[1]
+                                metrics['inpa_principal_read']+=1
+                            else:
+                                unresolved='Documento principale non acquisibile'
+                    if not candidates and not rejected(title) and hit(GENERIC_CONTEXT,title):
+                        unresolved='Collegamento al documento principale non riconosciuto'
+                    before=len(notices)
+                    add(title,link,passage,[primary] if primary else [],pay_parts,metadata,primary_url=primary)
+                    prior=previous.get(notice_id(src['id'],link),{})
+                    closing_day,closing_quote=deadline(evidence)
+                    closing_time=extract_details([(final,evidence)],closing_quote).get('deadline_time')
+                    if (len(notices)==before and prior.get('manual_review',{}).get('manual_outcome')=='open'
+                            and not prior.get('replaced_by') and not prior.get('portal_status')
+                            and not prior.get('deadline_conflicts') and closing_day==prior.get('deadline')
+                            and closing_time==prior.get('notice_details',{}).get('deadline_time')
+                            and primary_document(prior) in candidates
+                            and (not prior.get('inpa_revision') or prior['inpa_revision']==links[link])
+                            and closing_day and closing_day>=today):
+                        # Official page recheck, preserving the original manual
+                        # document review rather than claiming a new PDF read.
+                        notices.append({**prior,'inpa_revision':links[link],
+                                        'inpa_portal_rechecked':today})
+                        metrics['inpa_reviewed_rechecked']+=1
+                    if unresolved:
+                        # Keep document recovery in the queue even when the
+                        # title or a prior review independently proves relevance.
+                        checkpoint[link]=prior_checkpoint
+                        record_read(checkpoint,link,links[link],False)
+                        pending+=1
+                        lead={'url':link,'title':title[:400],'entity':metadata['name'],
+                              'closing':closing,'documents':candidates[:3],'reason':unresolved}
+                        checkpoint[link]['review']=lead
+                        metrics['inpa_document_pending']+=1
+                    if len(notices)>before:
+                        metrics['inpa_profile_matches']+=1
+                inpa_unresolved.extend(row['review'] for row in checkpoint.values() if row.get('review'))
                 metrics['pending']=pending
                 continue
             if kind=='gazette_pdf':
@@ -1155,6 +1217,8 @@ class Crawler:
             diagnostic['portal_checkpoint']=checkpoint
         if semantic_reviews:
             diagnostic['semantic_reviews']=semantic_reviews
+        if inpa_unresolved:
+            diagnostic['inpa_unresolved']=inpa_unresolved[:50]
         return notices,diagnostic
 
 def main():

@@ -31,6 +31,7 @@ on:
       - 'page_evidence.py'
       - 'robots_cache.py'
       - 'institutional_*.py'
+      - 'institutional_reviews.json'
       - 'sources.json'
       - 'requirements.txt'
       - 'version.py'
@@ -308,6 +309,9 @@ jobs:
       - name: Genera indice compatto per Telegram
         if: steps.scan-mode.outputs.mode != 'skip'
         run: python telegram_index.py site/data.json site/telegram-index.json
+      - name: Genera catalogo leggero per la navigazione
+        if: steps.scan-mode.outputs.mode != 'skip'
+        run: python institutional_catalog.py
       - uses: actions/configure-pages@v5
         if: steps.scan-mode.outputs.mode != 'skip'
       - uses: actions/upload-pages-artifact@v3

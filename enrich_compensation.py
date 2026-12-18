@@ -10,6 +10,7 @@ from compensation import collect_hourly
 from notice_details import extract_details
 from dedup import deduplicate, primary_document
 from supervised_archive import apply_supervised_archive
+from institutional_review import apply_reviewed_inpa
 from validity import apply_reviewed_deadlines, semantic_review_current, verify, set_status
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -87,6 +88,7 @@ def main():
     data['notices']=deduplicate(data.get('notices',[]))
     print('Duplicati documentali rimossi:',before-len(data['notices']),flush=True)
     today=datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
+    apply_reviewed_inpa(data['notices'],today)
     print('Scadenze documentali già verificate:',apply_reviewed_deadlines(data['notices'],today,ROOT/'deadline_reviews.json'),flush=True)
     print('Verifiche supervisionate storiche:',apply_supervised_archive(data['notices'],today,ROOT/'supervised/reviews.json'),flush=True)
     data['semantic_reviews']=[review for review in data.get('semantic_reviews',[]) if semantic_review_current(review,today)]
