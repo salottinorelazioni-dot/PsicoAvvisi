@@ -11380,33 +11380,477 @@
       "status": "partial",
       "pages": 1,
       "details": 96,
-      "documents": 0,
-      "matches": 0,
-      "errors": [],
+      "documents": 24,
+      "matches": 1,
+      "errors": [
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/bc6827db-7f73-452a-854a-1a53b89a0b9f",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/8430d965-a8d8-48a4-812a-1b045e7172d6",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/c5f9121b-5422-4e84-86f9-c124d7648cfb",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/311c9ab8-51a4-4f95-8073-410987b82d30",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/953bb7ec-8304-4dbe-8d35-8fe6c2a927f0",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/2fb2fac6-f620-4cd1-bd36-49abff2e5127",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/f39ac273-e120-4c6f-a729-b002fa80ead1",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/391b8b33-9f00-4cf6-9716-8511c3cf73d9",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/cf67812f-10e2-4399-8317-f7c6271b419f",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/4b0ba3a4-c22c-4f69-ac67-019ca59f30b3",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/65866f1b-cbdd-46c1-b063-f9d0863f4063",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/7910d330-8af6-4a85-b40f-ed3383548e11",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/9a93c44a-dc9d-47f9-853f-11fb722241e6",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/49ef4918-f2d1-4aa9-b066-bb9c799d9591",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/2edfba3a-8dba-43af-a325-82f47c414905",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/5eece6d4-6172-4de3-8842-7af5a045ee22",
+          "error": "robots.txt: accesso non consentito"
+        },
+        {
+          "stage": "document",
+          "url": "https://portale.inpa.gov.it/api/media/9de16b59-8dfb-46a4-b3ff-f004978e0825",
+          "error": "robots.txt: accesso non consentito"
+        }
+      ],
       "navigation_profile": "special",
       "amendments": [],
       "acquisition": {
         "links": 1608,
         "documents_read": 0,
+        "inpa_feed_regional_leads": 111,
         "inpa_detail_limit": 96,
-        "reused": 708,
+        "inpa_feed_priority": 63,
+        "reused": 0,
+        "active_rechecked": 1,
         "details_read": 96,
+        "acquisition_robots_denied": 24,
+        "document_errors": 24,
         "discarded": 96,
-        "pending": 804,
+        "inpa_reviewed_rechecked": 1,
+        "inpa_document_pending": 32,
+        "inpa_profile_matches": 1,
+        "pending": 1544,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
+      "inpa_unresolved": [
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+          "title": "AVVISO PUBBLICO DI SELEZIONE PER ESAMI PER L’ASSUNZIONE DI N. 4 UNITÀ DI PERSONALE CON CONTRATTO DI LAVORO A TEMPO PARZIALE (18 ore) E DETERMINATO (36 MESI), DA DESTINARE AL CENTRO FAMIGLIA, INQUADRATE NELL’AREA DEI FUNZIONARI DEL CCNL COMPARTO FUNZIONI LOCALI.",
+          "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
+          "closing": "27 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d7474b7765bc4896b324d246d099b68c",
+          "title": "SELEZIONE PUBBLICA, PER TITOLI ED ESAMI, PER L’ASSUNZIONE DI N.2 SPECIALISTI IN ATTIVITÀ TECNICHE, AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE DEL C.C.N.L. DEL COMPARTO FUNZIONI LOCALI, CON RAPPORTO DI LAVORO A TEMPO DETERMINATO E IMPIEGO A TEMPO PARZIALE (18 ORE SETTIMANALI), DA ASSEGNARE AL SETTORE URBANISTICA ED EDILIZIA",
+          "entity": "Comune di Pontecagnano Faiano",
+          "closing": "18 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/ff726407-aa68-41d0-be49-f98bc499f8cd"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8fe22542c6a0494797bc9f1f8ee28cd9",
+          "title": "AVVISO DI SELEZIONE PUBBLICA , PER TITOLI E COLLOQUIO, CON EVENTUALE PRESELEZIONE, PER LA COPERTURA, A TEMPO INDETERMINATO E PARZIALE (30 H SETTIMANALI), DI N. 1 POSTO DI IMPIEGATO AMMINISTRATIVO, PRESSO LA CUC DI COOPERAZIONE & RINASCITA SRL, SOCIETA’ IN HOUSE DEL COMUNE DI BELLIZZI (SA).",
+          "entity": "Cooperazione e Rinascita Srl",
+          "closing": "19 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/bc6827db-7f73-452a-854a-1a53b89a0b9f"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d30cd9c8da942f38376180880fc57d3",
+          "title": "AVVISO DI MOBILITA’ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001 PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO PART-TIME (12 ORE) PRESSO IL COMUNE DI NOCERA INFERIORE",
+          "entity": "Comune di Nocera Inferiore",
+          "closing": "20 Dicembre 2026 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/8430d965-a8d8-48a4-812a-1b045e7172d6"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=218e216035f94716b799f8237df2dde3",
+          "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Istruttore Amm",
+          "entity": "Comune di Piano di Sorrento",
+          "closing": "20 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/c5f9121b-5422-4e84-86f9-c124d7648cfb"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9cbec445718d4b989fd5253f2ea097f4",
+          "title": "Ente Idrico Campano – AVVISO PUBBLICO DI SELEZIONE PER L’ASSUNZIONE, CON CONTRATTO DI LAVORO SUBORDINATO A TEMPO DETERMINATO FINO A SCADENZA DEL MANDATO DEL PRESIDENTE DELL’ENTE IDRICO CAMPANO E CON ORARIO DI LAVORO A TEMPO PIENO (36 ORE SETTIMANALI), EX ART. 90 TUEL, DI UNA FIGURA DI ISTRUTTORE AMMINISTRATIVO, APPARTENENTE ALL’AREA DEGLI ISTRUTTORI, DA DESTINARE ALL’UFFICIO DI STAFF DEL PRESIDENT",
+          "entity": "Ente Idrico Campano",
+          "closing": "20 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/311c9ab8-51a4-4f95-8073-410987b82d30"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b611668cf2ff489c9ec9cf61339aa9f6",
+          "title": "Avviso per la presentazione da parte dei lavoratori in disponibilità che prestavano attività lavorativa presso il Consorzio Unico di Bacino delle Province di Napoli e Caserta e Consorzio Smaltimento Rifiuti SA/4 della manifestazione di interesse finalizzata alla copertura mediante contratto a tempo indeterminato e parziale al 50% di n. 1 posto rispondente al profilo professionale di Collaboratore ",
+          "entity": "Comune di Piano di Sorrento",
+          "closing": "20 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/953bb7ec-8304-4dbe-8d35-8fe6c2a927f0"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a8de6d93eeb84fb88d18fed762cfad03",
+          "title": "COMUNE DI SANT’ANGELO A CUPOLO – AVVISO NOMINA OIV MONOCRATICO",
+          "entity": "Comune di Sant’Angelo a Cupolo",
+          "closing": "21 Dicembre 2026 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/2fb2fac6-f620-4cd1-bd36-49abff2e5127"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4df79e7254124454a1e292bd68745e43",
+          "title": "COMUNE ERCOLANO -AVVIAMENTO NUMERICO A SELEZIONE RISERVATO ALLE PERSONE CON DISABILITÀ DI CUI ALL’ART.1 L. N. 68/99 PER N. 3 COLLABORATORI TECNICI",
+          "entity": "Comune di Ercolano",
+          "closing": "23 Dicembre 2026 17:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/39bda6e7-f689-4954-abe4-2be6b6deea42",
+            "https://portale.inpa.gov.it/api/media/edacf507-0cb0-40f3-9978-09aaf855c2ec"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=50fd9f685a894ad58ae052257e6f6e4a",
+          "title": "COMUNE DI CASTELLAMMARE DI STABIA – AVVISO PUBBLICO DI MOBILITÀ VOLONTARIA ESTERNA, AI SENSI DELL’ART. 30, C. 1, DEL D.LGS. N. 165/2001, MEDIANTE SELEZIONE PER TITOLI E COLLOQUIO, PER LA COPERTURA, A TEMPO PIENO E INDETERMINATO, DI N. 1 POSTO DI ISTRUTTORE INFORMATICO, AREA DEGLI ISTRUTTORI, CCNL COMPARTO FUNZIONI LOCALI",
+          "entity": "Comune di Castellammare di Stabia",
+          "closing": "23 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/f39ac273-e120-4c6f-a729-b002fa80ead1"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=979243308a3446228069a57566a1913b",
+          "title": "Avviso pubblico per la copertura di n. 6 unità di personale ex art. 90 del d. lgs. 267/2000, di cui 5 al 50% e 1 al 100% – dell’ufficio di staff degli organi di direzione politica inquadramento area dei Funzionari ed istruttori del ccnl funzioni locali 2022/2024 da incaricare ai sensi dell’art. 90 d. lgs. 267/2000 nell’ufficio di staff a supporto degli organi politici.",
+          "entity": "Comune di Mugnano di Napoli",
+          "closing": "23 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/391b8b33-9f00-4cf6-9716-8511c3cf73d9"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fd1eb7c26a4d029d31e88a5c5a6a28",
+          "title": "COMUNE DI CAPUA – BANDO DI CONCORSO PUBBLICO PER SOLI ESAMI PER LA COPERTURA DI N.1 POSTO DI “ISTRUTTORE AMMINISTRATIVO ” A TEMPO PIENO E INDETERMINATO – AREA DEGLI ISTRUTTORI, EX CAT. C, DA DESTINARE AL SETTORE AMMINISTRATIVO",
+          "entity": "Comune di Capua",
+          "closing": "24 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/cf67812f-10e2-4399-8317-f7c6271b419f"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3375281ec4d04a769ed42013950d95e9",
+          "title": "Avviso Pubblico per conferimento incarico a tempo determinato, part-time al 50% ai sensi ex art.110 comma 2 del dec lgs 267/2000 per espletamento delle funzioni di Istruttore Direttivo Tecnico – Area FEQ",
+          "entity": "Comune di Pollena Trocchia",
+          "closing": "24 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/191ace13-2f8c-43c1-bcea-2bcea09f0207",
+            "https://portale.inpa.gov.it/api/media/cefe9219-1c28-425d-aae0-cae0f30e6a6b"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f",
+          "title": "AVVISO MOBILITA’ ESTERNA N. 1 ISTRUTTORE CONTABILE A TEMPO PIENO ED INDETERMINATO",
+          "entity": "Comune di Giffoni Sei Casali",
+          "closing": "25 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/4b0ba3a4-c22c-4f69-ac67-019ca59f30b3"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ded510cb300f4433b6fe915cfa77d915",
+          "title": "AVVISO PUBBLICO, PER TITOLI E COLLOQUIO, PER IL CONFERIMENTO DI UN INCARICO DI COLLABORAZIONE PROFESSIONALE, A TEMPO DETERMINATO, AI SENSI DELL’ART. 7, COMMA 6 E 6BIS DEL D. LGS. N. 165/2001 E SS.MM.II., A UN MEDICO CHIRURGO SPECIALISTA IN ORTOPEDIA E TRAUMATOLOGIA NEL TRATTAMENTO CHIRURGICO DELLE DEFORMITÀ VERTEBRALI",
+          "entity": "Azienda Ospedaliera Santobono Pausilipon",
+          "closing": "26 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/65866f1b-cbdd-46c1-b063-f9d0863f4063"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821",
+          "title": "Concorso pubblico per esami, per la copertura di n. 1 posto a tempo parziale (18 ore) e indeterminato nel profilo professionale di Funzionario Contabile – Area dei Funzionari E.Q.– CCNL Comparto Funzioni Locali",
+          "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
+          "closing": "27 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ff3f65f08ab4678969a7fb2dccb0db2",
+          "title": "Concorso pubblico per esami, riservato esclusivamente alle categorie protette di cui all’art. 1, comma 1, della Legge n. 68/1999, per la copertura di n. 1 posto a tempo pieno e indeterminato nel profilo professionale di Istruttore Amministrativo Contabile – Area degli Istruttori – CCNL Comparto Funzioni Locali.",
+          "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
+          "closing": "27 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/7910d330-8af6-4a85-b40f-ed3383548e11"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc9c3229889449bfb93ceda8e0dd9b52",
+          "title": "CONCORSO PUBBLICO, PER SOLI ESAMI, PER IL RECLUTAMENTO A TEMPO PARZIALE (18H) E INDETERMINATO DI N. 1 UNITA’ – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE – PROFILO PROFESSIONALE “ISTRUTTORE DIRETTIVO TECNICO”",
+          "entity": "Comune di Pietramelara",
+          "closing": "27 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/9a93c44a-dc9d-47f9-853f-11fb722241e6"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ce851cc37f2c45b7a7471e8671860ece",
+          "title": "COMUNE DI CALITRI Avviso pubblico per la copertura, con rapporto a tempo pieno e indeterminato, di n. 1 posto di “Istruttore dei servizi amministrativi””",
+          "entity": "Comune di Calitri",
+          "closing": "28 Dicembre 2026 12:31",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/49ef4918-f2d1-4aa9-b066-bb9c799d9591"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926",
+          "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI ISTRUTTORE AMMINISTRATIVO – AREA DEGLI ISTRUTTORI",
+          "entity": "Comune di San Marzano sul Sarno",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/88bc20c9-d0fe-456f-b437-50505505f706",
+            "https://portale.inpa.gov.it/api/media/bfb5d14b-0d07-427b-b21f-5caa6b132487"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e",
+          "title": "Bando di Concorso pubblico, per esami, per la copertura di n.1 posto dell’area dei Funzionari, settore professionale amministrativo-gestionale, con contratto di lavoro subordinato a tempo indeterminato e atempo pieno, per le esigenze dei procesi amministrativi e contabili inerenti all’Area Organizzativa Edilizia, Legale, Gare e Contratti e, in particolare, all’Ufficio Economato e Patrimonio di Ate",
+          "entity": "Universita’ degli Studi di Napoli ‘Parthenope’",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/2edfba3a-8dba-43af-a325-82f47c414905"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6412d05d2539448ca5674d6d9e1021dd",
+          "title": "COMUNE DI TORRE ANNUNZIATA-AVVISO DI MANIFESTAZIONE DI INTERESSE,NELL’AMBITO DELLA PROCEDURA DI MOBILITÀ ex 30 c.1 D.LGS.N.165/2001,Procedura di reclutamento, a tempo indeterminato e pieno di n. 2 (due) posti da Dirigente Tecnico Area Funzioni Locali",
+          "entity": "Comune di Torre Annunziata",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/5eece6d4-6172-4de3-8842-7af5a045ee22"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01",
+          "title": "AVVISO DI MOBILITÀ VOLONTARIA AI SENSI DELL’ART. 30 DEL D.LGS. N. 165/2001, PER LA COPERTURA DI N. 1 POSTO DI FUNZIONARIO AMMINISTRATIVO-FINANZIARIO A TEMPO PIENO",
+          "entity": "Ente D’Ambito NA1 – Ufficio per la transizione al Digitale",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/9de16b59-8dfb-46a4-b3ff-f004978e0825"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436",
+          "title": "BANDO DI CONCORSO PUBBLICO, PER SOLI ESAMI, PER LA COPERTURA A TEMPO INDETERMINATO E PARZIALE AL 50% (18 ORE SETTIMANALI) DI N. 1 POSTO DI FUNZIONARIO TECNICO – AREA DEI FUNZIONARI E DELL’ELEVATA QUALIFICAZIONE",
+          "entity": "Comune di San Marzano sul Sarno",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/a65ce2e6-0cd3-4f45-a28b-1ba7cba45c2a",
+            "https://portale.inpa.gov.it/api/media/5fd80330-4e09-49ed-8d41-6c400644a217"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cbc3e13f95f249a1abec67c45a8300ce",
+          "title": "Comune di Benevento – Avviso di Mobilità obbligatoria per l’assunzione di n. 1 Istruttore Amministrativo",
+          "entity": "Comune di Benevento",
+          "closing": "28 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/edbd688b-9d1b-4d94-9f4f-a6a31bae6f22"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0",
+          "title": "avviso pubblico per la stabilizzazione, ai sensi dell’art. 3, comma 5, del D.L. 22 aprile 2023, n. 44, convertito con modificazioni dalla Legge 21 giugno 2023, n. 74, di n. 2 unità di personale, già assunte con contratto di lavoro subordinato a tempo determinato nell’ambito del PNRR (art. 31-bis del D.L. n. 152/2021), da inquadrare nell’Area degli Istruttori (profilo professionale di Istruttore Te",
+          "entity": "Comune di Sant’Arsenio",
+          "closing": "29 Dicembre 2026 12:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/ec28ee28-9401-413e-9295-91de9198ec25"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c",
+          "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 1 OPERATORE ESPERTO APPARTENENTE ALL’AREA DEGLI OPERATORI ESPERTI – UFFICIO DI STAFF DEL SNDACO, EX ART. 90 D. Lgs. N. 267/2000.",
+          "entity": "Comune di Sant’Anastasia",
+          "closing": "29 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/6669fb0a-380e-4833-9649-645863f05a8f",
+            "https://portale.inpa.gov.it/api/media/0628ced9-1e5e-4b48-bd1d-cd6d3db2e2d6"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521",
+          "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 3 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
+          "entity": "Comune di Sant’Anastasia",
+          "closing": "29 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/feeb1b02-d568-413c-b930-9baf7bdb0101",
+            "https://portale.inpa.gov.it/api/media/6521eb83-8289-4839-8c2a-a5dca0e261ea"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549",
+          "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 2 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
+          "entity": "Comune di Sant’Anastasia",
+          "closing": "29 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/bcebf2b3-f11b-44b9-94bc-9ff9a981e991",
+            "https://portale.inpa.gov.it/api/media/06d71993-4cc1-45fa-9949-1f12f60a6b25"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f8ce2bee70d248738d266df76e625edd",
+          "title": "BANDO DI CONCORSO PUBBLICO, PER TITOLI ED ESAMI, PER L’ASSUNZIONE DI N. 4 OPERATORI ESPERTI – PRIFILO TECNICO -, DA ASSEGNARE AL III° SETTORE (TECNICO/MANUTENTIVO) CON CONTRATTO DI LAVORO A TEMPO DETERMINATO E PARZIALE",
+          "entity": "Comune di Roccadaspide",
+          "closing": "30 Dicembre 2026 10:00",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/3ebad8c2-beb6-4b9f-8f1f-36aee3ed7591",
+            "https://portale.inpa.gov.it/api/media/de370d71-14b4-42a2-82d9-33fb9c5bf77e",
+            "https://portale.inpa.gov.it/api/media/5bf14dcb-0747-40da-a737-21af383d44bd"
+          ],
+          "reason": "Più allegati principali plausibili"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50",
+          "title": "AVVISO PUBBLICO PER IL CONFERIMENTO DI UN INCARICO, A TEMPO PIENO E DETERMINATO, DI ELEVATA QUALIFICAZIONE NELL’AMBITO DEL SERVIZIO BILANCIO E PROGRAMMAZIONE, CON FUNZIONI GESTIONALI, AI SENSI DELL’ART. 110 CO. 1 DEL D.LGS. 267/2000",
+          "entity": "Comune di San Gennaro Vesuviano",
+          "closing": "30 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/7c7a4628-a256-47c3-917c-3cbd61f4a8fe"
+          ],
+          "reason": "Documento principale non acquisibile"
+        },
+        {
+          "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57",
+          "title": "AVVISO PUBBLICO il conferimento di incarichi legali per la rappresentanza e la difesa in giudizio dell’Ente attraverso l’istituzione di una Short List di professionisti",
+          "entity": "Comune di Mondragone",
+          "closing": "31 Dicembre 2026 23:59",
+          "documents": [
+            "https://portale.inpa.gov.it/api/media/6e188d57-7b09-468f-aa3b-0b2fd8b43581"
+          ],
+          "reason": "Documento principale non acquisibile"
+        }
+      ],
+      "discovery_attribution": {
+        "name": "inPA (Dipartimento della Funzione Pubblica), estratto Ossian · CC BY 3.0",
+        "url": "https://ossian.cloud/concorsi/dati/concorsi-aperti.csv"
+      },
       "province": "Campania",
       "sector": "Enti pubblici",
-      "requests": 98,
+      "requests": 101,
       "resources": {
-        "robots_requests": 1,
+        "robots_requests": 3,
         "robots_avoided_requests": 0,
-        "payload_bytes": 10407822,
-        "document_extraction_seconds": 0.008,
+        "payload_bytes": 11659278,
+        "document_extraction_seconds": 0.006,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T07:14:53.026447+00:00"
+      "last_scan": "2026-12-18T12:19:30.490812+00:00"
     },
     {
       "id": "school-4ffa8ae030800079",
@@ -177768,6 +178212,96 @@
   ],
   "notices": [
     {
+      "title": "Funzionario psicologo – Centro Famiglia (2 posti)",
+      "entity": "Azienda Speciale Sele Inclusione",
+      "province": "Salerno",
+      "sector": "Enti pubblici",
+      "notice_details": {
+        "deadline_time": "23:59",
+        "totals": [],
+        "durations": [],
+        "months": [
+          {
+            "months": 36,
+            "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+            "evidence": "tempo determinato (36 mesi)"
+          }
+        ],
+        "weekly": [
+          {
+            "hours": 18,
+            "minimum": false,
+            "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+            "evidence": "tempo parziale (18h)"
+          }
+        ]
+      },
+      "document_evidence": {
+        "profession": {
+          "value": "Funzionario psicologo",
+          "evidence": "Funzionario psicologo",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "positions": {
+          "value": 2,
+          "evidence": "2. Funzionario psicologo;",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "degree": {
+          "value": "Laurea in Psicologia (LM-51, 58/S o equipollente)",
+          "evidence": "Laurea magistrale in Psicologia, classe LM-51",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "register": {
+          "value": "Albo degli Psicologi, sezione A",
+          "evidence": "iscrizione all’Albo professionale degli Psicologi, sezione A",
+          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+        },
+        "portal_publication": {
+          "value": "2026-11-27",
+          "evidence": "Data apertura candidature: 27 Novembre 2026 14:00",
+          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb"
+        }
+      },
+      "contract_type": "Tempo determinato part-time",
+      "id": "dae6ddd6324d00c9f779",
+      "source_id": "inpa",
+      "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
+      "documents": [
+        "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+      ],
+      "primary_document_url": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+      "deadline": "2026-12-27",
+      "deadline_source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
+      "deadline_evidence": "La domanda dovrà essere compilata e trasmessa entro il giorno 27 dicembre 2026, alle ore 23:59.",
+      "validity_version": 2,
+      "deadline_document_read": true,
+      "filter_version": 2,
+      "positions_version": 1,
+      "category": "Psicologia",
+      "relevance": "alta",
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "primary_hashes": [],
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18T12:19:30.490812+00:00",
+      "manual_review": {
+        "manual_outcome": "open",
+        "reviewed_on": "2026-12-18",
+        "evidence": "Allegato A, pagine 1, 5 e 6: due posti di funzionario psicologo, requisiti e termine di candidatura.",
+        "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
+      },
+      "match_reason": "Profilo e termine controllati nel documento ufficiale",
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "Allegato A, pagine 1, 5 e 6: due posti di funzionario psicologo, requisiti e termine di candidatura."
+      },
+      "status": "scadenza rilevata",
+      "inpa_revision": "2026-11-27T13:00:00Z",
+      "inpa_portal_rechecked": "2026-12-18",
+      "related_key": "single:dae6ddd6324d00c9f779"
+    },
+    {
       "id": "fee51b9744fd6410dd23",
       "title": "Avviso Esperti,Tutor e Figura aggiuntiva PN 21-27",
       "entity": "VENERINI GARDEN SRL IMPR.SOCIALE",
@@ -191383,93 +191917,6 @@
         "evidence": "Prot. 0002613/U del 01/12/2023 12:59",
         "source": "https://www.ickennedy.edu.it/public/files/2023-2024/pnrr%20dispersione/FIRMATO_Avviso_esterno_mentoring_dispersione_PNRR_(1).PDF"
       }
-    },
-    {
-      "title": "Funzionario psicologo – Centro Famiglia (2 posti)",
-      "entity": "Azienda Speciale Sele Inclusione",
-      "province": "Salerno",
-      "sector": "Enti pubblici",
-      "notice_details": {
-        "deadline_time": "23:59",
-        "totals": [],
-        "durations": [],
-        "months": [
-          {
-            "months": 36,
-            "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
-            "evidence": "tempo determinato (36 mesi)"
-          }
-        ],
-        "weekly": [
-          {
-            "hours": 18,
-            "minimum": false,
-            "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
-            "evidence": "tempo parziale (18h)"
-          }
-        ]
-      },
-      "document_evidence": {
-        "profession": {
-          "value": "Funzionario psicologo",
-          "evidence": "Funzionario psicologo",
-          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
-        },
-        "positions": {
-          "value": 2,
-          "evidence": "2. Funzionario psicologo;",
-          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
-        },
-        "degree": {
-          "value": "Laurea in Psicologia (LM-51, 58/S o equipollente)",
-          "evidence": "Laurea magistrale in Psicologia, classe LM-51",
-          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
-        },
-        "register": {
-          "value": "Albo degli Psicologi, sezione A",
-          "evidence": "iscrizione all’Albo professionale degli Psicologi, sezione A",
-          "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
-        },
-        "portal_publication": {
-          "value": "2026-11-27",
-          "evidence": "Data apertura candidature: 27 Novembre 2026 14:00",
-          "source": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb"
-        }
-      },
-      "contract_type": "Tempo determinato part-time",
-      "id": "dae6ddd6324d00c9f779",
-      "source_id": "inpa",
-      "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
-      "documents": [
-        "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
-      ],
-      "primary_document_url": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
-      "deadline": "2026-12-27",
-      "deadline_source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339",
-      "deadline_evidence": "La domanda dovrà essere compilata e trasmessa entro il giorno 27 dicembre 2026, alle ore 23:59.",
-      "validity_version": 2,
-      "deadline_document_read": true,
-      "filter_version": 2,
-      "positions_version": 1,
-      "category": "Psicologia",
-      "relevance": "alta",
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "primary_hashes": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "manual_review": {
-        "manual_outcome": "open",
-        "reviewed_on": "2026-12-18",
-        "evidence": "Allegato A, pagine 1, 5 e 6: due posti di funzionario psicologo, requisiti e termine di candidatura.",
-        "source": "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
-      },
-      "match_reason": "Profilo e termine controllati nel documento ufficiale",
-      "recruitment_evidence": {
-        "kind": "document",
-        "evidence": "Allegato A, pagine 1, 5 e 6: due posti di funzionario psicologo, requisiti e termine di candidatura."
-      },
-      "status": "scadenza rilevata"
     }
   ],
   "school_registry": {
@@ -191714,12 +192161,12 @@
   ],
   "semantic": {
     "model": "hybrid-1",
-    "documents": 7,
-    "positive_signal": 7,
+    "documents": 0,
+    "positive_signal": 0,
     "to_review": 7,
     "error": null,
-    "generic_reads": 350,
-    "generic_matches": 2,
+    "generic_reads": 0,
+    "generic_matches": 0,
     "hybrid": {
       "policy": "hybrid-1",
       "training_blob": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
@@ -191741,5 +192188,19 @@
     "source_count": 4694,
     "elapsed_seconds": 2731.9
   },
-  "regional_elapsed_seconds": 2731.9
+  "institutional_resources": {
+    "robots_requests": 3,
+    "robots_avoided_requests": 0,
+    "payload_bytes": 11659278,
+    "document_extraction_seconds": 0.006,
+    "ocr_calls": 0,
+    "source_requests": 101,
+    "shared_robots": true,
+    "source_count": 1,
+    "elapsed_seconds": 100.4
+  },
+  "regional_elapsed_seconds": 2731.9,
+  "institutional_elapsed_seconds": 100.4,
+  "last_institutional_scan": "2026-12-18T12:19:30.490812+00:00",
+  "institutional_requests": 101
 }
