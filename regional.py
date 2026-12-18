@@ -20,6 +20,9 @@ from schools import refresh, site_key
 from territory import in_scope, school_registry_complete, LAZIO, REGIONS
 from supervised_archive import apply_supervised_archive
 from institutional_review import apply_reviewed_inpa
+from institutional_hints import fresh_hints
+from institutional_audit import load_audit
+from institutional_monitor import latest as latest_comparison
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
 from school_recovery import configure as configure_school_recovery, select_probe, summarize as summarize_school_recovery
@@ -254,6 +257,11 @@ def main():
         probes=select_probe(all_sources,previous.get('sources',[]),args.school_recovery_limit)
         print('Collaudo rotte IPA:',[(s['id'],s['province'],s['ipa_recovery']['kind']) for s in probes],flush=True)
         sources=list({s['id']:s for s in [*sources,*probes]}.values())
+    hints=fresh_hints([latest_comparison(),load_audit()],sources,previous,
+                       datetime.now(ZoneInfo('Europe/Rome')).date())
+    sources=[{**source,'comparison_seed_urls':hints[source['id']]} if source['id'] in hints else source
+             for source in sources]
+    print('Priorità da confronto (solo fonti ufficiali registrate):', {k:len(v) for k,v in hints.items()},flush=True)
     groups = defaultdict(list)
     for source in sources:
         groups[host(source.get('url','')) or source['id']].append(source)

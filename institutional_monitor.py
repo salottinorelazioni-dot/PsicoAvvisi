@@ -206,6 +206,7 @@ def compare(data,snapshot,today=None):
         for u in (row.get('url'),*row.get('alternate_urls',[]),*row.get('documents',[])):
             k=url_key(u)
             if k:active.setdefault(k,[]).append(row)
+    diagnostics={row.get('id'):row for row in data.get('sources',[])}
     checks=[]
     for entry in snapshot.get('observations',[]):
         matches=active.get(url_key(entry['url']),[])
@@ -214,7 +215,13 @@ def compare(data,snapshot,today=None):
                  and (r.get('deadline') or '')>=today for r in matches):status='verificato'
         elif matches:status='archivio_altro_stato'
         else:status='mancante'
-        checks.append({**entry,'state':status})
+        reason=None
+        if status=='mancante':
+            diag=diagnostics.get(entry.get('source_id'))
+            if diag and not diag.get('pages'):reason='fonte_non_raggiunta'
+            elif entry.get('source_id'):reason='fonte_registrata_senza_corrispondenza'
+            else:reason='fonte_da_censire'
+        checks.append({**entry,'state':status,'reason':reason})
     return {**snapshot,'observations':checks,'matched':sum(c['state'] in ('verificato','archivio_altro_stato') for c in checks),
             'missing':sum(c['state']=='mancante' for c in checks),'issuer_only':sum(c['state']=='solo_pagina_ente' for c in checks)}
 

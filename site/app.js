@@ -560,7 +560,8 @@ function renderSchoolCoverage(root,withDirectory){
      if(item.state!=='mancante')continue;
      const row=el('p',null,'meta'),link=el('a','Consulta riferimento originale');
      link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
-     row.append(document.createTextNode(item.region+' · '+item.observed_in.join(', ')+' · '),link);panel.append(row);
+     const reason={fonte_non_raggiunta:'fonte ufficiale non raggiunta',fonte_registrata_senza_corrispondenza:'fonte già censita, da rileggere',fonte_da_censire:'fonte da censire'}[item.reason]||'da approfondire';
+     row.append(document.createTextNode(item.region+' · '+item.observed_in.join(', ')+' · '+reason+' · '),link);panel.append(row);
    }
  }
  const meter=el('progress');meter.max=coverage.reference_count||1;meter.value=coverage.linked_references||0;meter.setAttribute('aria-label','Riferimenti BURC associati');panel.append(meter);

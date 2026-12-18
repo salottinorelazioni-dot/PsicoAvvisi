@@ -11,7 +11,7 @@ from compensation import collect_hourly
 from notice_details import extract_details
 from positions import apply_position_scope, position_scope, counted_recruitment_scope
 from semantic import REVIEW_MARGIN
-from dedup import attachment_names_principal,deduplicate,notice_id,primary_document
+from dedup import attachment_names_principal,deduplicate,notice_id,primary_document,url_key
 from evidence import ANNOUNCEMENT, apply_amendments, extract_evidence, linked_amendment, MANDATORY_INTERNAL
 from validity import apply_reviewed_deadlines, deadline, verify, set_status, semantic_review_current
 from school_navigation import school_priority, school_cards
@@ -1032,10 +1032,13 @@ class Crawler:
             if self.career_mode:
                 # The national careers page is not regional evidence. Follow
                 # only article links whose own title/slug identifies a local job.
-                for label,target in links:
+                seed_urls=[target for target in src.get('comparison_seed_urls',[])[:3]
+                           if career_candidate('',target,src)]
+                for label,target in [*(('',target) for target in seed_urls),*links]:
                     heading=career_candidate(label,target,src)
                     if heading and target not in detail and len(detail)<detail_limit:
                         detail.add(target)
+                        if target in seed_urls:metrics['comparison_priority_attempts']+=1
                         item=get(target,stage='detail')
                         if item and item[0]=='html':
                             _,passage,_,final=item
@@ -1107,22 +1110,30 @@ class Crawler:
                 limit=min(INPA_BACKLOG_LIMIT if self.adaptive else INPA_DETAIL_LIMIT,
                           max(0,self.max_requests-self.count))
                 metrics['inpa_detail_limit']=limit
+                # An external observation can only reorder a URL independently
+                # present in the official inPA index/feed.
+                by_identity={url_key(url):url for url in links}
+                comparison_priority=list(dict.fromkeys(by_identity[url_key(url)]
+                    for url in src.get('comparison_seed_urls',[])[:3]
+                    if url_key(url) in by_identity and by_identity[url_key(url)] not in priority))
+                metrics['comparison_priority_candidates']=len(comparison_priority)
                 feed_priority=sorted((url for url,lead in feed_leads.items()
-                    if url not in priority and (not (progress or {}).get(url) or
+                    if url not in priority and url not in comparison_priority and (not (progress or {}).get(url) or
                         (progress or {})[url].get('revision')!=links[url] or
                         (progress or {})[url].get('failures'))),
                     key=lambda url:(rank_lead(feed_leads[url]),
                                     (progress or {}).get(url,{}).get('failures',0),feed_leads[url]['closing']))
-                feed_priority=feed_priority[:max(0,(limit-len(priority))*2//3)]
+                feed_priority=feed_priority[:max(0,(limit-len(priority)-len(comparison_priority))*2//3)]
                 metrics['inpa_feed_priority']=len(feed_priority)
                 metrics['inpa_feed_relevant_priority']=sum(rank_lead(feed_leads[u])<=2 for u in feed_priority)
-                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=[*priority,*feed_priority],fair=self.adaptive)
+                batch,checkpoint,pending=pending_entries(links,progress or {},limit,priority=[*comparison_priority,*priority,*feed_priority],fair=self.adaptive)
                 metrics['reused']+=len(links)-pending
                 for link in batch:
                     if self.count>=self.max_requests:
                         break
                     if link in priority:
                         metrics['active_rechecked']+=1
+                    if link in comparison_priority:metrics['comparison_priority_attempts']+=1
                     prior_checkpoint=checkpoint.get(link,{})
                     needs_read=link not in checkpoint or bool(checkpoint[link]['failures'])
                     detail.add(link)

@@ -414,3 +414,10 @@ dell'ente non conferma la presenza di un bando e un riferimento mancante è
 un'indicazione di verifica, non un avviso automaticamente importato.
 Il risultato è persistito in monitoring/competition-latest.json e rivalutato
 rispetto al catalogo pubblicato nelle impostazioni di copertura.
+
+I riferimenti esatti mancanti e osservati nelle ultime 48 ore possono inoltre
+riordinare al massimo tre verifiche per fonte registrata: inPA solo se
+il riferimento compare nel suo indice ufficiale; pagine di reclutamento
+solo se l'URL appartiene alla rotta già configurata dell'ente e la lista
+originale è stata raggiunta. La classificazione e la scadenza derivano
+sempre dalla lettura originale; nessun avviso viene creato dal confronto.
