@@ -449,6 +449,13 @@
       "records": {},
       "version": 1
     },
+    "la-nostra-famiglia-cava": {
+      "config": "1292fd0bb9556a567b5a4936f600e97ad374e1b72cacbb05ca741cd59e5d8452",
+      "last_status": "error",
+      "profile": "health",
+      "records": {},
+      "version": 1
+    },
     "liceo-rummo-benevento": {
       "config": "074654e65ca228865a65b9de7b047de6652056e71270287fa17377b7778b0047",
       "last_status": "partial",

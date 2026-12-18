@@ -162271,6 +162271,44 @@
       "last_scan": "2026-12-18T12:44:08.598108+00:00"
     },
     {
+      "id": "la-nostra-famiglia-cava",
+      "name": "Associazione La Nostra Famiglia – Cava de’ Tirreni",
+      "url": "https://lanostrafamiglia.it/chi-siamo/lavora-con-noi",
+      "status": "error",
+      "pages": 0,
+      "details": 0,
+      "documents": 0,
+      "matches": 0,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://lanostrafamiglia.it/chi-siamo/lavora-con-noi",
+          "error": "robots.txt: HTTPSConnectionPool(host='lanostrafamiglia.it', port=443): Max retries exceeded with url: /robots.tx"
+        }
+      ],
+      "navigation_profile": "health",
+      "amendments": [],
+      "acquisition": {
+        "links": 0,
+        "documents_read": 0,
+        "acquisition_robots_unavailable": 1,
+        "listing_errors": 1,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Salerno",
+      "sector": "Sanità",
+      "requests": 1,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 0,
+        "document_extraction_seconds": 0.0,
+        "ocr_calls": 0
+      },
+      "last_scan": "2026-12-18T12:55:56.145674+00:00"
+    },
+    {
       "id": "ambito-s01-3",
       "name": "Azienda Consortile Agro Solidale – S01_3",
       "url": "https://agrosolidale.it/",
@@ -193689,11 +193727,11 @@
   ],
   "semantic": {
     "model": "hybrid-1",
-    "documents": 2,
-    "positive_signal": 2,
+    "documents": 0,
+    "positive_signal": 0,
     "to_review": 9,
     "error": null,
-    "generic_reads": 33,
+    "generic_reads": 0,
     "generic_matches": 0,
     "hybrid": {
       "policy": "hybrid-1",
@@ -193717,18 +193755,18 @@
     "elapsed_seconds": 2731.9
   },
   "institutional_resources": {
-    "robots_requests": 51,
+    "robots_requests": 1,
     "robots_avoided_requests": 0,
-    "payload_bytes": 120545755,
-    "document_extraction_seconds": 339.875,
-    "ocr_calls": 12,
-    "source_requests": 640,
+    "payload_bytes": 0,
+    "document_extraction_seconds": 0.0,
+    "ocr_calls": 0,
+    "source_requests": 1,
     "shared_robots": true,
-    "source_count": 21,
-    "elapsed_seconds": 645.1
+    "source_count": 1,
+    "elapsed_seconds": 1.7
   },
   "regional_elapsed_seconds": 2731.9,
-  "institutional_elapsed_seconds": 645.1,
-  "last_institutional_scan": "2026-12-18T12:44:08.598108+00:00",
-  "institutional_requests": 640
+  "institutional_elapsed_seconds": 1.7,
+  "last_institutional_scan": "2026-12-18T12:55:56.145674+00:00",
+  "institutional_requests": 1
 }
