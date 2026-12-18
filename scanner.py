@@ -518,14 +518,26 @@ class Crawler:
                 if content is None:
                     content=soup.select_one('article, main, [role=main], #content, .entry-content')
                 vacancy_heading=None
-                if getattr(self,'vacancy_source',None):
+                if getattr(self,'vacancy_source',None) or getattr(self,'school_mode',False):
                     content,vacancy_heading=vacancy_scope(soup,content)
+                    if vacancy_heading is not None and getattr(self,'school_mode',False):
+                        # Single-post body only: sidebar notices and their PDFs
+                        # cannot become the principal of the current notice.
+                        for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'):
+                            el.decompose()
+                        links=list(dict.fromkeys((clean(label),canonical(url,href)) for label,href in public_links(content,url) if canonical(url,href) not in (None,'',url)))
+                        self.principal_links[url]={
+                            canonical(url,tag['href']) for tag in content.select('a[href]')
+                            if (public_attachment(urljoin(url,tag['href'])) or looks_like_attachment(tag.get('title','')))
+                            and any(attachment_names_principal(label) for label in (
+                                tag.get('title',''),tag.get('download',''),tag.get_text(' ',strip=True)))
+                        }
                 if content:
                     for el in content.select('nav,header,footer,aside,.related-posts,.related,.sidebar,.menu,.widget,.breadcrumbs'): el.decompose()
                 if content and getattr(self,'career_mode',False):
                     heading=content.select_one('h1') or content.select_one('h2')
                     if heading:self.career_headings[url]=clean(heading.get_text(' ',strip=True))
-                if content and content.select_one('h1') and title_route(content.select_one('h1').get_text(' ',strip=True)):
+                if content and (vacancy_heading or content.select_one('h1')) and title_route((vacancy_heading or content.select_one('h1')).get_text(' ',strip=True)):
                     hosted={}
                     for anchor in content.select('a[href]'):
                         target=canonical(url,anchor['href'])
@@ -544,6 +556,8 @@ class Crawler:
                 self.discovery_links[url]=scoped_links(content,url,canonical,resolution_base=resolution_base)
                 self.content_link_count[url]=len(content.select('a[href]')) if content else len(links)
                 text=clean(content.get_text(' ',strip=True)) if content else ''
+                if vacancy_heading is not None and getattr(self,'school_mode',False):
+                    text=clean(vacancy_heading.get_text(' ',strip=True)+' '+text)
                 obj=('html',text,links,url)
             self.cache[url]=obj; return obj
     def scan(self,src,previous=None,progress=None):
@@ -961,7 +975,16 @@ class Crawler:
             if url in visited: continue
             visited.add(url)
             issue=is_burc and checkpoint is not None and depth==1
+            ipa_route=src.get('ipa_recovery',{}).get('url')==url
+            if ipa_route:metrics['ipa_route_attempted']+=1
             obj=get(url,stage='document' if issue else 'listing')
+            if obj and obj[0]=='html':
+                if ipa_route:
+                    if (urlsplit(obj[3]).hostname or '').removeprefix('www.')!=(urlsplit(url).hostname or '').removeprefix('www.'):
+                        problem('listing',url,'Rotta IPA: redirect esterno non associato al codice scolastico')
+                        continue
+                    metrics['ipa_route_reached']+=1
+                if url==src['url'] and not ipa_route:metrics['primary_route_reached']+=1
             if issue and (not obj or obj[0]!='gazette_pdf'):
                 record_read(checkpoint,url,'',False)
                 if obj:

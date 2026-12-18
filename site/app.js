@@ -549,6 +549,12 @@ function renderSchoolCoverage(root,withDirectory){
  }
  panel.append(stats);
  const meter=el('progress');meter.max=coverage.reference_count||1;meter.value=coverage.linked_references||0;meter.setAttribute('aria-label','Riferimenti BURC associati');panel.append(meter);
+ for(const [region,count] of Object.entries(coverage.school_regions||{})){
+   if(!Number.isFinite(count.reached))continue;
+   const routes=coverage.school_recovery?.[region];
+   panel.append(el('p',region+': '+count.reached+'/'+count.scanned+' fonti scolastiche lette · '+count.not_reached+' non raggiunte · '+count.without_url+' senza URL','meta'));
+   if(routes&&routes.configured)panel.append(el('p','Rotte alternative IPA: '+routes.reached+'/'+routes.attempted+' lette ('+routes.configured+' configurate)','meta'));
+ }
  panel.append(el('p',coverage.review_policy+'. '+coverage.validation_status+'.','meta'));
  panel.append(el('p','Le fonti nuove o con indirizzo cambiato non sono conteggiate come già scansionate. I siti bloccati non vengono forzati.','meta'));
  if(withDirectory){

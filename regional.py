@@ -22,6 +22,7 @@ from supervised_archive import apply_supervised_archive
 from institutional_review import apply_reviewed_inpa
 from validity import apply_reviewed_deadlines, semantic_review_current, set_status
 from version import VERSION
+from school_recovery import configure as configure_school_recovery, select_probe, summarize as summarize_school_recovery
 from source_memory import SourceMemory, STATE_KEY
 from robots_cache import RobotsCache
 from school_burc import load_references, apply_school_references, audit as audit_school_references
@@ -133,7 +134,7 @@ def build_sources(manual, directory, references=None):
             continue
         scan_sources.append(source)
     result=apply_school_references(scan_sources,directory,references) if references is not None else scan_sources
-    result=[s for s in result if in_scope(s)]
+    result=configure_school_recovery([s for s in result if in_scope(s)],directory)
     for source in result:
         if source['id']=='inpa' and source.get('issuer_recovery'):
             source['issuer_registry']=[{key:item[key] for key in ('name','url','alternate_start_urls','issuer_board_hosts') if key in item}
@@ -190,7 +191,7 @@ def run_group(sources,browser_budget=None,previous=None,semantic=None,progress=N
         if src.get('school_registry_id'):
             diag['school_registry_id'] = src['school_registry_id']
         for key in ('burc_reference_codes','burc_verified_school_code','burc_site_evidence',
-                    'burc_ipa_school_codes','burc_ipa_reference_codes','burc_ipa_evidence','burc_ipa_added_url'):
+                    'burc_ipa_school_codes','burc_ipa_reference_codes','burc_ipa_evidence','burc_ipa_added_url','ipa_recovery'):
             if key in src:
                 diag[key]=src[key]
         diagnostics.append(diag)
@@ -211,6 +212,7 @@ def main():
     parser.add_argument('--previous-sources', type=Path, help='Limita il controllo alle fonti aggiunte o modificate.')
     parser.add_argument('--institutions-only', action='store_true',
                         help='Aggiorna solo le fonti selezionate e l’anagrafe, senza scansione regionale.')
+    parser.add_argument('--school-recovery-limit',type=int,default=0,help='Collaudo mirato di nuove rotte IPA, senza scansione integrale.')
     parser.add_argument('--browser-pages', type=int, default=0, help='Numero massimo di albi JavaScript nel run.')
     parser.add_argument('--semantic-model', type=Path, help='Cartella locale dei pesi del modello semantico.')
     parser.add_argument('--hybrid-review', action='store_true', help='PIB sperimentale: NB + E5 solo revisione, nessuna autorità sul catalogo.')
@@ -238,6 +240,7 @@ def main():
     references=load_references()
     sources=build_sources(manual,directory,references)
     print('BURC school references:',audit_school_references(sources,directory,references),flush=True)
+    all_sources=sources
     if args.previous_sources and args.institutions_only:
         previous_sources={source['id']:source for source in json.loads(args.previous_sources.read_text())}
         changed={source['id'] for source in manual if previous_sources.get(source['id'])!=source}
@@ -245,11 +248,15 @@ def main():
     elif args.institutions_only:
         selected={source['id'] for source in manual}
         sources=[source for source in sources if source['id'] in selected]
+    path = ROOT/'site/data.json'
+    previous = json.loads(path.read_text()) if path.exists() else {}
+    if args.institutions_only and args.school_recovery_limit:
+        probes=select_probe(all_sources,previous.get('sources',[]),args.school_recovery_limit)
+        print('Collaudo rotte IPA:',[(s['id'],s['province'],s['ipa_recovery']['kind']) for s in probes],flush=True)
+        sources=list({s['id']:s for s in [*sources,*probes]}.values())
     groups = defaultdict(list)
     for source in sources:
         groups[host(source.get('url','')) or source['id']].append(source)
-    path = ROOT/'site/data.json'
-    previous = json.loads(path.read_text()) if path.exists() else {}
     state_path = ROOT/'portal_state.json'
     progress = json.loads(state_path.read_text()) if state_path.exists() else {}
     old = {row['id']:row for row in previous.get('notices',[])
@@ -353,6 +360,8 @@ def main():
         data['semantic']=previous['semantic']
     resources={k:round(sum(d.get('resources',{}).get(k,0) for d in diagnostics if d['id'] in completed),3)
                for k in ('robots_requests','robots_avoided_requests','payload_bytes','document_extraction_seconds','ocr_calls')}
+    data['school_recovery']=summarize_school_recovery(all_sources,diagnostics)
+    print('Rotte scolastiche IPA:',data['school_recovery'],flush=True)
     resources.update(source_requests=count,shared_robots=args.shared_robots,
                      source_count=len(completed),elapsed_seconds=round(monotonic()-started,1))
     # Payload is decoded response bytes, not compressed wire size or billing.

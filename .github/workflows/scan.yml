@@ -27,6 +27,7 @@ on:
       - 'school_burc.py'
       - 'school_burc_references.json'
       - 'school_coverage.py'
+      - 'school_recovery.py'
       - 'hybrid.py'
       - 'page_evidence.py'
       - 'robots_cache.py'
@@ -108,6 +109,7 @@ jobs:
           reverify=false
           reverify_schools=false
           release_metadata_only=false
+          school_recovery_limit=0
           if [[ "$EVENT" == workflow_dispatch && "$REQUESTED_MODE" == force_scan ]]; then
             mode=scan
             echo "Nuova scansione regionale richiesta manualmente da un gestore."
@@ -150,6 +152,10 @@ jobs:
               echo "Recupero iniziale della scansione Lazio non pubblicata."
             elif ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- territory.py; then
               mode=registry_only
+            elif ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- school_recovery.py; then
+              mode=institutions
+              school_recovery_limit=12
+              git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
             elif ! git diff --quiet "$BEFORE" "$TRIGGER_SHA" -- sources.json; then
               mode=institutions
               git show "$BEFORE:sources.json" > "$RUNNER_TEMP/previous-sources.json"
@@ -159,6 +165,7 @@ jobs:
             release_metadata_only=true
           fi
           echo "release_metadata_only=$release_metadata_only" >> "$GITHUB_OUTPUT"
+          echo "school_recovery_limit=$school_recovery_limit" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "reverify=$reverify" >> "$GITHUB_OUTPUT"
           echo "reverify_schools=$reverify_schools" >> "$GITHUB_OUTPUT"
@@ -235,7 +242,7 @@ jobs:
         if: steps.scan-mode.outputs.mode == 'institutions'
         timeout-minutes: 18
         run: |
-          arguments=(--source-memory --shared-robots --hybrid-review --institutions-only --workers 10)
+          arguments=(--source-memory --shared-robots --hybrid-review --institutions-only --workers 10 --school-recovery-limit "${{ steps.scan-mode.outputs.school_recovery_limit }}")
           if [[ -f "$RUNNER_TEMP/previous-sources.json" ]]; then
             arguments+=(--previous-sources "$RUNNER_TEMP/previous-sources.json")
           fi
