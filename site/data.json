@@ -1,5 +1,5 @@
 {
-  "version": "0.6.8",
+  "version": "0.6.9",
   "last_scan": "2026-12-18T07:14:53.026447+00:00",
   "requests": 17919,
   "sources": [
@@ -11506,7 +11506,7 @@
       "pages": 1,
       "details": 2,
       "documents": 0,
-      "matches": 0,
+      "matches": 1,
       "errors": [],
       "navigation_profile": "default",
       "amendments": [],
@@ -11515,7 +11515,9 @@
         "documents_read": 0,
         "primary_route_reached": 1,
         "details_read": 2,
-        "career_unconfirmed": 2,
+        "missing_deadline": 1,
+        "career_read": 1,
+        "career_unconfirmed": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
@@ -11529,7 +11531,7 @@
         "document_extraction_seconds": 0.0,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-18T13:52:13.572945+00:00"
+      "last_scan": "2026-12-18T13:54:43.877695+00:00"
     },
     {
       "id": "gazzetta",
@@ -180030,6 +180032,67 @@
   ],
   "notices": [
     {
+      "id": "16913bfccc8a928d0a73",
+      "title": "Avviso Selezione Personale – Psicologo / psicoterapeuta (sede da confermare)",
+      "entity": "Cooperativa Sociale La Martina",
+      "province": "Campania",
+      "sector": "Terzo settore",
+      "url": "https://www.coopsocialelamartina.it/avviso-selezione-personale-2/",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "coop-la-martina",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "invia cv"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea magistrale in Psicologia",
+          "evidence": "Laurea magistrale in Psicologia",
+          "source": "https://www.coopsocialelamartina.it/avviso-selezione-personale-2/"
+        },
+        "profession": {
+          "value": "Psicologo",
+          "evidence": "Psicologo",
+          "source": "https://www.coopsocialelamartina.it/avviso-selezione-personale-2/"
+        },
+        "register": {
+          "value": "iscrizione all’Albo degli Psicologi",
+          "evidence": "iscrizione all’Albo degli Psicologi",
+          "source": "https://www.coopsocialelamartina.it/avviso-selezione-personale-2/"
+        },
+        "activity": {
+          "value": "supporto psicologico",
+          "evidence": "supporto psicologico",
+          "source": "https://www.coopsocialelamartina.it/avviso-selezione-personale-2/"
+        }
+      },
+      "smart_validator_version": 7,
+      "career_workplace_unconfirmed": true,
+      "first_seen": "2026-12-18T13:54:43.877695+00:00",
+      "last_seen": "2026-12-18T13:54:43.877695+00:00",
+      "related_key": "single:16913bfccc8a928d0a73",
+      "status": "scadenza da verificare"
+    },
+    {
       "id": "84dff0619296a8311210",
       "title": "Selezione comparativa per il conferimento di un incarico di Psicologo/a – Progetto “Genitori si diventa: Atelier Genitori – Imparare l’arte del prendersi cura” (PR Campania FSE+ 2021-2027, Priorità 3, Obiettivo Specifico ESO 4.12, Azione 3.I.1 | CUP: B21H25000040007 – Codice SURF: 24042AP000000004).",
       "entity": "LESS Impresa Sociale ETS",
@@ -194445,10 +194508,10 @@
     "source_requests": 4,
     "shared_robots": true,
     "source_count": 1,
-    "elapsed_seconds": 5.1
+    "elapsed_seconds": 4.9
   },
   "regional_elapsed_seconds": 2731.9,
-  "institutional_elapsed_seconds": 5.1,
-  "last_institutional_scan": "2026-12-18T13:52:13.572945+00:00",
+  "institutional_elapsed_seconds": 4.9,
+  "last_institutional_scan": "2026-12-18T13:54:43.877695+00:00",
   "institutional_requests": 4
 }
