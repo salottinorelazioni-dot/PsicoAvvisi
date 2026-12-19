@@ -421,3 +421,9 @@ il riferimento compare nel suo indice ufficiale; pagine di reclutamento
 solo se l'URL appartiene alla rotta già configurata dell'ente e la lista
 originale è stata raggiunta. La classificazione e la scadenza derivano
 sempre dalla lettura originale; nessun avviso viene creato dal confronto.
+
+## 0.6.13 — Catalogo responsive e recupero delle opportunità
+
+Nuovo layout originale di PsicoAvvisi: ricerca in evidenza, territorio selezionabile con accessi rapidi, colonna dei filtri a sinistra su desktop e schede compatte. Su smartphone i filtri rimangono sopra i risultati; tema scuro, preferiti, candidatura e Telegram restano disponibili. Il service worker aggiorna la cache v48. L'impostazione funzionale riprende le convenzioni dei cataloghi professionali senza riprodurre l'interfaccia o i contenuti di un altro portale.
+
+La ricerca nel catalogo riconosce le varianti scolastiche, DSA e le classi LM-51 in risposta a una ricerca per psicologia, senza dedurre il possesso di una specializzazione. Per il crawler, i riferimenti ufficiali mancanti o con documento/scadenza non verificati possono essere riprovati: quelli non più osservati nel confronto vengono conservati separatamente per sette giorni con data originale, fino a 160 riferimenti; massimo tre priorità per fonte registrata, con precedenza alle osservazioni concordanti e recenti. Nessun aumento del budget di richieste e nessuna promozione automatica a bando verificato. Il confronto giornaliero non conta questi riferimenti come nuove osservazioni. Nuovi test unitari verificano recupero, scadenza della coda, deduplicazione e filtri. La misura del recall effettivo richiede una nuova scansione e confronto con fonti ufficiali.

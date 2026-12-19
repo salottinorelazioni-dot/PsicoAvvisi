@@ -41,3 +41,24 @@ class HintsTests(TestCase):
         self.assertEqual(len(rows),1)
         self.assertIsNone(rows[0]['deadline'])
         self.assertEqual(diag['acquisition']['comparison_priority_attempts'],1)
+
+    def test_incomplete_documents_are_retried_but_closed_are_not(self):
+        for state in ('documento da acquisire','scadenza da verificare','da ricontrollare','scadenze in conflitto'):
+            self.assertEqual(fresh_hints([snapshot(URL)],[SOURCE],{'notices':[{'url':URL,'status':state}]},TODAY),{'career':[URL]})
+        for state in ('scaduto','revocato','annullato','scadenza rilevata','riservato agli interni'):
+            self.assertEqual(fresh_hints([snapshot(URL)],[SOURCE],{'notices':[{'url':URL,'status':state}]},TODAY),{})
+
+    def test_retries_preserve_age_and_canonical_keys(self):
+        old={'url':URL,'source_id':'career','observed_on':'2026-12-13','retry':True}
+        snap={'observed_on':'2026-12-18','retry_observations':[old]}
+        self.assertEqual(fresh_hints([snap],[SOURCE],{},TODAY),{'career':[URL]})
+        self.assertEqual(fresh_hints([snap],[SOURCE],{},date(2026,12,22)),{})
+        self.assertEqual(len(fresh_hints([snapshot(URL,URL+'/')],[SOURCE],{},TODAY)['career']),1)
+
+    def test_corroborated_lead_is_prioritized_within_same_budget(self):
+        urls=[URL.replace('123-',str(i)+'-') for i in range(1,5)]
+        snap=snapshot(*urls)
+        snap['observations'][-1]['observed_in']=['Filo di Arianna','PsiGo']
+        hints=fresh_hints([snap],[SOURCE],{},TODAY)['career']
+        self.assertEqual(hints[0],urls[-1])
+        self.assertEqual(len(hints),3)

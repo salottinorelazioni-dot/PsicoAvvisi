@@ -6,7 +6,7 @@ and ambiguous/empty layouts are reported rather than interpreted as zero hits.
 """
 import json,re,time,os
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime,date,timedelta
 from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit,urljoin
 from bs4 import BeautifulSoup
@@ -28,7 +28,9 @@ JOB=re.compile(r'/lavoro-psicologi/[a-f0-9-]{36}/?\Z',re.I)
 LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
 AREAS={'Campania':(*CAMPANIA,'Campania'),'Lazio':(*LAZIO,'Lazio')}
 LIMIT=15
-MONITOR_VERSION=2
+MONITOR_VERSION=3
+RETRY_DAYS=7
+MAX_RETRY_REFERENCES=160
 
 def day():
     return datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()
@@ -225,6 +227,28 @@ def compare(data,snapshot,today=None):
     return {**snapshot,'observations':checks,'matched':sum(c['state'] in ('verificato','archivio_altro_stato') for c in checks),
             'missing':sum(c['state']=='mancante' for c in checks),'issuer_only':sum(c['state']=='solo_pagina_ente' for c in checks)}
 
+def carry_retries(snapshot,previous):
+    """Keep dated official-link leads separate from the current comparison.
+    A failed or partial competitor fetch must not erase the recovery queue.
+    Retention is bounded; original observation dates are never refreshed
+    unless a link is actually observed again.
+    """
+    now=date.fromisoformat(snapshot['observed_on'])
+    current={url_key(row.get('url')) for row in snapshot.get('observations',[])}
+    queue={}
+    if previous:
+        for row in [*previous.get('observations',[]),*previous.get('retry_observations',[])]:
+            key=url_key(row.get('url'))
+            if not key or key in current or row.get('issuer_listing') or not row.get('source_id'):continue
+            try:observed=date.fromisoformat(row.get('observed_on',previous['observed_on']))
+            except (KeyError,TypeError,ValueError):continue
+            if not now-timedelta(days=RETRY_DAYS)<=observed<=now:continue
+            old=queue.get(key)
+            if not old or old['observed_on']<observed.isoformat():
+                queue[key]={**row,'observed_on':observed.isoformat(),'retry':True}
+    return sorted(queue.values(),key=lambda row:(row['observed_on'],row['url']),reverse=True)[:MAX_RETRY_REFERENCES]
+
+
 def latest():
     try:return json.loads(STATE.read_text(encoding='utf-8'))
     except (OSError,ValueError):return None
@@ -239,7 +263,9 @@ def main():
         print('Confronto automatico: controllo già tentato oggi');return
     registry=json.loads((ROOT/'sources.json').read_text())
     reader=PublicReader()
-    try: snapshot=collect(reader,registry,today)
+    try:
+        snapshot=collect(reader,registry,today)
+        snapshot['retry_observations']=carry_retries(snapshot,latest())
     finally:reader.close()
     STATE.parent.mkdir(exist_ok=True)
     temp=STATE.with_suffix('.tmp')

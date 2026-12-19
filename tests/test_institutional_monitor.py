@@ -1,5 +1,5 @@
 from unittest import TestCase
-from institutional_monitor import collect, compare, links, scoped, detail_urls, DETAIL, ARI, PSI
+from institutional_monitor import carry_retries, collect, compare, links, scoped, detail_urls, DETAIL, ARI, PSI
 
 INPA='https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1234567890123456'
 SCHOOL='https://www.istitutotest.edu.it/avviso/'
@@ -57,3 +57,13 @@ class MonitorTests(TestCase):
         self.assertIn('Filo di Arianna',rows[INPA]['observed_in'])
         self.assertIn('PsiGo – proposte di lavoro',rows[JOB]['observed_in'])
         self.assertTrue(rows[JOB]['issuer_listing'])
+
+    def test_retention_is_separate_and_never_renews_a_missing_link(self):
+        original={'url':INPA,'source_id':'inpa','issuer_listing':False}
+        old={'observed_on':'2026-12-18','observations':[original]}
+        current={'observed_on':'2026-12-20','observations':[]}
+        queue=carry_retries(current,old)
+        self.assertEqual(queue,[{**original,'observed_on':'2026-12-18','retry':True}])
+        self.assertEqual(current['observations'],[])
+        self.assertEqual(carry_retries({'observed_on':'2026-12-26','observations':[]},{**current,'retry_observations':queue}),[])
+        self.assertEqual(carry_retries({'observed_on':'2026-12-20','observations':[original]},old),[])

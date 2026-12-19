@@ -200,6 +200,7 @@ for(const control of document.querySelectorAll('[data-tab]:not(body)')){
 }
 $('clear-filters').onclick=()=>{restoreProfile(defaultProfile);$('q').focus();};
 function renderActiveFilters(){
+ for(const button of document.querySelectorAll('[data-region]'))button.setAttribute('aria-pressed',String(button.dataset.region===$('province').value));
  const panel=$('active-filters');
  panel.replaceChildren();
  const selected=noticeFilters.profileFields.filter(id=>!['q','status','province','sector'].includes(id)&&!$(id).disabled&&$(id).value!==defaultProfile[id]);
@@ -217,6 +218,7 @@ function renderActiveFilters(){
  count.hidden=!selected.length;
  count.textContent=String(selected.length);
 }
+for(const button of document.querySelectorAll('[data-region]'))button.addEventListener('click',()=>{$('province').value=button.dataset.region;updateFilters();});
 for(const id of noticeFilters.profileFields)$(id).addEventListener('input',updateFilters);
 $('sort-order').addEventListener('change',render);
 function updateFilters(){

@@ -92,3 +92,11 @@ test('territory filter includes Lazio schools only and preserves Campania sector
  assert.equal(filters.territoryMatches(naples,'region:campania'),true);
  assert.equal(filters.territoryMatches(naples,'region:lazio'),false);
 });
+
+test('generic title with psychology degree is discoverable without implying psychotherapy',()=>{
+ const row={title:'Selezione esperti',sector:'Scuole',document_evidence:{degree:{value:'Classe LM-51',evidence:'Laurea LM-51',source:'https://example.test/atto'}}};
+ assert.equal(filters.matches(row,'psicologo scolastico'),true);
+ assert.equal(filters.matches(row,'psicoterapia'),false);
+ assert.equal(filters.matches({title:'Supporto scolastico per Disturbi Specifici dell’apprendimento'},'scuola DSA'),true);
+ assert.ok(filters.score({title:'Psicologo'},'psicologo')>filters.score(row,'psicologo'));
+});

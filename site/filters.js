@@ -19,10 +19,16 @@ const noticeFilters = (() => {
   .replace(/\b(?:psicoterap\w*)\b/g,'psicoterapia')
   .replace(/\bcounsell?(?:ing|or)\b/g,'counseling')
   .replace(/\banalisi applicata del comportamento\b/g,'aba')
+  .replace(/\bdisturb[oi] specific[oi] (?:dell |di )?apprendimento\b/g,'dsa')
+  .replace(/\b(?:scuol[ae]|scolastic[oaie])\b/g,'scuola')
   .replace(/\bsportell[oi] (?:di |d )?ascolto\b/g,'sportello ascolto')
   .replace(/\s+/g,' ').trim();
  const ignored=new Set(['a','al','con','d','da','dei','del','della','di','e','in','la','o','per']);
- const words=value=>normalize(value).split(' ').filter(x=>x&&!ignored.has(x));
+ const words=value=>[...new Set(normalize(value).split(' ').filter(x=>x&&!ignored.has(x)))];
+ // A documented psychology degree can make a generic selection searchable,
+ // but never implies a psychotherapy specialization or an exclusive profile.
+ const aliases={psicologia:['lm51'],scuola:['scolastic','scolastica']};
+ const aliasMatch=(terms,word)=>(aliases[word]||[]).some(term=>terms.includes(term));
  const units={hourly:row=>row.hourly_rates||[],total:row=>row.notice_details?.totals||[],annual:row=>row.notice_details?.annual||[]};
  const field=(row,name)=>row.document_evidence?.[name];
  const verifiedField=(row,name)=>{
@@ -59,6 +65,7 @@ const noticeFilters = (() => {
    if(title.includes(word))relevance+=6;
    else if(evidence.includes(word))relevance+=4;
    else if(context.includes(word))relevance+=2;
+   else if(aliasMatch(title,word)||aliasMatch(evidence,word)||aliasMatch(context,word))relevance+=2;
    else if(word.length>=4&&[...title,...evidence,...context].some(term=>term.startsWith(word)))relevance+=1;
    else return -1;
   }

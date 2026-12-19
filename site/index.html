@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#292d65">
+<meta name="theme-color" content="#164e63">
 <title>PsicoAvvisi · Opportunità professionali</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=047">
+<link rel="stylesheet" href="style.css?v=048">
 </head>
 <body data-tab="home">
 <a class="skip-link" href="#main">Vai ai contenuti</a>
@@ -36,11 +36,12 @@
 <main id="main">
 <section id="filters" aria-label="Ricerca bandi">
  <div class="search-controls">
-  <h1 id="search-title">Bandi per psicologi</h1>
-  <p class="search-intro">Campania · Lazio (solo scuole)</p>
+  <h1 id="search-title">Bandi e opportunità per psicologi</h1>
+  <p class="search-intro">Campania e scuole del Lazio. Trova concorsi, incarichi e proposte di lavoro.</p>
   <label class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="Cerca bandi" placeholder="Cerca per incarico, ente o parola chiave"></label>
+  <div class="quick-regions" aria-label="Selezione rapida territorio"><button type="button" data-region="" aria-pressed="true">Tutti</button><button type="button" data-region="region:campania" aria-pressed="false">Campania</button><button type="button" data-region="region:lazio" aria-pressed="false">Lazio · scuole</button></div>
  </div>
- <div class="search-refine">
+ <div class="search-refine"><h2 class="filter-heading">Filtra i bandi</h2>
   <div class="primary-filters"><label>Provincia<select id="province"><option value="">Tutte</option><optgroup label="Campania"><option value="region:campania">Tutta la Campania</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option value="Campania">Avvisi regionali Campania</option></optgroup><optgroup label="Lazio · solo scuole"><option value="region:lazio">Tutto il Lazio</option><option>Roma</option><option>Frosinone</option><option>Latina</option><option>Rieti</option><option>Viterbo</option></optgroup></select></label><label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option><option>Terzo settore</option></select></label><label>Stato<select id="status"><option value="open">Aperti</option><option value="recent">Nuovi, ultimi 7 giorni</option><option value="imminent">Entro 7 giorni</option><option value="unknown">Da verificare</option><option value="expired">Scaduti e procedure chiuse</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label></div>
   <div class="filter-toolbar">
    <details id="filter-panel" class="advanced-filters">
@@ -142,10 +143,10 @@
 </dialog>
 <footer>PsicoAvvisi · Campania · Lazio (scuole) <span>Consulta sempre il documento ufficiale prima di candidarti.</span></footer>
 <script src="feedback.js?v=056" defer></script>
-<script src="filters.js?v=057" defer></script>
+<script src="filters.js?v=058" defer></script>
 <script src="opportunities.js?v=072" defer></script>
 <script src="applications.js?v=002" defer></script>
-<script src="app.js?v=047" defer></script>
+<script src="app.js?v=048" defer></script>
 <script src="manual-scan.js?v=001" defer></script>
 </body>
 </html>
