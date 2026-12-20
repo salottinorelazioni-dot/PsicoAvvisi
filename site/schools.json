@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-13T00:19:45.845985+00:00",
-  "fetched_epoch": 1797121185.84598,
+  "fetched_at": "2026-12-20T07:14:41.187855+00:00",
+  "fetched_epoch": 1797750881.1878502,
   "datasets": [
     {
       "kind": "statali",
@@ -125563,6 +125563,23 @@
       "url_origin": "IPA"
     },
     {
+      "id": "school-116de35009c906bf",
+      "name": "I.C. \"DON BOSCO\" CAVA",
+      "province": "Salerno",
+      "sector": "Scuole",
+      "url": "https://www.iccapacciopaestum.gov.it/",
+      "schools": [
+        {
+          "code": "SAEE8B001P",
+          "institution_code": "SAIC8B000L",
+          "name": "CAVA DEI TIRRENI CAP.\"DON BOSCO",
+          "municipality": "CAVA DE' TIRRENI",
+          "grade": "SCUOLA PRIMARIA",
+          "kind": "statali"
+        }
+      ]
+    },
+    {
       "id": "school-f2c8205df761074c",
       "name": "I.C. \"DON BOSCO\" CAVA",
       "province": "Salerno",
@@ -125610,24 +125627,6 @@
           "kind": "statali"
         }
       ]
-    },
-    {
-      "id": "school-f4fe6fbe95492291",
-      "name": "I.C. \"DON BOSCO\" CAVA",
-      "province": "Salerno",
-      "sector": "Scuole",
-      "url": "https://www.icdonboscocava.edu.it/index.php/accesso-rapido/lista-delle-top-news/85-x",
-      "schools": [
-        {
-          "code": "SAEE8B001P",
-          "institution_code": "SAIC8B000L",
-          "name": "CAVA DEI TIRRENI CAP.\"DON BOSCO",
-          "municipality": "CAVA DE' TIRRENI",
-          "grade": "SCUOLA PRIMARIA",
-          "kind": "statali"
-        }
-      ],
-      "url_origin": "IPA"
     },
     {
       "id": "school-f4eb2ec10cc7adbd",
@@ -141230,8 +141229,8 @@
   "error": null,
   "ipa": {
     "dataset": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
-    "fetched_at": "2026-12-13T00:19:45.845985+00:00",
-    "fetched_epoch": 1797121185.84598,
+    "fetched_at": "2026-12-20T07:14:41.187855+00:00",
+    "fetched_epoch": 1797750881.1878502,
     "error": null,
     "sites": {
       "NAIC8G900N": "https://www.ic1marconidiano.edu.it/",
@@ -141325,7 +141324,7 @@
       "AVIC886002": "https://www.iccolombosolimena.edu.it/",
       "SAIC8A100T": "https://www.giovanni23.edu.it/",
       "SAIC8A300D": "https://www.ic-carduccitrezza.edu.it/",
-      "SAIC8B000L": "https://www.icdonboscocava.edu.it/index.php/accesso-rapido/lista-delle-top-news/85-x",
+      "SAIC8B000L": "https://www.icdonboscocava.it/",
       "CEIC8AQ008": "https://www.istitutocomprensivocavour.edu.it/",
       "CEIC8AR004": "https://www.istitutocomprensivodd2bosco.edu.it/",
       "SAIC8BN00Q": "https://www.icsmaldoneangri.edu.it/",
@@ -141724,7 +141723,7 @@
       "FRIC84000G": "https://www.ic2ferentino.edu.it/",
       "FRIC842007": "https://www.icceccano1.edu.it/",
       "FRIC843003": "https://istitutocomprensivocervaro.edu.it/",
-      "FRIC84400V": "https://www.primoistitutocomprensivoanagni.it/",
+      "FRIC84400V": "https://www.primoistitutocomprensivo-anagni.edu.it/",
       "FRIC84500P": "https://www.ic2anagni.edu.it/",
       "FRIC84600E": "https://www.istitutocomprensivofrosinonequarto.edu.it/",
       "FRIC84700A": "https://www.comprensivofrosinone2.edu.it/",
@@ -142136,7 +142135,7 @@
       "NAPS27000E": "https://www.liceocarlomiranda.it/",
       "NAPS32000A": "https://www.liceosegre.edu.it/",
       "NAPS36000R": "https://www.liceourbani.edu.it/",
-      "NAPS43000T": "https://www.liceobruno.edu.it/",
+      "NAPS43000T": "https://www.liceoscientificogiordanobruno.it/",
       "NAPS540009": "https://www.liceotorricellisommavesuviana.edu.it/",
       "NAPS55000X": "https://www.liceocaivano.edu.it/",
       "NAPS65000R": "https://www.liceomelito.edu.it/",
@@ -142189,7 +142188,6 @@
       "RIIS007008": "https://www.rosatelli.edu.it/",
       "RIPS070005": "https://www.liceorocci.edu.it/",
       "RIRH010007": "https://www.alberghierorieti.it/",
-      "RMEE220001": "https://www.1circolociampino.edu.it/",
       "RMIC80100Q": "https://www.comprensivocarpineto.it/",
       "RMIC804007": "https://www.falconeborsellino.edu.it/",
       "RMIC805003": "https://www.icelsamorante.edu.it/",
@@ -142426,7 +142424,7 @@
       "RMIC8EU008": "https://www.icviaanagni.edu.it/",
       "RMIC8EV004": "https://www.icviadalverme.gov.it/",
       "RMIC8EW00X": "https://www.simonettasalacone.edu.it/",
-      "RMIC8EX00Q": "https://www.comprensivoviaolcese.it/",
+      "RMIC8EX00Q": "https://comprensivoviaolcese.edu.it/",
       "RMIC8EY00G": "https://www.iclucaghini.edu.it/",
       "RMIC8EZ00B": "https://www.icsesami.edu.it/",
       "RMIC8F000G": "https://www.icviacrivelliroma.edu.it/",
@@ -142850,6 +142848,6 @@
       "NAIC8HM005": "https://www.icammendoladeamicis.edu.it/",
       "NAIC8HN001": "https://icischia2scotti.edu.it/"
     },
-    "recovered_groups": 597
+    "recovered_groups": 596
   }
 }
