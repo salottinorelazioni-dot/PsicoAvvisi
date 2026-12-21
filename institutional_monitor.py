@@ -25,7 +25,7 @@ UA=f'PsicoAvvisi/{VERSION} (public link comparison; no content republication)'
 SCHOOL=re.compile(r'\b(?:istituto comprensivo|istituto scolastico|direzione didattica|circolo didattico|liceo|scuola (?:primaria|secondaria|dell.infanzia)|sportello (?:di ascolto|psicologico) scolastic|mentoring scolastic)\w*',re.I)
 DETAIL=re.compile(r'/bandi/concorso/[a-f0-9-]{36}/?\Z',re.I)
 JOB=re.compile(r'/lavoro-psicologi/[a-f0-9-]{36}/?\Z',re.I)
-LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
+LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|informazioni e candidatura presso la fonte|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
 AREAS={'Campania':(*CAMPANIA,'Campania'),'Lazio':(*LAZIO,'Lazio')}
 LIMIT=15
 MONITOR_VERSION=3
@@ -111,11 +111,15 @@ class PublicReader:
         try:return arianna(url,UA,self._browser_reserve,self._denied) or ''
         except Exception:return ''
     def public_jobs(self,region):
+        url=PSI+'/lavoro-psicologi'
+        # Read the public server-rendered listing first. Its regional metadata
+        # can be incomplete, so direct public references are a partial result.
+        html=self.get(url)
+        if any(scoped(original,context,region,[]) for original,context in links(html,url)):
+            return [(url,html)],True
         if not self.browser:return None
         from institutional_browser import jobs
-        # A normal robots check and public page read precede browser rendering.
-        self.get(PSI+'/lavoro-psicologi')
-        try:return jobs(PSI+'/lavoro-psicologi',UA,self._browser_reserve,region,self._denied)
+        try:return jobs(url,UA,self._browser_reserve,region,self._denied)
         except Exception:return None
     def get(self,url):
         self._reserve(url)
@@ -192,7 +196,8 @@ def collect(reader,registry,today):
                         rows=list(links(html,target))
                         if not rows:errors+=1
                         for original,context in rows:
-                            record(original,context,region,'PsiGo – proposte di lavoro');found+=1
+                            if scoped(original,context,region,registry):
+                                record(original,context,region,'PsiGo – proposte di lavoro');found+=1
                     if errors:status='parziale_dettagli'
                 elif getattr(reader,'browser',False):status='risultati_non_leggibili'
             except RuntimeError as exc:status=str(exc)

@@ -98,3 +98,15 @@ test('institutional leads expire separately from verified notices', () => {
  assert.equal(institutionalLeadCurrent({...lead,priority:2},'2026-12-18','11:59'),false);
  assert.equal(institutionalLeadCurrent({...lead,last_checked:'2026-12-16'},'2026-12-18','11:59'),false);
 });
+
+ test('current conflicting dates are visible but never verified or calendar-exportable',()=>{
+ const {pendingDeadline}=require('../site/opportunities.js');
+ const row={...base,status:'scadenze in conflitto',deadline:null,deadline_conflicts:[{date:'2026-12-11',source:url,evidence:'30 giorni'},{date:'2026-12-12',source:url+'/scheda',evidence:'Termine portale'}]};
+ assert.deepEqual(pendingDeadline(row,row,today),{earliest:'2026-12-11',latest:'2026-12-12'});
+ assert.equal(verifiedDeadline(row,row,today,clock),null);
+ assert.equal(calendar(row,row,0,today,clock),'');
+ assert.equal(pendingDeadline(row,row,'2026-12-12'),null);
+ for(const patch of [{status:'revocato'},{replaced_by:{type:'revoca'}},{document_evidence:{external_access:{value:'restricted'}}},{deadline_conflicts:[{date:'2026-12-12'}]}]){
+  const altered={...row,...patch};assert.equal(pendingDeadline(altered,altered,today),null);
+ }
+ });

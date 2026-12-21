@@ -33,7 +33,7 @@ from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
 from institutional_priority import rank as institutional_rank, rank_lead, reason_for
 from institutional_recovery import recover_principal
-from institutional_careers import candidate as career_candidate, assessment as career_assessment, vacancy_table, vacancy_scope
+from institutional_careers import candidate as career_candidate, assessment as career_assessment, career_pagination, vacancy_table, vacancy_scope
 
 ROOT=Path(__file__).parent
 UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
@@ -567,7 +567,7 @@ class Crawler:
             self.cache[url]=obj; return obj
     def scan(self,src,previous=None,progress=None):
         self.school_mode=src.get("sector")=="Scuole"
-        self.career_mode=bool(src.get('career_locations') or src.get('career_local_issuer'))
+        self.career_mode=bool(src.get('career_locations') or src.get('career_local_issuer') or src.get('career_teamtailor'))
         self.career_local_issuer=bool(src.get('career_local_issuer'))
         self.career_headings={}
         self.vacancy_source=src if src.get('vacancy_article_path') else None
@@ -1032,6 +1032,10 @@ class Crawler:
             if self.career_mode:
                 # The national careers page is not regional evidence. Follow
                 # only article links whose own title/slug identifies a local job.
+                if src.get('career_teamtailor'):
+                    for _,target in links:
+                        if career_pagination(target,src) and target not in visited and (target,depth+1) not in queue:
+                            queue.append((target,depth+1))
                 seed_urls=[target for target in src.get('comparison_seed_urls',[])[:3]
                            if career_candidate('',target,src)]
                 for label,target in [*(('',target) for target in seed_urls),*links]:

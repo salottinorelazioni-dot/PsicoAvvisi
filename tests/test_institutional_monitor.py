@@ -67,3 +67,14 @@ class MonitorTests(TestCase):
         self.assertEqual(current['observations'],[])
         self.assertEqual(carry_retries({'observed_on':'2026-12-26','observations':[]},{**current,'retry_observations':queue}),[])
         self.assertEqual(carry_retries({'observed_on':'2026-12-20','observations':[original]},old),[])
+
+    def test_public_job_listing_fallback_reports_partial_not_zero(self):
+        from institutional_monitor import PublicReader
+        from unittest.mock import patch
+        with patch.object(PublicReader,'get',return_value=card(JOB,place='Campania',label='Informazioni e candidatura presso la fonte')):
+            r=PublicReader()
+            try:
+                result=r.public_jobs('Campania')
+                self.assertTrue(result[1])
+                self.assertEqual(list(links(result[0][0][1],PSI))[0][0],JOB)
+            finally:r.close()

@@ -42,7 +42,7 @@
   <div class="quick-regions" aria-label="Selezione rapida territorio"><button type="button" data-region="" aria-pressed="true">Tutti</button><button type="button" data-region="region:campania" aria-pressed="false">Campania</button><button type="button" data-region="region:lazio" aria-pressed="false">Lazio · scuole</button></div>
  </div>
  <div class="search-refine"><h2 class="filter-heading">Filtra i bandi</h2>
-  <div class="primary-filters"><label>Provincia<select id="province"><option value="">Tutte</option><optgroup label="Campania"><option value="region:campania">Tutta la Campania</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option value="Campania">Avvisi regionali Campania</option></optgroup><optgroup label="Lazio · solo scuole"><option value="region:lazio">Tutto il Lazio</option><option>Roma</option><option>Frosinone</option><option>Latina</option><option>Rieti</option><option>Viterbo</option></optgroup></select></label><label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option><option>Terzo settore</option></select></label><label>Stato<select id="status"><option value="open">Aperti</option><option value="recent">Nuovi, ultimi 7 giorni</option><option value="imminent">Entro 7 giorni</option><option value="unknown">Da verificare</option><option value="expired">Scaduti e procedure chiuse</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label></div>
+  <div class="primary-filters"><label>Provincia<select id="province"><option value="">Tutte</option><optgroup label="Campania"><option value="region:campania">Tutta la Campania</option><option>Napoli</option><option>Caserta</option><option>Avellino</option><option>Benevento</option><option>Salerno</option><option value="Campania">Avvisi regionali Campania</option></optgroup><optgroup label="Lazio · solo scuole"><option value="region:lazio">Tutto il Lazio</option><option>Roma</option><option>Frosinone</option><option>Latina</option><option>Rieti</option><option>Viterbo</option></optgroup></select></label><label>Settore<select id="sector"><option value="">Tutti</option><option>Scuole</option><option>Sanità</option><option>Ordine professionale</option><option>Enti pubblici</option><option>Terzo settore</option></select></label><label>Stato<select id="status"><option value="open">Aperti + date discordanti</option><option value="recent">Nuovi, ultimi 7 giorni</option><option value="imminent">Entro 7 giorni</option><option value="unknown">Da verificare</option><option value="expired">Scaduti e procedure chiuse</option><option value="document">Documenti da acquisire</option><option value="all">Archivio completo</option></select></label></div>
   <div class="filter-toolbar">
    <details id="filter-panel" class="advanced-filters">
     <summary><svg aria-hidden="true"><use href="#i-settings"/></svg> Altri filtri <span id="filter-count" hidden></span></summary>
@@ -69,7 +69,7 @@
 </section>
 <section id="directory" class="directory">
  <div class="results-column">
-  <div class="results-heading"><div><h2 id="results-title" tabindex="-1">Bandi aperti</h2><p id="result-count" class="meta" role="status"></p></div><label class="sort-field" id="sort-field">Ordina per<select id="sort-order"><option value="relevance">Rilevanza</option><option value="deadline">Scadenza</option><option value="newest">Più recenti</option></select></label></div>
+  <div class="results-heading"><div><h2 id="results-title" tabindex="-1">Bandi aperti e scadenze discordanti</h2><p id="result-count" class="meta" role="status"></p></div><label class="sort-field" id="sort-field">Ordina per<select id="sort-order"><option value="relevance">Rilevanza</option><option value="deadline">Scadenza</option><option value="newest">Più recenti</option></select></label></div>
   <section id="my-applications" class="profile-panel application-dashboard" aria-label="Le mie candidature" hidden></section>
   <section id="saved-updates" class="updates" aria-label="Aggiornamenti dei salvati" aria-live="polite" hidden></section>
   <div id="results"></div>
@@ -144,9 +144,9 @@
 <footer>PsicoAvvisi · Campania · Lazio (scuole) <span>Consulta sempre il documento ufficiale prima di candidarti.</span></footer>
 <script src="feedback.js?v=056" defer></script>
 <script src="filters.js?v=058" defer></script>
-<script src="opportunities.js?v=072" defer></script>
+<script src="opportunities.js?v=073" defer></script>
 <script src="applications.js?v=002" defer></script>
-<script src="app.js?v=048" defer></script>
+<script src="app.js?v=049" defer></script>
 <script src="manual-scan.js?v=001" defer></script>
 </body>
 </html>

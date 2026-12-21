@@ -20,9 +20,11 @@ const openStatuses=new Set(['open','recent','imminent']);
 const civilDays=(from,to)=>(Date.parse(to)-Date.parse(from))/86400000;
 function daysUntil(row){
  const day=today(), clock=italyTime();
- return Math.min(Infinity,...(row.positions||[row])
-  .filter(p=>noticeOpportunities.verifiedDeadline(row,p,day,clock))
-  .map(p=>civilDays(day,p.deadline)));
+ return Math.min(Infinity,...(row.positions||[row]).map(p=>{
+  const term=noticeOpportunities.verifiedDeadline(row,p,day,clock);
+  const pending=noticeOpportunities.pendingDeadline(row,p,day);
+  return term?civilDays(day,term.date):pending?civilDays(day,pending.earliest):Infinity;
+ }));
 }
 function newlySeen(row){
  const seen=Date.parse(row.first_seen);
@@ -104,8 +106,11 @@ function render(){
    if(status==='all')return true;
    if(status==='expired')return ['scaduto','revocato','annullato','chiuso'].includes(r.status)||noticeOpportunities.isExpiredNotice(r,today(),italyTime());
    if(openStatuses.has(status)){
-    if(!verified(r)||!p.deadline||expired(p)||p.deadline_conflicts?.length)return false;
-    return status==='recent'?newlySeen(r):status==='imminent'?civilDays(today(),p.deadline)<=7:true;
+    const confirmed=noticeOpportunities.verifiedDeadline(r,p,today(),italyTime());
+    const pending=noticeOpportunities.pendingDeadline(r,p,today());
+    const date=confirmed?.date||pending?.earliest;
+    if(!date)return false;
+    return status==='recent'?newlySeen(r):status==='imminent'?civilDays(today(),date)<=7:true;
    }
    if(status==='document')return r.status==='documento da acquisire';
    if(r.status==='documento da acquisire')return false;
@@ -138,7 +143,7 @@ function render(){
  const total=rows.length+reviews.length+shownLeads.length;
  $('result-count').textContent=total===1?'1 risultato':`${total} risultati`;
  $('results-title').textContent=tab==='saved'?'Opportunità salvate':query.length?'Risultati di ricerca':
-  ({open:'Bandi aperti',recent:'Nuove opportunità',imminent:'Bandi in scadenza',expired:'Archivio storico',
+  ({open:'Bandi aperti e scadenze discordanti',recent:'Nuove opportunità',imminent:'Opportunità in scadenza',expired:'Archivio storico',
     document:'Documenti da acquisire',unknown:'Opportunità da verificare',all:'Archivio completo'}[status]);
  renderActiveFilters();
  if(browsing&&status!=='document'&&pendingLeads.length){
@@ -688,10 +693,12 @@ function renderNotice(r,matches=[]){
  const c=el('article',null,'notice '+(r.sector==='Scuole'?'school-card':'other-card'));c.id='psico-notice-'+r.id;
  const top=el('div',null,'notice-top');
  const remains=daysUntil(r);
- const status=closedStatuses[r.status]||(r.deadline_conflicts?.length?'Scadenze in conflitto':
+ const pendingDates=(r.positions||[r]).map(p=>noticeOpportunities.pendingDeadline(r,p,today())).filter(Boolean).sort((a,b)=>a.earliest.localeCompare(b.earliest));
+ const pending=pendingDates[0];
+ const status=closedStatuses[r.status]||((pending||r.deadline_conflicts?.length)?'Scadenze in conflitto':
   expired(r)?'Scaduto':verified(r)?(remains<=7?'In scadenza':'Aperto'):
   r.status==='documento da acquisire'?'Documento da acquisire':'Da verificare');
- const tone=expired(r)?'expired':status==='Aperto'?'active':status==='In scadenza'?'urgent':'unknown';
+ const tone=expired(r)?'expired':status==='Aperto'?'active':status==='In scadenza'||(pending&&remains<=7)?'urgent':'unknown';
  const tag=el('span',status,'status-chip '+tone);
  const heart=el('button',null,'heart');heart.append(ico('heart'));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');heart.setAttribute('aria-pressed',String(isSaved(r)));heart.onclick=()=>{toggleSaved(r);heart.setAttribute('aria-pressed',String(isSaved(r)));heart.setAttribute('aria-label',isSaved(r)?'Rimuovi dai preferiti':'Aggiungi ai preferiti');if(tab==='saved')render();};
  top.append(el('span',r.category||'Opportunità professionale','card-category'),tag,heart);c.append(top,el('h3',prettyTitle(r.positions?.length===1?r.positions[0].title:r.title)));
@@ -713,7 +720,7 @@ function renderNotice(r,matches=[]){
  if(durations.length)facts.append(infoRow('clock',durations.join(' / ')));
  const unread=r.documents?.length?'Allegato pubblicato · lettura automatica non disponibile':'Manca una fonte consultabile per la scadenza';
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
- facts.prepend(infoRow('calendar',r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):'')+(Number.isFinite(remains)?(remains===0?' · oggi':remains===1?' · 1 giorno':' · '+remains+' giorni'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:r.manual_review?.manual_outcome==='expired'?'Scaduto – verifica manuale, data esatta non disponibile':r.status==='storico da verificare'?'Documento datato – scadenza non verificata':'Scadenza da verificare','deadline-fact'));c.append(facts);
+ facts.prepend(infoRow('calendar',pending?`Date discordanti: ${fmt(pending.earliest)} – ${fmt(pending.latest)} · verifica entro la prima data`:r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):'')+(Number.isFinite(remains)?(remains===0?' · oggi':remains===1?' · 1 giorno':' · '+remains+' giorni'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:r.manual_review?.manual_outcome==='expired'?'Scaduto – verifica manuale, data esatta non disponibile':r.status==='storico da verificare'?'Documento datato – scadenza non verificata':'Scadenza da verificare','deadline-fact'));c.append(facts);
  if(r.verification_level==='official_listing')c.append(el('p','Profilo e termine dalla scheda ufficiale · allegato da consultare','meta'));
  const access=r.document_evidence?.external_access;
  if(access?.source&&access.evidence&&matchAccess[access.value]){

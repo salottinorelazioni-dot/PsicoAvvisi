@@ -626,5 +626,23 @@
     "career_article_path": "/avviso-selezione-personale(?:-[a-z0-9-]+)?/?",
     "registry_reference": "https://www.coopsocialelamartina.it/",
     "discovery_policy": "local-employer-generic-heading-v2"
+  },
+  {
+    "id": "irfid-recruitment",
+    "name": "IRFID – selezioni e formazione",
+    "province": "Napoli",
+    "sector": "Sanità",
+    "url": "https://irfid-1748962415.teamtailor.com/jobs",
+    "career_teamtailor": true,
+    "career_locations": {
+      "Ottaviano (NA)": "Napoli",
+      "Ottaviano": "Napoli"
+    },
+    "career_article_path": "/jobs/\\d+-[a-z0-9-]+/?",
+    "alternate_start_urls": [
+      "https://irfid-1748962415.teamtailor.com/locations/irfid-srl"
+    ],
+    "registry_reference": "https://irfid-1748962415.teamtailor.com/jobs",
+    "discovery_policy": "teamtailor-public-v1"
   }
 ]

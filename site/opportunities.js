@@ -30,6 +30,17 @@ const noticeOpportunities = (() => {
   if(review.deadline_document_read!==true||deadlinePassed(review,today,clock))return false;
   return !review.deadline_conflicts?.length||review.deadline_conflicts.some(item=>!deadlinePassed({deadline:item.date},today,clock));
  }
+ // A conflicting date is not a verified deadline. Surface only current,
+ // actionable conflicts whose earliest documented date has not passed.
+ function pendingDeadline(row,position,today){
+  if(row.replaced_by||row.portal_status||['scaduto','revocato','chiuso','sospeso','annullato','riservato agli interni','storico da verificare'].includes(row.status)||
+     position.document_evidence?.external_access?.value==='restricted'||row.document_evidence?.external_access?.value==='restricted')return null;
+  const conflicts=position.deadline_conflicts?.length?position.deadline_conflicts:row.deadline_conflicts;
+  if(!Array.isArray(conflicts)||conflicts.some(x=>!datePattern.test(x.date||'')||!remote(x.source)||!x.evidence))return null;
+  const dates=[...new Set(conflicts.map(x=>x.date))].sort();
+  if(dates.length<2||dates[0]<today)return null;
+  return {earliest:dates[0],latest:dates.at(-1)};
+ }
  function verifiedDeadline(row,position,today,clock){
   const date=position.deadline,hour=position.notice_details?.deadline_time||'';
   const source=remote(position.deadline_source||position.source);
@@ -107,7 +118,7 @@ const noticeOpportunities = (() => {
   }
   return events;
  }
- return {calendar,amendment,unread,verifiedDeadline,isExpiredNotice,semanticReviewCurrent,institutionalLeadCurrent};
+ return {calendar,amendment,unread,verifiedDeadline,isExpiredNotice,semanticReviewCurrent,institutionalLeadCurrent,pendingDeadline};
 })();
 
 if(typeof module!=='undefined')module.exports=noticeOpportunities;

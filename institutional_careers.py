@@ -5,7 +5,7 @@ come from the site's own individual page; no third-party titles or dates.
 """
 import re
 import unicodedata
-from urllib.parse import unquote,urlsplit
+from urllib.parse import unquote,urlsplit,parse_qs
 
 def norm(text):
     text=unicodedata.normalize('NFKD',str(text or '').casefold().replace('’',' ').replace("'",' '))
@@ -29,6 +29,9 @@ def candidate(title,url,source):
             or not re.fullmatch(source['career_article_path'],target.path)):
         return None
     slug=unquote(target.path.rstrip('/').rsplit('/',1)[-1]).replace('-',' ')
+    if source.get('career_teamtailor'):
+        heading=title if ROLE.search(norm(title)) else slug
+        return heading if ROLE.search(norm(heading)) else None
     if source.get('career_local_issuer'):
         # Generic titles are valid discovery leads only on an explicitly
         # configured employer's own recruitment article paths.
@@ -43,6 +46,19 @@ def assessment(title,body,source):
     province=location(title,source)
     normalized=norm(body)
     application=APPLICATION.search(normalized)
+    if source.get('career_teamtailor'):
+        # A specific vacancy with explicit recruitment, professional role,
+        # application control and job/issuer location in the official body.
+        # A generic careers form or an unrelated role is not a vacancy.
+        place=re.search(r'\bsede(?: di [a-z0-9 .-]{1,60})?\s*:\s*([^:;]{1,100})',normalized)
+        if not place or not ROLE.search(norm(title)) or OUTCOME.search(normalized):
+            return None
+        province=location(place[1],source)
+        if not province or not re.search(r'\b(?:siamo alla ricerca|ricerchiamo|cerchiamo|selezioniamo)\b',normalized):
+            return None
+        action=re.search(r'\b(?:candidati (?:per questo ruolo|subito)|invia (?:la tua candidatura|il tuo cv))\b',normalized)
+        if not action:return None
+        return province,action[0]
     if source.get('career_local_issuer'):
         # The employer belongs to the region; do not infer the job's municipality.
         # An explicit relevant recruitment sentence, application instruction,
@@ -114,3 +130,15 @@ def vacancy_table(content, url, source, heading=None):
     return {'title':title,'province':VACANCY_PROVINCES[region[0].lower()], 'location':place,
             'closing':fields['scadenza candidature'],'contract':fields['contratto di lavoro'],
             'rate':fields.get('costo orario') or ''}
+
+
+def career_pagination(url,source):
+    """Only real same-host public pagination links, never fabricate routes."""
+    if not source.get('career_teamtailor'):return False
+    try:
+        p,o=urlsplit(url),urlsplit(source['url'])
+        q=parse_qs(p.query)
+        return (p.scheme=='https' and p.netloc==o.netloc and not p.username and not p.password
+                and p.path in ('/jobs','/jobs/show_more') and set(q)=={'page'}
+                and len(q['page'])==1 and q['page'][0] in ('2','3','4','5','6','7'))
+    except (ValueError,KeyError):return False

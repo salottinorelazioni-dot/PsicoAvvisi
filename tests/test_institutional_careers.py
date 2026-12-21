@@ -67,3 +67,23 @@ class StructuredVacancyTests(TestCase):
         self.assertEqual(rows[0]['deadline'],'2099-12-30')
         self.assertTrue(any(x['amount']==25 for x in rows[0]['hourly_rates']))
         self.assertEqual(rows[0]['province'],'Napoli')
+
+
+class TeamtailorCareerTests(TestCase):
+    def test_role_location_and_application_from_original(self):
+        from institutional_careers import career_pagination
+        src={'url':'https://irfid.example/jobs','career_teamtailor':True,'career_locations':{'Ottaviano (NA)':'Napoli'},'career_article_path':r'/jobs/\d+-[a-z0-9-]+/?'}
+        url='https://irfid.example/jobs/123-docente-formatore-psicoterapeuta'
+        title='DOCENTE/FORMATORE PSICOTERAPEUTA'
+        body='Candidati per questo ruolo. Siamo alla ricerca di 1 DOCENTE/FORMATORE. Sede: Ottaviano (NA).'
+        self.assertEqual(candidate(title,url,src),title)
+        self.assertTrue(candidate('Leggi',url,src))
+        self.assertEqual(assessment(title,body,src)[0],'Napoli')
+        self.assertIsNone(assessment(title,body.replace('Ottaviano (NA)','Roma'),src))
+        self.assertIsNone(assessment(title,body.replace('Candidati per questo ruolo','Contattaci'),src))
+        self.assertIsNone(assessment(title,body+' Posizione chiusa',src))
+        self.assertIsNone(candidate(title,url.replace('irfid.example','other.example'),src))
+        self.assertIsNone(candidate('Fisioterapista','https://irfid.example/jobs/123-fisioterapista',src))
+        self.assertTrue(career_pagination('https://irfid.example/jobs/show_more?page=2',src))
+        self.assertFalse(career_pagination('https://irfid.example/jobs?page=99',src))
+        self.assertFalse(career_pagination('https://evil.example/jobs?page=2',src))
