@@ -487,6 +487,11 @@ class Crawler:
                 for title,href in public_links(soup,url):
                     target=canonical(url,href)
                     if target and target!=url: links.append((clean(title),target))
+                if getattr(self,'career_teamtailor',False):
+                    for tag in soup.select('a[href]'):
+                        href=canonical(url,tag['href'])
+                        if href and career_pagination(href,self.career_teamtailor):
+                            links.append(('Pagina successiva',href))
                 if is_feed:
                     links=rss_links(soup,url)
                     links=list(links)
@@ -569,6 +574,7 @@ class Crawler:
         self.school_mode=src.get("sector")=="Scuole"
         self.career_mode=bool(src.get('career_locations') or src.get('career_local_issuer') or src.get('career_teamtailor'))
         self.career_local_issuer=bool(src.get('career_local_issuer'))
+        self.career_teamtailor=src if src.get('career_teamtailor') else None
         self.career_headings={}
         self.vacancy_source=src if src.get('vacancy_article_path') else None
         self.vacancy_entries={}
@@ -1035,6 +1041,9 @@ class Crawler:
                 if src.get('career_teamtailor'):
                     for _,target in links:
                         if not career_pagination(target,src):continue
+                        # Teamtailor serves a fragment to "show more". Use the public
+                        # full-page equivalent, with the same page number and robots checks.
+                        target=target.replace('/jobs/show_more?', '/jobs?')
                         if target not in visited and all(existing!=target for existing,_ in queue):
                             queue.append((target,depth+1))
                     if not any(career_pagination(t,src) or re.fullmatch(src['career_article_path'],urlsplit(t).path) for _,t in links):

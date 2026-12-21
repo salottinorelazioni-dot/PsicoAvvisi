@@ -91,3 +91,12 @@ class MonitorTests(TestCase):
         class Jobs(Reader):
             def public_jobs(self,region):return [(PSI+'/lavoro-psicologi',card(JOB,place='Milano'))],False
         self.assertEqual(collect(Jobs(),REG,'2026-12-21')['reports'][-1]['status'],'risultati_non_leggibili')
+
+    def test_public_regional_listing_excludes_clinics_and_other_regions(self):
+        class Jobs(Reader):
+            def public_jobs(self,region):
+                html=card('https://clinic.example/job',place='Regione: Lazio')+card('https://else.edu.it/job',place='Regione: Toscana')
+                return [(PSI+'/lavoro-psicologi',html)],True
+        data=collect(Jobs(),REG,'2026-12-21')
+        self.assertEqual(data['reports'][-1]['status'],'parziale_elenco')
+        self.assertFalse(any('clinic.example' in r['url'] or 'else.edu.it' in r['url'] for r in data['observations']))

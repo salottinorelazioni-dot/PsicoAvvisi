@@ -28,7 +28,7 @@ JOB=re.compile(r'/lavoro-psicologi/[a-f0-9-]{36}/?\Z',re.I)
 LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|informazioni e candidatura presso la fonte|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
 AREAS={'Campania':(*CAMPANIA,'Campania'),'Lazio':(*LAZIO,'Lazio')}
 LIMIT=15
-MONITOR_VERSION=4
+MONITOR_VERSION=5
 RETRY_DAYS=7
 MAX_RETRY_REFERENCES=160
 
@@ -116,7 +116,9 @@ class PublicReader:
         # can be incomplete, so direct public references are a partial result.
         if not hasattr(self,'job_listing'):self.job_listing=self.get(url)
         html=self.job_listing
-        if any(scoped(original,context,region,[]) for original,context in links(html,url)):
+        if any(re.search(r'\bRegione\s*:\s*'+re.escape(region)+r'\b',context,re.I)
+               or (region=='Campania' and scoped(original,context,region,[]))
+               for original,context in links(html,url)):
             return [(url,html)],True
         if not self.browser:return None
         from institutional_browser import jobs
@@ -197,15 +199,20 @@ def collect(reader,registry,today):
                 result=reader.public_jobs(region)
                 if result:
                     details,truncated=result;status='parziale_limite' if truncated else 'ok'
-                    if any(target==PSI+'/lavoro-psicologi' for target,_ in details):status='parziale_elenco'
+                    if any(target==PSI+'/lavoro-psicologi' and any(
+                            re.search(r'\bRegione\s*:\s*'+re.escape(region)+r'\b',ctx,re.I) or scoped(u,ctx,region,registry)
+                            for u,ctx in links(body,target)) for target,body in details):status='parziale_elenco'
                     for target,html in details:
                         rows=list(links(html,target))
                         if not rows:errors+=1
                         for original,context in rows:
+                            explicit=re.search(r'\bRegione\s*:\s*([\w-]+)',context,re.I)
+                            if explicit and explicit[1].casefold()!=region.casefold():continue
+                            if region=='Lazio' and target==PSI+'/lavoro-psicologi' and not explicit:continue
                             if scoped(original,context,region,registry):
                                 record(original,context,region,'PsiGo – proposte di lavoro');found+=1
                     if errors:status='parziale_dettagli'
-                    elif not found:status='risultati_non_leggibili'
+                    elif not found and status!='parziale_elenco':status='risultati_non_leggibili'
                 elif getattr(reader,'browser',False):status='risultati_non_leggibili'
             except RuntimeError as exc:status=str(exc)
             except Exception:status='errore_rete'

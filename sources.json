@@ -644,7 +644,7 @@
       "https://irfid-1748962415.teamtailor.com/jobs?page=3"
     ],
     "registry_reference": "https://irfid-1748962415.teamtailor.com/jobs",
-    "discovery_policy": "teamtailor-public-v2",
+    "discovery_policy": "teamtailor-public-v3",
     "career_seed_references": [
       {
         "url": "https://irfid-1748962415.teamtailor.com/jobs/7751939-docente-formatore-psicoterapeuta",

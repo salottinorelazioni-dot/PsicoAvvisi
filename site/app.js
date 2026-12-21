@@ -561,8 +561,8 @@ function renderSchoolCoverage(root,withDirectory){
  if(monitoring){
    panel.append(el('h3','Controllo periodico delle opportunità'));
    panel.append(el('p','Controllo del '+fmt(monitoring.observed_on)+': '+monitoring.matched+' corrispondenze esatte · '+monitoring.missing+' riferimenti da approfondire · '+monitoring.issuer_only+' pagine generiche. Non è una misura della copertura complessiva.','meta'));
-   const labels={ok:'letto',parziale_elenco:'elenco pubblico parziale',accesso_negato:'accesso negato',filtro_non_leggibile:'filtro non leggibile',risultati_non_leggibili:'risultati non leggibili',robots_non_consentito:'non consentito da robots.txt',robots_non_accessibile:'robots.txt non accessibile',parziale_limite:'parziale (limite richieste)',parziale_dettagli:'dettagli parziali',richiede_filtro_interattivo:'filtro interattivo non automatizzato',errore_rete:'errore di rete'};
-   for(const report of monitoring.reports||[])panel.append(el('p',report.portal+' · '+report.region+': '+(labels[report.status]||'lettura non completata')+(report.links_read?' ('+report.links_read+' collegamenti letti)':''),'meta'));
+   const labels={ok:'letto',parziale_elenco:'elenco pubblico parziale, solo schede con territorio identificabile',accesso_negato:'accesso negato',filtro_non_leggibile:'filtro non leggibile',risultati_non_leggibili:'risultati non leggibili',robots_non_consentito:'non consentito da robots.txt',robots_non_accessibile:'robots.txt non accessibile',parziale_limite:'parziale (limite richieste)',parziale_dettagli:'dettagli parziali',richiede_filtro_interattivo:'filtro interattivo non automatizzato',errore_rete:'errore di rete'};
+   for(const report of monitoring.reports||[])panel.append(el('p',report.portal+' · '+report.region+': '+(labels[report.status]||'lettura non completata')+(report.links_read?' ('+report.links_read+' collegamenti pertinenti)':report.status==='parziale_elenco'?' · nessuna corrispondenza nel campione':''),'meta'));
    for(const item of monitoring.observations||[]){
      if(item.state!=='mancante')continue;
      const row=el('p',null,'meta'),link=el('a','Consulta riferimento originale');
