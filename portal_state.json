@@ -478,8 +478,8 @@
       "version": 1
     },
     "irfid-recruitment": {
-      "config": "c70296e3a15c65273355565dbce642f8e5c33867992145506a9b2abedfcaa76d",
-      "last_status": "ok",
+      "config": "f43be5a3366741842e55847e47ae14b59fb852057a2a2ed2793117b46e8f0ebe",
+      "last_status": "partial",
       "profile": "health",
       "records": {},
       "version": 1

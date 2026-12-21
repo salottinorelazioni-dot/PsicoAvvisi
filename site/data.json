@@ -1,5 +1,5 @@
 {
-  "version": "0.6.15",
+  "version": "0.6.16",
   "last_scan": "2026-12-21T07:15:09.688369+00:00",
   "requests": 13205,
   "sources": [
@@ -70222,36 +70222,43 @@
       "id": "irfid-recruitment",
       "name": "IRFID – selezioni e formazione",
       "url": "https://irfid-1748962415.teamtailor.com/jobs",
-      "status": "ok",
-      "pages": 3,
-      "details": 5,
+      "status": "partial",
+      "pages": 4,
+      "details": 17,
       "documents": 0,
-      "matches": 5,
-      "errors": [],
+      "matches": 17,
+      "errors": [
+        {
+          "stage": "listing",
+          "url": "https://irfid-1748962415.teamtailor.com/jobs/show_more?page=2",
+          "error": "Elenco offerte non leggibile o privo di collegamenti alle posizioni"
+        }
+      ],
       "navigation_profile": "health",
       "amendments": [],
       "acquisition": {
-        "links": 38,
+        "links": 59,
         "documents_read": 0,
         "primary_route_reached": 1,
         "comparison_priority_attempts": 4,
-        "details_read": 5,
-        "missing_deadline": 5,
-        "career_read": 5,
+        "details_read": 17,
+        "missing_deadline": 17,
+        "career_read": 17,
+        "listing_errors": 1,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
       "province": "Napoli",
       "sector": "Sanità",
-      "requests": 9,
+      "requests": 22,
       "resources": {
         "robots_requests": 1,
         "robots_avoided_requests": 0,
-        "payload_bytes": 436579,
+        "payload_bytes": 1197532,
         "document_extraction_seconds": 0.001,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-21T11:07:41.329670+00:00"
+      "last_scan": "2026-12-21T11:29:51.539140+00:00"
     },
     {
       "id": "school-3d5ea810bca92a91",
@@ -174640,6 +174647,111 @@
   ],
   "notices": [
     {
+      "id": "ecf487761f8555e97c7f",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA TRATTAMENTO MBT",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7760376-docente-formatore-psicoterapeuta-trattamento-mbt",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7760376-docente-formatore-psicoterapeuta-trattamento-mbt"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:ecf487761f8555e97c7f",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "e77e51ffbdc88aab9f6b",
+      "title": "DOCENTE PSICOLOGO/A",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7760389-docente-psicologo-a",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "experience": {
+          "value": "almeno 5 anni di esperienza",
+          "evidence": "almeno 5 anni di esperienza",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7760389-docente-psicologo-a"
+        },
+        "profession": {
+          "value": "PSICOLOGO",
+          "evidence": "PSICOLOGO",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7760389-docente-psicologo-a"
+        }
+      },
+      "smart_validator_version": 7,
+      "smart_validation": {
+        "version": 7,
+        "unscoped_experience": [
+          {
+            "value": "almeno 5 anni di esperienza",
+            "evidence": "almeno 5 anni di esperienza",
+            "source": "https://irfid-1748962415.teamtailor.com/jobs/7760389-docente-psicologo-a"
+          }
+        ]
+      },
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:e77e51ffbdc88aab9f6b",
+      "status": "scadenza da verificare"
+    },
+    {
       "id": "d8b46b5bf8f0feccfbff",
       "title": "DOCENTE/FORMATORE PSICOTERAPEUTA CON FORMAZIONE SU ADHD",
       "entity": "IRFID – selezioni e formazione",
@@ -174680,7 +174792,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
       "related_key": "single:d8b46b5bf8f0feccfbff",
       "status": "scadenza da verificare"
     },
@@ -174745,7 +174857,7 @@
         ]
       },
       "first_seen": "2026-12-21T11:05:38.200400+00:00",
-      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
       "related_key": "single:d2824386286cbf6bbc6a",
       "status": "scadenza da verificare"
     },
@@ -174790,8 +174902,428 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
       "related_key": "single:c8ad4c67a5bb1b608ede",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "c884af1f2d78505e5e7f",
+      "title": "DOCENTE/FORMATORE PSICOLOGO PERINATALE",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751846-docente-formatore-psicologo-perinatale",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOLOGO",
+          "evidence": "PSICOLOGO",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751846-docente-formatore-psicologo-perinatale"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:c884af1f2d78505e5e7f",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "c0de21e1d1ee5b12488f",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA FORMAZIONE SU ASSERTIVITÀ",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751871-docente-formatore-psicoterapeuta-formazione-su-assertivita",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751871-docente-formatore-psicoterapeuta-formazione-su-assertivita"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:c0de21e1d1ee5b12488f",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "b16152d10616402a8dab",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7760347-docente-formatore-psicoterapeuta",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7760347-docente-formatore-psicoterapeuta"
+        },
+        "specialization": {
+          "value": "Specializzazione in Psicoterapia",
+          "evidence": "Specializzazione in Psicoterapia",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7760347-docente-formatore-psicoterapeuta"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:b16152d10616402a8dab",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "a7f0c8ff2e14a4ec9290",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA DELLA GESTALT",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751866-docente-formatore-psicoterapeuta-della-gestalt",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751866-docente-formatore-psicoterapeuta-della-gestalt"
+        },
+        "specialization": {
+          "value": "Specializzazione in Psicoterapia",
+          "evidence": "Specializzazione in Psicoterapia",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751866-docente-formatore-psicoterapeuta-della-gestalt"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:a7f0c8ff2e14a4ec9290",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "8737a4300c9149ebabab",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA DI GRUPPO",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751943-docente-formatore-psicoterapeuta-di-gruppo",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751943-docente-formatore-psicoterapeuta-di-gruppo"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:8737a4300c9149ebabab",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "653f795bd998b5ebebaf",
+      "title": "DOCENTE/FORMATORE PSICOLOGO DELL'EMERGENZA",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7246777-docente-formatore-psicologo-dell-emergenza",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati subito"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "degree": {
+          "value": "Laurea in Psicologia",
+          "evidence": "Laurea in Psicologia",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7246777-docente-formatore-psicologo-dell-emergenza"
+        },
+        "profession": {
+          "value": "PSICOLOGO",
+          "evidence": "PSICOLOGO",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7246777-docente-formatore-psicologo-dell-emergenza"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:653f795bd998b5ebebaf",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "57716a96c5297ae42e4c",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA ESPERENZIALE",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751912-docente-formatore-psicoterapeuta-esperenziale",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751912-docente-formatore-psicoterapeuta-esperenziale"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:57716a96c5297ae42e4c",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "4812a6b5445339c8c1fd",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA COGNITIVO-COMPORTAMENTALE",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751803-docente-formatore-psicoterapeuta-cognitivo-comportamentale",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751803-docente-formatore-psicoterapeuta-cognitivo-comportamentale"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:4812a6b5445339c8c1fd",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "430c91460b18d4adffaf",
+      "title": "DOCENTE PSICOTERAPEUTA ESPERTO/A IN ETÀ EVOLUTIVA",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751829-docente-psicoterapeuta-esperto-a-in-eta-evolutiva",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751829-docente-psicoterapeuta-esperto-a-in-eta-evolutiva"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:430c91460b18d4adffaf",
       "status": "scadenza da verificare"
     },
     {
@@ -174835,7 +175367,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
       "related_key": "single:2e29b72b06082c3bcdbc",
       "status": "scadenza da verificare"
     },
@@ -174885,8 +175417,53 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
       "related_key": "single:22a9990ec50f82afacbc",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "06e0eb7b69b692d445eb",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA DEI DISTURBI PSICOSOMATICI",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751856-docente-formatore-psicoterapeuta-dei-disturbi-psicosomatici",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751856-docente-formatore-psicoterapeuta-dei-disturbi-psicosomatici"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "related_key": "single:06e0eb7b69b692d445eb",
       "status": "scadenza da verificare"
     },
     {
@@ -189697,16 +190274,16 @@
   "institutional_resources": {
     "robots_requests": 1,
     "robots_avoided_requests": 0,
-    "payload_bytes": 436579,
+    "payload_bytes": 1197532,
     "document_extraction_seconds": 0.001,
     "ocr_calls": 0,
-    "source_requests": 9,
+    "source_requests": 22,
     "shared_robots": true,
     "source_count": 1,
-    "elapsed_seconds": 9.2
+    "elapsed_seconds": 21.7
   },
   "regional_elapsed_seconds": 1506.6,
-  "institutional_elapsed_seconds": 9.2,
-  "last_institutional_scan": "2026-12-21T11:07:41.329670+00:00",
-  "institutional_requests": 9
+  "institutional_elapsed_seconds": 21.7,
+  "last_institutional_scan": "2026-12-21T11:29:51.539140+00:00",
+  "institutional_requests": 22
 }
