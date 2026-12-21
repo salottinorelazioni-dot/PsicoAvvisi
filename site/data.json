@@ -1,5 +1,5 @@
 {
-  "version": "0.6.16",
+  "version": "0.6.17",
   "last_scan": "2026-12-21T07:15:09.688369+00:00",
   "requests": 13205,
   "sources": [
@@ -70222,43 +70222,36 @@
       "id": "irfid-recruitment",
       "name": "IRFID – selezioni e formazione",
       "url": "https://irfid-1748962415.teamtailor.com/jobs",
-      "status": "partial",
+      "status": "ok",
       "pages": 4,
-      "details": 17,
+      "details": 18,
       "documents": 0,
-      "matches": 17,
-      "errors": [
-        {
-          "stage": "listing",
-          "url": "https://irfid-1748962415.teamtailor.com/jobs/show_more?page=2",
-          "error": "Elenco offerte non leggibile o privo di collegamenti alle posizioni"
-        }
-      ],
+      "matches": 18,
+      "errors": [],
       "navigation_profile": "health",
       "amendments": [],
       "acquisition": {
-        "links": 59,
+        "links": 78,
         "documents_read": 0,
         "primary_route_reached": 1,
         "comparison_priority_attempts": 4,
-        "details_read": 17,
-        "missing_deadline": 17,
-        "career_read": 17,
-        "listing_errors": 1,
+        "details_read": 18,
+        "missing_deadline": 18,
+        "career_read": 18,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
       "province": "Napoli",
       "sector": "Sanità",
-      "requests": 22,
+      "requests": 23,
       "resources": {
         "robots_requests": 1,
         "robots_avoided_requests": 0,
-        "payload_bytes": 1197532,
+        "payload_bytes": 1321814,
         "document_extraction_seconds": 0.001,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-21T11:29:51.539140+00:00"
+      "last_scan": "2026-12-21T11:32:48.345477+00:00"
     },
     {
       "id": "school-3d5ea810bca92a91",
@@ -174687,7 +174680,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:ecf487761f8555e97c7f",
       "status": "scadenza da verificare"
     },
@@ -174747,7 +174740,7 @@
         ]
       },
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:e77e51ffbdc88aab9f6b",
       "status": "scadenza da verificare"
     },
@@ -174792,7 +174785,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:d8b46b5bf8f0feccfbff",
       "status": "scadenza da verificare"
     },
@@ -174857,7 +174850,7 @@
         ]
       },
       "first_seen": "2026-12-21T11:05:38.200400+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:d2824386286cbf6bbc6a",
       "status": "scadenza da verificare"
     },
@@ -174902,7 +174895,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:c8ad4c67a5bb1b608ede",
       "status": "scadenza da verificare"
     },
@@ -174947,7 +174940,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:c884af1f2d78505e5e7f",
       "status": "scadenza da verificare"
     },
@@ -174992,7 +174985,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:c0de21e1d1ee5b12488f",
       "status": "scadenza da verificare"
     },
@@ -175042,7 +175035,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:b16152d10616402a8dab",
       "status": "scadenza da verificare"
     },
@@ -175092,7 +175085,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:a7f0c8ff2e14a4ec9290",
       "status": "scadenza da verificare"
     },
@@ -175137,7 +175130,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:8737a4300c9149ebabab",
       "status": "scadenza da verificare"
     },
@@ -175187,7 +175180,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:653f795bd998b5ebebaf",
       "status": "scadenza da verificare"
     },
@@ -175232,7 +175225,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:57716a96c5297ae42e4c",
       "status": "scadenza da verificare"
     },
@@ -175277,7 +175270,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:4812a6b5445339c8c1fd",
       "status": "scadenza da verificare"
     },
@@ -175322,7 +175315,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:430c91460b18d4adffaf",
       "status": "scadenza da verificare"
     },
@@ -175367,8 +175360,68 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:2e29b72b06082c3bcdbc",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "2b15438bf4688d10059d",
+      "title": "Docente/Formatore Psicologo/a – Disturbi del Sonno nell’Autismo",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/8379552-docente-formatore-psicologo-a-disturbi-del-sonno-nell-autismo",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "experience": {
+          "value": "almeno 5 anni di esperienza",
+          "evidence": "almeno 5 anni di esperienza",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/8379552-docente-formatore-psicologo-a-disturbi-del-sonno-nell-autismo"
+        },
+        "profession": {
+          "value": "Psicologo",
+          "evidence": "Psicologo",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/8379552-docente-formatore-psicologo-a-disturbi-del-sonno-nell-autismo"
+        }
+      },
+      "smart_validator_version": 7,
+      "smart_validation": {
+        "version": 7,
+        "unscoped_experience": [
+          {
+            "value": "almeno 5 anni di esperienza",
+            "evidence": "almeno 5 anni di esperienza",
+            "source": "https://irfid-1748962415.teamtailor.com/jobs/8379552-docente-formatore-psicologo-a-disturbi-del-sonno-nell-autismo"
+          }
+        ]
+      },
+      "first_seen": "2026-12-21T11:32:48.345477+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
+      "related_key": "single:2b15438bf4688d10059d",
       "status": "scadenza da verificare"
     },
     {
@@ -175417,7 +175470,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:07:41.329670+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:22a9990ec50f82afacbc",
       "status": "scadenza da verificare"
     },
@@ -175462,7 +175515,7 @@
       },
       "smart_validator_version": 7,
       "first_seen": "2026-12-21T11:29:51.539140+00:00",
-      "last_seen": "2026-12-21T11:29:51.539140+00:00",
+      "last_seen": "2026-12-21T11:32:48.345477+00:00",
       "related_key": "single:06e0eb7b69b692d445eb",
       "status": "scadenza da verificare"
     },
@@ -190274,16 +190327,16 @@
   "institutional_resources": {
     "robots_requests": 1,
     "robots_avoided_requests": 0,
-    "payload_bytes": 1197532,
+    "payload_bytes": 1321814,
     "document_extraction_seconds": 0.001,
     "ocr_calls": 0,
-    "source_requests": 22,
+    "source_requests": 23,
     "shared_robots": true,
     "source_count": 1,
-    "elapsed_seconds": 21.7
+    "elapsed_seconds": 22.8
   },
   "regional_elapsed_seconds": 1506.6,
-  "institutional_elapsed_seconds": 21.7,
-  "last_institutional_scan": "2026-12-21T11:29:51.539140+00:00",
-  "institutional_requests": 22
+  "institutional_elapsed_seconds": 22.8,
+  "last_institutional_scan": "2026-12-21T11:32:48.345477+00:00",
+  "institutional_requests": 23
 }
