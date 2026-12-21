@@ -1,12 +1,12 @@
 {
-  "monitor_version": 3,
+  "monitor_version": 4,
   "observed_on": "2026-12-21",
   "reports": [
     {
       "portal": "Filo di Arianna",
       "region": "Campania",
       "status": "ok",
-      "links_read": 6,
+      "links_read": 7,
       "detail_errors": 0
     },
     {
@@ -33,14 +33,14 @@
     {
       "portal": "PsiGo – proposte di lavoro",
       "region": "Campania",
-      "status": "risultati_non_leggibili",
-      "links_read": 0,
+      "status": "parziale_elenco",
+      "links_read": 1,
       "detail_errors": 0
     },
     {
       "portal": "PsiGo – proposte di lavoro",
       "region": "Lazio",
-      "status": "risultati_non_leggibili",
+      "status": "filtro_non_leggibile",
       "links_read": 0,
       "detail_errors": 0
     }
@@ -91,8 +91,26 @@
       "observed_in": [
         "Filo di Arianna"
       ]
+    },
+    {
+      "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f2e2e0d5fcdc4b518ba3669ce3bb51d1",
+      "source_id": "inpa",
+      "issuer_listing": false,
+      "region": "Campania",
+      "observed_in": [
+        "Filo di Arianna"
+      ]
+    },
+    {
+      "url": "https://www.coopsocialelamartina.it/lavora-con-noi/",
+      "source_id": "coop-la-martina",
+      "issuer_listing": true,
+      "region": "Campania",
+      "observed_in": [
+        "PsiGo – proposte di lavoro"
+      ]
     }
   ],
-  "requests": 38,
+  "requests": 34,
   "retry_observations": []
 }
