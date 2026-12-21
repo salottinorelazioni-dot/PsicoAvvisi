@@ -1,5 +1,5 @@
 {
-  "version": "0.6.13",
+  "version": "0.6.14",
   "last_scan": "2026-12-21T07:15:09.688369+00:00",
   "requests": 13205,
   "sources": [
@@ -70217,6 +70217,40 @@
       },
       "pilot": true,
       "last_scan": "2026-12-21T07:15:09.688369+00:00"
+    },
+    {
+      "id": "irfid-recruitment",
+      "name": "IRFID – selezioni e formazione",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs",
+      "status": "ok",
+      "pages": 3,
+      "details": 1,
+      "documents": 0,
+      "matches": 1,
+      "errors": [],
+      "navigation_profile": "health",
+      "amendments": [],
+      "acquisition": {
+        "links": 38,
+        "documents_read": 0,
+        "primary_route_reached": 1,
+        "details_read": 1,
+        "missing_deadline": 1,
+        "career_read": 1,
+        "generic_queued": 0,
+        "generic_deferred_budget": 0
+      },
+      "province": "Napoli",
+      "sector": "Sanità",
+      "requests": 5,
+      "resources": {
+        "robots_requests": 1,
+        "robots_avoided_requests": 0,
+        "payload_bytes": 212803,
+        "document_extraction_seconds": 0.0,
+        "ocr_calls": 0
+      },
+      "last_scan": "2026-12-21T11:05:38.200400+00:00"
     },
     {
       "id": "school-3d5ea810bca92a91",
@@ -174605,6 +174639,71 @@
   ],
   "notices": [
     {
+      "id": "d2824386286cbf6bbc6a",
+      "title": "Docente- Psicologo esperto in autismo e supporto alle famiglie",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/8338006-docente-psicologo-esperto-in-autismo-e-supporto-alle-famiglie",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati subito"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "experience": {
+          "value": "almeno 5 anni di esperienza",
+          "evidence": "almeno 5 anni di esperienza",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/8338006-docente-psicologo-esperto-in-autismo-e-supporto-alle-famiglie"
+        },
+        "profession": {
+          "value": "Psicologo",
+          "evidence": "Psicologo",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/8338006-docente-psicologo-esperto-in-autismo-e-supporto-alle-famiglie"
+        },
+        "activity": {
+          "value": "supporto psicologico",
+          "evidence": "supporto psicologico",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/8338006-docente-psicologo-esperto-in-autismo-e-supporto-alle-famiglie"
+        }
+      },
+      "smart_validator_version": 7,
+      "smart_validation": {
+        "version": 7,
+        "unscoped_experience": [
+          {
+            "value": "almeno 5 anni di esperienza",
+            "evidence": "almeno 5 anni di esperienza",
+            "source": "https://irfid-1748962415.teamtailor.com/jobs/8338006-docente-psicologo-esperto-in-autismo-e-supporto-alle-famiglie"
+          }
+        ]
+      },
+      "first_seen": "2026-12-21T11:05:38.200400+00:00",
+      "last_seen": "2026-12-21T11:05:38.200400+00:00",
+      "related_key": "single:d2824386286cbf6bbc6a",
+      "status": "scadenza da verificare"
+    },
+    {
       "id": "f688712797a2ad08d55b",
       "title": "Avviso pubblico figura aggiuntiva modulo “Note crescenti” 27-10-2026",
       "entity": "LA CITTA DEL SOLE S.R.L. IMPRESA SOCIALE",
@@ -176230,6 +176329,55 @@
       "status": "scaduto"
     },
     {
+      "id": "9f5b2219f61f0d35e3ea",
+      "title": "Avviso Pubblico, per titoli ed esame colloquio, finalizzato al conferimento di una borsa di studio – della durata di dodici mesi – ad un laureato in psicologia, psicoterapeuta con documentata esperienza di didattica e di gestione di gruppi, per la realizzazione del progetto “Supporto psicologico al paziente con ipertensione Arteriosa Polmonare” presso la U.O.C. Cardiologia ed UTIC Università degli",
+      "entity": "Azienda Ospedaliera dei Colli",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": "2019-06-03",
+      "deadline_evidence": "Relata di pubblicazione p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 03/06/2019; 10000 EUR budget lordo oneri, 12 mesi, 38 ore settimanali.",
+      "source_id": "ao-dei-colli",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "title",
+        "evidence": "conferimento"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
+      "deadline_document_read": true,
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-21T07:15:09.688369+00:00",
+      "related_key": "single:9f5b2219f61f0d35e3ea",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2019-06-03",
+        "publication": "2019-05-17",
+        "procedure": "Borsa di studio",
+        "dirigente": false,
+        "reference": "9f5b2219f61f0d35e3ea",
+        "evidence": "Relata di pubblicazione p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 03/06/2019; 10000 EUR budget lordo oneri, 12 mesi, 38 ore settimanali.",
+        "source": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/"
+      },
+      "procedure_type": "Borsa di studio",
+      "status": "scaduto"
+    },
+    {
       "id": "9b0b70c43febf7324fb0",
       "title": "2025 28 Mar EX CONVITTO PNRR M4C1I1.4-2024-1322-P-46746Avviso di selezione per il conferimento incarichi EX CONVITTO PNRR M4C1I1.4-2024-1322-P-46746\"Titolo progetto - “INSIEME VERSO IL FUTURO\" Avviso di selezione per il conferimento incarichi",
       "entity": "CONVITTO NAZIONALE A.NIFO SCUOLE ANNESSE",
@@ -177011,6 +177159,64 @@
       "last_seen": "2026-12-21T07:15:09.688369+00:00",
       "related_key": "single:84dff0619296a8311210",
       "status": "scadenza rilevata"
+    },
+    {
+      "id": "7dc223023c54565851c4",
+      "title": "Bando stabilizzazione Psicologi art. 20, co. 2, D. Lgs. n. 75 2017",
+      "entity": "Azienda Ospedaliera dei Colli",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+      "documents": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/fac-simile-modulistica3.docx",
+        "https://www.ospedalideicolli.it/wp-content/uploads/delibera-n.-108-2020.pdf"
+      ],
+      "relevance": "alta",
+      "category": "Dirigente psicologo",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": "2020-07-03",
+      "deadline_evidence": "Concorso riservato per due dirigenti psicologi, delibera 108 del 19/02/2020; termine 15 giorni da pubblicazione.",
+      "source_id": "ao-dei-colli",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "title",
+        "evidence": "stabilizzazione"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/",
+      "deadline_document_read": false,
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-21T07:15:09.688369+00:00",
+      "alias_ids": [
+        "c399c622aa124de3ca34"
+      ],
+      "alternate_urls": [
+        "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/"
+      ],
+      "related_key": "single:7dc223023c54565851c4",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2020-07-03",
+        "publication": "2020-06-18",
+        "procedure": "Stabilizzazione",
+        "dirigente": true,
+        "reference": "7dc223023c54565851c4",
+        "evidence": "Stessa delibera 108 del 19/02/2020; concorso riservato per due dirigenti psicologi.",
+        "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf"
+      },
+      "procedure_type": "Stabilizzazione",
+      "status": "scaduto"
     },
     {
       "id": "7864c28b71bc9774262e",
@@ -178235,6 +178441,85 @@
       "status": "scaduto"
     },
     {
+      "id": "4fa57df919cc27c19dc2",
+      "title": "Procedura Concorsuale per n. 2 C.P.S. Psicologo, ctg. D, riservata a personale precario in possesso dei requisiti previsti dall’art. 20, co. 2, del D. Lgs. n. 75/2017",
+      "entity": "Azienda Ospedaliera dei Colli",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
+      "documents": [
+        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
+        "https://www.ospedalideicolli.it/wp-content/uploads/modulistica3.docx"
+      ],
+      "relevance": "alta",
+      "category": "Psicologia / counseling",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [
+        "df2fb390f3e536ba5fe2857ba0c9a4a49ca047cdd472ad8f0554cf8cd02c4dc8"
+      ],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": "2022-06-03",
+      "deadline_evidence": "Delibera 433 del 10/05/2022; due CPS psicologi categoria D, riservato al personale precario, non dirigenziale.",
+      "source_id": "ao-dei-colli",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "title",
+        "evidence": "concorsuale"
+      },
+      "primary_document_url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "protocol_evidence": {
+        "value": "2018-07-13",
+        "evidence": "prot. n. 0455915 del 13.07.2018",
+        "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
+      },
+      "deadline_source": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOLOGO",
+          "evidence": "PSICOLOGO",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero professionali",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
+          "page": 4
+        },
+        "positions": {
+          "value": 2,
+          "evidence": "N. 2 POSTI",
+          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
+          "page": 1
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-21T07:15:09.688369+00:00",
+      "related_key": "single:4fa57df919cc27c19dc2",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2022-06-03",
+        "publication": "2022-05-18",
+        "procedure": "Stabilizzazione",
+        "dirigente": false,
+        "reference": "4fa57df919cc27c19dc2",
+        "evidence": "Delibera 433 del 10/05/2022; due CPS psicologi categoria D, riservato al personale precario, non dirigenziale.",
+        "source": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/"
+      },
+      "procedure_type": "Stabilizzazione",
+      "status": "scaduto"
+    },
+    {
       "id": "4b656ee24911079d75ec",
       "title": "2025 18 Mar DETERMINA AVVIO PROCEDURA DI RECLUTAMENTO E AVVISO PERCORSI SINGOLI ALUNNI AZIONI DI RECUPERO COMPE DETERMINA AVVIO PROCEDURA DI RECLUTAMENTO E AVVISO PERCORSI SINGOLI ALUNNI AZIONI DI RECUPERO COMPETENZE DI BASE --MENTORING DM 19/2024",
       "entity": "IC MONTECORVINO ROVELLA",
@@ -178902,6 +179187,55 @@
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-21T07:15:09.688369+00:00",
       "related_key": "single:36d4b779c0fd46aaafb7",
+      "status": "scaduto"
+    },
+    {
+      "id": "2aa32184a461840aa28d",
+      "title": "AVVISO DI MOBILITA’ VOLONTARIA PER N. 1 DIRIGENTE SANITARIO PSICOLOGO",
+      "entity": "Azienda Ospedaliera dei Colli",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Dirigente psicologo",
+      "match_reason": "Profilo o servizio esplicito nel titolo",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": "2020-02-10",
+      "deadline_evidence": "Pagina istituzionale: scade il 10/02/2020 alle 00:00; dirigente sanitario psicologo.",
+      "source_id": "ao-dei-colli",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "concorsi"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
+      "deadline_document_read": true,
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-09T00:21:08.556171+00:00",
+      "last_seen": "2026-12-21T07:15:09.688369+00:00",
+      "related_key": "single:2aa32184a461840aa28d",
+      "health_review": {
+        "reviewed_on": "2026-12-09",
+        "deadline": "2020-02-10",
+        "publication": "2020-01-11",
+        "procedure": "Mobilità",
+        "dirigente": true,
+        "reference": "2aa32184a461840aa28d",
+        "evidence": "Pagina istituzionale: scade il 10/02/2020 alle 00:00; dirigente sanitario psicologo.",
+        "source": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/"
+      },
+      "procedure_type": "Mobilità",
       "status": "scaduto"
     },
     {
@@ -179882,21 +180216,22 @@
       "status": "scaduto"
     },
     {
-      "id": "7dc223023c54565851c4",
-      "title": "Bando stabilizzazione Psicologi art. 20, co. 2, D. Lgs. n. 75 2017",
+      "id": "082f4a4fc1d2b7287b84",
+      "title": "Avviso per il conferimento di Incarico professionale a tempo determinato Ex art. 15-octies D.lgs. 502/92 e s.m.i. senza vincolo di subordinazione per n. 2 psicologi in possesso di laurea magistrale in psicologia.",
       "entity": "Azienda Ospedaliera dei Colli",
       "province": "Napoli",
       "sector": "Sanità",
-      "url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf",
+      "url": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
       "documents": [
-        "https://www.ospedalideicolli.it/wp-content/uploads/fac-simile-modulistica3.docx",
-        "https://www.ospedalideicolli.it/wp-content/uploads/delibera-n.-108-2020.pdf"
+        "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
       ],
       "relevance": "alta",
-      "category": "Dirigente psicologo",
+      "category": "Psicologia / counseling",
       "match_reason": "Profilo o servizio esplicito nel titolo",
       "filter_version": 2,
-      "primary_hashes": [],
+      "primary_hashes": [
+        "94641f5b1633115ea67d15e8f16dc6e9ae196e4322159cfcb0371dfa914a294c"
+      ],
       "hourly_rates": [],
       "compensation_checked": true,
       "notice_details": {
@@ -179904,39 +180239,71 @@
         "durations": [],
         "deadline_time": null
       },
-      "deadline": "2020-07-03",
-      "deadline_evidence": "Concorso riservato per due dirigenti psicologi, delibera 108 del 19/02/2020; termine 15 giorni da pubblicazione.",
+      "deadline": "2022-01-18",
+      "deadline_evidence": "PDF con campi data vuoti; portale indica 18/01/2022; 25000 EUR per incarico, 12 mesi, psicoterapia preferenziale.",
       "source_id": "ao-dei-colli",
       "positions_version": 1,
       "recruitment_evidence": {
         "kind": "title",
-        "evidence": "stabilizzazione"
+        "evidence": "conferimento"
       },
+      "primary_document_url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf",
       "validity_version": 2,
       "publication_year_hint": null,
-      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/",
-      "deadline_document_read": false,
+      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
+      "deadline_document_read": true,
+      "document_evidence": {
+        "experience": {
+          "value": "Comprovata esperienza nella",
+          "evidence": "Comprovata esperienza nella",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        },
+        "degree": {
+          "value": "laurea magistrale in psicologia",
+          "evidence": "laurea magistrale in psicologia",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        },
+        "profession": {
+          "value": "psicologi",
+          "evidence": "psicologi",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        },
+        "specialization": {
+          "value": "Specializzazione in psicoterapia",
+          "evidence": "Specializzazione in psicoterapia",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        },
+        "eligibility": {
+          "value": "esterni",
+          "evidence": "libero professionale",
+          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+        }
+      },
       "smart_validator_version": 7,
+      "smart_validation": {
+        "version": 7,
+        "unscoped_experience": [
+          {
+            "value": "Comprovata esperienza nella",
+            "evidence": "Comprovata esperienza nella",
+            "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
+          }
+        ]
+      },
       "first_seen": "2026-12-09T00:21:08.556171+00:00",
       "last_seen": "2026-12-21T07:15:09.688369+00:00",
-      "alias_ids": [
-        "c399c622aa124de3ca34"
-      ],
-      "alternate_urls": [
-        "https://www.ospedalideicolli.it/borsa/avviso-di-stabilizzazione-n-2-psicologi-ai-sensi-dellart-20-co-2-d-lgs-n-752017/"
-      ],
-      "related_key": "single:7dc223023c54565851c4",
+      "related_key": "single:082f4a4fc1d2b7287b84",
       "health_review": {
         "reviewed_on": "2026-12-09",
-        "deadline": "2020-07-03",
-        "publication": "2020-06-18",
-        "procedure": "Stabilizzazione",
-        "dirigente": true,
-        "reference": "7dc223023c54565851c4",
-        "evidence": "Stessa delibera 108 del 19/02/2020; concorso riservato per due dirigenti psicologi.",
-        "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-stabilizzazione-Psicologi-art.-20-co.-2-D.-Lgs.-n.-75-2017.pdf"
+        "deadline": "2022-01-18",
+        "publication": "2022-01-03",
+        "procedure": "Incarico professionale",
+        "dirigente": false,
+        "reference": "082f4a4fc1d2b7287b84",
+        "evidence": "PDF con campi data vuoti; portale indica 18/01/2022; 25000 EUR per incarico, 12 mesi, psicoterapia preferenziale.",
+        "source": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/"
       },
-      "procedure_type": "Stabilizzazione",
+      "procedure_type": "Incarico professionale",
       "status": "scaduto"
     },
     {
@@ -181187,55 +181554,6 @@
       "status": "documento da acquisire"
     },
     {
-      "id": "9f5b2219f61f0d35e3ea",
-      "title": "Avviso Pubblico, per titoli ed esame colloquio, finalizzato al conferimento di una borsa di studio – della durata di dodici mesi – ad un laureato in psicologia, psicoterapeuta con documentata esperienza di didattica e di gestione di gruppi, per la realizzazione del progetto “Supporto psicologico al paziente con ipertensione Arteriosa Polmonare” presso la U.O.C. Cardiologia ed UTIC Università degli",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": "2019-06-03",
-      "deadline_evidence": "Relata di pubblicazione p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 03/06/2019; 10000 EUR budget lordo oneri, 12 mesi, 38 ore settimanali.",
-      "source_id": "ao-dei-colli",
-      "positions_version": 1,
-      "recruitment_evidence": {
-        "kind": "title",
-        "evidence": "conferimento"
-      },
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/",
-      "deadline_document_read": true,
-      "smart_validator_version": 7,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-21T07:15:09.688369+00:00",
-      "related_key": "single:9f5b2219f61f0d35e3ea",
-      "health_review": {
-        "reviewed_on": "2026-12-09",
-        "deadline": "2019-06-03",
-        "publication": "2019-05-17",
-        "procedure": "Borsa di studio",
-        "dirigente": false,
-        "reference": "9f5b2219f61f0d35e3ea",
-        "evidence": "Relata di pubblicazione p. 1: scadenza per la presentazione delle domande di partecipazione è fissata per il giorno 03/06/2019; 10000 EUR budget lordo oneri, 12 mesi, 38 ore settimanali.",
-        "source": "https://www.ospedalideicolli.it/borsa/avviso-pubblico-per-titoli-ed-esame-colloquio-finalizzato-al-conferimento-di-una-borsa-di-studio-della-durata-di-dodici-mesi-ad-un-laureato-in-psicologia-psicoterapeuta-con-documentata-esperien/"
-      },
-      "procedure_type": "Borsa di studio",
-      "status": "scaduto"
-    },
-    {
       "id": "9e1d3507e3967095f10f",
       "title": "timbro_BANDO DI SELEZIONE ESPERTI INTERNI-ESTERNI MENTORING-signed",
       "entity": "IPSSEOA \"RAFFAELE VIVIANI\"C/MMARE",
@@ -181969,85 +182287,6 @@
       "status": "scadenza da verificare"
     },
     {
-      "id": "4fa57df919cc27c19dc2",
-      "title": "Procedura Concorsuale per n. 2 C.P.S. Psicologo, ctg. D, riservata a personale precario in possesso dei requisiti previsti dall’art. 20, co. 2, del D. Lgs. n. 75/2017",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
-      "documents": [
-        "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
-        "https://www.ospedalideicolli.it/wp-content/uploads/modulistica3.docx"
-      ],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [
-        "df2fb390f3e536ba5fe2857ba0c9a4a49ca047cdd472ad8f0554cf8cd02c4dc8"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": "2022-06-03",
-      "deadline_evidence": "Delibera 433 del 10/05/2022; due CPS psicologi categoria D, riservato al personale precario, non dirigenziale.",
-      "source_id": "ao-dei-colli",
-      "positions_version": 1,
-      "recruitment_evidence": {
-        "kind": "title",
-        "evidence": "concorsuale"
-      },
-      "primary_document_url": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "protocol_evidence": {
-        "value": "2018-07-13",
-        "evidence": "prot. n. 0455915 del 13.07.2018",
-        "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
-      },
-      "deadline_source": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/",
-      "deadline_document_read": true,
-      "document_evidence": {
-        "profession": {
-          "value": "PSICOLOGO",
-          "evidence": "PSICOLOGO",
-          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf"
-        },
-        "eligibility": {
-          "value": "esterni",
-          "evidence": "libero professionali",
-          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
-          "page": 4
-        },
-        "positions": {
-          "value": 2,
-          "evidence": "N. 2 POSTI",
-          "source": "https://www.ospedalideicolli.it/wp-content/uploads/Bando-Psicologhe-ctg.-D.pdf",
-          "page": 1
-        }
-      },
-      "smart_validator_version": 7,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-21T07:15:09.688369+00:00",
-      "related_key": "single:4fa57df919cc27c19dc2",
-      "health_review": {
-        "reviewed_on": "2026-12-09",
-        "deadline": "2022-06-03",
-        "publication": "2022-05-18",
-        "procedure": "Stabilizzazione",
-        "dirigente": false,
-        "reference": "4fa57df919cc27c19dc2",
-        "evidence": "Delibera 433 del 10/05/2022; due CPS psicologi categoria D, riservato al personale precario, non dirigenziale.",
-        "source": "https://www.ospedalideicolli.it/borsa/procedura-concorsuale-per-n-2-c-p-s-psicologo-ctg-d-riservata-a-personale-precario-in-possesso-dei-requisiti-previsti-dallart-20-co-2-del-d-lgs-n-752017/"
-      },
-      "procedure_type": "Stabilizzazione",
-      "status": "scaduto"
-    },
-    {
       "id": "3239e4a83ac5b82f9baf",
       "title": "SELEZIONE ESPERTI MENTORING DEL 30/09/2024",
       "entity": "I.T \"E. MATTEI\"",
@@ -182129,55 +182368,6 @@
       "last_seen": "2026-12-21T07:15:09.688369+00:00",
       "related_key": "Avellino|cpia avellino|2024 25 ott interno esterno reclutamento esperto tutor mentor nell ambito edizioni dm65 2023 interno esterno reclutamento n 2 esperti n 2 tutor n 1 mentor nell ambito edizioni dm65 2023",
       "status": "scadenza da verificare"
-    },
-    {
-      "id": "2aa32184a461840aa28d",
-      "title": "AVVISO DI MOBILITA’ VOLONTARIA PER N. 1 DIRIGENTE SANITARIO PSICOLOGO",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
-      "documents": [],
-      "relevance": "alta",
-      "category": "Dirigente psicologo",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": "2020-02-10",
-      "deadline_evidence": "Pagina istituzionale: scade il 10/02/2020 alle 00:00; dirigente sanitario psicologo.",
-      "source_id": "ao-dei-colli",
-      "positions_version": 1,
-      "recruitment_evidence": {
-        "kind": "document",
-        "evidence": "concorsi"
-      },
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/",
-      "deadline_document_read": true,
-      "smart_validator_version": 7,
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-21T07:15:09.688369+00:00",
-      "related_key": "single:2aa32184a461840aa28d",
-      "health_review": {
-        "reviewed_on": "2026-12-09",
-        "deadline": "2020-02-10",
-        "publication": "2020-01-11",
-        "procedure": "Mobilità",
-        "dirigente": true,
-        "reference": "2aa32184a461840aa28d",
-        "evidence": "Pagina istituzionale: scade il 10/02/2020 alle 00:00; dirigente sanitario psicologo.",
-        "source": "https://www.ospedalideicolli.it/borsa/avviso-di-mobilita-volontaria-per-n-1-dirigente-sanitario-psicologo/"
-      },
-      "procedure_type": "Mobilità",
-      "status": "scaduto"
     },
     {
       "id": "275241c3c754213e1cf1",
@@ -182427,97 +182617,6 @@
       "last_seen": "2026-12-21T07:15:09.688369+00:00",
       "related_key": "Viterbo|i c ridolfi tuscania|2023 09 dic procedura esperto psicologo realizzazione progetto sportello ascolto e consulenza psicologica c ridolfi procedura esperto psicologo realizzazione progetto sportello ascolto e consulenza psicologica c",
       "status": "scadenza da verificare"
-    },
-    {
-      "id": "082f4a4fc1d2b7287b84",
-      "title": "Avviso per il conferimento di Incarico professionale a tempo determinato Ex art. 15-octies D.lgs. 502/92 e s.m.i. senza vincolo di subordinazione per n. 2 psicologi in possesso di laurea magistrale in psicologia.",
-      "entity": "Azienda Ospedaliera dei Colli",
-      "province": "Napoli",
-      "sector": "Sanità",
-      "url": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
-      "documents": [
-        "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
-      ],
-      "relevance": "alta",
-      "category": "Psicologia / counseling",
-      "match_reason": "Profilo o servizio esplicito nel titolo",
-      "filter_version": 2,
-      "primary_hashes": [
-        "94641f5b1633115ea67d15e8f16dc6e9ae196e4322159cfcb0371dfa914a294c"
-      ],
-      "hourly_rates": [],
-      "compensation_checked": true,
-      "notice_details": {
-        "totals": [],
-        "durations": [],
-        "deadline_time": null
-      },
-      "deadline": "2022-01-18",
-      "deadline_evidence": "PDF con campi data vuoti; portale indica 18/01/2022; 25000 EUR per incarico, 12 mesi, psicoterapia preferenziale.",
-      "source_id": "ao-dei-colli",
-      "positions_version": 1,
-      "recruitment_evidence": {
-        "kind": "title",
-        "evidence": "conferimento"
-      },
-      "primary_document_url": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf",
-      "validity_version": 2,
-      "publication_year_hint": null,
-      "deadline_source": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/",
-      "deadline_document_read": true,
-      "document_evidence": {
-        "experience": {
-          "value": "Comprovata esperienza nella",
-          "evidence": "Comprovata esperienza nella",
-          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
-        },
-        "degree": {
-          "value": "laurea magistrale in psicologia",
-          "evidence": "laurea magistrale in psicologia",
-          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
-        },
-        "profession": {
-          "value": "psicologi",
-          "evidence": "psicologi",
-          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
-        },
-        "specialization": {
-          "value": "Specializzazione in psicoterapia",
-          "evidence": "Specializzazione in psicoterapia",
-          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
-        },
-        "eligibility": {
-          "value": "esterni",
-          "evidence": "libero professionale",
-          "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
-        }
-      },
-      "smart_validator_version": 7,
-      "smart_validation": {
-        "version": 7,
-        "unscoped_experience": [
-          {
-            "value": "Comprovata esperienza nella",
-            "evidence": "Comprovata esperienza nella",
-            "source": "http://www.ospedalideicolli.it/wp-content/uploads/Bando-n-2-psicologia.pdf"
-          }
-        ]
-      },
-      "first_seen": "2026-12-09T00:21:08.556171+00:00",
-      "last_seen": "2026-12-21T07:15:09.688369+00:00",
-      "related_key": "single:082f4a4fc1d2b7287b84",
-      "health_review": {
-        "reviewed_on": "2026-12-09",
-        "deadline": "2022-01-18",
-        "publication": "2022-01-03",
-        "procedure": "Incarico professionale",
-        "dirigente": false,
-        "reference": "082f4a4fc1d2b7287b84",
-        "evidence": "PDF con campi data vuoti; portale indica 18/01/2022; 25000 EUR per incarico, 12 mesi, psicoterapia preferenziale.",
-        "source": "https://www.ospedalideicolli.it/borsa/avviso-per-il-conferimento-di-incarico-professionale-a-tempo-determinato-ex-art-15-octies-d-lgs-50292-e-s-m-i-senza-vincolo-di-subordinazione-per-n-2-psicologi-in-possesso-di-laurea-magistral/"
-      },
-      "procedure_type": "Incarico professionale",
-      "status": "scaduto"
     },
     {
       "id": "cc7b0c8e6a9255a2447c",
@@ -189364,12 +189463,12 @@
   ],
   "semantic": {
     "model": "hybrid-1",
-    "documents": 7,
-    "positive_signal": 7,
+    "documents": 0,
+    "positive_signal": 0,
     "to_review": 7,
     "error": null,
-    "generic_reads": 219,
-    "generic_matches": 2,
+    "generic_reads": 0,
+    "generic_matches": 0,
     "hybrid": {
       "policy": "hybrid-1",
       "training_blob": "77dea626bfdc7eca87780c5130bf941ec2723ac1",
@@ -189409,5 +189508,19 @@
     "source_count": 4714,
     "elapsed_seconds": 1506.6
   },
-  "regional_elapsed_seconds": 1506.6
+  "institutional_resources": {
+    "robots_requests": 1,
+    "robots_avoided_requests": 0,
+    "payload_bytes": 212803,
+    "document_extraction_seconds": 0.0,
+    "ocr_calls": 0,
+    "source_requests": 5,
+    "shared_robots": true,
+    "source_count": 1,
+    "elapsed_seconds": 4.6
+  },
+  "regional_elapsed_seconds": 1506.6,
+  "institutional_elapsed_seconds": 4.6,
+  "last_institutional_scan": "2026-12-21T11:05:38.200400+00:00",
+  "institutional_requests": 5
 }

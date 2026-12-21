@@ -477,6 +477,13 @@
       "records": {},
       "version": 1
     },
+    "irfid-recruitment": {
+      "config": "ab0d7a2b95bafaef56b9b694f9b3e20ac75f7599ad1944a267408b82c079aa8c",
+      "last_status": "ok",
+      "profile": "health",
+      "records": {},
+      "version": 1
+    },
     "la-nostra-famiglia-cava": {
       "config": "0aa894925be125d0d76b732bae1ff2f6019cd549eec0e41719f6753be7b97876",
       "last_status": "error",
