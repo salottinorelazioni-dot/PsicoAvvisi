@@ -142,3 +142,18 @@ def career_pagination(url,source):
                 and p.path in ('/jobs','/jobs/show_more') and set(q)=={'page'}
                 and len(q['page'])==1 and q['page'][0] in ('2','3','4','5','6','7'))
     except (ValueError,KeyError):return False
+
+
+def career_seed_urls(source,today):
+    """Recent public references are leads, not proof of an open vacancy."""
+    from datetime import date
+    if not source.get('career_teamtailor'):return []
+    result=[]
+    for ref in source.get('career_seed_references',[])[:12]:
+        try:
+            age=(date.fromisoformat(today)-date.fromisoformat(ref['observed_on'])).days
+            target=ref['url']
+        except (KeyError,TypeError,ValueError):continue
+        if 0<=age<=14 and candidate('',target,source) and target not in result:
+            result.append(target)
+    return result

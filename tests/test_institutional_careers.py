@@ -87,3 +87,12 @@ class TeamtailorCareerTests(TestCase):
         self.assertTrue(career_pagination('https://irfid.example/jobs/show_more?page=2',src))
         self.assertFalse(career_pagination('https://irfid.example/jobs?page=99',src))
         self.assertFalse(career_pagination('https://evil.example/jobs?page=2',src))
+
+    def test_seed_references_are_bounded_and_same_host(self):
+        from institutional_careers import career_seed_urls
+        src={'url':'https://irfid.example/jobs','career_teamtailor':True,'career_article_path':r'/jobs/\d+-[a-z0-9-]+/?',
+             'career_seed_references':[{'url':'https://irfid.example/jobs/123-psicologo','observed_on':'2026-12-21'},
+                                       {'url':'https://other.example/jobs/123-psicologo','observed_on':'2026-12-21'},
+                                       {'url':'https://irfid.example/jobs/456-psicologo','observed_on':'2026-12-01'}]}
+        self.assertEqual(career_seed_urls(src,'2026-12-22'),['https://irfid.example/jobs/123-psicologo'])
+        self.assertEqual(career_seed_urls(src,'2027-01-06'),[])

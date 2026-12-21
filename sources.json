@@ -643,6 +643,24 @@
       "https://irfid-1748962415.teamtailor.com/locations/irfid-srl"
     ],
     "registry_reference": "https://irfid-1748962415.teamtailor.com/jobs",
-    "discovery_policy": "teamtailor-public-v1"
+    "discovery_policy": "teamtailor-public-v1",
+    "career_seed_references": [
+      {
+        "url": "https://irfid-1748962415.teamtailor.com/jobs/7751939-docente-formatore-psicoterapeuta",
+        "observed_on": "2026-12-21"
+      },
+      {
+        "url": "https://irfid-1748962415.teamtailor.com/jobs/7050228-docente-psicoterapeuta-esperto-in-elaborazione-del-lutto",
+        "observed_on": "2026-12-21"
+      },
+      {
+        "url": "https://irfid-1748962415.teamtailor.com/jobs/7751882-docente-formatore-psicoterapeuta-motivazionale",
+        "observed_on": "2026-12-21"
+      },
+      {
+        "url": "https://irfid-1748962415.teamtailor.com/jobs/7751861-docente-formatore-psicoterapeuta-con-formazione-su-adhd",
+        "observed_on": "2026-12-21"
+      }
+    ]
   }
 ]

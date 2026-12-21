@@ -33,7 +33,7 @@ from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
 from institutional_priority import rank as institutional_rank, rank_lead, reason_for
 from institutional_recovery import recover_principal
-from institutional_careers import candidate as career_candidate, assessment as career_assessment, career_pagination, vacancy_table, vacancy_scope
+from institutional_careers import candidate as career_candidate, assessment as career_assessment, career_pagination, career_seed_urls, vacancy_table, vacancy_scope
 
 ROOT=Path(__file__).parent
 UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
@@ -1036,8 +1036,8 @@ class Crawler:
                     for _,target in links:
                         if career_pagination(target,src) and target not in visited and (target,depth+1) not in queue:
                             queue.append((target,depth+1))
-                seed_urls=[target for target in src.get('comparison_seed_urls',[])[:3]
-                           if career_candidate('',target,src)]
+                seed_urls=list(dict.fromkeys([*career_seed_urls(src,today),*(target for target in src.get('comparison_seed_urls',[])[:3]
+                           if career_candidate('',target,src))]))
                 for label,target in [*(('',target) for target in seed_urls),*links]:
                     heading=career_candidate(label,target,src)
                     if heading and target not in detail and len(detail)<detail_limit:
