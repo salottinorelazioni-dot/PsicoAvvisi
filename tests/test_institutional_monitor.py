@@ -78,3 +78,16 @@ class MonitorTests(TestCase):
                 self.assertTrue(result[1])
                 self.assertEqual(list(links(result[0][0][1],PSI))[0][0],JOB)
             finally:r.close()
+
+    def test_aliases_keep_distinct_procedures(self):
+        from institutional_monitor import comparison_key
+        a='https://sangiovannieruggi.patisweb.it/page/75/details/39012/name.html'
+        self.assertEqual(comparison_key(a),comparison_key(a.replace('/75/','/5/')))
+        self.assertNotEqual(comparison_key(a),comparison_key(a.replace('39012','39027')))
+        job='https://demo.teamtailor.com/jobs/123-title'
+        self.assertEqual(comparison_key(job),comparison_key(job.replace('title','new')))
+        self.assertNotEqual(comparison_key(job),comparison_key(job.replace('demo','other')))
+    def test_unscoped_jobs_do_not_report_success(self):
+        class Jobs(Reader):
+            def public_jobs(self,region):return [(PSI+'/lavoro-psicologi',card(JOB,place='Milano'))],False
+        self.assertEqual(collect(Jobs(),REG,'2026-12-21')['reports'][-1]['status'],'risultati_non_leggibili')

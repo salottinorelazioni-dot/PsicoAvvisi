@@ -561,8 +561,8 @@ function renderSchoolCoverage(root,withDirectory){
  if(monitoring){
    panel.append(el('h3','Controllo periodico delle opportunità'));
    panel.append(el('p','Controllo del '+fmt(monitoring.observed_on)+': '+monitoring.matched+' corrispondenze esatte · '+monitoring.missing+' riferimenti da approfondire · '+monitoring.issuer_only+' pagine generiche. Non è una misura della copertura complessiva.','meta'));
-   const labels={ok:'letto',risultati_non_leggibili:'risultati non leggibili',robots_non_consentito:'non consentito da robots.txt',robots_non_accessibile:'robots.txt non accessibile',parziale_limite:'parziale (limite richieste)',parziale_dettagli:'dettagli parziali',richiede_filtro_interattivo:'filtro interattivo non automatizzato',errore_rete:'errore di rete'};
-   for(const report of monitoring.reports||[])panel.append(el('p',report.portal+' · '+report.region+': '+(labels[report.status]||'lettura non completata')+' ('+report.links_read+' collegamenti letti)','meta'));
+   const labels={ok:'letto',parziale_elenco:'elenco pubblico parziale',accesso_negato:'accesso negato',filtro_non_leggibile:'filtro non leggibile',risultati_non_leggibili:'risultati non leggibili',robots_non_consentito:'non consentito da robots.txt',robots_non_accessibile:'robots.txt non accessibile',parziale_limite:'parziale (limite richieste)',parziale_dettagli:'dettagli parziali',richiede_filtro_interattivo:'filtro interattivo non automatizzato',errore_rete:'errore di rete'};
+   for(const report of monitoring.reports||[])panel.append(el('p',report.portal+' · '+report.region+': '+(labels[report.status]||'lettura non completata')+(report.links_read?' ('+report.links_read+' collegamenti letti)':''),'meta'));
    for(const item of monitoring.observations||[]){
      if(item.state!=='mancante')continue;
      const row=el('p',null,'meta'),link=el('a','Consulta riferimento originale');
@@ -720,7 +720,7 @@ function renderNotice(r,matches=[]){
  if(durations.length)facts.append(infoRow('clock',durations.join(' / ')));
  const unread=r.documents?.length?'Allegato pubblicato · lettura automatica non disponibile':'Manca una fonte consultabile per la scadenza';
  const time=details.deadline_time||((r.deadline_evidence||'').match(/\bore\s+(\d{1,2}[:.]\d{2})\b/i)||[])[1];
- facts.prepend(infoRow('calendar',pending?`Date discordanti: ${fmt(pending.earliest)} – ${fmt(pending.latest)} · verifica entro la prima data`:r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):'')+(Number.isFinite(remains)?(remains===0?' · oggi':remains===1?' · 1 giorno':' · '+remains+' giorni'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:r.manual_review?.manual_outcome==='expired'?'Scaduto – verifica manuale, data esatta non disponibile':r.status==='storico da verificare'?'Documento datato – scadenza non verificata':'Scadenza da verificare','deadline-fact'));c.append(facts);
+ facts.prepend(infoRow('calendar',pending?`Date discordanti: ${fmt(pending.earliest)} – ${fmt(pending.latest)} · ${pending.earliest<today()?"primo termine trascorso, verifica subito":"verifica entro la prima data"}`:r.deadline?'Scadenza: '+fmt(r.deadline)+(time?' ore '+time.replace('.',':'):'')+(Number.isFinite(remains)?(remains===0?' · oggi':remains===1?' · 1 giorno':' · '+remains+' giorni'):''):r.positions?.some(p=>p.deadline)?'Scadenze per incarico':r.status==='documento da acquisire'?unread:r.manual_review?.manual_outcome==='expired'?'Scaduto – verifica manuale, data esatta non disponibile':r.status==='storico da verificare'?'Documento datato – scadenza non verificata':'Scadenza da verificare','deadline-fact'));c.append(facts);
  if(r.verification_level==='official_listing')c.append(el('p','Profilo e termine dalla scheda ufficiale · allegato da consultare','meta'));
  const access=r.document_evidence?.external_access;
  if(access?.source&&access.evidence&&matchAccess[access.value]){

@@ -970,7 +970,7 @@ class Crawler:
         if is_inpa:
             queue=[(INPA_SITEMAP,0)]
         page_limit=10 if is_gazzetta else 7
-        detail_limit=24 if is_gazzetta else 18
+        detail_limit=32 if src.get("career_teamtailor") else 24 if is_gazzetta else 18
         reads_official_listing=False
         while (queue or adaptive_queue) and pages<page_limit and self.count<self.max_requests:
             if queue:
@@ -1034,8 +1034,11 @@ class Crawler:
                 # only article links whose own title/slug identifies a local job.
                 if src.get('career_teamtailor'):
                     for _,target in links:
-                        if career_pagination(target,src) and target not in visited and (target,depth+1) not in queue:
+                        if not career_pagination(target,src):continue
+                        if target not in visited and all(existing!=target for existing,_ in queue):
                             queue.append((target,depth+1))
+                    if not any(career_pagination(t,src) or re.fullmatch(src['career_article_path'],urlsplit(t).path) for _,t in links):
+                        problem('listing',actual,'Elenco offerte non leggibile o privo di collegamenti alle posizioni')
                 seed_urls=list(dict.fromkeys([*career_seed_urls(src,today),*(target for target in src.get('comparison_seed_urls',[])[:3]
                            if career_candidate('',target,src))]))
                 for label,target in [*(('',target) for target in seed_urls),*links]:

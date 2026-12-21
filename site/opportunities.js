@@ -31,14 +31,14 @@ const noticeOpportunities = (() => {
   return !review.deadline_conflicts?.length||review.deadline_conflicts.some(item=>!deadlinePassed({deadline:item.date},today,clock));
  }
  // A conflicting date is not a verified deadline. Surface only current,
- // actionable conflicts whose earliest documented date has not passed.
+ // actionable conflicts whose latest documented date has not passed.
  function pendingDeadline(row,position,today){
   if(row.replaced_by||row.portal_status||['scaduto','revocato','chiuso','sospeso','annullato','riservato agli interni','storico da verificare'].includes(row.status)||
      position.document_evidence?.external_access?.value==='restricted'||row.document_evidence?.external_access?.value==='restricted')return null;
   const conflicts=position.deadline_conflicts?.length?position.deadline_conflicts:row.deadline_conflicts;
-  if(!Array.isArray(conflicts)||conflicts.some(x=>!datePattern.test(x.date||'')||!remote(x.source)||!x.evidence))return null;
+  if(!Array.isArray(conflicts)||conflicts.some(x=>!x||!datePattern.test(x.date||'')||!Number.isFinite(Date.parse(x.date))||new Date(x.date).toISOString().slice(0,10)!==x.date||!remote(x.source)||!x.evidence))return null;
   const dates=[...new Set(conflicts.map(x=>x.date))].sort();
-  if(dates.length<2||dates[0]<today)return null;
+  if(dates.length<2||dates.at(-1)<today)return null;
   return {earliest:dates[0],latest:dates.at(-1)};
  }
  function verifiedDeadline(row,position,today,clock){

@@ -28,7 +28,7 @@ JOB=re.compile(r'/lavoro-psicologi/[a-f0-9-]{36}/?\Z',re.I)
 LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|informazioni e candidatura presso la fonte|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
 AREAS={'Campania':(*CAMPANIA,'Campania'),'Lazio':(*LAZIO,'Lazio')}
 LIMIT=15
-MONITOR_VERSION=3
+MONITOR_VERSION=4
 RETRY_DAYS=7
 MAX_RETRY_REFERENCES=160
 
@@ -114,13 +114,18 @@ class PublicReader:
         url=PSI+'/lavoro-psicologi'
         # Read the public server-rendered listing first. Its regional metadata
         # can be incomplete, so direct public references are a partial result.
-        html=self.get(url)
+        if not hasattr(self,'job_listing'):self.job_listing=self.get(url)
+        html=self.job_listing
         if any(scoped(original,context,region,[]) for original,context in links(html,url)):
             return [(url,html)],True
         if not self.browser:return None
         from institutional_browser import jobs
-        try:return jobs(url,UA,self._browser_reserve,region,self._denied)
-        except Exception:return None
+        try:
+            result=jobs(url,UA,self._browser_reserve,region,self._denied)
+            if PSI in self.blocked:raise RuntimeError('accesso_negato')
+            return result
+        except RuntimeError:raise
+        except Exception as exc:raise RuntimeError('filtro_non_leggibile') from exc
     def get(self,url):
         self._reserve(url)
         parsed=urlsplit(url);base=f'{parsed.scheme}://{parsed.netloc}'
@@ -150,7 +155,7 @@ def collect(reader,registry,today):
     def record(url,context,region,label):
         if not scoped(url,context,region,registry):return
         source,listing=issuer(url,registry)
-        key=url_key(url)
+        key=comparison_key(url)
         if not key:return
         row=observations.setdefault(key,{'url':url,'source_id':source,'issuer_listing':listing,'region':region,'observed_in':[]})
         if label not in row['observed_in']:row['observed_in'].append(label)
@@ -192,6 +197,7 @@ def collect(reader,registry,today):
                 result=reader.public_jobs(region)
                 if result:
                     details,truncated=result;status='parziale_limite' if truncated else 'ok'
+                    if any(target==PSI+'/lavoro-psicologi' for target,_ in details):status='parziale_elenco'
                     for target,html in details:
                         rows=list(links(html,target))
                         if not rows:errors+=1
@@ -199,11 +205,21 @@ def collect(reader,registry,today):
                             if scoped(original,context,region,registry):
                                 record(original,context,region,'PsiGo – proposte di lavoro');found+=1
                     if errors:status='parziale_dettagli'
+                    elif not found:status='risultati_non_leggibili'
                 elif getattr(reader,'browser',False):status='risultati_non_leggibili'
             except RuntimeError as exc:status=str(exc)
             except Exception:status='errore_rete'
         reports.append({'portal':'PsiGo – proposte di lavoro','region':region,'status':status,'links_read':found,'detail_errors':errors})
     return {'monitor_version':MONITOR_VERSION,'observed_on':today,'reports':reports,'observations':list(observations.values()),'requests':reader.requests}
+
+def comparison_key(url):
+    # Compare public aliases without changing archive IDs or saved favourites.
+    key=url_key(url)
+    m=re.fullmatch(r'sangiovannieruggi\.patisweb\.it/+page/(?:5|75)/details/(\d+)/[^/?]+',key)
+    if m:return 'sangiovannieruggi.patisweb.it/details/'+m[1]
+    m=re.fullmatch(r'([a-z0-9-]+\.teamtailor\.com)/jobs/(\d+)-[^/?]+',key)
+    if m:return m[1]+'/jobs/'+m[2]
+    return key
 
 def compare(data,snapshot,today=None):
     today=today or day()
@@ -211,12 +227,12 @@ def compare(data,snapshot,today=None):
     active={}
     for row in rows:
         for u in (row.get('url'),*row.get('alternate_urls',[]),*row.get('documents',[])):
-            k=url_key(u)
+            k=comparison_key(u)
             if k:active.setdefault(k,[]).append(row)
     diagnostics={row.get('id'):row for row in data.get('sources',[])}
     checks=[]
     for entry in snapshot.get('observations',[]):
-        matches=active.get(url_key(entry['url']),[])
+        matches=active.get(comparison_key(entry['url']),[])
         if entry['issuer_listing']:status='solo_pagina_ente'
         elif any(r.get('status')=='scadenza rilevata' and r.get('deadline_document_read') is True
                  and (r.get('deadline') or '')>=today for r in matches):status='verificato'

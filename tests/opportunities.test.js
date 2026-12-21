@@ -105,7 +105,8 @@ test('institutional leads expire separately from verified notices', () => {
  assert.deepEqual(pendingDeadline(row,row,today),{earliest:'2026-12-11',latest:'2026-12-12'});
  assert.equal(verifiedDeadline(row,row,today,clock),null);
  assert.equal(calendar(row,row,0,today,clock),'');
- assert.equal(pendingDeadline(row,row,'2026-12-12'),null);
+ assert.equal(pendingDeadline(row,row,'2026-12-12').latest,'2026-12-12');
+ assert.equal(pendingDeadline(row,row,'2026-12-13'),null);
  for(const patch of [{status:'revocato'},{replaced_by:{type:'revoca'}},{document_evidence:{external_access:{value:'restricted'}}},{deadline_conflicts:[{date:'2026-12-12'}]}]){
   const altered={...row,...patch};assert.equal(pendingDeadline(altered,altered,today),null);
  }
