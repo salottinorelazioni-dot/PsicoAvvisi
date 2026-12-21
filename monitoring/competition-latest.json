@@ -1,5 +1,5 @@
 {
-  "monitor_version": 4,
+  "monitor_version": 5,
   "observed_on": "2026-12-21",
   "reports": [
     {
@@ -40,7 +40,7 @@
     {
       "portal": "PsiGo – proposte di lavoro",
       "region": "Lazio",
-      "status": "filtro_non_leggibile",
+      "status": "parziale_elenco",
       "links_read": 0,
       "detail_errors": 0
     }
@@ -111,6 +111,6 @@
       ]
     }
   ],
-  "requests": 34,
+  "requests": 31,
   "retry_observations": []
 }
