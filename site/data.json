@@ -1,5 +1,5 @@
 {
-  "version": "0.6.14",
+  "version": "0.6.15",
   "last_scan": "2026-12-21T07:15:09.688369+00:00",
   "requests": 13205,
   "sources": [
@@ -70224,9 +70224,9 @@
       "url": "https://irfid-1748962415.teamtailor.com/jobs",
       "status": "ok",
       "pages": 3,
-      "details": 1,
+      "details": 5,
       "documents": 0,
-      "matches": 1,
+      "matches": 5,
       "errors": [],
       "navigation_profile": "health",
       "amendments": [],
@@ -70234,23 +70234,24 @@
         "links": 38,
         "documents_read": 0,
         "primary_route_reached": 1,
-        "details_read": 1,
-        "missing_deadline": 1,
-        "career_read": 1,
+        "comparison_priority_attempts": 4,
+        "details_read": 5,
+        "missing_deadline": 5,
+        "career_read": 5,
         "generic_queued": 0,
         "generic_deferred_budget": 0
       },
       "province": "Napoli",
       "sector": "Sanità",
-      "requests": 5,
+      "requests": 9,
       "resources": {
         "robots_requests": 1,
         "robots_avoided_requests": 0,
-        "payload_bytes": 212803,
-        "document_extraction_seconds": 0.0,
+        "payload_bytes": 436579,
+        "document_extraction_seconds": 0.001,
         "ocr_calls": 0
       },
-      "last_scan": "2026-12-21T11:05:38.200400+00:00"
+      "last_scan": "2026-12-21T11:07:41.329670+00:00"
     },
     {
       "id": "school-3d5ea810bca92a91",
@@ -174639,6 +174640,51 @@
   ],
   "notices": [
     {
+      "id": "d8b46b5bf8f0feccfbff",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA CON FORMAZIONE SU ADHD",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751861-docente-formatore-psicoterapeuta-con-formazione-su-adhd",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751861-docente-formatore-psicoterapeuta-con-formazione-su-adhd"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "related_key": "single:d8b46b5bf8f0feccfbff",
+      "status": "scadenza da verificare"
+    },
+    {
       "id": "d2824386286cbf6bbc6a",
       "title": "Docente- Psicologo esperto in autismo e supporto alle famiglie",
       "entity": "IRFID – selezioni e formazione",
@@ -174699,8 +174745,148 @@
         ]
       },
       "first_seen": "2026-12-21T11:05:38.200400+00:00",
-      "last_seen": "2026-12-21T11:05:38.200400+00:00",
+      "last_seen": "2026-12-21T11:07:41.329670+00:00",
       "related_key": "single:d2824386286cbf6bbc6a",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "c8ad4c67a5bb1b608ede",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA MOTIVAZIONALE",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751882-docente-formatore-psicoterapeuta-motivazionale",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751882-docente-formatore-psicoterapeuta-motivazionale"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "related_key": "single:c8ad4c67a5bb1b608ede",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "2e29b72b06082c3bcdbc",
+      "title": "DOCENTE/FORMATORE PSICOTERAPEUTA",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7751939-docente-formatore-psicoterapeuta",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7751939-docente-formatore-psicoterapeuta"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "related_key": "single:2e29b72b06082c3bcdbc",
+      "status": "scadenza da verificare"
+    },
+    {
+      "id": "22a9990ec50f82afacbc",
+      "title": "DOCENTE PSICOTERAPEUTA ESPERTO IN ELABORAZIONE DEL LUTTO",
+      "entity": "IRFID – selezioni e formazione",
+      "province": "Napoli",
+      "sector": "Sanità",
+      "url": "https://irfid-1748962415.teamtailor.com/jobs/7050228-docente-psicoterapeuta-esperto-in-elaborazione-del-lutto",
+      "documents": [],
+      "relevance": "alta",
+      "category": "Psicologia",
+      "match_reason": "Ricerca di personale dalla pagina di candidatura dell’ente",
+      "filter_version": 2,
+      "primary_hashes": [],
+      "hourly_rates": [],
+      "compensation_checked": true,
+      "notice_details": {
+        "totals": [],
+        "durations": [],
+        "deadline_time": null
+      },
+      "deadline": null,
+      "deadline_evidence": null,
+      "source_id": "irfid-recruitment",
+      "positions_version": 1,
+      "recruitment_evidence": {
+        "kind": "document",
+        "evidence": "candidati per questo ruolo"
+      },
+      "validity_version": 2,
+      "publication_year_hint": null,
+      "deadline_source": null,
+      "deadline_document_read": true,
+      "document_evidence": {
+        "profession": {
+          "value": "PSICOTERAPEUTA",
+          "evidence": "PSICOTERAPEUTA",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7050228-docente-psicoterapeuta-esperto-in-elaborazione-del-lutto"
+        },
+        "specialization": {
+          "value": "Specializzazione in Psicoterapia",
+          "evidence": "Specializzazione in Psicoterapia",
+          "source": "https://irfid-1748962415.teamtailor.com/jobs/7050228-docente-psicoterapeuta-esperto-in-elaborazione-del-lutto"
+        }
+      },
+      "smart_validator_version": 7,
+      "first_seen": "2026-12-21T11:07:41.329670+00:00",
+      "last_seen": "2026-12-21T11:07:41.329670+00:00",
+      "related_key": "single:22a9990ec50f82afacbc",
       "status": "scadenza da verificare"
     },
     {
@@ -189511,16 +189697,16 @@
   "institutional_resources": {
     "robots_requests": 1,
     "robots_avoided_requests": 0,
-    "payload_bytes": 212803,
-    "document_extraction_seconds": 0.0,
+    "payload_bytes": 436579,
+    "document_extraction_seconds": 0.001,
     "ocr_calls": 0,
-    "source_requests": 5,
+    "source_requests": 9,
     "shared_robots": true,
     "source_count": 1,
-    "elapsed_seconds": 4.6
+    "elapsed_seconds": 9.2
   },
   "regional_elapsed_seconds": 1506.6,
-  "institutional_elapsed_seconds": 4.6,
-  "last_institutional_scan": "2026-12-21T11:05:38.200400+00:00",
-  "institutional_requests": 5
+  "institutional_elapsed_seconds": 9.2,
+  "last_institutional_scan": "2026-12-21T11:07:41.329670+00:00",
+  "institutional_requests": 9
 }
