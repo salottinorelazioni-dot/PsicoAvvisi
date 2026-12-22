@@ -33,7 +33,7 @@ from institutional_portals import UNISA_TEACHING, unisa_teaching_page
 from version import VERSION
 from institutional_priority import rank as institutional_rank, rank_lead, reason_for
 from institutional_recovery import recover_principal
-from institutional_careers import candidate as career_candidate, assessment as career_assessment, career_pagination, career_seed_urls, vacancy_table, vacancy_scope
+from institutional_careers import candidate as career_candidate, assessment as career_assessment, career_page_url, listing_ids, career_seed_urls, vacancy_table, vacancy_scope
 
 ROOT=Path(__file__).parent
 UA=f'PsicoAvvisi/{VERSION} (public recruitment notice monitor)'
@@ -490,8 +490,9 @@ class Crawler:
                 if getattr(self,'career_teamtailor',False):
                     for tag in soup.select('a[href]'):
                         href=canonical(url,tag['href'])
-                        if href and career_pagination(href,self.career_teamtailor):
-                            links.append(('Pagina successiva',href))
+                        if not href:continue
+                        if career_page_url(href,self.career_teamtailor) or norm(tag.get_text(' ',strip=True)).startswith('mostra ancora'):
+                            links.append(('Mostra ancora',href))
                 if is_feed:
                     links=rss_links(soup,url)
                     links=list(links)
@@ -975,8 +976,9 @@ class Crawler:
         is_inpa=src.get('source_type')=='inpa_sitemap' or src['id']=='inpa'
         if is_inpa:
             queue=[(INPA_SITEMAP,0)]
-        page_limit=10 if is_gazzetta else 7
-        detail_limit=32 if src.get("career_teamtailor") else 24 if is_gazzetta else 18
+        career_ids=set()
+        page_limit=21 if self.career_teamtailor else 10 if is_gazzetta else 7
+        detail_limit=64 if src.get("career_teamtailor") else 24 if is_gazzetta else 18
         reads_official_listing=False
         while (queue or adaptive_queue) and pages<page_limit and self.count<self.max_requests:
             if queue:
@@ -1039,15 +1041,23 @@ class Crawler:
                 # The national careers page is not regional evidence. Follow
                 # only article links whose own title/slug identifies a local job.
                 if src.get('career_teamtailor'):
-                    for _,target in links:
-                        if not career_pagination(target,src):continue
-                        # Teamtailor serves a fragment to "show more". Use the public
-                        # full-page equivalent, with the same page number and robots checks.
-                        target=target.replace('/jobs/show_more?', '/jobs?')
+                    found=listing_ids(links,src)
+                    if urlsplit(url).path=='/jobs':
+                        career_ids.update(found)
+                        metrics['career_listed']=len(career_ids)
+                        total=re.search(r'\b\d+\s+offert[ae]\s*\(di\s+(\d+)\)',norm(body))
+                        if total:
+                            metrics['career_expected']=max(metrics['career_expected'],int(total[1]))
+                    if not found:
+                        problem('listing',actual,'Elenco offerte non leggibile o privo di collegamenti alle posizioni')
+                    for label,link in links:
+                        target=career_page_url(link,src)
+                        if not target:
+                            if norm(label).startswith('mostra ancora'):
+                                problem('listing',actual,'Copertura incompleta: pagina successiva non riconosciuta')
+                            continue
                         if target not in visited and all(existing!=target for existing,_ in queue):
                             queue.append((target,depth+1))
-                    if not any(career_pagination(t,src) or re.fullmatch(src['career_article_path'],urlsplit(t).path) for _,t in links):
-                        problem('listing',actual,'Elenco offerte non leggibile o privo di collegamenti alle posizioni')
                 seed_urls=list(dict.fromkeys([*career_seed_urls(src,today),*(target for target in src.get('comparison_seed_urls',[])[:3]
                            if career_candidate('',target,src))]))
                 for label,target in [*(('',target) for target in seed_urls),*links]:
@@ -1400,6 +1410,8 @@ class Crawler:
             errors.append({'url':src['url'],'error':'Catalogo BDNCP: pagina raggiungibile, risultati di gara non esposti in HTML'})
         if pages and not detail and not reads_official_listing and not errors:
             errors.append({'url':src['url'],'error':'Nessun avviso candidato: struttura o copertura da verificare'})
+        if self.career_teamtailor and metrics['career_expected']>len(career_ids):
+            problem('listing',src['url'],f"Copertura incompleta: {len(career_ids)} offerte distinte su {metrics['career_expected']} dichiarate")
         if queue or adaptive_queue or (not (is_inpa or is_burc) and len(detail)>=detail_limit) or len(docs)>=16: errors.append({'url':src['url'],'error':'Raggiunto un limite di scansione; copertura non completa'})
         if self.smart_validator and src['sector']=='Scuole':
             verified_updates=match_verified_cancellations(cancellation_acts,cancellation_originals)

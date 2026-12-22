@@ -96,3 +96,40 @@ class TeamtailorCareerTests(TestCase):
                                        {'url':'https://irfid.example/jobs/456-psicologo','observed_on':'2026-12-01'}]}
         self.assertEqual(career_seed_urls(src,'2026-12-22'),['https://irfid.example/jobs/123-psicologo'])
         self.assertEqual(career_seed_urls(src,'2027-01-06'),[])
+
+    def test_irfid_last_page_and_requirements(self):
+        from institutional_careers import career_page_url
+        base='https://irfid.example/jobs'
+        src=dict(SRC,url=base,career_teamtailor=True,career_locations={'Ottaviano':'Napoli'},
+                 career_article_path=r'/jobs/\d+-[a-z0-9-]+/?')
+        more=base+'/show_more?page=3&page=4'
+        self.assertEqual(career_page_url(more,src),base+'?page=4')
+        for bad in ('?page=3&page=6','?page=3&page=4&next=x','?page=4&page=3'):
+            self.assertIsNone(career_page_url(base+'/show_more'+bad,src))
+        roles={
+            '7246773':('Docente esperto in psicoterapia corporea','Siano psicoterapeuti'),
+            '7050255':('Docente psicoterapia del sonno','Specializzazione in psicoterapia'),
+            '6819094':('Docente/Formatore corso M-CHAT','Siano psicologi'),
+            '6649077':('Docente psicologo dipendenze digitali','Siano psicologi'),
+            '6496476':('Docente psicoterapeuta','Siano psicoterapeuti'),
+        }
+        body='Candidati subito! Siamo alla ricerca di 1 docente. Requisiti: {}. Sede: Ottaviano (NA)'
+        self.assertIsNone(assessment('Docente di psicoterapia',body.format('Corso destinato a psicologi'),src))
+        jobs={base+'/'+key+'-docente':value for key,value in roles.items()}
+        links=[(v[0],k) for k,v in jobs.items()]
+        def fake(url,**kwargs):
+            if url in jobs:
+                title,qualification=jobs[url]
+                c.career_headings[url]=title
+                return 'html',body.format(qualification),[],url
+            pages={base:[('Mostra ancora',base+'?page=3')]+links[:1],
+                   base+'?page=3':links[:1]+continuation,base+'?page=4':links[1:]}
+            return 'html','5 offerte (di 5)',pages[url],url
+        for continuation,expected,status in [([('Mostra ancora',more)],5,'ok'),([],1,'partial')]:
+            c=Crawler()
+            with patch.object(c,'get',side_effect=fake):
+                rows,diag=c.scan(src)
+            self.assertEqual(diag['status'],status,diag)
+            self.assertEqual(diag['acquisition']['career_listed'],expected)
+            self.assertEqual({row['url'] for row in rows},set(list(jobs)[:expected]))
+            self.assertTrue(all(not row.get('deadline') for row in rows))

@@ -12,6 +12,11 @@ def norm(text):
     return ' '.join(''.join(c for c in text if not unicodedata.combining(c)).split())
 
 ROLE=re.compile(r'\b(?:psicolog[oaie]|psicoterapeut[aei])\b')
+TEACHING=re.compile(r'\b(?:docent[ei]|formator[ei]|formatric[ei])\b')
+QUALIFICATION=re.compile(
+    r'\b(?:siano|sia|cerchiamo|ricerchiamo|selezioniamo)\s+(?:un[ao]? )?(?:psicolog[oaie]|psicoterapeut[aei])\b'
+    r'|\b(?:specializzazione in psicoterapia|laurea magistrale in psicologia|iscrizione all albo degli psicologi)\b'
+)
 CALL=re.compile(r'\b(?:ricerca (?:di |per )?(?:una? |uno )?|cerc[ah]\w*|selezion\w*|reclut\w*|posizione aperta)\b')
 APPLICATION=re.compile(r'\b(?:inviar\w*|invia|inviate|presentar\w*|trasmetter\w*|inoltrar\w*)\s+(?:la (?:propria )?|le (?:proprie )?|il (?:proprio )?|un )?(?:candidatur\w*|curriculum|cv)\b')
 OUTCOME=re.compile(r'\b(?:ricerca conclusa|selezione chiusa|posizione chiusa|annuncio scaduto|non piu attiv\w*)\b')
@@ -30,8 +35,10 @@ def candidate(title,url,source):
         return None
     slug=unquote(target.path.rstrip('/').rsplit('/',1)[-1]).replace('-',' ')
     if source.get('career_teamtailor'):
-        heading=title if ROLE.search(norm(title)) else slug
-        return heading if ROLE.search(norm(heading)) else None
+        for heading in (title,slug):
+            if ROLE.search(norm(heading)) or TEACHING.search(norm(heading)):
+                return heading
+        return None
     if source.get('career_local_issuer'):
         # Generic titles are valid discovery leads only on an explicitly
         # configured employer's own recruitment article paths.
@@ -51,7 +58,10 @@ def assessment(title,body,source):
         # application control and job/issuer location in the official body.
         # A generic careers form or an unrelated role is not a vacancy.
         place=re.search(r'\bsede(?: di [a-z0-9 .-]{1,60})?\s*:\s*([^:;]{1,100})',normalized)
-        if not place or not ROLE.search(norm(title)) or OUTCOME.search(normalized):
+        requirements=re.split(r'\brequisiti\b',normalized,maxsplit=1)
+        teaching=(TEACHING.search(norm(title)) and len(requirements)==2
+                  and QUALIFICATION.search(requirements[1][:750]))
+        if not place or not (ROLE.search(norm(title)) or teaching) or OUTCOME.search(normalized):
             return None
         province=location(place[1],source)
         if not province or not re.search(r'\b(?:siamo alla ricerca|ricerchiamo|cerchiamo|selezioniamo)\b',normalized):
@@ -132,16 +142,38 @@ def vacancy_table(content, url, source, heading=None):
             'rate':fields.get('costo orario') or ''}
 
 
-def career_pagination(url,source):
-    """Only real same-host public pagination links, never fabricate routes."""
-    if not source.get('career_teamtailor'):return False
+def career_page_url(url,source):
+    """Teamtailor appends the next page to the current page on show_more."""
+    if not source.get('career_teamtailor'):return None
     try:
         p,o=urlsplit(url),urlsplit(source['url'])
-        q=parse_qs(p.query)
-        return (p.scheme=='https' and p.netloc==o.netloc and not p.username and not p.password
-                and p.path in ('/jobs','/jobs/show_more') and set(q)=={'page'}
-                and len(q['page'])==1 and q['page'][0] in ('2','3','4','5','6','7'))
-    except (ValueError,KeyError):return False
+        if (p.scheme!='https' or p.netloc!=o.netloc or p.username or p.password
+                or p.path not in ('/jobs','/jobs/show_more') or p.fragment):
+            return None
+        q=parse_qs(p.query,keep_blank_values=True,strict_parsing=True,max_num_fields=2)
+        if set(q)!={'page'} or not all(re.fullmatch(r'[1-9]\d?',v) for v in q['page']):
+            return None
+        pages=list(map(int,q['page']))
+        if len(pages)==2 and (p.path!='/jobs/show_more' or pages[1]!=pages[0]+1):
+            return None
+        if 2<=pages[-1]<=20:
+            return f'https://{o.netloc}/jobs?page={pages[-1]}'
+    except (ValueError,KeyError):
+        return None
+
+
+def career_pagination(url,source):
+    return career_page_url(url,source) is not None
+
+
+def listing_ids(links,source):
+    ids=set()
+    for _,url in links:
+        p=urlsplit(url)
+        if (p.scheme=='https' and p.netloc==urlsplit(source['url']).netloc
+                and re.fullmatch(source['career_article_path'],p.path)):
+            ids.add(p.path.split('/')[2].split('-')[0])
+    return ids
 
 
 def career_seed_urls(source,today):
