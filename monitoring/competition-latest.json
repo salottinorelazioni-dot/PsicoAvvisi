@@ -1,6 +1,6 @@
 {
   "monitor_version": 5,
-  "observed_on": "2026-12-22",
+  "observed_on": "2026-12-23",
   "reports": [
     {
       "portal": "Filo di Arianna",
@@ -20,14 +20,14 @@
       "portal": "Filo di Arianna",
       "region": "Lazio",
       "status": "ok",
-      "links_read": 5,
+      "links_read": 6,
       "detail_errors": 0
     },
     {
       "portal": "PsiGo",
       "region": "Lazio",
       "status": "ok",
-      "links_read": 1,
+      "links_read": 2,
       "detail_errors": 0
     },
     {
@@ -102,6 +102,15 @@
       ]
     },
     {
+      "url": "https://www.liceoripetta.edu.it/amministrazione-trasparente?cerca=11694%2F2026",
+      "source_id": null,
+      "issuer_listing": false,
+      "region": "Lazio",
+      "observed_in": [
+        "PsiGo"
+      ]
+    },
+    {
       "url": "https://www.coopsocialelamartina.it/lavora-con-noi/",
       "source_id": "coop-la-martina",
       "issuer_listing": true,
@@ -111,6 +120,6 @@
       ]
     }
   ],
-  "requests": 31,
+  "requests": 32,
   "retry_observations": []
 }
