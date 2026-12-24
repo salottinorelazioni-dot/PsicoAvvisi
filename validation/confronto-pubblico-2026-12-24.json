@@ -15,7 +15,8 @@
       "sector": "Scuole",
       "rivelio_visibility": "osservato",
       "observed_deadline_unverified": "2027-01-06T12:00:00+01:00",
-      "note": "Pagina ufficiale presente in archivio ma PDF bloccato dai robots.txt; data riportata da Rivelio, da verificare su documento istituzionale."
+      "note": "Pagina ufficiale presente in archivio ma PDF bloccato dai robots.txt; data riportata da Rivelio, da verificare su documento istituzionale.",
+      "deadline_conflict": false
     },
     {
       "id": "rivelio-ripetta-2026",
@@ -28,7 +29,8 @@
       "rivelio_visibility": "osservato",
       "observed_protocol": "11694/2026",
       "observed_deadline_unverified": "2026-12-30T09:00:00+01:00",
-      "note": "Il protocollo 11694/2026 è visibile sul sito scolastico; la data di chiusura deriva dalla scheda Rivelio e richiede conferma nel documento primario. Il link ufficiale e' un filtro della pagina documenti, non un PDF."
+      "note": "Il protocollo 11694/2026 è visibile sul sito scolastico; la data di chiusura deriva dalla scheda Rivelio e richiede conferma nel documento primario. Il link ufficiale e' un filtro della pagina documenti, non un PDF.",
+      "deadline_conflict": false
     },
     {
       "id": "psigo-sele-2026",
@@ -42,7 +44,8 @@
       "group": "concorrenti-18-24",
       "sector": "Enti pubblici",
       "rivelio_visibility": "non-verificabile",
-      "note": "Scheda inPA pubblicamente verificabile, presente in PsiGo/Filo di Arianna."
+      "note": "Scheda inPA pubblicamente verificabile, presente in PsiGo/Filo di Arianna.",
+      "deadline_conflict": false
     },
     {
       "id": "arianna-less-2026",
@@ -56,7 +59,8 @@
       "group": "concorrenti-18-24",
       "sector": "Terzo settore",
       "rivelio_visibility": "non-verificabile",
-      "note": "Fonte pubblica già tracciata nel confronto Filo di Arianna."
+      "note": "Fonte pubblica già tracciata nel confronto Filo di Arianna.",
+      "deadline_conflict": false
     },
     {
       "id": "arianna-cava-2026",
@@ -68,7 +72,8 @@
       "sector": "Sanità",
       "rivelio_visibility": "non-verificabile",
       "observed_deadline_unverified": "2026-12-31",
-      "note": "La fonte dell'ente risultava indicizzata il 18/12; non attestare validita' attuale senza rileggere il sito."
+      "note": "La fonte dell'ente risultava indicizzata il 18/12; non attestare validita' attuale senza rileggere il sito.",
+      "deadline_conflict": false
     }
   ],
   "negative_controls": []
