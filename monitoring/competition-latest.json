@@ -1,6 +1,6 @@
 {
-  "monitor_version": 5,
-  "observed_on": "2026-12-24",
+  "monitor_version": 6,
+  "observed_on": "2026-12-25",
   "reports": [
     {
       "portal": "Filo di Arianna",
@@ -102,7 +102,7 @@
       ]
     }
   ],
-  "requests": 32,
+  "requests": 30,
   "retry_observations": [
     {
       "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
