@@ -341,6 +341,23 @@ function assistantPanel(row,position,index){
   else body.append(el('p','Termine documentato: '+fmt(term.date)+(term.hour?' ore '+term.hour:''),'application-term'),link('Fonte della scadenza',term.source));
   const openProfile=el('button','Modifica i requisiti personali','quiet-button');openProfile.type='button';
   openProfile.onclick=()=>{showTab('profile',{focusSearch:false});$('credentials-panel').scrollIntoView({block:'start'});$('credential-degree').focus({preventScroll:true});};
+  const brief=noticeApplications.brief(row,position,credentials);
+  body.append(el('h4','In breve'));
+  for(const line of brief)body.append(el('p',line,'meta'));
+  const calc=el('details',null,'requirement-item');
+  calc.append(el('summary','Quanto rende questo incarico?'),el('p','Inserisci i dati di un solo incarico. La stima esclude imposte e contributi. I valori si azzerano quando aggiorni la scheda.','meta'));
+  const result=el('p','Inserisci compenso e ore.','application-term');
+  result.setAttribute('role','status');
+  const inputs=['Compenso complessivo (€)','Ore retribuite','Ore extra di preparazione e viaggio','Km andata e ritorno per viaggio','Numero di viaggi','Costo stimato per km (€)','Altre spese (€)'].map((name,i)=>{
+   const label=el('label',name),input=el('input');
+   input.type='number';input.min='0';input.step=i===4?'1':'any';input.placeholder=i<2?'Obbligatorio':'0';
+   input.oninput=()=>{
+    const v=noticeApplications.estimate(...inputs.map(f=>f.validity.valid?Number(f.value):NaN));
+    result.textContent=v?'Dopo le spese, prima delle imposte · '+money(v.balance)+' · '+money(v.rate)+'/ora effettiva · viaggio '+money(v.travel):'Controlla importo e ore. Se indichi i km, completa viaggi e costo per km.';
+   };
+   label.style.display='block';label.append(input);calc.append(label);return input;
+  });
+  calc.append(result);body.append(calc);
   body.append(openProfile,el('h4','Requisiti e passaggi documentati'));
   const list=el('div',null,'requirement-list');
   if(!items.length)list.append(el('p','Nessun requisito dettagliato verificabile nell’estrazione. Non significa che non siano richiesti requisiti.','meta'));
@@ -396,7 +413,9 @@ function assistantPanel(row,position,index){
   if(entry.tracked&&!entry.changed)body.append(el('p',entry.stage==='submitted'?'Invio dichiarato da te (non verificato dal portale).':'Candidatura in preparazione.','meta'));
   const draft=el('button','Scarica bozza da adattare');draft.type='button';
   draft.onclick=()=>downloadText(noticeApplications.template(row,position),'psicoavvisi-bozza-candidatura.txt');
-  tools.append(draft);
+  const project=el('button','Scarica traccia progetto e criteri');project.type='button';
+  project.onclick=()=>downloadText(noticeApplications.project(row,position,credentials),'psicoavvisi-progetto.txt');
+  tools.append(draft,project);
   const reminder=entry.changed?null:calendarButton(row,position,index,true);if(reminder){tools.append(reminder);body.append(el('p','Il promemoria vale dopo l’importazione nel calendario: controlla l’avviso e aggiornalo se il termine cambia.','meta'));}
   const share=noticeApplications.share(row,position);
   if(share)tools.append(link('Condividi bando su Telegram',share));

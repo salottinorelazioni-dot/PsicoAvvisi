@@ -94,6 +94,46 @@ const noticeApplications=(()=>{
  }
  function remove(state,id){const copy={...state};delete copy[id];return copy}
  function clear(storage){try{storage.removeItem(key);storage.removeItem(profileKey);return true}catch{return false}}
+ function estimate(total,hours,extra=0,km=0,trips=0,cost=0,expenses=0){
+  if(![total,hours,extra,km,trips,cost,expenses].every(n=>Number.isFinite(n)&&n>=0)||!hours||!total||!Number.isInteger(trips)||(km&&(!trips||!cost)))return null;
+  const travel=km*trips*cost;
+  const balance=total-travel-expenses;
+  return {travel,balance,rate:balance/(hours+extra)};
+ }
+ function brief(row,p,profile){
+  const clauses=evidence(row,p,profile);
+  const lines=[p.title||row.title,row.entity].filter(Boolean);
+  for(const [key,label] of Object.entries({activity:'Attività',site:'Sede',external_access:'Accesso esterni'})){
+   const f=fact(p,key);
+   if(f)lines.push(label+' — '+f.evidence);
+  }
+  const d=p.notice_details||{};
+  for(const [items,field,unit] of [[p.hourly_rates,'amount','€/ora'],[d.totals,'amount','€/incarico'],[d.durations,'hours','ore']]){
+   for(const v of items||[])if(Number.isFinite(v[field]))lines.push((['massimo','maximum','max'].includes(v.kind)?'Fino a ':'')+v[field].toLocaleString('it-IT')+' '+unit+(v.basis?' · '+v.basis:''));
+  }
+  if(d.compensation_conflicts?.length)lines.push('Importi discordanti da controllare nel documento.');
+  const checks=clauses.filter(c=>c.state==='check').map(c=>c.label);
+  if(checks.length)lines.push('Da confrontare con il tuo profilo — '+checks.join(', '));
+  return lines;
+ }
+ function project(row,p,profile){
+  const clauses=evidence(row,p,profile);
+  const lines=['TRACCIA DI LAVORO',...brief(row,p,profile),'','Requisiti e criteri da controllare'];
+  for(const c of clauses){
+   lines.push(c.label+' — '+c.quote,c.source);
+   if(c.other)lines.push(c.other.quote,c.other.source);
+   lines.push('[Indica prova, allegato e punti previsti dalla griglia, se applicabili]');
+  }
+  return lines.concat(['Verifica la griglia completa e i massimali nel bando ufficiale.',validUrl(p.source||row.primary_document_url||row.url)||'Fonte da verificare','',
+   'Proposta progettuale da completare se richiesta',
+   '1. Bisogni e destinatari [classi, numero di partecipanti, contesto]',
+   '2. Obiettivi [risultato osservabile per ciascun bisogno]',
+   '3. Attività [metodo, incontri, durata e materiali]',
+   '4. Organizzazione [sedi, calendario, raccordo con i referenti]',
+   '5. Valutazione [indicatori iniziali e finali, restituzione]',
+   '6. Quadro economico [ore, tariffa, costi e tetto di spesa]',
+   'Prima di inviare, verifica modello, limiti di pagine e modalità di consegna.']).join('\\n');
+ }
  function template(row,p){
   // No invented submission address, declaration or required attachment.
   return ['Oggetto: Richiesta di partecipazione – '+p.title,'Ente: '+row.entity,'',
@@ -110,6 +150,6 @@ const noticeApplications=(()=>{
   const target=new URL('https://t.me/share/url');target.searchParams.set('url',url);
   target.searchParams.set('text',String(p.title||row.title).slice(0,300));return target.href;
  }
- return {fields,checklist,cleanProfile,evidence,read,readProfile,saveProfile,save,current,edit,remove,clear,template,share};
+ return {estimate,brief,project,fields,checklist,cleanProfile,evidence,read,readProfile,saveProfile,save,current,edit,remove,clear,template,share};
 })();
 if(typeof module!=='undefined')module.exports=noticeApplications;

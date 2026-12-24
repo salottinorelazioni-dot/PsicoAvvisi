@@ -81,3 +81,15 @@ test('optional calendar alarm never bypasses verified deadline guard',()=>{
  assert.equal(o.calendar(row,{...row,deadline_conflicts:[{}]},0,today,clock,now,1),'');
  assert.equal(o.calendar(row,{...row,document_evidence:{external_access:fact('restricted')}},0,today,clock,now,1),'');
 });
+
+test('estimate includes extra time and return journeys',()=>{
+ assert.deepEqual(a.estimate(1000,18,2,20,5,0.5,50),{travel:50,balance:900,rate:45});
+ assert.equal(a.estimate(100,0),null);
+ assert.equal(a.estimate(100,2,0,20),null);
+});
+test('project uses only the selected position',()=>{
+ const row={entity:'IC',title:'Avviso',url:'https://example.org',notice_details:{totals:[{amount:999}]}};
+ const p={title:'Esperto',document_evidence:{activity:{source:row.url,evidence:'Screening DSA'}}};
+ const output=a.project(row,p,{});
+ assert.match(output,/Screening DSA/);assert.doesNotMatch(output,/999/);
+});
