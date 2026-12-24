@@ -1,12 +1,12 @@
 {
   "monitor_version": 5,
-  "observed_on": "2026-12-23",
+  "observed_on": "2026-12-24",
   "reports": [
     {
       "portal": "Filo di Arianna",
       "region": "Campania",
       "status": "ok",
-      "links_read": 7,
+      "links_read": 5,
       "detail_errors": 0
     },
     {
@@ -46,24 +46,6 @@
     }
   ],
   "observations": [
-    {
-      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
-      "source_id": "ao-ruggi",
-      "issuer_listing": false,
-      "region": "Campania",
-      "observed_in": [
-        "Filo di Arianna"
-      ]
-    },
-    {
-      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
-      "source_id": "ao-ruggi",
-      "issuer_listing": false,
-      "region": "Campania",
-      "observed_in": [
-        "Filo di Arianna"
-      ]
-    },
     {
       "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb",
       "source_id": "inpa",
@@ -121,5 +103,28 @@
     }
   ],
   "requests": 32,
-  "retry_observations": []
+  "retry_observations": [
+    {
+      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39027/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l3-cure-palliative-e-terapia-del-dolore-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "source_id": "ao-ruggi",
+      "issuer_listing": false,
+      "region": "Campania",
+      "observed_in": [
+        "Filo di Arianna"
+      ],
+      "observed_on": "2026-12-23",
+      "retry": true
+    },
+    {
+      "url": "https://sangiovannieruggi.patisweb.it/page/75/details/39012/avviso-di-selezione-pubblica-per-titoli-e-colloquio-per-lassegnazione-di-n-2-borse-di-studio-della-durata-di-12-mesi-eventualmente-rinnovabili-da-destinare-a-n-2-candidati-in-possesso-della-laurea-magistrale-in-psicologia-nellambito-della-linea-progettuale-l1-pdta-pazienti-cronici-dgrc-n-4242024-da-svolgersi-presso-laou-san-giovanni-di-dio-e-ruggi-daragona-di-salerno.html",
+      "source_id": "ao-ruggi",
+      "issuer_listing": false,
+      "region": "Campania",
+      "observed_in": [
+        "Filo di Arianna"
+      ],
+      "observed_on": "2026-12-23",
+      "retry": true
+    }
+  ]
 }
