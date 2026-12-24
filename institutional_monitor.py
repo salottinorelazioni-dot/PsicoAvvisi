@@ -28,7 +28,7 @@ JOB=re.compile(r'/lavoro-psicologi/[a-f0-9-]{36}/?\Z',re.I)
 LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|informazioni e candidatura presso la fonte|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
 AREAS={'Campania':(*CAMPANIA,'Campania'),'Lazio':(*LAZIO,'Lazio')}
 LIMIT=15
-MONITOR_VERSION=5
+MONITOR_VERSION=6
 RETRY_DAYS=7
 MAX_RETRY_REFERENCES=160
 
@@ -107,6 +107,20 @@ class PublicReader:
         p=urlsplit(url);self.blocked.add(f"{p.scheme}://{p.netloc}")
     def rendered(self,url):
         if not self.browser:return ''
+        if ARI in self.blocked:return ''
+        try:
+            from obscura_browser import executable,render
+            binary=executable()
+            if binary:
+                html=render(self,url,ARI,binary,getattr(self,'initial',{}).get(url))
+                if ARI in self.blocked:return ''
+                if any(links(html,url)):
+                    print('Confronto Arianna: Obscura',url)
+                    return html
+        except Exception as exc:
+            print('Obscura indisponibile:',type(exc).__name__)
+        if ARI in self.blocked:return ''
+        print('Confronto Arianna: Chromium',url)
         from institutional_browser import arianna
         try:return arianna(url,UA,self._browser_reserve,self._denied) or ''
         except Exception:return ''
@@ -141,6 +155,7 @@ class PublicReader:
                 data.extend(chunk)
                 if len(data)>2500000:raise RuntimeError('pagina_troppo_grande')
             html=data.decode(resp.encoding or 'utf-8',errors='replace')
+            if base==ARI:self.initial={url:html}
             return html
 
 def detail_urls(html,url,pattern):
