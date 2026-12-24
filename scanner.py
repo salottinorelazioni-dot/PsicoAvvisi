@@ -195,13 +195,35 @@ def classify_detail(title, body=''):
 PRIMARY_CANDIDATE=r'espert\w*|professionist\w*|turni? vacant\w*|incaric\w* specialistica ambulatoriale|personale esterno|incaric\w* autonom\w*|pnrr|agenda sud|dispersione|orientamento|reclutamento|avviso pubblico|avviso di selezione'
 GENERIC_DISCOVERY=r'conferimento.*incaric|bors[ae] (?:di )?(?:studio|ricerca)|incaric\w*.*(?:collaborazione|consulenza)|centro.{0,6}famigli|concors\w* pubblic|procedur\w* comparativ|selezion\w* (?:per titoli|personale)'
 THEMATIC_DISCOVERY=r'\b(?:educazione\s+affettiva|gestione\s+delle\s+emozioni|intelligenza\s+emotiva|psicologia\s+scolastica|sportell[oi].{0,30}ascolto|benessere\s+psicologico)\b'
+# School project themes can justify a document read, never eligibility.
+SCHOOL_PROJECT_THEME=(
+    r"\b(?:scuola\s+in\s+ascolto|disagio\s+scolastico|prevenzione\s+(?:dell[ae]\s+)?(?:dipendenze|dispersione)"
+    r"|educazione\s+(?:all['’ ]\s*affettivit[aà]|affettivo[- ]relazionale)|affettivit[aà]\s+e\s+relazioni"
+    r"|screening.{0,48}(?:dsa|prerequisiti|letto[- ]?scrittura)|laboratori\w*.{0,45}dsa"
+    r"|autismo\s+e\s+inclusione|neurodiversit[aà]|neurodivergenz[ae]"
+    r"|autoregolazione\s+emotiva|emozioni.{0,28}autoregolazione|burn[- ]?out.{0,22}docenti"
+    r")\b"
+)
 GENERIC_LIMIT=3
 INPA_BACKLOG_LIMIT=96
 INPA_DOCUMENT_LIMIT=24
 
 def thematic_attachment_candidate(title):
     """Read a bounded set of thematic pages, not an automatic job match."""
-    return hit(THEMATIC_DISCOVERY,title) and not hit(POST,title) and not hit(IRRELEVANT,title)
+    title=clean(title).replace('_',' ')
+    if hit(SERVICE_UPDATE,title) and hit(PUBLIC_SERVICE,title) and not hit(RECRUITMENT_TERMS,title):
+        return False
+    if hit(r'\bavvis\w*\s+per\s+(?:le famiglie|gli alunni|gli studenti)\b',title):
+        return False
+    if hit(THEMATIC_DISCOVERY,title):
+        return not hit(POST,title) and not hit(IRRELEVANT,title)
+    if rejected(title):
+        return False
+    if hit(r'\bpedagogist\w*\b',title) and not hit(ROLE+'|'+REQUIREMENT,title):
+        return False
+    return hit(SCHOOL_PROJECT_THEME,title) or (
+        hit(r'\bpsicomot(?:ori\w*|ricit[aà])\b',title) and hit(ROLE+'|'+REQUIREMENT,title)
+    )
 
 def attachment_recruitment(title,body):
     """Only independent attachment text with application evidence can qualify."""
