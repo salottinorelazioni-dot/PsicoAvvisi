@@ -67,6 +67,9 @@ SCHOOL_OFFICIAL_ALBI = {
     'NAIC8HX00L': 'https://www.icbruscianocapoluogo.edu.it/tipologia-documento/albo-online/',
     'SAPS08000T': 'https://www.liceomangino.edu.it/albo-online/',
     'SAIC8CJ003': 'https://www.iisancelkeys.edu.it/albo-online/',
+    # Fonte ufficiale: il bando dello sportello psicologico (prot. 11694/2026)
+    # compare in Amministrazione Trasparente, mentre /albo-online e' bloccato dai robots.
+    'RMSL07000L': 'https://www.liceoripetta.edu.it/amministrazione-trasparente',
 }
 
 
