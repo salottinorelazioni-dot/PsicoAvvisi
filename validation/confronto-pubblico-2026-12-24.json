@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-24",
+  "as_of_time": "09:20",
+  "timezone": "Europe/Rome",
+  "rivelio_page": "https://rivelio.it/psicologi/offerte/campania",
+  "selection": "Campione diagnostico mirato, NON trascrizione dello screenshot utente (immagine 69px), NON dataset indipendente di validazione né training supervisionato. Fonti: pagine pubbliche Rivelio 24/12, PsiGo e monitor Filo di Arianna del 18-24/12, link ufficiali. L'assenza nell'archivio non prova un bando ancora aperto. Le date non supportate dal documento ufficiale sono conservate come indizi non verificati, non come deadline_dates.",
+  "positives": [
+    {
+      "id": "rivelio-albanella-2026",
+      "title": "IC Albanella - sportello ascolto psicologico gennaio-maggio 2027",
+      "official": [
+        "https://www.icalbanella.edu.it/categoria/le-circolari/2750/bando-esperto-psicologo-gennaio-maggio-2027/"
+      ],
+      "group": "rivelio-pubblico-24-12",
+      "sector": "Scuole",
+      "rivelio_visibility": "osservato",
+      "observed_deadline_unverified": "2027-01-06T12:00:00+01:00",
+      "note": "Pagina ufficiale presente in archivio ma PDF bloccato dai robots.txt; data riportata da Rivelio, da verificare su documento istituzionale."
+    },
+    {
+      "id": "rivelio-ripetta-2026",
+      "title": "Liceo Artistico Via di Ripetta - esperto sportello di ascolto psicologico",
+      "official": [
+        "https://www.liceoripetta.edu.it/amministrazione-trasparente?cerca=11694%2F2026"
+      ],
+      "group": "rivelio-pubblico-24-12",
+      "sector": "Scuole",
+      "rivelio_visibility": "osservato",
+      "observed_protocol": "11694/2026",
+      "observed_deadline_unverified": "2026-12-30T09:00:00+01:00",
+      "note": "Il protocollo 11694/2026 è visibile sul sito scolastico; la data di chiusura deriva dalla scheda Rivelio e richiede conferma nel documento primario. Il link ufficiale e' un filtro della pagina documenti, non un PDF."
+    },
+    {
+      "id": "psigo-sele-2026",
+      "title": "Sele Inclusione - due funzionari psicologi",
+      "official": [
+        "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb"
+      ],
+      "deadline_dates": [
+        "2026-12-27"
+      ],
+      "group": "concorrenti-18-24",
+      "sector": "Enti pubblici",
+      "rivelio_visibility": "non-verificabile",
+      "note": "Scheda inPA pubblicamente verificabile, presente in PsiGo/Filo di Arianna."
+    },
+    {
+      "id": "arianna-less-2026",
+      "title": "LESS - psicologo per Atelier Genitori",
+      "official": [
+        "https://www.lessimpresasociale.it/2026/12/16/selezione-comparativa-per-il-conferimento-di-un-incarico-di-psicologo-a-progetto-genitori-si-diventa-atelier-genitori-imparare-larte-del-prendersi-cura-pr-campania-f/"
+      ],
+      "deadline_dates": [
+        "2026-12-30"
+      ],
+      "group": "concorrenti-18-24",
+      "sector": "Terzo settore",
+      "rivelio_visibility": "non-verificabile",
+      "note": "Fonte pubblica già tracciata nel confronto Filo di Arianna."
+    },
+    {
+      "id": "arianna-cava-2026",
+      "title": "La Nostra Famiglia - psicologo progetto Denver Cava de' Tirreni",
+      "official": [
+        "https://lanostrafamiglia.it/lavora-con-noi/1689-ricerca-di-una-psicologa-uno-psicologo-sede-di-cava-de-tirreni"
+      ],
+      "group": "concorrenti-18-24",
+      "sector": "Sanità",
+      "rivelio_visibility": "non-verificabile",
+      "observed_deadline_unverified": "2026-12-31",
+      "note": "La fonte dell'ente risultava indicizzata il 18/12; non attestare validita' attuale senza rileggere il sito."
+    }
+  ],
+  "negative_controls": []
+}
