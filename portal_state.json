@@ -17,7 +17,7 @@
     },
     "ambito-a3": {
       "config": "eb3be3aab02e39ce9a278c5ee8e9cf32bc59484a8a60dabb56ebb6e8518a17bd",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -66,7 +66,7 @@
     },
     "ambito-n17": {
       "config": "92b2a2c7661b1e6d6aaffe86635d3d65cdd121c4653ba259e3c728f6d74f56c1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -409,7 +409,7 @@
     },
     "comune-benevento": {
       "config": "c8c43de9ef29903e7ad7dfea4cb4bc4054426faed12a5c901d70922592d4b37b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -444,7 +444,7 @@
     },
     "coop-terzo-millennio": {
       "config": "add85c3a120b73d377c55cdabb9bb195ca8c5387b8ffe64acf7a0c210d031f72",
-      "last_status": "error",
+      "last_status": "ok",
       "profile": "default",
       "records": {},
       "version": 1
@@ -549,7 +549,7 @@
     },
     "provincia-avellino": {
       "config": "d6ec80ada3647e60f093fab15bcfa66cc46bfb9146e219e7aa5f814959a1eefa",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -892,7 +892,7 @@
     },
     "school-048363ff65624e4d": {
       "config": "848c2d30615d0bca7b1f2d3ead64ae1042fb5c968b40b4011133372bf4ec4d9d",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2943,7 +2943,7 @@
     },
     "school-2006c806a4822747": {
       "config": "09c808727fe93063a4bccaf307c0d2e193d9f20a57d2e1fab829bcd3e602fe02",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3076,14 +3076,14 @@
     },
     "school-2171ab0d6ba17569": {
       "config": "0eee157435f07f20d8e903deef189f581647a77603d734ef692f63795f1a1f17",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-21842c44aae47ab8": {
       "config": "d6600eae01abdcc4aa6d1ddd467cba8ce61c88a7955f1a5a8ca0741aa774a027",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3328,7 +3328,7 @@
     },
     "school-24f940c6fe1fb841": {
       "config": "9fd548e660ff7737400871094816cfb1cec5a9d781317f070ee51a6909b667a0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5274,7 +5274,7 @@
     },
     "school-3fa09a61443699b8": {
       "config": "7e0047086614d03c7def61dc19c09b0524ddb6c095d54ede7d146339b47b8c5e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5491,7 +5491,7 @@
     },
     "school-42cd3edf5e3c2372": {
       "config": "ede18968ae43824f29d0497d3fa3a8cbd5b9657336916ab73d78d7f8325e8d26",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5652,7 +5652,7 @@
     },
     "school-45210fb390424fb4": {
       "config": "f931b919f595a94e092fa6785095c62233ee2fd145774dc45f9df98315eebd80",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5883,7 +5883,7 @@
     },
     "school-478c8070b3bcd3a1": {
       "config": "75af9649df8a11e5b311f366d510c077ccc64e62babaa991f4297937efaffd0c",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6289,7 +6289,7 @@
     },
     "school-4c90e97040cd123e": {
       "config": "f1f97e3c196a6ff21ed162cc6517eb8551c56bdedbccc1878d2e1f0f13148c32",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6506,7 +6506,7 @@
     },
     "school-50c3f11cf0e04bd4": {
       "config": "4abfb8543fcc00ef57f2f2b7b9971dca419ec186d1be0edb04b0fb2ce6683eb2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7437,7 +7437,7 @@
     },
     "school-5d60b07eeb464bf7": {
       "config": "eda264b2908496cbce86dbed28e7cf44ee2c0ef15e6f3355a4d09b7682f1fca7",
-      "last_status": "ok",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7493,7 +7493,7 @@
     },
     "school-5df22ace7e1d4448": {
       "config": "20dcf9e06c9028bfc7851e6c00ec7f3b23f228ad5e59e875c652d42171e097bd",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7549,7 +7549,7 @@
     },
     "school-5efcf4b274add88b": {
       "config": "0e85e4f000e71f2394475f1f1c96e1a20f8f2fb26d6ed078796bf5e062df7032",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7794,7 +7794,7 @@
     },
     "school-61e514fc5ae4aaac": {
       "config": "b1e0a648c45c1f6012f3b7d2db78195dfaf28c9f423a2bb71f5b76808aefc449",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8053,7 +8053,7 @@
     },
     "school-655b5aa39886c339": {
       "config": "ab6a6584a159c45b7a8f55d6488f301b00f5321ff6871ca0e10d9b91fe342850",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8368,7 +8368,7 @@
     },
     "school-68d55bb00cea54ae": {
       "config": "2afb0ac423d4c23582634c9d2d993a3d57be58a4ab4123a556a64279b7c874fe",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8774,7 +8774,7 @@
     },
     "school-6e603759ac4d1cb1": {
       "config": "832b6cb2c24cd670007a918d73058198024727603b6e2ed7c8cdcd42748c6740",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8865,7 +8865,7 @@
     },
     "school-701321c38f80470a": {
       "config": "89542df899cf587c6829409d9a250c36aa8bc43454c49b91e3143d8168254ed8",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8921,7 +8921,7 @@
     },
     "school-70d7722bf3f86dea": {
       "config": "9fbb54e908730eb972f889041f2919531ba4050ce4b176fba3501c7cc5677ac1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9012,7 +9012,7 @@
     },
     "school-729a07d4816a595b": {
       "config": "55011b7e00abfc772c1170d58464bc59a78215d6dd7b5a3bf092942ef2cb4fae",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9607,7 +9607,7 @@
     },
     "school-7919ebc49e0546a2": {
       "config": "8fd1c0838ee254aecb548fa53c477eddce5ff2d8e8c54d9fc931e1d77de0e804",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9719,7 +9719,7 @@
     },
     "school-7af722f1520364b2": {
       "config": "681b7256cf2aede5aadfecf9b3cd2918e8318a348a60f4ba12a3d10af0ecc94e",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10300,7 +10300,7 @@
     },
     "school-8261a56f88a12b81": {
       "config": "90dbd22943308d22a710ee64a8e7051497d2c7e2307cc49fd1ee1575484aab1b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11147,7 +11147,7 @@
     },
     "school-8dff3e20d1891188": {
       "config": "e0a3d0936a0efb1ac894cd37a80457a490c6c64cd3e4051a432884a4913b2daf",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13198,7 +13198,7 @@
     },
     "school-a74a2381b43f284c": {
       "config": "116042969e22aca50add40b9da9de4dfa9304c85a008cc9e40aecfc1ba412426",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13436,7 +13436,7 @@
     },
     "school-a99832598e5c1570": {
       "config": "f8d6f30d0e77eba8fe372980970bdf459658d389a9618b05960dcab0fef9b608",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13541,7 +13541,7 @@
     },
     "school-aaeb13f944fea4ea": {
       "config": "ffb7732a906e9328bcd256a3ff16a9eb80c0cb1b33726fabb072ef1922f07a14",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13646,7 +13646,7 @@
     },
     "school-ac47cb9d4188441c": {
       "config": "78df9e0b6a6885645c50633fefa28435252bc0312a4201066d0d432a54bf1b12",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13863,7 +13863,7 @@
     },
     "school-aea35e31d5e741ad": {
       "config": "40166dcea5745eaf9b8f8ac3ffac617a6bf47fb8e58b90a20cd5f4c2bf05304a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14829,7 +14829,7 @@
     },
     "school-bb3a202cd85ae17d": {
       "config": "1922a336d5f719eb59b026fdbadf8b88b9eea4ed27d9b17c5865b958b87fdf97",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15011,7 +15011,7 @@
     },
     "school-be19f09eca5b29da": {
       "config": "6f54adfe3b4ff2baed1a4007722f9da49b3b85bafa482be90247ef1f00829945",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15032,7 +15032,7 @@
     },
     "school-be8e61a6c85e9f4f": {
       "config": "8f30e11e784475f5478d5437b3cbeeb7762109e30ae55ed4123dbf3bd9bcb95f",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15711,7 +15711,7 @@
     },
     "school-c91060dafff6e600": {
       "config": "f13ac418ed56a466164a09916745faff4d9536f23295faee73d3f0e130e5349a",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16075,7 +16075,7 @@
     },
     "school-ce64401ee76bdd70": {
       "config": "c81787383172b1e399dff305e38be495d1b3d067a97c1aa8727a7fbf8fd293cd",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16201,7 +16201,7 @@
     },
     "school-cfd8d62212553563": {
       "config": "92b17451d104522c87d4a5c4572a2cdc7d1841e4fad2f12a55d4c4292d3007b9",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17321,7 +17321,7 @@
     },
     "school-e00bdb9b5789e32e": {
       "config": "93bb63c868c7824cefc386cb044c0e72514cc41371e3bfefc8291483df47e7e3",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17475,7 +17475,7 @@
     },
     "school-e2f22a96f1c0c2b4": {
       "config": "3fa6b5ee97e44d781deb2339ce3611233cb297676336593cd93280420ecba54f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18399,7 +18399,7 @@
     },
     "school-f0b8f6b71756ffd2": {
       "config": "650fd7e6554062e78753dd6a5d2eda49cb61eadbd9a2f4b1688e7ac9b9c94c05",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -19477,14 +19477,14 @@
     },
     "uni-salerno": {
       "config": "7a38b7613b096966bfc5ceee710dfeffb6b88eedec62ce1ca2b86a3c09d94a76",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "university",
       "records": {},
       "version": 1
     },
     "uni-salerno-docenza": {
       "config": "7a6db48146e8d365e35f27d8f06c4abf816e7066aa6766b3424ea00b466a215b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "special",
       "records": {},
       "version": 1
@@ -19506,11 +19506,11 @@
   },
   "burc": {
     "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_14_15_38.pdf": {
-      "failures": 9,
+      "failures": 10,
       "revision": ""
     },
     "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_21_15_30.pdf": {
-      "failures": 3,
+      "failures": 4,
       "revision": ""
     },
     "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_23_17_30.pdf": {
@@ -19532,7 +19532,7 @@
       "revision": "2025-01-28T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0151a580db5d408192762928b4af8e05": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -19541,7 +19541,7 @@
           "https://portale.inpa.gov.it/api/media/cfa29687-b6e4-4269-acf9-d71595d05973"
         ],
         "entity": "Comune di Torre Annunziata",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19585,7 +19585,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=05e3b4cf5b704fe1a455cac13dad597f": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "09 Gennaio 2027 23:59",
         "deadline": "2027-01-09",
@@ -19595,7 +19595,7 @@
         ],
         "entity": "Comune di Torre del Greco",
         "issuer_url": "https://comune.torredelgreco.na.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19618,8 +19618,12 @@
       "failures": 0,
       "revision": "2026-12-17T23:01:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=099c99f0a4304d1090ec09f3005d8719": {
+      "failures": 0,
+      "revision": "2026-12-24T11:40:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fa6202a4464ec2bab39e3f294b5382": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -19628,7 +19632,7 @@
           "https://portale.inpa.gov.it/api/media/dfe6485b-5746-4e9d-9ee1-6e797536c335"
         ],
         "entity": "Istituto Nazionale di Geofisica e Vulcanologia – INGV",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19652,7 +19656,7 @@
       "revision": "2026-12-15T21:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0b5c17b2d1eb4224a68d829c75e109d0": {
-      "failures": 3,
+      "failures": 4,
       "review": {
         "closing": "22 Gennaio 2027 23:59",
         "deadline": "2027-01-22",
@@ -19662,7 +19666,7 @@
         ],
         "entity": "Comune di Cancello Ed Arnone",
         "issuer_url": "https://cloud.urbi.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=wt00002765&NodoSel=23",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19674,7 +19678,7 @@
       "revision": "2026-12-22T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0bd47a8ac1dc4e3dad56e3ad5875602b": {
-      "failures": 3,
+      "failures": 4,
       "review": {
         "closing": "07 Gennaio 2027 14:00",
         "deadline": "2027-01-07",
@@ -19684,7 +19688,7 @@
         ],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/concorsi-pubblici",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -19698,6 +19702,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0c49e7d3aba048628dffee36e2412eed": {
       "failures": 0,
       "revision": "2026-12-22T17:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0cc5e256ae6a4ae0822c5feb56012a96": {
+      "failures": 0,
+      "revision": "2026-12-24T12:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d6898b5cf7a4896b7c57bb11a3bc305": {
       "failures": 0,
@@ -19716,7 +19724,7 @@
       "revision": "2026-12-21T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "29 Dicembre 2026 23:59",
         "deadline": "2026-12-29",
@@ -19727,7 +19735,7 @@
         ],
         "entity": "Comune di Sant’Anastasia",
         "issuer_url": "https://www.comune.santanastasia.na.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19739,7 +19747,7 @@
       "revision": "2026-12-14T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c4c12aac7e4dabbe926ab3a94042e9": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -19748,7 +19756,7 @@
           "https://portale.inpa.gov.it/api/media/b343c966-4324-4089-a07c-91742a81073a"
         ],
         "entity": "Istituto Nazionale di Geofisica e Vulcanologia – INGV",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19764,7 +19772,7 @@
       "revision": "2026-12-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13855a1a87204e82944349b4ad46dc0d": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -19773,7 +19781,7 @@
           "https://portale.inpa.gov.it/api/media/9a2d759e-1dcf-4ae6-ada6-bc2a5fea8e44"
         ],
         "entity": "Comune di Torre Annunziata",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19785,7 +19793,7 @@
       "revision": "2026-12-15T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=138fe19cec7b4e5581fa791d3ea5942b": {
-      "failures": 3,
+      "failures": 4,
       "review": {
         "closing": "21 Gennaio 2027 23:59",
         "deadline": "2027-01-21",
@@ -19795,7 +19803,7 @@
           "https://portale.inpa.gov.it/api/media/213b7c3f-8a98-4651-ac75-5f66b25a463b"
         ],
         "entity": "Comune di Vibonati",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19806,8 +19814,12 @@
       },
       "revision": "2026-12-22T14:52:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13ed54cff246442a98bc41472867a5ea": {
+      "failures": 0,
+      "revision": "2026-12-24T12:30:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13f44fa06aab4f0ba74afef2c51a9b4a": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "01 Febbraio 2027 23:59",
         "deadline": "2027-02-01",
@@ -19816,7 +19828,7 @@
           "https://portale.inpa.gov.it/api/media/3663b0ea-4892-4e4a-9d49-3f7b331d2601"
         ],
         "entity": "Comune di Pozzuoli",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19828,7 +19840,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=14415f441499465f8e5a88dc62323510": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -19838,7 +19850,7 @@
         ],
         "entity": "Comune di Qualiano",
         "issuer_url": "https://www.comune.qualiano.na.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19849,12 +19861,16 @@
       },
       "revision": "2026-12-18T15:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=145079ed0148434da789fb65c7f83a02": {
+      "failures": 0,
+      "revision": "2026-03-16T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=14cb2cc6287a4ccaa9f2f680d5b84893": {
       "failures": 0,
       "revision": "2026-02-04T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=152921feaf2e4aa78c2f766a1e61f68d": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "16 Gennaio 2027 23:59",
         "deadline": "2027-01-16",
@@ -19863,7 +19879,7 @@
           "https://portale.inpa.gov.it/api/media/fa8c8327-4694-4164-a024-417a811908b7"
         ],
         "entity": "Comune di Pontecagnano Faiano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19881,10 +19897,6 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=16c930ac82e04b8684261038ad0cac2d": {
       "failures": 0,
       "revision": "2026-12-17T23:00:00Z"
-    },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=16cd1153c1ce4213af0d8eb3b0a41925": {
-      "failures": 0,
-      "revision": "2026-11-25T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=17e76bf8919640d2ac84c2393453a6a0": {
       "failures": 0,
@@ -19911,7 +19923,7 @@
       "revision": "2024-10-31T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "07 Gennaio 2027 23:59",
         "deadline": "2027-01-07",
@@ -19920,7 +19932,7 @@
           "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b"
         ],
         "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19934,28 +19946,6 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1d288f03bdfb463fb00308b3cbf90f9f": {
       "failures": 0,
       "revision": "2026-12-18T16:00:00Z"
-    },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f": {
-      "failures": 9,
-      "review": {
-        "closing": "25 Dicembre 2026 23:59",
-        "deadline": "2026-12-25",
-        "deadline_time": "23:59",
-        "documents": [
-          "https://portale.inpa.gov.it/api/media/4b0ba3a4-c22c-4f69-ac67-019ca59f30b3"
-        ],
-        "entity": "Comune di Giffoni Sei Casali",
-        "issuer_url": "https://albopretorio.comune.giffoniseicasali.sa.it/",
-        "last_checked": "2026-12-25",
-        "portal_open": true,
-        "priority": 4,
-        "priority_reason": null,
-        "province": "Campania",
-        "reason": "Lettura di un profilo non prioritario rinviata",
-        "title": "AVVISO MOBILITA’ ESTERNA N. 1 ISTRUTTORE CONTABILE A TEMPO PIENO ED INDETERMINATO",
-        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2057abb7d3fc4b10b2d5be5888817b3f"
-      },
-      "revision": "2026-11-25T07:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=21162ff99b75430ab156c764e4763619": {
       "failures": 0,
@@ -20006,7 +19996,7 @@
       "revision": "2026-12-09T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2831a23c0a65465ebf8114090a5ee224": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "04 Gennaio 2027 12:00",
         "deadline": "2027-01-04",
@@ -20014,7 +20004,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Salerno",
         "issuer_url": "https://www.unisa.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20054,7 +20044,7 @@
       "revision": "2026-12-17T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2fe796b07cfd490b927a59e87d949183": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "14 Gennaio 2027 12:00",
         "deadline": "2027-01-14",
@@ -20064,7 +20054,7 @@
         ],
         "entity": "Agenzia Nazionale per L’Amministrazione e La Destinazione Dei Beni Sequestrati e Confiscati alla Criminalita’ Organizzata",
         "issuer_url": "https://www.benisequestraticonfiscati.it/",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20076,7 +20066,7 @@
       "revision": "2026-12-15T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2ff7cd7f080142a88e192f93a36aea56": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20084,7 +20074,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20108,7 +20098,7 @@
       "revision": "2026-12-21T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=31335abcf9524096baa5cfda4d65d926": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -20119,7 +20109,7 @@
         ],
         "entity": "Comune di San Marzano sul Sarno",
         "issuer_url": "https://www.comune.sanmarzanosulsarno.sa.it/",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20171,7 +20161,7 @@
       "revision": "2026-12-18T13:42:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=399cccbf344c46cab7b378b335b47ec6": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20181,7 +20171,7 @@
         ],
         "entity": "Comune di Sant’Arpino",
         "issuer_url": "https://www.comune.santarpino.ce.it/it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20209,7 +20199,7 @@
       "revision": "2026-12-21T09:57:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20218,7 +20208,7 @@
           "https://portale.inpa.gov.it/api/media/3d2fbdcc-1978-4465-a24a-ec676f36ba07"
         ],
         "entity": "Comune di Ercolano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20234,7 +20224,7 @@
       "revision": "2025-06-22T22:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3e5ff13adc404dfabf1d9ba71183df25": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -20244,7 +20234,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.653%20RIC%20ICB",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20256,7 +20246,7 @@
       "revision": "2026-12-23T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ed4478eb72344cd868e854b69d5150e": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -20266,7 +20256,7 @@
         ],
         "entity": "Universita’ degli Studi di Napoli ‘Parthenope’",
         "issuer_url": "https://amministrazionetrasparente.uniparthenope.it/page/5/bandi-di-concorso.html",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20282,7 +20272,7 @@
       "revision": "2026-12-17T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ff3f65f08ab4678969a7fb2dccb0db2": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
         "deadline": "2026-12-27",
@@ -20291,7 +20281,7 @@
           "https://portale.inpa.gov.it/api/media/7910d330-8af6-4a85-b40f-ed3383548e11"
         ],
         "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20310,8 +20300,12 @@
       "failures": 0,
       "revision": "2026-12-17T14:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=41cc2674c1c04136ba513337d76a0623": {
+      "failures": 0,
+      "revision": "2026-12-24T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=42311d40cccd4addbaf0f91117302aeb": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
         "deadline": "2026-12-27",
@@ -20320,7 +20314,7 @@
           "https://portale.inpa.gov.it/api/media/66ca0726-5684-41d3-b412-b4e72aeec339"
         ],
         "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 1,
         "priority_reason": "Selezione in un contesto pertinente",
@@ -20344,7 +20338,7 @@
       "revision": "2026-12-15T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4494e8e8285a423c87045bf836e2fcb0": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20354,7 +20348,7 @@
         ],
         "entity": "Comune di Sant’Arpino",
         "issuer_url": "https://www.comune.santarpino.ce.it/it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20369,6 +20363,10 @@
       "failures": 0,
       "revision": "2026-12-18T14:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=45b67b0b2fe1413695f425ae88e6a52f": {
+      "failures": 0,
+      "revision": "2026-12-24T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=45e260885be24c23a12fe524649d789c": {
       "failures": 0,
       "revision": "2026-12-04T13:00:00Z"
@@ -20382,7 +20380,7 @@
       "revision": "2026-02-02T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=46be55dae8d74cbfa2c27749ac27c1f6": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "18 Gennaio 2027 12:00",
         "deadline": "2027-01-18",
@@ -20392,7 +20390,7 @@
         ],
         "entity": "Provincia di Avellino",
         "issuer_url": "https://www.provincia.avellino.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20427,12 +20425,16 @@
       "failures": 0,
       "revision": "2025-11-24T11:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4e0f278b767744839335433badcff760": {
+      "failures": 0,
+      "revision": "2026-12-24T11:55:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4e3ce645095c47f7a050bbcbd8caec8a": {
       "failures": 0,
       "revision": "2025-12-15T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -20442,7 +20444,7 @@
         ],
         "entity": "Provincia di Avellino",
         "issuer_url": "https://www.provincia.avellino.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20454,7 +20456,7 @@
       "revision": "2026-12-07T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4fe29b4b6ace4ef6b4fa0c49d6d0d6ef": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20462,7 +20464,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20490,7 +20492,7 @@
       "revision": "2026-12-04T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=528c9023e3584dfbad91f90b3b1acc07": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "05 Gennaio 2027 23:59",
         "deadline": "2027-01-05",
@@ -20499,7 +20501,7 @@
           "https://portale.inpa.gov.it/api/media/bb258273-89d4-4980-8eab-b3e6fb5c2a3b"
         ],
         "entity": "Comune di Pozzuoli",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20531,7 +20533,7 @@
       "revision": "2026-12-17T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=53f3218f95414cc580e7cd7ac119bb1e": {
-      "failures": 4,
+      "failures": 5,
       "review": {
         "closing": "20 Gennaio 2027 23:59",
         "deadline": "2027-01-20",
@@ -20541,7 +20543,7 @@
         ],
         "entity": "Comune di Laviano",
         "issuer_url": "https://www.comune.laviano.sa.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20585,7 +20587,7 @@
       "revision": "2026-02-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5b8a302d30a641fb923437b15389685a": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "15 Gennaio 2027 23:59",
         "deadline": "2027-01-15",
@@ -20594,7 +20596,7 @@
           "https://portale.inpa.gov.it/api/media/754094c5-3679-40fd-952a-8cc1b8ef6380"
         ],
         "entity": "Comunita’ Montana Vallo di Diano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20604,6 +20606,10 @@
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5b8a302d30a641fb923437b15389685a"
       },
       "revision": "2026-12-15T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5bd123e4591345ccafb2976d02fba0ea": {
+      "failures": 0,
+      "revision": "2026-12-24T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5c019d35d150494bad067f6086c4581e": {
       "failures": 0,
@@ -20617,12 +20623,16 @@
       "failures": 0,
       "revision": "2026-12-23T17:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6043fd5b65f64b02bd30f8d25af39d1d": {
+      "failures": 0,
+      "revision": "2026-12-24T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6301eecf80fe4c2fa0e3c812f97457e6": {
       "failures": 0,
       "revision": "2026-12-24T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=636877f2f2904427a519972b6fbb6882": {
-      "failures": 3,
+      "failures": 4,
       "review": {
         "closing": "21 Gennaio 2027 23:59",
         "deadline": "2027-01-21",
@@ -20630,7 +20640,7 @@
         "documents": [],
         "entity": "Ambito Territoriale Ottimale di Avellino",
         "issuer_url": "https://www.halleyweb.com/atoavellino/zf/index.php/bandi-di-concorso",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20646,7 +20656,7 @@
       "revision": "2026-03-03T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6412d05d2539448ca5674d6d9e1021dd": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -20655,7 +20665,7 @@
           "https://portale.inpa.gov.it/api/media/5eece6d4-6172-4de3-8842-7af5a045ee22"
         ],
         "entity": "Comune di Torre Annunziata",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20698,6 +20708,10 @@
       "failures": 0,
       "revision": "2026-12-18T23:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=689a2e2c66804a59ac5f5acf66595377": {
+      "failures": 0,
+      "revision": "2026-03-18T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=696d73d7c73a4554b44b5b6398babace": {
       "failures": 0,
       "revision": "2025-11-05T11:30:00Z"
@@ -20727,7 +20741,7 @@
       "revision": "2026-01-23T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ed2e6944d104533b3c50baf171f6e5f": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20736,7 +20750,7 @@
           "https://portale.inpa.gov.it/api/media/a7e96fd0-dad9-4b95-b5a4-1fd7b98860f4"
         ],
         "entity": "Stazione Zoologica",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20783,6 +20797,10 @@
       "failures": 0,
       "revision": "2026-12-24T15:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7497f2a9f39c49a0823b19671e443168": {
+      "failures": 0,
+      "revision": "2026-12-24T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=74b2bdb1ca784764acc9b1fb78e4cdd4": {
       "failures": 0,
       "revision": "2026-12-23T22:59:00Z"
@@ -20792,7 +20810,7 @@
       "revision": "2026-11-30T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=75764cf69cf54a958602e6e5fff2bd77": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "15 Gennaio 2027 23:59",
         "deadline": "2027-01-15",
@@ -20802,7 +20820,7 @@
         ],
         "entity": "Comune di Castel San Giorgio",
         "issuer_url": "https://www.comune.castelsangiorgio.sa.it/sito/trasparenza/5056/bandi-di-concorso",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20838,7 +20856,7 @@
       "revision": "2026-12-24T13:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7c8eb80938344e82b4890f5e1e05db01": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -20848,7 +20866,7 @@
         ],
         "entity": "Ente D’Ambito NA1 – Ufficio per la transizione al Digitale",
         "issuer_url": "https://www.atonapoli1.it/",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20859,6 +20877,10 @@
       },
       "revision": "2026-11-27T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7cfc8281c13e4bec855dd61a5ce175ed": {
+      "failures": 0,
+      "revision": "2026-12-24T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7d040c04bfaf4e5eb79626383b3de549": {
       "failures": 0,
       "revision": "2026-12-21T19:00:00Z"
@@ -20868,7 +20890,7 @@
       "revision": "2026-12-14T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7fae957ccf2f404e980801b2d0664436": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -20879,7 +20901,7 @@
         ],
         "entity": "Comune di San Marzano sul Sarno",
         "issuer_url": "https://www.comune.sanmarzanosulsarno.sa.it/",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20891,7 +20913,7 @@
       "revision": "2026-11-26T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=81f20d85f9d548edb162aa5824ab9468": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20899,7 +20921,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20922,6 +20944,10 @@
       "failures": 0,
       "revision": "2026-12-19T12:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=831f5b72d0d746278e93bbbc26a1ef27": {
+      "failures": 0,
+      "revision": "2026-03-11T14:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=83e1a94d2c1f40208e41947aa9347ccf": {
       "failures": 0,
       "revision": "2026-12-17T12:00:00Z"
@@ -20935,7 +20961,7 @@
       "revision": "2025-05-26T06:26:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8500adab57d34bf19cc9aff28f35c577": {
-      "failures": 4,
+      "failures": 5,
       "review": {
         "closing": "07 Gennaio 2027 14:00",
         "deadline": "2027-01-07",
@@ -20944,7 +20970,7 @@
           "https://portale.inpa.gov.it/api/media/da2d5294-3aee-4270-a4bf-198ab4491fb7"
         ],
         "entity": "Comune di Positano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20955,8 +20981,12 @@
       },
       "revision": "2026-12-18T17:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=863ac5cc3902417caeb0005044d0f3fa": {
+      "failures": 0,
+      "revision": "2026-12-24T12:15:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86c51f477a8546eda7072ecaa0b70e0e": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "08 Gennaio 2027 23:59",
         "deadline": "2027-01-08",
@@ -20966,7 +20996,7 @@
           "https://portale.inpa.gov.it/api/media/ac09a2f4-0c8b-437a-aa66-2a95fa526ce4"
         ],
         "entity": "Comune di Pollena Trocchia",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20978,7 +21008,7 @@
       "revision": "2026-12-09T17:40:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "29 Dicembre 2026 23:59",
         "deadline": "2026-12-29",
@@ -20989,7 +21019,7 @@
         ],
         "entity": "Comune di Sant’Anastasia",
         "issuer_url": "https://www.comune.santanastasia.na.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21008,6 +21038,10 @@
       "failures": 0,
       "revision": "2026-12-21T22:59:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=89faba8ca45148048e25960c8a759033": {
+      "failures": 0,
+      "revision": "2026-12-24T11:32:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8a498e18e5374d3a8efa8e95431d3601": {
       "failures": 0,
       "revision": "2025-01-26T23:00:00Z"
@@ -21019,6 +21053,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8ba5571dd0594427bcb20f2162b58517": {
       "failures": 0,
       "revision": "2026-12-03T22:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8bfb9876e4024e37b46cec3644aa5bed": {
+      "failures": 0,
+      "revision": "2026-03-23T15:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8d12b7925b814473a60d8028edefcde2": {
       "failures": 0,
@@ -21065,7 +21103,7 @@
       "revision": "2026-02-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=936f58c27eb44ed5906657218cc7a7ae": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "08 Gennaio 2027 18:00",
         "deadline": "2027-01-08",
@@ -21075,7 +21113,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=331.11%20RIC%20IPCB",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21087,7 +21125,7 @@
       "revision": "2026-12-09T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "29 Dicembre 2026 12:00",
         "deadline": "2026-12-29",
@@ -21097,7 +21135,7 @@
         ],
         "entity": "Comune di Sant’Arsenio",
         "issuer_url": "https://www.comune.santarsenio.sa.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21116,12 +21154,16 @@
       "failures": 0,
       "revision": "2026-12-17T11:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9726856a263447f9aebde081f90f0c24": {
+      "failures": 0,
+      "revision": "2026-03-12T15:40:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=98cf3e58bfce47c591cd080e071b32d5": {
       "failures": 0,
       "revision": "2026-12-11T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=990ac6313dd94bf7b73e950b4d99544d": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -21131,7 +21173,7 @@
         ],
         "entity": "Comune di Castel San Giorgio",
         "issuer_url": "https://www.comune.castelsangiorgio.sa.it/sito/trasparenza/5056/bandi-di-concorso",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21151,7 +21193,7 @@
       "revision": "2026-02-12T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9a806b600f75432b90d58cb0d88cb4d6": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -21160,7 +21202,7 @@
           "https://portale.inpa.gov.it/api/media/72e37193-d3e5-48f7-af75-dfc7928bd2c7"
         ],
         "entity": "Istituto Nazionale di Geofisica e Vulcanologia – INGV",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21219,12 +21261,16 @@
       "failures": 0,
       "revision": "2026-12-19T15:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9f3708606ea64c318a6175ab0ae46916": {
+      "failures": 0,
+      "revision": "2026-03-10T14:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9f3d9d01ad134d95a3ac92c5440e9975": {
       "failures": 0,
       "revision": "2026-12-18T15:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9fae75b23d07472e96ee7058d94ef895": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "13 Gennaio 2027 23:59",
         "deadline": "2027-01-13",
@@ -21234,7 +21280,7 @@
         ],
         "entity": "Ministero dell’Interno – Dipartimento dei Vigili del Fuoco – DCAFFGEN Area I – Concorsi d’accesso",
         "issuer_url": "https://www.vigilfuoco.it/",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21313,8 +21359,12 @@
       "failures": 0,
       "revision": "2026-12-17T12:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a937d8321d224bce8609f179de1cf5db": {
+      "failures": 0,
+      "revision": "2026-12-24T12:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa429a4ecbe346e59932cf0b2f4fd1cb": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "16 Gennaio 2027 23:59",
         "deadline": "2027-01-16",
@@ -21323,7 +21373,7 @@
           "https://portale.inpa.gov.it/api/media/977bce47-ca7f-4758-bd0d-c2f9f0e9e99e"
         ],
         "entity": "Comune di Pontecagnano Faiano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21333,6 +21383,10 @@
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa429a4ecbe346e59932cf0b2f4fd1cb"
       },
       "revision": "2026-12-17T15:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa66870556c84d97a7b935ebfc601306": {
+      "failures": 0,
+      "revision": "2026-12-24T12:02:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ab2ba7f465ab4354be22d660a2b083fe": {
       "failures": 0,
@@ -21363,7 +21417,7 @@
       "revision": "2025-06-30T11:55:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ad44aa29bee343e5b8a1e3495186efa0": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "18 Gennaio 2027 12:00",
         "deadline": "2027-01-18",
@@ -21372,7 +21426,7 @@
           "https://portale.inpa.gov.it/api/media/fccb8713-72dc-450a-8ea9-40fa266bc4ea"
         ],
         "entity": "Provincia di Avellino",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21384,7 +21438,7 @@
       "revision": "2026-12-18T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ae1bb3c2174a48bb9f746b4929ef0352": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "07 Gennaio 2027 23:59",
         "deadline": "2027-01-07",
@@ -21394,7 +21448,7 @@
         ],
         "entity": "Provincia di Salerno",
         "issuer_url": "https://trasparenza.provincia.salerno.it/archivio22_bandi-di-concorso_0_17482_806_1.html",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21410,7 +21464,7 @@
       "revision": "2026-12-18T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "30 Dicembre 2026 23:59",
         "deadline": "2026-12-30",
@@ -21419,7 +21473,7 @@
           "https://portale.inpa.gov.it/api/media/7c7a4628-a256-47c3-917c-3cbd61f4a8fe"
         ],
         "entity": "Comune di San Gennaro Vesuviano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21435,7 +21489,7 @@
       "revision": "2026-12-20T16:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b16bfea1510f462b85c55b19971ba9d3": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "06 Gennaio 2027 20:29",
         "deadline": "2027-01-06",
@@ -21444,7 +21498,7 @@
           "https://portale.inpa.gov.it/api/media/9168bcb5-23db-4313-adbe-cc9be4583109"
         ],
         "entity": "Comune di Camposano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21460,7 +21514,7 @@
       "revision": "2026-12-22T17:36:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b2cfc329d38b4f5ea56a7c13d1e10d6f": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "23 Gennaio 2027 23:59",
         "deadline": "2027-01-23",
@@ -21470,7 +21524,7 @@
         ],
         "entity": "Provincia di Salerno",
         "issuer_url": "https://trasparenza.provincia.salerno.it/archivio22_bandi-di-concorso_0_17479_806_1.html",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21490,7 +21544,7 @@
       "revision": "2026-12-18T12:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "31 Dicembre 2026 23:59",
         "deadline": "2026-12-31",
@@ -21500,7 +21554,7 @@
         ],
         "entity": "Comune di Mondragone",
         "issuer_url": "https://www.comune.mondragone.ce.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21520,7 +21574,7 @@
       "revision": "2026-12-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b563de3c4ff04984a8d6e0d722f13f85": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "23 Gennaio 2027 23:59",
         "deadline": "2027-01-23",
@@ -21530,7 +21584,7 @@
         ],
         "entity": "Provincia di Salerno",
         "issuer_url": "https://trasparenza.provincia.salerno.it/archivio22_bandi-di-concorso_0_17481_806_1.html",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21581,6 +21635,10 @@
       "failures": 0,
       "revision": "2025-05-19T12:28:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=badcea52d7274b94ab5a5cc2a40bcf01": {
+      "failures": 0,
+      "revision": "2026-03-18T23:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bb1ed37e350c4377af97e226675aecf0": {
       "failures": 0,
       "revision": "2025-05-09T12:11:00Z"
@@ -21594,7 +21652,7 @@
       "revision": "2026-02-20T15:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc9c3229889449bfb93ceda8e0dd9b52": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "27 Dicembre 2026 23:59",
         "deadline": "2026-12-27",
@@ -21604,7 +21662,7 @@
         ],
         "entity": "Comune di Pietramelara",
         "issuer_url": "https://servizionline.comune.pietramelara.ce.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=wt00032544&NodoSel=23",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21620,7 +21678,7 @@
       "revision": "2026-12-17T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bd5eae69a80441c6ae258310c10abbf3": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "28 Dicembre 2026 16:00",
         "deadline": "2026-12-28",
@@ -21631,7 +21689,7 @@
         ],
         "entity": "Comune di Marano di Napoli",
         "issuer_url": "https://www.comune.marano.na.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21662,6 +21720,10 @@
       "failures": 0,
       "revision": "2026-12-16T22:59:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c05501da90e3442e8a9bfeb374aa869c": {
+      "failures": 0,
+      "revision": "2026-12-24T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c23c540a741240e281e24433d93f86d7": {
       "failures": 0,
       "revision": "2026-12-23T17:00:00Z"
@@ -21683,7 +21745,7 @@
       "revision": "2026-12-23T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c5eec527ae9a459bab90d3d3d7ba6459": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -21693,7 +21755,7 @@
         ],
         "entity": "Comune di Castellabate",
         "issuer_url": "https://www.comune.castellabate.sa.it/",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21749,7 +21811,7 @@
       "revision": "2026-02-26T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cbc3e13f95f249a1abec67c45a8300ce": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "28 Dicembre 2026 23:59",
         "deadline": "2026-12-28",
@@ -21758,7 +21820,7 @@
           "https://portale.inpa.gov.it/api/media/edbd688b-9d1b-4d94-9f4f-a6a31bae6f22"
         ],
         "entity": "Comune di Benevento",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21774,7 +21836,7 @@
       "revision": "2026-12-18T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cd8f22af942e4406a8660b1374d65618": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "08 Gennaio 2027 18:00",
         "deadline": "2027-01-08",
@@ -21784,7 +21846,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=332.4%20RIC%20IPCB",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21796,7 +21858,7 @@
       "revision": "2026-12-09T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ce851cc37f2c45b7a7471e8671860ece": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "28 Dicembre 2026 12:31",
         "deadline": "2026-12-28",
@@ -21805,7 +21867,7 @@
           "https://portale.inpa.gov.it/api/media/49ef4918-f2d1-4aa9-b066-bb9c799d9591"
         ],
         "entity": "Comune di Calitri",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21861,7 +21923,7 @@
       "revision": "2026-12-19T13:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d9132df5022e422cb059fb016ed86d6c": {
-      "failures": 3,
+      "failures": 4,
       "review": {
         "closing": "21 Gennaio 2027 23:59",
         "deadline": "2027-01-21",
@@ -21869,7 +21931,7 @@
         "documents": [],
         "entity": "Irccs Istituto Nazionale Tumori – Fondazione Pascale",
         "issuer_url": "https://www.istitutotumori.na.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -21893,7 +21955,7 @@
       "revision": "2026-12-18T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db707b860d204df1b4b5af5b0767fcb2": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "02 Gennaio 2027 11:00",
         "deadline": "2027-01-02",
@@ -21903,7 +21965,7 @@
         ],
         "entity": "Comune di Marzano di Nola",
         "issuer_url": "https://www.comune.marzanodinola.av.it/",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -21935,7 +21997,7 @@
       "revision": "2026-12-23T22:59:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ded510cb300f4433b6fe915cfa77d915": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "26 Dicembre 2026 23:59",
         "deadline": "2026-12-26",
@@ -21944,7 +22006,7 @@
           "https://portale.inpa.gov.it/api/media/65866f1b-cbdd-46c1-b063-f9d0863f4063"
         ],
         "entity": "Azienda Ospedaliera Santobono Pausilipon",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21976,7 +22038,7 @@
       "revision": "2026-12-24T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e1ec07fef3c5475694d1db5d2a05835d": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -21986,7 +22048,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.654%20RIC%20ICB",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21998,7 +22060,7 @@
       "revision": "2026-12-23T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e2c674bb2fdc4b18a57e0059058d1a43": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -22008,7 +22070,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.671%20RIC%20IPCB",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22023,8 +22085,12 @@
       "failures": 0,
       "revision": "2026-12-24T14:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e4e1b1a6f689492b8665925125282bce": {
+      "failures": 0,
+      "revision": "2026-03-19T14:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e548977b2161442d8ccf88988d0b9095": {
-      "failures": 2,
+      "failures": 3,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -22034,7 +22100,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.663%20RIC%20ISASI",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22069,6 +22135,10 @@
       "failures": 0,
       "revision": "2026-02-19T11:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eb81a2bb34674345811b0f2b423debd0": {
+      "failures": 0,
+      "revision": "2026-12-24T13:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eeaaf1fefcf14d71a781035a0ae27fcc": {
       "failures": 0,
       "revision": "2025-05-12T06:07:00Z"
@@ -22082,7 +22152,7 @@
       "revision": "2026-12-24T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef91c7bfcb434736807b6e6919985f93": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -22091,7 +22161,7 @@
           "https://portale.inpa.gov.it/api/media/89f85116-c3d6-4e20-8455-3d6d562ad043"
         ],
         "entity": "Stazione Zoologica",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22119,7 +22189,7 @@
       "revision": "2025-01-16T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -22129,7 +22199,7 @@
         ],
         "entity": "Provincia di Avellino",
         "issuer_url": "https://www.provincia.avellino.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -22157,7 +22227,7 @@
       "revision": "2026-12-23T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "29 Dicembre 2026 23:59",
         "deadline": "2026-12-29",
@@ -22168,7 +22238,7 @@
         ],
         "entity": "Comune di Sant’Anastasia",
         "issuer_url": "https://www.comune.santanastasia.na.it",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -22188,7 +22258,7 @@
       "revision": "2026-12-18T22:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f8ce2bee70d248738d266df76e625edd": {
-      "failures": 10,
+      "failures": 11,
       "review": {
         "closing": "30 Dicembre 2026 10:00",
         "deadline": "2026-12-30",
@@ -22199,7 +22269,7 @@
           "https://portale.inpa.gov.it/api/media/5bf14dcb-0747-40da-a737-21af383d44bd"
         ],
         "entity": "Comune di Roccadaspide",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22221,6 +22291,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fa5cb7bdeaa4468ca1aa5ce5f5da2163": {
       "failures": 0,
       "revision": "2026-12-17T12:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fbf1862e5c5c4c359e0da555487143f1": {
+      "failures": 0,
+      "revision": "2026-12-24T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fc2996223e604034905f579a1b5f2e00": {
       "failures": 0,
@@ -22251,7 +22325,7 @@
       "revision": "2026-02-16T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf": {
-      "failures": 9,
+      "failures": 10,
       "review": {
         "closing": "07 Gennaio 2027 23:59",
         "deadline": "2027-01-07",
@@ -22260,7 +22334,7 @@
           "https://portale.inpa.gov.it/api/media/1e8b43c8-767c-41f4-b282-78e8554c5683"
         ],
         "entity": "Comune di Saviano",
-        "last_checked": "2026-12-25",
+        "last_checked": "2026-12-26",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
