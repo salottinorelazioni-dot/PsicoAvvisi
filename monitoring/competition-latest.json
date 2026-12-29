@@ -1,5 +1,5 @@
 {
-  "monitor_version": 6,
+  "monitor_version": 7,
   "observed_on": "2026-12-29",
   "reports": [
     {
@@ -12,7 +12,7 @@
     {
       "portal": "PsiGo",
       "region": "Campania",
-      "status": "risultati_non_leggibili",
+      "status": "catalogo_vuoto",
       "links_read": 0,
       "detail_errors": 0
     },
