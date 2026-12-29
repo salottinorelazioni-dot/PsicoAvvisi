@@ -28,7 +28,7 @@ JOB=re.compile(r'/lavoro-psicologi/[a-f0-9-]{36}/?\Z',re.I)
 LABEL=re.compile(r'^(?:fonte ufficiale|vai al bando ufficiale|consulta (?:la )?fonte ufficiale|vai alla fonte ufficiale|annuncio originale|informazioni e candidatura presso la fonte|sito ufficiale|pagina ufficiale|consulta (?:il )?(?:bando|annuncio) originale)\b',re.I)
 AREAS={'Campania':(*CAMPANIA,'Campania'),'Lazio':(*LAZIO,'Lazio')}
 LIMIT=15
-MONITOR_VERSION=6
+MONITOR_VERSION=7
 RETRY_DAYS=7
 MAX_RETRY_REFERENCES=160
 
@@ -167,6 +167,20 @@ def detail_urls(html,url,pattern):
             result.append(target)
     return list(dict.fromkeys(result))
 
+def psigo_empty_catalog(html,region):
+    """Only trust an explicit, consistent empty state for the requested region."""
+    soup=BeautifulSoup(html,'html.parser')
+    for node in reversed(soup.select('script,style,template,noscript,[hidden],[aria-hidden="true"]')):
+        node.decompose()
+    heading=soup.find('h1')
+    if not heading or not re.search(r'\b'+re.escape(region)+r'\s*$',text(heading),re.I):
+        return False
+    content=' '.join(text(soup).casefold().split())
+    counts=re.findall(r'\b(\d+) band[oi] nel catalogo\b',content)
+    return (counts==['0'] and 'nessun bando disponibile in questa categoria' in content
+            and not soup.select('a[href*="/bandi/concorso/"]'))
+
+
 def collect(reader,registry,today):
     observations={};reports=[]
     def record(url,context,region,label):
@@ -183,7 +197,8 @@ def collect(reader,registry,today):
             if pattern:
                 details=detail_urls(html,url,pattern)
                 if len(details)>LIMIT:status='parziale_limite'
-                if not details:status='risultati_non_leggibili'
+                if not details:
+                    status='catalogo_vuoto' if psigo_empty_catalog(html,region) else 'risultati_non_leggibili'
                 for target in details[:LIMIT]:
                     try:
                         rows=list(links(reader.get(target),target))

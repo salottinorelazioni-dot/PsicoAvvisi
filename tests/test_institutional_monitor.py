@@ -100,3 +100,24 @@ class MonitorTests(TestCase):
         data=collect(Jobs(),REG,'2026-12-21')
         self.assertEqual(data['reports'][-1]['status'],'parziale_elenco')
         self.assertFalse(any('clinic.example' in r['url'] or 'else.edu.it' in r['url'] for r in data['observations']))
+
+    def test_psigo_explicit_empty_catalog(self):
+        class Regional(Reader):
+            def get(self,url):
+                if url==PSI+'/bandi/campania':return page
+                return super().get(url)
+        empty=('<h1>Bandi e concorsi per psicologi — Campania</h1>'
+               '<h2>Bandi pubblicati</h2><p><strong>0</strong>&nbsp;bandi nel catalogo.</p>'
+               '<p>Nessun bando disponibile in questa categoria.</p>')
+        for page in (empty,empty.replace('Campania','Lazio'),empty.replace('>0<','>10<'),
+                     empty.split('<p>Nessun')[0],'<main>Caricamento</main>',
+                     '<template>'+empty+'</template>',empty+'<a href="/bandi/concorso/nuovo">Scheda</a>',
+                     empty+'<p>1 bando nel catalogo</p>'):
+            with self.subTest(page=page):
+                snapshot=collect(Regional(),REG,'2026-12-29')
+                report=snapshot['reports'][1]
+                expected='catalogo_vuoto' if page==empty else 'risultati_non_leggibili'
+                self.assertEqual(report['status'],expected)
+                self.assertEqual(report['links_read'],0)
+                self.assertEqual(snapshot['reports'][3]['status'],'robots_non_consentito')
+                self.assertFalse(any('PsiGo' in row['observed_in'] for row in snapshot['observations']))
