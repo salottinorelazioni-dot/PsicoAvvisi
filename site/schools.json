@@ -140633,8 +140633,8 @@
   "error": "statali: nessuna distribuzione CSV valida (403 Client Error: Forbidden for url: https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20252620250901.csv; 403 Client Error: Forbidden for url: https://dati.istruzione.it/opendata/opendata/catalog/SCUANAGRAFESTAT/SCUANAGRAFESTAT20252620250901.csv; 403 Client Error: Forbidden for url: https://dati.istruzione.it/opendata/op",
   "ipa": {
     "dataset": "https://indicepa.gov.it/ipa-dati/dataset/5baa3eb8-266e-455a-8de8-b1f434c279b2/resource/d09adf99-dc10-4349-8c53-27b1e5aa97b6/download/enti.xlsx",
-    "fetched_at": "2026-12-28T07:14:46.291144+00:00",
-    "fetched_epoch": 1798442086.2911377,
+    "fetched_at": "2026-12-29T07:14:46.532415+00:00",
+    "fetched_epoch": 1798528486.5324097,
     "error": null,
     "sites": {
       "NAIC8G900N": "https://www.ic1marconidiano.edu.it/",
@@ -141888,7 +141888,7 @@
       "RMIC8GS00T": "https://www.icoctavia.edu.it/",
       "RMIC8GT00N": "https://www.icviatrionfale.edu.it/",
       "RMIC8GU00D": "http://www.icpaolostefanelli.edu.it/",
-      "RMIC8GV009": "https://www.icdonati.it/",
+      "RMIC8GV009": "https://www.icdonati.edu.it/",
       "RMIC8GW005": "https://www.icclaudioabbado.edu.it/",
       "RMIC8GX001": "https://icparcodellavittoria.edu.it/",
       "RMIC8GY00R": "https://www.icsantabeatrice.edu.it/",
@@ -142154,7 +142154,7 @@
       "VTIC80800L": "https://www.piofedi.edu.it/",
       "VTIC80900C": "https://www.iccaprarola.edu.it/",
       "VTIC81000L": "https://www.icronciglione.edu.it/",
-      "VTIC81100C": "https://www.istitutocomprensivosutri.edu.it/",
+      "VTIC81100C": "https://istitutocomprensivosutri.edu.it/",
       "VTIC812008": "http://www.icfabricadiroma.edu.it/",
       "VTIC813004": "https://icvignanello.edu.it/",
       "VTIC81400X": "http://www.icnepistradella.edu.it/",
