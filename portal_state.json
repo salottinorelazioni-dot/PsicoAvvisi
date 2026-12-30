@@ -38,7 +38,7 @@
     },
     "ambito-b4": {
       "config": "bc86df266a63034abf15a9c74df379e4aab746aee1264e323dcc25ca8abe0dd5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -80,7 +80,7 @@
     },
     "ambito-n23": {
       "config": "7dd9b4c6c2317be98c742699136ab0ab5c297f6d27f7a2c93f3104d9a263aa21",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -143,7 +143,7 @@
     },
     "ao-cardarelli": {
       "config": "10d16f4aa43aa696b8bbe54fb354f796eceaa412bab324bf7d2700a6620ebdda",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "health",
       "records": {},
       "version": 1
@@ -164,7 +164,7 @@
     },
     "ao-ruggi": {
       "config": "f59c041e410ed3a31923880bfef4f16185df4a61a2f8adafcdf0e78dd498e13f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "health",
       "records": {},
       "version": 1
@@ -416,7 +416,7 @@
     },
     "comune-caserta": {
       "config": "16d1f33a260b5e62c59037cf684983087883fab14b5bda0380f117487fec80db",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -430,7 +430,7 @@
     },
     "comune-salerno": {
       "config": "a9204086ef331d797b0df19b11d1ac011ba0b0ab72786802ae7e6b58e9ae9a91",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "local",
       "records": {},
       "version": 1
@@ -444,7 +444,7 @@
     },
     "coop-terzo-millennio": {
       "config": "add85c3a120b73d377c55cdabb9bb195ca8c5387b8ffe64acf7a0c210d031f72",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "default",
       "records": {},
       "version": 1
@@ -458,7 +458,7 @@
     },
     "gazzetta": {
       "config": "35f27a11ae634fd00c3b01052e617e19c8e896c7a65cd866c6894c8413e80efe",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "special",
       "records": {},
       "version": 1
@@ -472,7 +472,7 @@
     },
     "irccs-pascale": {
       "config": "09a48f0afcf3a71b8c92fc96eed4011acb88249a26af694cd52f701d794f1652",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "health",
       "records": {},
       "version": 1
@@ -521,14 +521,14 @@
     },
     "na2": {
       "config": "ee6d403759c5a7ea257a7bce54f431764eee097e2b1b82620ce77dc31e25a8c2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "health",
       "records": {},
       "version": 1
     },
     "na3": {
       "config": "170d15babb6bc9da7098a0b7a63a2338b4ea8c72be7ec58751f4b285a4ac7fb6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "health",
       "records": {},
       "version": 1
@@ -633,7 +633,7 @@
     },
     "school-00db348986b3eadd": {
       "config": "5291208dfe7551b98ad47cff35dc9ad242cc76f9e943398c674a6695a08b048c",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -766,7 +766,7 @@
     },
     "school-02f2d6c86c9ac3dc": {
       "config": "e152b7cc5c7aeffc08fde93efe22b146e10fb358ec2f9768e7a2efb22f1921ab",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -878,7 +878,7 @@
     },
     "school-04605b2145b58c39": {
       "config": "6167427f60d71f1d9789e2650da06b2248a0ddcd97bcf523f12dda57ac1edd7a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -913,7 +913,7 @@
     },
     "school-04b90540aef23ff9": {
       "config": "fc42e3367f4fd79daea1a9310f3a89ae173f9006bf3570990b3e9225f5a65e70",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -948,7 +948,7 @@
     },
     "school-058290ded567e808": {
       "config": "b70c640b6fda9e70f13f871e7dc8be00a0706b5ed4ce2732caef0780e590426a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -983,7 +983,7 @@
     },
     "school-05caaa19de40cee0": {
       "config": "8c6e5b8c6b5bdd58bd1139dc68bda382a76b2008fe51eb781a536ba1735239c7",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1221,7 +1221,7 @@
     },
     "school-099295e1a7edd033": {
       "config": "712da9a4588ac0eb0b34c0d5637b576319f4cbb5c8b216ae8286230c5edba527",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1277,7 +1277,7 @@
     },
     "school-0a6361c71b081209": {
       "config": "f3b8ba2b6c71e69348feee38b9160baa1691b90cb31aa8facff43b0d848bf6bf",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1354,7 +1354,7 @@
     },
     "school-0b661790cbd3ea7c": {
       "config": "81be445bef6ced67f09e1eb43cb0de1c5ec9587fa07c0b2aa258211b8dc2927b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1417,14 +1417,14 @@
     },
     "school-0bcf3a4a71d1d79f": {
       "config": "4c5c34aa05aee11aa0ff8e9949e47684e360e86d184ff08abd37cb16837138e6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-0bf2cf474a1d8f6b": {
       "config": "6553260b040b29f7ab254b003bdce354ec670275b9043979742cfa905f5eb0b1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1564,7 +1564,7 @@
     },
     "school-0e456dfae3f37bdf": {
       "config": "8001f7bd3d2a5da41a5a3d511546d8c65fd28ec087b759f8b9a8318e6674ce9f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1613,7 +1613,7 @@
     },
     "school-0eb7e2c9c0516f32": {
       "config": "bb8ba9eeb74531498273075a8270a8a0722942bf0df39ea836d7c84afb97533f",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1914,7 +1914,7 @@
     },
     "school-1305be559820f3ca": {
       "config": "8d56cfb9eff1ae4545fa42dab3caf61287a7701c0e2f714c243d06127bc222c6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -1984,7 +1984,7 @@
     },
     "school-141b541cf2bed309": {
       "config": "6c360d78d783014de55a2a5705399701a1106daaddad80ca02a12198e14c441a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2208,7 +2208,7 @@
     },
     "school-17b27b2717ae1be6": {
       "config": "93a6ac224ecdf072dc432477a810e7de4e1168e131de6d409676a2adda0260b8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2250,7 +2250,7 @@
     },
     "school-17f08048229cd853": {
       "config": "ab503d6784ab12e2aab5be4bd0f79dcc42ed97dd9db2edbe9c8f794e371ef04f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2334,7 +2334,7 @@
     },
     "school-190b2b5903fbce5e": {
       "config": "eb1640a9b8c4fe494d18d55b01a97b5fb290d795d579e0acccaf881fc536f94a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2418,7 +2418,7 @@
     },
     "school-19c105112c8d316d": {
       "config": "112103b9933e3f685df93eda33a0ce6047536e5f4166ab92a0cff1fb7655fc6a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2509,7 +2509,7 @@
     },
     "school-1a9e5057562ef5c8": {
       "config": "a9facc48e2aa76c32638902df6416b311d3a1f332a9699619fd1e5c7112c72d3",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2656,7 +2656,7 @@
     },
     "school-1c8cfd1f17fa1964": {
       "config": "6019120f3d64d2f301bfbf866b7601bf93a743cfead1ee561a9021dbed6fa8dd",
-      "last_status": "ok",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2698,7 +2698,7 @@
     },
     "school-1d1143aba60612ba": {
       "config": "3a3827aeb2ec5743295d51ddc15ac4347a30a70ac1dafbc4fd217c5066222e20",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -2831,7 +2831,7 @@
     },
     "school-1f0f3be83bea12b3": {
       "config": "d531bc0cd631a00cfb1bd583e4c8e47d2d7b878dd1d61e10c8b075b0cf763cb0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3055,7 +3055,7 @@
     },
     "school-2161db0558b09661": {
       "config": "ce802288570619ca9dd0d65247210170ab63c2e851d54fb12cf32e7bc135b219",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3076,7 +3076,7 @@
     },
     "school-2171ab0d6ba17569": {
       "config": "0eee157435f07f20d8e903deef189f581647a77603d734ef692f63795f1a1f17",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3139,7 +3139,7 @@
     },
     "school-21f42842e92f0f36": {
       "config": "35784776ca7c74ec3ccc921d98602e0a2a4b16110106bf3573afb627b8d8b2fa",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3181,7 +3181,7 @@
     },
     "school-225f1e0daff0752e": {
       "config": "d842db6e86fa48cd788d7ef2042cfce39a9d7e2e1b1d6d83f77417d0c8be49f7",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3342,7 +3342,7 @@
     },
     "school-2524b4ef972a44c2": {
       "config": "01f58351fdb58b832262b1927a8dc1474a37d9717a8f2a958911e7553dfe102d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3370,7 +3370,7 @@
     },
     "school-2576376314defe0f": {
       "config": "eb6326a3403533427f7cb6011be3cbce8a5a223af8de20667993cd3614302d1e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3426,7 +3426,7 @@
     },
     "school-262a53c7c7f6cc8d": {
       "config": "183bc009d0d1815762d39c52d446c016f98545f0502eb9e298b8cd671d894df2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3489,7 +3489,7 @@
     },
     "school-27fa4520a3df83d5": {
       "config": "c05396c6956f4a0f975fab67e4bb9020567ca965345e133e81c6b5fd4e507cd4",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3573,7 +3573,7 @@
     },
     "school-28fcdaf3d906e1b3": {
       "config": "6ce3289cbc6ce5238940b8e4319963d96073eef6b80ac54b5207053f6e649531",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3636,7 +3636,7 @@
     },
     "school-29af84e1808d2f94": {
       "config": "319b6a8de51bacdb548f2fafd38437a71c598f179692d162fda8580dfa085434",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3762,7 +3762,7 @@
     },
     "school-2b413a930bb82936": {
       "config": "f0fcab34f9ae755692ad795b4da85586b2787871a05f19806ef96b2413183fc6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3811,7 +3811,7 @@
     },
     "school-2bb7ab6c722ef1d2": {
       "config": "b60ced14d005020839ff34c43ac866fa262c603abcdebd79221c49dc8496dd07",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3874,7 +3874,7 @@
     },
     "school-2d19f9f6a4563d73": {
       "config": "814bc13b6b342e8b5674fc93afd78289245fbcb0f6af55ac47d03dc2cb086499",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -3930,7 +3930,7 @@
     },
     "school-2dc7cd0340c3c437": {
       "config": "a57f4e258033a68ae73a0a3b87428795f9eb662f0e58f0cbe1be8676875bd68e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4105,7 +4105,7 @@
     },
     "school-302b4c647fed145f": {
       "config": "a6840f5a67221806672d83302e6f0f6cf0f11dd03351cebf7e61cc11d0b7c31d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4231,7 +4231,7 @@
     },
     "school-323fa82f12c7d9ca": {
       "config": "3ee75300d591f2246f868d3dfd3f8317a35c0407a2e5b0d7b9f554708f14aa7d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4623,7 +4623,7 @@
     },
     "school-3740f3d68c7f3bde": {
       "config": "f494628d45793b29aaddc0bf77d080baf6a400f77ad9b4b23493bb1a6c8a890e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4686,7 +4686,7 @@
     },
     "school-3838f88a85ddcede": {
       "config": "1065411a48b69a51cc7d9ee6a9a25850c265c8e52d1462b0e331ad8851a849d9",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4735,7 +4735,7 @@
     },
     "school-38e433cf5e095c96": {
       "config": "e69d20328b36b3ef6675206d9cf8e05223f76c568c74c87e907210d364a546f4",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4840,7 +4840,7 @@
     },
     "school-39901d59323bc0bb": {
       "config": "ad8ae66b35b22d50f544d93b6544b52679dee007d44614bca321c33cd5733dbb",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4903,7 +4903,7 @@
     },
     "school-3a324742ab10a927": {
       "config": "83f9361a2bacee498701771697f672c381d92466481ab0ce83028cdb99b5603c",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -4980,14 +4980,14 @@
     },
     "school-3b3e98a1775d0898": {
       "config": "8410702d05348c20bc105637555d3ec77b8f55e51884d92bbde2ea77deff1b55",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-3b698eecacf0b02d": {
       "config": "9ade0d186a5b77c147077c6bd1fdca31ec3b3870ab2bec2d134b08d23074b462",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5120,7 +5120,7 @@
     },
     "school-3d5ea810bca92a91": {
       "config": "0bd8e16c63d72cf75686d7b6ceb972ed31a70af8da1b09bbb96534465276cb2d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5162,7 +5162,7 @@
     },
     "school-3de5552c8156dd85": {
       "config": "885cd6bef385ddd7c4553065bb3b123a4b1fea5c8ff49a76c1b72562caf3d96e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5190,7 +5190,7 @@
     },
     "school-3e037da7ff49acea": {
       "config": "2f5c2b4894c970dfe7ca5705afaf6fe1898be06f0180989dcd61a38ab1fcefa5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5239,7 +5239,7 @@
     },
     "school-3f14184dae0323f8": {
       "config": "af99d71f480adae697693d0e6091d4a8ce352244cb47e02bfc329c385393d617",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5274,7 +5274,7 @@
     },
     "school-3fa09a61443699b8": {
       "config": "7e0047086614d03c7def61dc19c09b0524ddb6c095d54ede7d146339b47b8c5e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5421,7 +5421,7 @@
     },
     "school-423369b1fbbda61d": {
       "config": "c82c0d70bd6e8076f8a661d6e18e65fd1852e504b975db0529c0250837d00270",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5470,7 +5470,7 @@
     },
     "school-4279fde0db65508f": {
       "config": "b6d1a6c15ec085c02459d9a333167281b4ef25eddf7a59bffcc2fd7f8f1965fe",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5589,7 +5589,7 @@
     },
     "school-4423ef985c8e46f1": {
       "config": "80e8bea8175249563bd3828224b0615ba7dc7264e9f1e1adb4e1e850599c9023",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5673,7 +5673,7 @@
     },
     "school-452a875e649d613f": {
       "config": "2c349ef575a0e6d4c2104b38a2114367bd90dd52767d48a0d1a7173cecf47229",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5813,7 +5813,7 @@
     },
     "school-46a45f0239b3bcf3": {
       "config": "b1507ae33d985e44b8f5d823ade0fec516f044c0bb3f718ec459c00c6a09b152",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5925,7 +5925,7 @@
     },
     "school-47d1399945a171d6": {
       "config": "c1d3b9b0e3c7a9d532a81a5537429a70c3e9b1e856c42d67856121945dbbb22e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -5953,14 +5953,14 @@
     },
     "school-47fae955cb955216": {
       "config": "dc81ef2fd345ee9d57fbdb4e87e5923c3d2d91c18b1d12e791013602ac4c0e58",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-4804213573b6c280": {
       "config": "62d8459967bdcffff26c91ff976c4792deef90b22a77332bc17dbf99dafc42c5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6002,7 +6002,7 @@
     },
     "school-487664c0f9361894": {
       "config": "55f883dfb230f4bea2e5822379c6f550921fc26944eae176d165c1f5722e1be1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6184,7 +6184,7 @@
     },
     "school-4ae4d16991e941a7": {
       "config": "a7351e635ed7c12523f35ddf4b2d94b56d55c9688a50862c13c4324927619418",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6219,7 +6219,7 @@
     },
     "school-4b7791bfdae43918": {
       "config": "07faa4e7c08ddf5af1531f1611b9fdbdac9947bf4af6ff4eddf36ed7a495dad2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6240,7 +6240,7 @@
     },
     "school-4be42123e016a2c6": {
       "config": "66cd1ed889a629df5999a3481b39c7bb26bc5d6c76c7d9bec29ff007fdb8e95d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6254,14 +6254,14 @@
     },
     "school-4c4a9162ee6c79d8": {
       "config": "d2b28252e27551f7409b22d40b67002d239d3756e032016256f950f25358ad3f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-4c6184b904f1a3ec": {
       "config": "9b3e11553cc6e636bee0fdc112eedf9c51bc14a0ca1b54e37f87cda86be041b8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6289,7 +6289,7 @@
     },
     "school-4c90e97040cd123e": {
       "config": "f1f97e3c196a6ff21ed162cc6517eb8551c56bdedbccc1878d2e1f0f13148c32",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6352,7 +6352,7 @@
     },
     "school-4e1a93a4dffcce7a": {
       "config": "2da4beca71da64c4a5a4b832e2d810e844ba6b4bec9ed61a99110dee4526ca2b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6492,7 +6492,7 @@
     },
     "school-50b30d9f024c1aab": {
       "config": "d5e42a2849d752d94b481b97f82d1ab08a85d36f98d7e07076ce9c72ae8bd335",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6562,7 +6562,7 @@
     },
     "school-5128c2431dc441d6": {
       "config": "eb38434c7d70bd56885327b9ab5cd6d4d86fb1f884280be8e95884716c3638c5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6632,7 +6632,7 @@
     },
     "school-51d69d67d8cc2fd0": {
       "config": "c070e9dfaa7e7c66f5fc2825913eaf7e44ab999e2eee43501a447a8970bc5d29",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6653,14 +6653,14 @@
     },
     "school-523cc986b6f31311": {
       "config": "f2aa528c5b9a42fdb021e6cb78b74be989f8182325aeee73705fe44b0ea140b8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-524ef967d4b7edd0": {
       "config": "e2fbf222afa6130852fec1a2763e50053310f1236a828bad39cab9087851ca07",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6835,7 +6835,7 @@
     },
     "school-54c35f472e833e94": {
       "config": "b05090c414d39ef6c9476407e7cb70d7d0782c0b77dcebaedf0557faf2916dd0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6863,7 +6863,7 @@
     },
     "school-54f1028940fc40cc": {
       "config": "5b601be84e8b7dcc7d8290b1cc3749dbbcd68340dbc48ec253e5d1555fb3c1f0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6905,7 +6905,7 @@
     },
     "school-557454a9be00caaf": {
       "config": "31d2e9bc83c8f658000ad529538d0f53aa05012199c044c7cd0bdf107ed01e39",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6926,14 +6926,14 @@
     },
     "school-55b0926ff7e27fed": {
       "config": "2838b03fed5bbd9aeab0fa738e3b5b5212abac6952ad055a29b6ad62e713a543",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-55b2e800e116ae30": {
       "config": "84d8600830c3cdc75d6ae2c4b74646c4a21232724a4046d23aab8922fa34c0bf",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -6947,7 +6947,7 @@
     },
     "school-55c5f815a490a9ea": {
       "config": "71547ffd3a8b8c0af0e7271636779e9e556a93e8d42106ee42dbc151b60a99ef",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7080,7 +7080,7 @@
     },
     "school-57fb99970ee9a8c6": {
       "config": "b70d58ed647d65c591621ae608bf18840e3d7c3cc2e7244e20fbba55a0d7f81c",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7276,7 +7276,7 @@
     },
     "school-5a4fb295f78bfc8c": {
       "config": "6c0b5ae0b560d5cb2b71fef02a5df7c78ab4e81858b4f372d6c43d03748318e2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7325,7 +7325,7 @@
     },
     "school-5b87ba926b3e6959": {
       "config": "5679d04a7864c592b16eb19797ab51a619e812632723cb3f49310cd4ddcb98d2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7360,7 +7360,7 @@
     },
     "school-5c1d1ca3eb4002cf": {
       "config": "e0624e102f07a581133c1a32226b4cb2509bdbc332dce709a244d834cbf7c57d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7465,7 +7465,7 @@
     },
     "school-5daa404c79d25e84": {
       "config": "ebc7310d24df5c6054f4d80bcfa9e387a9d184acb5f10178c6df00edca09d81d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7493,7 +7493,7 @@
     },
     "school-5df22ace7e1d4448": {
       "config": "4d2cbcab877fa9433ddd529f4e8753a1b528b29edaa8502e0d3fa686952c0979",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7507,7 +7507,7 @@
     },
     "school-5e535867dd7c0b1d": {
       "config": "35a1c213f08526bf74a4eafe38f2165c5fe38105e53cc02bbe19448dd25dbdb2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7549,7 +7549,7 @@
     },
     "school-5efcf4b274add88b": {
       "config": "0e85e4f000e71f2394475f1f1c96e1a20f8f2fb26d6ed078796bf5e062df7032",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7640,7 +7640,7 @@
     },
     "school-6009d1412eec805c": {
       "config": "7b8d096d974624eab72cce61223b56d20cd53f6a277f04a95402442c2025d536",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7773,7 +7773,7 @@
     },
     "school-6199b06cdf9ef591": {
       "config": "51b8942b2c67e914b9e862d05f52b4666d2390471aa5c0e051c27345d1af2213",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7794,14 +7794,14 @@
     },
     "school-61e514fc5ae4aaac": {
       "config": "b1e0a648c45c1f6012f3b7d2db78195dfaf28c9f423a2bb71f5b76808aefc449",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-61ebd7e17d2067a9": {
       "config": "6e2067115e49dd587b1a80301d45d8cf7e5985f1ca8336000424d620d54caa47",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -7920,7 +7920,7 @@
     },
     "school-636d20da20b09181": {
       "config": "165e248586e7eb6ded26b790d0fd5545eee6879ed77c422b3c606ac7bf679af9",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8011,7 +8011,7 @@
     },
     "school-647919bafde9757a": {
       "config": "ee86f6ae12cb4e041f3776611979e26c1abbff8dd795f564457a793eab7a1137",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8053,7 +8053,7 @@
     },
     "school-655b5aa39886c339": {
       "config": "ab6a6584a159c45b7a8f55d6488f301b00f5321ff6871ca0e10d9b91fe342850",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8172,14 +8172,14 @@
     },
     "school-66b712f6d4abf468": {
       "config": "c8e7cdbe300d417f8e8bbd0db6b887a2989c5e96d3a029b42aaf82c887622475",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-66c0a50d73ff5e2f": {
       "config": "74b798d1d81f2a00c7bc473b1b6424f977c62fede9182395923179cf1db02821",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8249,14 +8249,14 @@
     },
     "school-67681d79d9c42673": {
       "config": "44fef694cb1a03800cb6dfc26a8e9712143e8253a5f39d1a26a73b90379586a0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-6774368841a479bd": {
       "config": "7222354773d4f6a6760457e11608ef2c4b9c3ac030d7303c7048aeea98a4b2ed",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8270,7 +8270,7 @@
     },
     "school-67bf17aeb172e0d7": {
       "config": "5ac191485fe49a97b8b96aa1a85e11022f806b290a0e0906315eb8ccde68dc74",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8452,7 +8452,7 @@
     },
     "school-69e0b8fdcfb8386a": {
       "config": "2f3e5e4fba82337b0f8a9c6a995998e5f7bcdea373c8746759135ed776f403c9",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8501,7 +8501,7 @@
     },
     "school-6a8536967f3623d1": {
       "config": "327f034c94c573a9a58045bc5e25e96a1a99b75801dddbaf88bc93cc060b2581",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8571,7 +8571,7 @@
     },
     "school-6b36c85fc1ab3426": {
       "config": "b146d1f7e852295e172e1d78225c7e9966fc4e0b0a7ab8ae24fd911fab57acb2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8592,7 +8592,7 @@
     },
     "school-6bd96e3a426a1d32": {
       "config": "625039e0319593ae63d9c0135c3375d6f964b513aa4d194147289d05a26fd993",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8648,7 +8648,7 @@
     },
     "school-6ca0bd199d290fdf": {
       "config": "448e5417769588034d609c2eb9ca1cfdbfa819a9fc4076c13396cb71c48b944b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8704,7 +8704,7 @@
     },
     "school-6d8d7a71c8b07cd3": {
       "config": "f96a5bc80c77da980ab33afda15ffc0d54202b037768d85be296c68199962228",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8844,14 +8844,14 @@
     },
     "school-6fe06d36496e46df": {
       "config": "b78a7ac19f00f910d1aeb3bfd8493504033c01ac4922a58d91896dfc0e8ef7f3",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-700a542234b73ca2": {
       "config": "8a403ca0ea4ed3b30e3a9ddd9a1cddb83d1ce82f3a446313a69e5ae5f84a9da8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8921,7 +8921,7 @@
     },
     "school-70d7722bf3f86dea": {
       "config": "9fbb54e908730eb972f889041f2919531ba4050ce4b176fba3501c7cc5677ac1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -8998,7 +8998,7 @@
     },
     "school-72909b6ae89d8f80": {
       "config": "afe6d803e6fc08dbf5c950b298dbf39265b3c52644d378f5be9aa46367a3cbf6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9012,7 +9012,7 @@
     },
     "school-729a07d4816a595b": {
       "config": "55011b7e00abfc772c1170d58464bc59a78215d6dd7b5a3bf092942ef2cb4fae",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9047,7 +9047,7 @@
     },
     "school-72ce8c7b299d0de1": {
       "config": "155c03436c195ba2c7c0b8a548390d7f66dcae74f57e6633285714b936642f8c",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9187,7 +9187,7 @@
     },
     "school-747551aa9a25ac74": {
       "config": "04171d706e128a43edd9f618bc9afe28a19143f799055f682654f69d95208c00",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9208,7 +9208,7 @@
     },
     "school-74dcdb2f35b65ae0": {
       "config": "dd3d66932c0e67488c9ac3774498fed41fcceee09c81f87b9b99a7718cda68b7",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9243,7 +9243,7 @@
     },
     "school-753ba4eba42941c5": {
       "config": "50392a2c111f9a212b2e1f3cf189f7ae4513990b27cf966b645001d4cf10b0d1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9278,7 +9278,7 @@
     },
     "school-759906d3bb83f552": {
       "config": "f59721d4b83916c04461dae12c6620a6bde82f765586e65db36498a6aaaa6d19",
-      "last_status": "ok",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9299,7 +9299,7 @@
     },
     "school-76024e2eecfa2538": {
       "config": "50be83e9410ec8a544e7567e58af050c9d880c08bd9f678c3cbba356ae3970f6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9425,7 +9425,7 @@
     },
     "school-774800ae1ff9bb57": {
       "config": "00726ff167cb01a043a301646af92b6ba6d7104f0d0172f4fc0e2e43ef7fbcad",
-      "last_status": "ok",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9551,7 +9551,7 @@
     },
     "school-784ea1cb95e1ad6a": {
       "config": "a4342978eb865fd9e4ad43c3e12de13c609c74fe09dde6621f7b3bdeb4405465",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9649,7 +9649,7 @@
     },
     "school-7a00fea30f6163bc": {
       "config": "bcc6592cf37435728f00f40ab1f4133b8ad7fb9f7bc8a67cf018a3440e017462",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9698,7 +9698,7 @@
     },
     "school-7abde6561ab85a08": {
       "config": "562e5140ee5d6373d3ac63434d87790fbb39eeec36a3ff11b5ed37a996fdee3f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9761,7 +9761,7 @@
     },
     "school-7b4062f21defd91f": {
       "config": "a4520aec094c84431c7044dc18df66b18351a725c47a70625e8acd6ad062dc57",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -9985,7 +9985,7 @@
     },
     "school-7d9a0d773031229a": {
       "config": "57cea26d02521beca9988a16d73247c6b4b39ee2cd6648d66b65ea3ec98fc773",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10027,7 +10027,7 @@
     },
     "school-7e660eb654a97621": {
       "config": "a35f5a38b57138976a81e02388d0b0565c74bf68f0ebc0077a48d7e416437dc6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10048,7 +10048,7 @@
     },
     "school-7e83d41b347b369c": {
       "config": "9313f552303db9095e339ad92d0f2ff3d6158eef7230502f1fa3ec6daf17f362",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10111,7 +10111,7 @@
     },
     "school-7fa9994bb33be505": {
       "config": "43ba83c01b4477a7f1f1cf9afcf778d4992691e3ba157316279d539b91e29df5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10125,7 +10125,7 @@
     },
     "school-7fca1e33b9c4e3ef": {
       "config": "0c2d4f5c9510f09ec0499d81f62524951c7be4418d7c4f1152ddea7932d637c0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10195,7 +10195,7 @@
     },
     "school-808333e342a38747": {
       "config": "817be866cb8498815a79c8f628d2306ed1396d533a78b4a4df480daac161f8d5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10223,7 +10223,7 @@
     },
     "school-80b3ea5216d9dc79": {
       "config": "1ebfe3639280ed59aaba386611a225d62c298091fc948a81735d509a586ecff8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10258,7 +10258,7 @@
     },
     "school-819242a5e72d1599": {
       "config": "d5357d1704dd0654224bdf513cdad30412d88d6f40899333a2687ee7d5276a9b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10300,7 +10300,7 @@
     },
     "school-8261a56f88a12b81": {
       "config": "7408e13c35134c67cf0dd17888422b3f718cec1fecf26fa371bf17e43f44af84",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10377,7 +10377,7 @@
     },
     "school-839b7ebef11466bd": {
       "config": "580eb949c08e1a3138998efd9cf96b22fa2592054cfef2d1fb04687fc0e4a5c6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10461,7 +10461,7 @@
     },
     "school-84a1c26b6626d0e1": {
       "config": "8008ce3b06bd543a869028e6b783088614a9bddb5e0bbda623a018af6afd2cf6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10692,7 +10692,7 @@
     },
     "school-871b0c2e8438efcf": {
       "config": "d8e1ea9a683c8959f9979a512ba04b1baf4585f49eef39a113bb8dd04dd131c0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -10944,7 +10944,7 @@
     },
     "school-8b1f3350a994fe44": {
       "config": "6b95e4d95d10bd90c01e942f21b152fa398f666cf336103b5e04cdc034efd066",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11000,7 +11000,7 @@
     },
     "school-8bf770b88a4c078a": {
       "config": "298fd6e4b831fc511e70c24dfb3a5fdb1451c923a17775a69b50abdfdd3dfc46",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11126,7 +11126,7 @@
     },
     "school-8da930090763f56b": {
       "config": "d164c64bf75d61e1decd3eb37049813a72f7ff3bd6c6a56f184377ce96c046e7",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11154,7 +11154,7 @@
     },
     "school-8e5faed532db980b": {
       "config": "d235337195524529c663e0686e90d532862e35d24c206699e26085e7d2177a70",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11168,7 +11168,7 @@
     },
     "school-8e7b48f42996dfb2": {
       "config": "03f668365b360db5b59a7e3c7308a0f829897ca06cee5fbc0e35bac0b09e310e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11203,7 +11203,7 @@
     },
     "school-8ec6dcce0062a14d": {
       "config": "58ac45fcd3efed47aa45e8b10f7b088337c70ff27be8af3b39e8f8f9ee8509a9",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11238,7 +11238,7 @@
     },
     "school-8f7c5c5793d34918": {
       "config": "d785df38ade71eb5518d68cab4fe5b13a79d9cfe48bed6e4696f15baf6a90fde",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11301,7 +11301,7 @@
     },
     "school-8fff8ce571084c92": {
       "config": "77a8feb42a622cf51e96f35c80b97dadfa9f5889ca68c17efc1cf4d077fe9450",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11336,7 +11336,7 @@
     },
     "school-909545a1bd752fbe": {
       "config": "067f046acb31fab8bc349c0ee04b8f0b21e9e89da2da7342a20ebb5b69f06b9d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11385,7 +11385,7 @@
     },
     "school-913269d980ad63a0": {
       "config": "0bb17a989fb682718c79fac8db3c327ed37189d4adfa89a9730f10183a587368",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11434,7 +11434,7 @@
     },
     "school-91b49e3f8d09a6b3": {
       "config": "2eecbc04500618f3348e0fa63688d551ce9f156bd678040bce07e97dbe822d97",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11455,7 +11455,7 @@
     },
     "school-91fd2769ca13d2e8": {
       "config": "288291f2e2afcfae156b3decfa07dedf65eb01edf599e964c572b71ac40927c6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -11966,7 +11966,7 @@
     },
     "school-9883bcb4ee6c1b55": {
       "config": "ae0bf9a82b9fc1c4cd66bfde5dc969e4475fd27a5d6bbb6174c0a7b3febb6a89",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12113,14 +12113,14 @@
     },
     "school-9a17cdebc4755208": {
       "config": "5d056964fed0a7f232b7beea8a9ca144b987090485b2c02e90edccac0c9f85bf",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-9a2e6b55cc5242b1": {
       "config": "85c2dae8ec02ff4a1084adf983f48a100a0a188d824f1260a27673cb89538f5f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12246,7 +12246,7 @@
     },
     "school-9bf8d8e36befb15a": {
       "config": "2b7cf13b175f179e46356286eee4a472d88687b6becb11f1d1ea63a7e2c1763d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12316,7 +12316,7 @@
     },
     "school-9d09dab0e72d45b1": {
       "config": "7f83c569066ded6c047e43afa8b8df12d3db9ebdd8d6a1cb87b7fdeb86b0fc3e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12379,7 +12379,7 @@
     },
     "school-9d93fa7f7ab4833a": {
       "config": "db510d438bafb01920e46f285a4ee03b50d02c00d7096f008e51b8d55f925094",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12393,7 +12393,7 @@
     },
     "school-9dcba204b81026f4": {
       "config": "86bb568a5026f63b07132d7658fd04575448a18ba76267f98ff04db7d42eb8cf",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12624,7 +12624,7 @@
     },
     "school-a09ccba381402f1d": {
       "config": "19b34ae75f734bc3c4795e398c32a421ef46ec3e3a6095c8e046dcaa16cae91d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12827,7 +12827,7 @@
     },
     "school-a3c850ac4c536ed8": {
       "config": "9f91e08b9964133412c1b94b1ba649051ea354559296b8be00174490b8a83796",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12841,7 +12841,7 @@
     },
     "school-a3d022011804215f": {
       "config": "6e91f0b1dc8f4c677916c483a6241a03ce03bf4830eceaf1c1ea997fbb3d62a0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12939,14 +12939,14 @@
     },
     "school-a4f1520ab1bdb5ec": {
       "config": "2bfdb422fef3ecec36f8f47757f90340b5cf8744527206487c2acf57425932d5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-a53bbb7df22991cc": {
       "config": "4da3f5b07ea38c115b611b989aec8532e16549b27651c59acfe6506e75ec2c7a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -12981,7 +12981,7 @@
     },
     "school-a5716a3c638e56bc": {
       "config": "41d2a942ecdbb947ffc64d15b4137221bd7329421461245f3781f2ed5937784f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13156,7 +13156,7 @@
     },
     "school-a6d5181cdd957869": {
       "config": "ef8a35412e8284036e86d0e104219ea12c092bda952153c65751b55e7ff6a15a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13282,7 +13282,7 @@
     },
     "school-a81e77d48c0d33b4": {
       "config": "f272f6c47f4beb8fa8b6c0a37f8368cec5bd2ee06473e859e696cf5227d8b096",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13359,7 +13359,7 @@
     },
     "school-a8c713c3a356002a": {
       "config": "5c553ad26c78d844a5d668f4ee5bae21dfc071a9362343e617613643a8906ef1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13492,7 +13492,7 @@
     },
     "school-aa4b304983cdb60a": {
       "config": "38e24d62203556d4e56a236aa7833e953616f93d755ac0da70301f343c9e1620",
-      "last_status": "ok",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13541,7 +13541,7 @@
     },
     "school-aaeb13f944fea4ea": {
       "config": "ffb7732a906e9328bcd256a3ff16a9eb80c0cb1b33726fabb072ef1922f07a14",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13646,7 +13646,7 @@
     },
     "school-ac47cb9d4188441c": {
       "config": "78df9e0b6a6885645c50633fefa28435252bc0312a4201066d0d432a54bf1b12",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13779,14 +13779,14 @@
     },
     "school-ad80ffdf242cb8ce": {
       "config": "7df8b02a463043ad6fe00f5aaa86ba584acefe8e2380cb8c420297c55ae137a7",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-ada7495c07ff8ba5": {
       "config": "eeb1ef2798ee036b3dff957c4f263c3a91f9bcb40a8901c7cb30e38d696de69b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13877,7 +13877,7 @@
     },
     "school-aeaf2f7690919192": {
       "config": "f4191524390d4e538663d56232c28aa1806ef65beb4210906e462bd120b675b9",
-      "last_status": "ok",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -13912,14 +13912,14 @@
     },
     "school-af12e69ec6629cae": {
       "config": "6725f1a80174c5f303cd121d89bb37c49b0629de4463d14422da1afef47277dc",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-af13dd97bf88c8b0": {
       "config": "e958c0de07ced0668be0579dc80517e058e937a0812257c935ce68495fea01f8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14087,7 +14087,7 @@
     },
     "school-b1e9cfc4da86e4f8": {
       "config": "fa4ba5094f891dfabe47de51c62e4d43741266a4bd51cc4aed54a2a87acd0a9e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14192,7 +14192,7 @@
     },
     "school-b2f0b97c1d601025": {
       "config": "e526a91c4769fd54f26f4bac2af024170dddbae7a756c01c4dbf78c7d95feba2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14241,7 +14241,7 @@
     },
     "school-b397b8fa081adbbf": {
       "config": "78140a07f8c997f4f287180f42230734719707b4031e00ff596b7d409a92dd2b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14283,7 +14283,7 @@
     },
     "school-b3f96b03feac592f": {
       "config": "e05cd1838a0f39bcd474b746c5c00c24efc52c23de6b1b1571076ae4ed7607a7",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14374,7 +14374,7 @@
     },
     "school-b517a1d1bd71ccd5": {
       "config": "beb704aa58a3122f6a196be70be777652f1c922f06b4245477e1d132bbd17dcd",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14458,7 +14458,7 @@
     },
     "school-b64108364c9cb558": {
       "config": "a25bb05fbe50bd57dbd777073bb0592cf0c26a7845df94833a797288b9bea8bb",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14472,7 +14472,7 @@
     },
     "school-b691a810b0425455": {
       "config": "f2ea0f94b373eedca357c135e677ce4a62e0a6783876b53e1435555de8b16d9b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14598,7 +14598,7 @@
     },
     "school-b836bce0618231d2": {
       "config": "92417e0be1a988c8e4d35b958ccc7f5f1bfb5a34c657b9386626dad0e561fce2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14612,14 +14612,14 @@
     },
     "school-b83e67861e92411e": {
       "config": "3076cc2cfcd69b610e0dd03e20018047092976931e96cc3b54ff41b7f08d9b1f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-b84b645ad0066bf3": {
       "config": "ae3f869a66951ddfd6c35842865d95ea9d137adfb7a2168745f38935a2cd5cdf",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14647,7 +14647,7 @@
     },
     "school-b8774529423f0e2d": {
       "config": "4987ef8826532abf949320b39547f37186c17ad5bf440cea11515efcbd66e3ab",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14829,7 +14829,7 @@
     },
     "school-bb3a202cd85ae17d": {
       "config": "19b643f2ca92ca13a13ad35672d9c615bd9e608de24eb271a25fa9bd269503cf",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -14906,7 +14906,7 @@
     },
     "school-bc91ed964bd1ef7c": {
       "config": "3bad805a7d950233ac3bf2fb587dad322fd3a1ddcd7bb4724e15280ae91af38d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15011,7 +15011,7 @@
     },
     "school-be19f09eca5b29da": {
       "config": "6f54adfe3b4ff2baed1a4007722f9da49b3b85bafa482be90247ef1f00829945",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15060,7 +15060,7 @@
     },
     "school-bf3a0b00c9c5b9a8": {
       "config": "fe40c645044c6f95272dafd1b4ffff2ac151fa1ecbf0c7aa7c878b6889706a34",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15102,7 +15102,7 @@
     },
     "school-bf9aed2ce9f9a9bf": {
       "config": "5abcc13df90fa0932ac618c7338ace7521cf14d97a6edfd8afe5caeb80e3db9b",
-      "last_status": "error",
+      "last_status": "partial",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15151,7 +15151,7 @@
     },
     "school-c03460c250ff954d": {
       "config": "4fb6339e86c169815674448fb90ca05587cca259d818ea7495145fc79caf80ea",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15424,7 +15424,7 @@
     },
     "school-c4d0e6455523c3af": {
       "config": "da406a21421b1527627b3e543ea48e2444155c89f7151bbd0075a3637ebd8ad0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15536,7 +15536,7 @@
     },
     "school-c687b02a909b6fb1": {
       "config": "03b367746bf3f931e2319ccd803cc539c0effa4140d3e3bd9b388e6714fb3ba8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15592,7 +15592,7 @@
     },
     "school-c70e5ed258950f85": {
       "config": "f8f35bcb80926a1a18aacb7b5da6b33fb02108b52ce8bd05b0dea4de8d899200",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15648,7 +15648,7 @@
     },
     "school-c7e544aab06bcc56": {
       "config": "6ec9e267f08606b90043da435afa85d8a331f7d1784172b64cd2a0bd6cd383de",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15718,7 +15718,7 @@
     },
     "school-c93881203f133b58": {
       "config": "16ca71cf00fba41ad527334d63462e0d568ba2c44b7e6c1535a58886cc9c2e20",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15788,7 +15788,7 @@
     },
     "school-ca9de2af9cc4aa60": {
       "config": "8019ade1ebbc0561be652ebef6be997fb17bd96a0bad82652e98f675ec95248f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15830,7 +15830,7 @@
     },
     "school-cb12eec01254b1f4": {
       "config": "cb7954718766bbcceef8a0a7b00a6a06fdb1cfb98e3b02aa3ae216d08224ab1a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -15949,7 +15949,7 @@
     },
     "school-cc82cbd614e6daf0": {
       "config": "a6188d40ef1e1a494668c1aee0d7467d0b4b5a63873fb2ea88bae4f4f6a4a170",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16005,7 +16005,7 @@
     },
     "school-ccf9ecddf8291a65": {
       "config": "51e01df62e740af50b427f793f7e963306c893e5cc716886d4e0eb053e33367c",
-      "last_status": "partial",
+      "last_status": "ok",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16068,7 +16068,7 @@
     },
     "school-ce36908292bef257": {
       "config": "60966fb19465681dc2fdb677d31b56117bcfafa5bbf535edb2f691495b4f94c0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16117,7 +16117,7 @@
     },
     "school-cec945187c0b59c9": {
       "config": "33606af392ba2dadc5f3da72329b32fdf36a0d35bb7c5edb67ad6ae1b9180058",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16194,7 +16194,7 @@
     },
     "school-cfc5806d469cf3e0": {
       "config": "0715aefb9cad4d0452bab41466b28b381d0733a248ae789ce0bd934f5606dfdb",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16271,7 +16271,7 @@
     },
     "school-d1132af422703d3b": {
       "config": "777781ba3be2688e73f087e6b957ff48f3b340c23067d9b9731e22bf69407b58",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16306,7 +16306,7 @@
     },
     "school-d19df99b0ed48865": {
       "config": "3645cf16bc335b8e71333174b8e0fc06170bb04e5c8898561f04649390d98e7d",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16327,7 +16327,7 @@
     },
     "school-d1e0fa279c3aa1a8": {
       "config": "d54554034bc83b8561f1ed29b1953867564f831a2cc244683ba4d4a74b1166ec",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16348,7 +16348,7 @@
     },
     "school-d221fc4444c0565d": {
       "config": "7e7ed66ab1a1f7037289b02bdd991fd7df24fdb3d0088fb990eb9f8009915944",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16467,7 +16467,7 @@
     },
     "school-d44e8294af8c980b": {
       "config": "77395266be027d83685e0e07f0413d10357891f73b402423dbaf2cf946dfe427",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16565,7 +16565,7 @@
     },
     "school-d4ff57cb7ac0435e": {
       "config": "0f4ef60b844828b8658178740b36098a7d9505b0a721e6ea2aceff3ca2a90697",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16628,7 +16628,7 @@
     },
     "school-d5f015bd5440329e": {
       "config": "a95693c3f941cbee04345c41b0a00ba601a6997e115a1c03974cbc0cd036e5c0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16705,7 +16705,7 @@
     },
     "school-d6d8cf6f7c5d1ebb": {
       "config": "7511376511d69a6ac5ad30a5ea2c20b41afc41b99a41689cd772a83ecd052154",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16726,7 +16726,7 @@
     },
     "school-d74b792a1ebc8eb7": {
       "config": "c8d56d3ba458e742297745ab77d44c7e30c861017158bcc7dbd3659e95049a6b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16782,7 +16782,7 @@
     },
     "school-d86c8e090c85a506": {
       "config": "0b98474b122c9f5554c154e20aebec7725421a5f75798d0d73e8944ae356fa3a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16873,7 +16873,7 @@
     },
     "school-d94cef6671520d2c": {
       "config": "24206ab37fd186c871dfd48510c5c94054d9e01c98db9024cf54c606b21aa783",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -16992,7 +16992,7 @@
     },
     "school-dad6489df7988f31": {
       "config": "2cee9f956f6dcde239ec7ed3e8a0e6f4db10466e16eb6f23c574ca441b37f208",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17013,7 +17013,7 @@
     },
     "school-db07849b3ff29733": {
       "config": "766979c42a145ffbdd11a203c39ebe463c16bb8c5a0c349f982f706ebcf288f6",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17118,7 +17118,7 @@
     },
     "school-dcc25be0e9b9dd66": {
       "config": "207b2ba3369ad3eb8cef2a47597590fa2deb41bb4a84ed8778df7d96c06858c5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17223,7 +17223,7 @@
     },
     "school-de1a11c12ced168b": {
       "config": "0520d1834a0602115defdbe86cf9fd3d7092f7708f31490ba399c0829a072aaa",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17258,7 +17258,7 @@
     },
     "school-de59752620aa2d44": {
       "config": "abff04035fc3843482a1057b42734efea41902be1236e53c295b2e068577a77f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17412,7 +17412,7 @@
     },
     "school-e243a14165095925": {
       "config": "e078e736b4a49182aa364cfbb779405457cfa108e8d1a83db3d970cef3abfaf1",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17552,7 +17552,7 @@
     },
     "school-e3a0e49904667d41": {
       "config": "4e1ea6ebecd4c0d07c40d6be721ba25b3bc016b8c07021e8782632155c88c394",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17566,7 +17566,7 @@
     },
     "school-e425be68a8c8fce4": {
       "config": "450b27e549fbacfc5b7174b6d4672a394f466fcbcce3b01e404ccff7043b817f",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17615,7 +17615,7 @@
     },
     "school-e4b5dfdd422f5859": {
       "config": "6700c8a702beaeaebbb2db68f6e618342595656267f920837fa8a0b0ec54f51e",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17706,7 +17706,7 @@
     },
     "school-e6427692dacb0667": {
       "config": "3ef9705f2c09dce3bfdf83600ed17426f8ef5488ff204e1835f22d2596c7412a",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17755,14 +17755,14 @@
     },
     "school-e71651d64bf01761": {
       "config": "c57066c3a0e5334170b061a497e42d11f28a460c7d225cdfdee9b0e6fc23e347",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
     },
     "school-e725812069f6d7cc": {
       "config": "009e0b971c4abb4cf7a24e9eb6bb5ce19d976ae059f55bcbbd477cec3d3387b2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17867,7 +17867,7 @@
     },
     "school-e8ca13bda4469f1f": {
       "config": "7a6f81a619c1c8d71c01e39abbe1dceb5be68fe689ceb51a1d840e621fccf503",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -17986,7 +17986,7 @@
     },
     "school-eabffa9dc9e85f50": {
       "config": "cc579a4f50c2dc20a3fb898c303b82d85b7a46858c958770f0c9d8968907c385",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18007,7 +18007,7 @@
     },
     "school-eba57562b6e53430": {
       "config": "83930341b79795e74c28e027cb69066692fe079984ad217b2c84700aef8b9f2b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18189,7 +18189,7 @@
     },
     "school-edfeba14469f8130": {
       "config": "dfbb3261023652acd47c0d193a31ddf852252bf3e76655bc4bab39bd046f7ad8",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18315,7 +18315,7 @@
     },
     "school-ef9d9674eb174422": {
       "config": "4f60db72d01dd351af794b64419fca9371b47a6a6224feb5684006120e77f409",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18357,7 +18357,7 @@
     },
     "school-f002fd02b3453cab": {
       "config": "9fc28454764575a0bbb5f6da63ce94665ab92bbf7a85e7ee45d8234eb47cb4c5",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18371,7 +18371,7 @@
     },
     "school-f03905e762b929b3": {
       "config": "3dd1775321aeaedf7e68b9a95815efc76c1fad5da9ef3bba4c22d48a9fa6aebe",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18406,7 +18406,7 @@
     },
     "school-f0e9a3cfef27dcdf": {
       "config": "98e761e0b4889a582b0db61a480885f97d1960c53758579a4cc8a8765fcadb49",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18483,7 +18483,7 @@
     },
     "school-f2aeb5cbe9e35a58": {
       "config": "a31ad693d00241236f48bbb73361ce172029115be027d51cc038323a2a561cf2",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18560,7 +18560,7 @@
     },
     "school-f423817fff74cc19": {
       "config": "3171fb9ef708da9bf0a9f03fdce8c704b7f31198c6160ca8f631a8ca0e9ae4c0",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18623,7 +18623,7 @@
     },
     "school-f53492da59fcf5a1": {
       "config": "0e1f287ed9c09ab65cf34ca6df49e65ee372752df1aa1bc9b340d15ab7171b61",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -18798,7 +18798,7 @@
     },
     "school-f70d6f00260cf794": {
       "config": "06b7f182009654356fcd03f591be51ab8a0758c523c524ede6e79253b9540d38",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -19134,7 +19134,7 @@
     },
     "school-fab13b035dce2514": {
       "config": "c6e64fa9c312cba9e460a4851e67616357eeb26d6966546102c34e66827fad83",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -19288,7 +19288,7 @@
     },
     "school-fc47ee762e74f4e7": {
       "config": "72e71849885ca097a708a3ca3468130c12af50cab7034b8797c78f6201c7d482",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -19337,7 +19337,7 @@
     },
     "school-fdc7816d3b9e2afd": {
       "config": "26d9b722e87d901279bd37e71b86674ea3ea3bd97e99bcdee0e9ecb5937bf542",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -19365,7 +19365,7 @@
     },
     "school-fed6f9b6ad87d931": {
       "config": "4e9f26a39ec3a873e208b1a928756f943888c7fc3cb8c8beb2ad3bc734de5b47",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
       "records": {},
       "version": 1
@@ -19428,9 +19428,15 @@
     },
     "school-fffa8ce8a7063b0a": {
       "config": "08c913092639292f20b05221f8f9bd3accdb2293cec19b5633dd25f4f1707b20",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "school",
-      "records": {},
+      "records": {
+        "40daed23e66807b3a3a138e5e5d6d1df72501ba356cd002f0eae9d1c3cd946b7": {
+          "checked_at": 1798616029,
+          "http_status": 503,
+          "retry_until": 1798616629
+        }
+      },
       "version": 1
     },
     "school-fffe9e88f5a78571": {
@@ -19470,21 +19476,21 @@
     },
     "uni-parthenope": {
       "config": "b73d30db2889a44f5fd4b4e653866abff05aeda5fed8bf815c227b9e3ae082cb",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "university",
       "records": {},
       "version": 1
     },
     "uni-salerno": {
       "config": "7a38b7613b096966bfc5ceee710dfeffb6b88eedec62ce1ca2b86a3c09d94a76",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "university",
       "records": {},
       "version": 1
     },
     "uni-salerno-docenza": {
       "config": "7a6db48146e8d365e35f27d8f06c4abf816e7066aa6766b3424ea00b466a215b",
-      "last_status": "partial",
+      "last_status": "error",
       "profile": "special",
       "records": {},
       "version": 1
@@ -19506,7 +19512,7 @@
   },
   "burc": {
     "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_21_15_30.pdf": {
-      "failures": 7,
+      "failures": 8,
       "revision": ""
     },
     "https://burc.regione.campania.it/eBurcWeb/BurcPdfOutput/Burc_2026_12_23_17_30.pdf": {
@@ -19536,7 +19542,7 @@
       "revision": "2025-01-28T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0151a580db5d408192762928b4af8e05": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -19545,7 +19551,7 @@
           "https://portale.inpa.gov.it/api/media/cfa29687-b6e4-4269-acf9-d71595d05973"
         ],
         "entity": "Comune di Torre Annunziata",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19559,10 +19565,6 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=01d2d5ebb595425bbc286503467523d7": {
       "failures": 0,
       "revision": "2026-12-17T15:00:00Z"
-    },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=01d6d743e85242e798bb9d439d2ed768": {
-      "failures": 0,
-      "revision": "2026-12-14T19:35:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=02a032287cc6493f88430a62a84bafbb": {
       "failures": 0,
@@ -19593,7 +19595,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=05e3b4cf5b704fe1a455cac13dad597f": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "09 Gennaio 2027 23:59",
         "deadline": "2027-01-09",
@@ -19603,7 +19605,7 @@
         ],
         "entity": "Comune di Torre del Greco",
         "issuer_url": "https://comune.torredelgreco.na.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19621,6 +19623,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0728fba176884d03bad83557191de15a": {
       "failures": 0,
       "revision": "2026-12-22T18:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=078ad61d926c4cbcbbde3e1e52016a0b": {
+      "failures": 0,
+      "revision": "2026-09-08T07:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=07be8cab8e9c47f4b0484c66d32ce6fa": {
       "failures": 0,
@@ -19643,7 +19649,7 @@
       "revision": "2026-12-24T11:40:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=09fa6202a4464ec2bab39e3f294b5382": {
-      "failures": 11,
+      "failures": 12,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -19652,7 +19658,7 @@
           "https://portale.inpa.gov.it/api/media/dfe6485b-5746-4e9d-9ee1-6e797536c335"
         ],
         "entity": "Istituto Nazionale di Geofisica e Vulcanologia – INGV",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19672,7 +19678,7 @@
       "revision": "2025-02-05T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0b5c17b2d1eb4224a68d829c75e109d0": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "22 Gennaio 2027 23:59",
         "deadline": "2027-01-22",
@@ -19682,7 +19688,7 @@
         ],
         "entity": "Comune di Cancello Ed Arnone",
         "issuer_url": "https://cloud.urbi.it/urbi/progs/urp/ur1UR033.sto?DB_NAME=wt00002765&NodoSel=23",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19702,7 +19708,7 @@
       "revision": "2026-12-24T09:37:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0bd47a8ac1dc4e3dad56e3ad5875602b": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "07 Gennaio 2027 14:00",
         "deadline": "2027-01-07",
@@ -19712,7 +19718,7 @@
         ],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/concorsi-pubblici",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -19735,6 +19741,10 @@
       "failures": 0,
       "revision": "2026-03-03T12:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0d9f7894f8d04f93bb5451f902a63919": {
+      "failures": 0,
+      "revision": "2026-09-23T07:30:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=0dff553ee3f2480bbb407a6e4540232d": {
       "failures": 0,
       "revision": "2026-12-17T13:00:00Z"
@@ -19747,31 +19757,8 @@
       "failures": 0,
       "revision": "2026-12-21T23:01:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c": {
-      "failures": 14,
-      "review": {
-        "closing": "29 Dicembre 2026 23:59",
-        "deadline": "2026-12-29",
-        "deadline_time": "23:59",
-        "documents": [
-          "https://portale.inpa.gov.it/api/media/6669fb0a-380e-4833-9649-645863f05a8f",
-          "https://portale.inpa.gov.it/api/media/0628ced9-1e5e-4b48-bd1d-cd6d3db2e2d6"
-        ],
-        "entity": "Comune di Sant’Anastasia",
-        "issuer_url": "https://www.comune.santanastasia.na.it",
-        "last_checked": "2026-12-29",
-        "portal_open": true,
-        "priority": 3,
-        "priority_reason": null,
-        "province": "Campania",
-        "reason": "Più allegati principali plausibili",
-        "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 1 OPERATORE ESPERTO APPARTENENTE ALL’AREA DEGLI OPERATORI ESPERTI – UFFICIO DI STAFF DEL SNDACO, EX ART. 90 D. Lgs. N. 267/2000.",
-        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c2dbb04f3e4ae08b55c8251db6452c"
-      },
-      "revision": "2026-12-14T19:00:00Z"
-    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=11c4c12aac7e4dabbe926ab3a94042e9": {
-      "failures": 11,
+      "failures": 12,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -19780,7 +19767,7 @@
           "https://portale.inpa.gov.it/api/media/b343c966-4324-4089-a07c-91742a81073a"
         ],
         "entity": "Istituto Nazionale di Geofisica e Vulcanologia – INGV",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19791,8 +19778,16 @@
       },
       "revision": "2026-12-18T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=12412c47e3d646aba812ccc2d1cfd28b": {
+      "failures": 0,
+      "revision": "2026-12-29T22:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=135a3a26f3c64899a4bc084a85643a2c": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13855a1a87204e82944349b4ad46dc0d": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -19801,7 +19796,7 @@
           "https://portale.inpa.gov.it/api/media/9a2d759e-1dcf-4ae6-ada6-bc2a5fea8e44"
         ],
         "entity": "Comune di Torre Annunziata",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19813,7 +19808,7 @@
       "revision": "2026-12-15T19:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=138fe19cec7b4e5581fa791d3ea5942b": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "21 Gennaio 2027 23:59",
         "deadline": "2027-01-21",
@@ -19823,7 +19818,7 @@
           "https://portale.inpa.gov.it/api/media/213b7c3f-8a98-4651-ac75-5f66b25a463b"
         ],
         "entity": "Comune di Vibonati",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19839,7 +19834,7 @@
       "revision": "2026-12-24T12:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=13f44fa06aab4f0ba74afef2c51a9b4a": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "01 Febbraio 2027 23:59",
         "deadline": "2027-02-01",
@@ -19848,7 +19843,7 @@
           "https://portale.inpa.gov.it/api/media/3663b0ea-4892-4e4a-9d49-3f7b331d2601"
         ],
         "entity": "Comune di Pozzuoli",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19860,7 +19855,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=14415f441499465f8e5a88dc62323510": {
-      "failures": 11,
+      "failures": 12,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -19870,7 +19865,7 @@
         ],
         "entity": "Comune di Qualiano",
         "issuer_url": "https://www.comune.qualiano.na.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19890,7 +19885,7 @@
       "revision": "2026-02-04T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=152921feaf2e4aa78c2f766a1e61f68d": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "16 Gennaio 2027 23:59",
         "deadline": "2027-01-16",
@@ -19899,7 +19894,7 @@
           "https://portale.inpa.gov.it/api/media/fa8c8327-4694-4164-a024-417a811908b7"
         ],
         "entity": "Comune di Pontecagnano Faiano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -19918,13 +19913,17 @@
       "failures": 0,
       "revision": "2026-12-17T23:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=16f1583a32574119a4b18b83e575100d": {
+      "failures": 0,
+      "revision": "2026-12-29T22:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=173bd802fe24470c864885b8819d05bb": {
+      "failures": 0,
+      "revision": "2026-10-13T12:30:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=17e76bf8919640d2ac84c2393453a6a0": {
       "failures": 0,
       "revision": "2025-08-26T08:47:00Z"
-    },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=187b2742e949470bae7fcd004ec7c668": {
-      "failures": 0,
-      "revision": "2026-12-18T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=18d9144ea29e4029b3bcf2c7e31a5092": {
       "failures": 0,
@@ -19943,7 +19942,7 @@
       "revision": "2024-10-31T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1b7c868cab184cbe9d8ba9e900ffb821": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "07 Gennaio 2027 23:59",
         "deadline": "2027-01-07",
@@ -19952,7 +19951,7 @@
           "https://portale.inpa.gov.it/api/media/b7be6612-3968-4802-9af3-dd39a892fb1b"
         ],
         "entity": "AZIENDA SPECIALE SELE INCLUSIONE – AZIENDA TERRITORIALE PER I SERVIZI ALLA PERSONA",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -19963,9 +19962,21 @@
       },
       "revision": "2026-11-27T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1c4b93e3800846e89704ad950126f24c": {
+      "failures": 0,
+      "revision": "2026-10-14T10:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1c91949931fa4a58a3cc713584b51281": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1d288f03bdfb463fb00308b3cbf90f9f": {
       "failures": 0,
       "revision": "2026-12-18T16:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=1d6e10083253400d996d7310e58b3bae": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=20cb9dcda3184e31b9e0ea09baecb7fb": {
       "failures": 0,
@@ -20028,7 +20039,7 @@
       "revision": "2026-12-09T10:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2831a23c0a65465ebf8114090a5ee224": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "04 Gennaio 2027 12:00",
         "deadline": "2027-01-04",
@@ -20036,7 +20047,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Salerno",
         "issuer_url": "https://www.unisa.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20088,7 +20099,7 @@
       "revision": "2026-12-17T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2fe796b07cfd490b927a59e87d949183": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "14 Gennaio 2027 12:00",
         "deadline": "2027-01-14",
@@ -20098,7 +20109,7 @@
         ],
         "entity": "Agenzia Nazionale per L’Amministrazione e La Destinazione Dei Beni Sequestrati e Confiscati alla Criminalita’ Organizzata",
         "issuer_url": "https://www.benisequestraticonfiscati.it/",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20110,7 +20121,7 @@
       "revision": "2026-12-15T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=2ff7cd7f080142a88e192f93a36aea56": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20118,7 +20129,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20182,7 +20193,7 @@
       "revision": "2026-12-23T18:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=399cccbf344c46cab7b378b335b47ec6": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20192,7 +20203,7 @@
         ],
         "entity": "Comune di Sant’Arpino",
         "issuer_url": "https://www.comune.santarpino.ce.it/it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20223,8 +20234,12 @@
       "failures": 0,
       "revision": "2026-12-21T09:57:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3c992e6d0b594261bbff068cf68f22cb": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20233,7 +20248,7 @@
           "https://portale.inpa.gov.it/api/media/3d2fbdcc-1978-4465-a24a-ec676f36ba07"
         ],
         "entity": "Comune di Ercolano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20248,8 +20263,12 @@
       "failures": 0,
       "revision": "2025-06-22T22:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3dc5769fbe6a4ea794c1700742b453f8": {
+      "failures": 0,
+      "revision": "2026-12-29T22:59:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3e5ff13adc404dfabf1d9ba71183df25": {
-      "failures": 6,
+      "failures": 7,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -20259,7 +20278,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.653%20RIC%20ICB",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20273,6 +20292,27 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3eb800ff31454e398f52016a24b7e6ab": {
       "failures": 0,
       "revision": "2026-12-24T09:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ecdca3e324c42779f3624d8056842b6": {
+      "failures": 1,
+      "review": {
+        "closing": "29 Gennaio 2027 23:59",
+        "deadline": "2027-01-29",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/36299e30-7ab7-473a-a73e-7b84a7f6300a"
+        ],
+        "entity": "Comune di Napoli",
+        "last_checked": "2026-12-30",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Budget documentale da recuperare",
+        "title": "CONCORSO PUBBLICO, PER ESAMI, PER IL RECLUTAMENTO A TEMPO PIENO E INDETERMINATO DI COMPLESSIVE N. 42 UNITÀ DI PERSONALE",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3ecdca3e324c42779f3624d8056842b6"
+      },
+      "revision": "2026-12-29T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3f7e81ff41ac4dd8b10f184d11c19d81": {
       "failures": 0,
@@ -20315,7 +20355,7 @@
       "revision": "2026-12-15T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4494e8e8285a423c87045bf836e2fcb0": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20325,7 +20365,7 @@
         ],
         "entity": "Comune di Sant’Arpino",
         "issuer_url": "https://www.comune.santarpino.ce.it/it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20344,6 +20384,10 @@
       "failures": 0,
       "revision": "2026-12-28T23:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=458f7416bde945419919ab27211bb297": {
+      "failures": 0,
+      "revision": "2026-12-29T22:59:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=45b67b0b2fe1413695f425ae88e6a52f": {
       "failures": 0,
       "revision": "2026-12-24T12:00:00Z"
@@ -20361,7 +20405,7 @@
       "revision": "2026-02-02T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=46be55dae8d74cbfa2c27749ac27c1f6": {
-      "failures": 11,
+      "failures": 12,
       "review": {
         "closing": "18 Gennaio 2027 12:00",
         "deadline": "2027-01-18",
@@ -20371,7 +20415,7 @@
         ],
         "entity": "Provincia di Avellino",
         "issuer_url": "https://www.provincia.avellino.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20398,6 +20442,10 @@
       "failures": 0,
       "revision": "2026-07-07T07:19:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4b9c0a03220a419695402b2701df0f9a": {
+      "failures": 0,
+      "revision": "2026-10-02T18:23:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4cab36946e6947129952b5e2ee405a7b": {
       "failures": 0,
       "revision": "2026-01-28T09:00:00Z"
@@ -20419,7 +20467,7 @@
       "revision": "2025-12-15T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4ed48dc7f2b34704bb225ee0457da62f": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -20429,7 +20477,7 @@
         ],
         "entity": "Provincia di Avellino",
         "issuer_url": "https://www.provincia.avellino.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20441,7 +20489,7 @@
       "revision": "2026-12-07T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=4fe29b4b6ace4ef6b4fa0c49d6d0d6ef": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20449,7 +20497,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20476,8 +20524,12 @@
       "failures": 0,
       "revision": "2026-12-04T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=521390c019da45a0b2f8974eab29e855": {
+      "failures": 0,
+      "revision": "2026-12-29T22:59:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=528c9023e3584dfbad91f90b3b1acc07": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "05 Gennaio 2027 23:59",
         "deadline": "2027-01-05",
@@ -20486,7 +20538,7 @@
           "https://portale.inpa.gov.it/api/media/bb258273-89d4-4980-8eab-b3e6fb5c2a3b"
         ],
         "entity": "Comune di Pozzuoli",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20510,7 +20562,7 @@
       "revision": "2026-12-17T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=53f3218f95414cc580e7cd7ac119bb1e": {
-      "failures": 8,
+      "failures": 9,
       "review": {
         "closing": "20 Gennaio 2027 23:59",
         "deadline": "2027-01-20",
@@ -20520,7 +20572,7 @@
         ],
         "entity": "Comune di Laviano",
         "issuer_url": "https://www.comune.laviano.sa.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20530,6 +20582,10 @@
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=53f3218f95414cc580e7cd7ac119bb1e"
       },
       "revision": "2026-12-21T11:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=54678a0323a14330914e23bc144d716d": {
+      "failures": 0,
+      "revision": "2026-10-01T10:50:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=55b136a5145a4e9995607d15660e9ebe": {
       "failures": 0,
@@ -20568,7 +20624,7 @@
       "revision": "2026-02-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=5b8a302d30a641fb923437b15389685a": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "15 Gennaio 2027 23:59",
         "deadline": "2027-01-15",
@@ -20577,7 +20633,7 @@
           "https://portale.inpa.gov.it/api/media/754094c5-3679-40fd-952a-8cc1b8ef6380"
         ],
         "entity": "Comunita’ Montana Vallo di Diano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20624,12 +20680,20 @@
       "failures": 0,
       "revision": "2026-12-28T17:46:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=61213296f9394b509293fec7160179df": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=61392151f2b148c18f4a1746520dbc1c": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6301eecf80fe4c2fa0e3c812f97457e6": {
       "failures": 0,
       "revision": "2026-12-24T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=636877f2f2904427a519972b6fbb6882": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "21 Gennaio 2027 23:59",
         "deadline": "2027-01-21",
@@ -20637,7 +20701,7 @@
         "documents": [],
         "entity": "Ambito Territoriale Ottimale di Avellino",
         "issuer_url": "https://www.halleyweb.com/atoavellino/zf/index.php/bandi-di-concorso",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20668,6 +20732,10 @@
       "failures": 0,
       "revision": "2026-12-22T23:01:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=65252d22b65242d7b4d36883b166dd52": {
+      "failures": 0,
+      "revision": "2026-10-12T22:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=65d0a41dbd35461898e147749235c5c9": {
       "failures": 0,
       "revision": "2026-12-23T19:10:00Z"
@@ -20679,6 +20747,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=67049773f27548c8900b5c4ab99c13b7": {
       "failures": 0,
       "revision": "2026-12-24T17:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=67d3a3bfd49444d4b13f432f1b7f33bf": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=68018677622340feb2b99b118dc8f0d7": {
       "failures": 0,
@@ -20720,12 +20792,16 @@
       "failures": 0,
       "revision": "2026-02-23T11:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6d82334beed14fe48cacbfa026065dd2": {
+      "failures": 0,
+      "revision": "2026-10-09T09:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ea920a8b3ef463cb6d2f5fbae330035": {
       "failures": 0,
       "revision": "2026-01-23T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=6ed2e6944d104533b3c50baf171f6e5f": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -20734,7 +20810,7 @@
           "https://portale.inpa.gov.it/api/media/a7e96fd0-dad9-4b95-b5a4-1fd7b98860f4"
         ],
         "entity": "Stazione Zoologica",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -20806,7 +20882,7 @@
       "revision": "2026-11-30T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=75764cf69cf54a958602e6e5fff2bd77": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "15 Gennaio 2027 23:59",
         "deadline": "2027-01-15",
@@ -20816,7 +20892,7 @@
         ],
         "entity": "Comune di Castel San Giorgio",
         "issuer_url": "https://www.comune.castelsangiorgio.sa.it/sito/trasparenza/5056/bandi-di-concorso",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -20834,6 +20910,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7672c663c9ed4aad9909e826faab18c7": {
       "failures": 0,
       "revision": "2026-12-28T22:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=78f0dd4aadc64abaa62939effc5cf07e": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=7953bf2ebb024a62b2baa175de309f79": {
       "failures": 0,
@@ -20896,7 +20976,7 @@
       "revision": "2026-12-28T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=81f20d85f9d548edb162aa5824ab9468": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "14 Gennaio 2027 14:00",
         "deadline": "2027-01-14",
@@ -20904,7 +20984,7 @@
         "documents": [],
         "entity": "Universita’ degli Studi di Napoli Federico II",
         "issuer_url": "https://www.unina.it/it/ateneo/concorsi-e-borse-di-studio/mobilita-personale",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20927,6 +21007,10 @@
       "failures": 0,
       "revision": "2026-12-19T12:30:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=82f331c6845c43089ac5c767cea221d5": {
+      "failures": 0,
+      "revision": "2026-09-10T10:15:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=831f5b72d0d746278e93bbbc26a1ef27": {
       "failures": 0,
       "revision": "2026-03-11T14:00:00Z"
@@ -20948,7 +21032,7 @@
       "revision": "2026-12-28T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8500adab57d34bf19cc9aff28f35c577": {
-      "failures": 8,
+      "failures": 9,
       "review": {
         "closing": "07 Gennaio 2027 14:00",
         "deadline": "2027-01-07",
@@ -20957,7 +21041,7 @@
           "https://portale.inpa.gov.it/api/media/da2d5294-3aee-4270-a4bf-198ab4491fb7"
         ],
         "entity": "Comune di Positano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -20989,7 +21073,7 @@
       "revision": "2026-12-24T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86c51f477a8546eda7072ecaa0b70e0e": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "08 Gennaio 2027 23:59",
         "deadline": "2027-01-08",
@@ -20999,7 +21083,7 @@
           "https://portale.inpa.gov.it/api/media/ac09a2f4-0c8b-437a-aa66-2a95fa526ce4"
         ],
         "entity": "Comune di Pollena Trocchia",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21014,28 +21098,9 @@
       "failures": 0,
       "revision": "2026-12-24T08:30:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521": {
-      "failures": 13,
-      "review": {
-        "closing": "29 Dicembre 2026 23:59",
-        "deadline": "2026-12-29",
-        "deadline_time": "23:59",
-        "documents": [
-          "https://portale.inpa.gov.it/api/media/feeb1b02-d568-413c-b930-9baf7bdb0101",
-          "https://portale.inpa.gov.it/api/media/6521eb83-8289-4839-8c2a-a5dca0e261ea"
-        ],
-        "entity": "Comune di Sant’Anastasia",
-        "issuer_url": "https://www.comune.santanastasia.na.it",
-        "last_checked": "2026-12-29",
-        "portal_open": true,
-        "priority": 4,
-        "priority_reason": null,
-        "province": "Campania",
-        "reason": "Lettura di un profilo non prioritario rinviata",
-        "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 3 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
-        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=86dd19555b7e49d18045cccf31d54521"
-      },
-      "revision": "2026-12-14T19:00:00Z"
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=882280a23ae9486f8c23c48c99869549": {
+      "failures": 0,
+      "revision": "2026-10-06T07:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=883cca5ab3a54026accfd694d5940a94": {
       "failures": 0,
@@ -21068,6 +21133,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8ba5571dd0594427bcb20f2162b58517": {
       "failures": 0,
       "revision": "2026-12-03T22:30:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8be8b34c544449119380ed9c18c6e1ad": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=8bfb9876e4024e37b46cec3644aa5bed": {
       "failures": 0,
@@ -21126,7 +21195,7 @@
       "revision": "2026-02-17T16:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=936f58c27eb44ed5906657218cc7a7ae": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "08 Gennaio 2027 18:00",
         "deadline": "2027-01-08",
@@ -21136,7 +21205,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=331.11%20RIC%20IPCB",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21147,27 +21216,9 @@
       },
       "revision": "2026-12-09T17:00:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0": {
-      "failures": 14,
-      "review": {
-        "closing": "29 Dicembre 2026 12:00",
-        "deadline": "2026-12-29",
-        "deadline_time": "12:00",
-        "documents": [
-          "https://portale.inpa.gov.it/api/media/ec28ee28-9401-413e-9295-91de9198ec25"
-        ],
-        "entity": "Comune di Sant’Arsenio",
-        "issuer_url": "https://www.comune.santarsenio.sa.it",
-        "last_checked": "2026-12-29",
-        "portal_open": true,
-        "priority": 3,
-        "priority_reason": null,
-        "province": "Campania",
-        "reason": "Budget documentale da recuperare",
-        "title": "avviso pubblico per la stabilizzazione, ai sensi dell’art. 3, comma 5, del D.L. 22 aprile 2023, n. 44, convertito con modificazioni dalla Legge 21 giugno 2023, n. 74, di n. 2 unità di personale, già assunte con contratto di lavoro subordinato a tempo determinato nell’ambito del PNRR (art. 31-bis del D.L. n. 152/2021), da inquadrare nell’Area degli Istruttori (profilo professionale di Istruttore Te",
-        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9457a5ea69b04843807183d8a8dfb9e0"
-      },
-      "revision": "2026-12-07T13:00:00Z"
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=94191714df8d43dbaa700308ffae4103": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=950a3f8b6f0b489d9900a28aa7ab0b11": {
       "failures": 0,
@@ -21190,7 +21241,7 @@
       "revision": "2026-12-11T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=990ac6313dd94bf7b73e950b4d99544d": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "14 Gennaio 2027 23:59",
         "deadline": "2027-01-14",
@@ -21200,7 +21251,7 @@
         ],
         "entity": "Comune di Castel San Giorgio",
         "issuer_url": "https://www.comune.castelsangiorgio.sa.it/sito/trasparenza/5056/bandi-di-concorso",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21224,7 +21275,7 @@
       "revision": "2026-07-07T07:10:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9a806b600f75432b90d58cb0d88cb4d6": {
-      "failures": 11,
+      "failures": 12,
       "review": {
         "closing": "18 Gennaio 2027 23:59",
         "deadline": "2027-01-18",
@@ -21233,7 +21284,7 @@
           "https://portale.inpa.gov.it/api/media/72e37193-d3e5-48f7-af75-dfc7928bd2c7"
         ],
         "entity": "Istituto Nazionale di Geofisica e Vulcanologia – INGV",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21243,6 +21294,10 @@
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9a806b600f75432b90d58cb0d88cb4d6"
       },
       "revision": "2026-12-18T13:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9ac2311b42984557a5ba19631a29cc3d": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9ace7cc7f672489b88a3db0ea354356c": {
       "failures": 0,
@@ -21272,6 +21327,10 @@
       "failures": 0,
       "revision": "2026-12-17T13:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9df16525e748455cadbdb51130330eed": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9e171a63d8df4117b627f5bb46f04014": {
       "failures": 0,
       "revision": "2026-02-20T13:00:00Z"
@@ -21300,16 +21359,12 @@
       "failures": 0,
       "revision": "2026-12-24T08:00:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9f3d9d01ad134d95a3ac92c5440e9975": {
-      "failures": 0,
-      "revision": "2026-12-18T15:45:00Z"
-    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9f6334ed69724c638a150c99eeccfb93": {
       "failures": 0,
       "revision": "2026-12-28T17:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=9fae75b23d07472e96ee7058d94ef895": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "13 Gennaio 2027 23:59",
         "deadline": "2027-01-13",
@@ -21319,7 +21374,7 @@
         ],
         "entity": "Ministero dell’Interno – Dipartimento dei Vigili del Fuoco – DCAFFGEN Area I – Concorsi d’accesso",
         "issuer_url": "https://www.vigilfuoco.it/",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21415,7 +21470,7 @@
       "revision": "2026-12-24T12:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=aa429a4ecbe346e59932cf0b2f4fd1cb": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "16 Gennaio 2027 23:59",
         "deadline": "2027-01-16",
@@ -21424,7 +21479,7 @@
           "https://portale.inpa.gov.it/api/media/977bce47-ca7f-4758-bd0d-c2f9f0e9e99e"
         ],
         "entity": "Comune di Pontecagnano Faiano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21468,7 +21523,7 @@
       "revision": "2025-06-30T11:55:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ad44aa29bee343e5b8a1e3495186efa0": {
-      "failures": 11,
+      "failures": 12,
       "review": {
         "closing": "18 Gennaio 2027 12:00",
         "deadline": "2027-01-18",
@@ -21477,7 +21532,7 @@
           "https://portale.inpa.gov.it/api/media/fccb8713-72dc-450a-8ea9-40fa266bc4ea"
         ],
         "entity": "Provincia di Avellino",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21489,7 +21544,7 @@
       "revision": "2026-12-18T11:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ae1bb3c2174a48bb9f746b4929ef0352": {
-      "failures": 6,
+      "failures": 7,
       "review": {
         "closing": "07 Gennaio 2027 23:59",
         "deadline": "2027-01-07",
@@ -21499,7 +21554,7 @@
         ],
         "entity": "Provincia di Salerno",
         "issuer_url": "https://trasparenza.provincia.salerno.it/archivio22_bandi-di-concorso_0_17482_806_1.html",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21515,7 +21570,7 @@
       "revision": "2026-12-18T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=af960202c38343228e580aafe5fe3b50": {
-      "failures": 14,
+      "failures": 15,
       "review": {
         "closing": "30 Dicembre 2026 23:59",
         "deadline": "2026-12-30",
@@ -21524,7 +21579,7 @@
           "https://portale.inpa.gov.it/api/media/7c7a4628-a256-47c3-917c-3cbd61f4a8fe"
         ],
         "entity": "Comune di San Gennaro Vesuviano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21544,7 +21599,7 @@
       "revision": "2026-12-24T09:30:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b16bfea1510f462b85c55b19971ba9d3": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "06 Gennaio 2027 20:29",
         "deadline": "2027-01-06",
@@ -21553,7 +21608,7 @@
           "https://portale.inpa.gov.it/api/media/9168bcb5-23db-4313-adbe-cc9be4583109"
         ],
         "entity": "Comune di Camposano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21569,7 +21624,7 @@
       "revision": "2026-12-22T17:36:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b2cfc329d38b4f5ea56a7c13d1e10d6f": {
-      "failures": 6,
+      "failures": 7,
       "review": {
         "closing": "23 Gennaio 2027 23:59",
         "deadline": "2027-01-23",
@@ -21579,7 +21634,7 @@
         ],
         "entity": "Provincia di Salerno",
         "issuer_url": "https://trasparenza.provincia.salerno.it/archivio22_bandi-di-concorso_0_17479_806_1.html",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -21595,7 +21650,7 @@
       "revision": "2026-12-17T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b3cba475405649bfa4ce353efd0abd57": {
-      "failures": 14,
+      "failures": 15,
       "review": {
         "closing": "31 Dicembre 2026 23:59",
         "deadline": "2026-12-31",
@@ -21605,7 +21660,7 @@
         ],
         "entity": "Comune di Mondragone",
         "issuer_url": "https://www.comune.mondragone.ce.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21621,7 +21676,7 @@
       "revision": "2025-03-20T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b563de3c4ff04984a8d6e0d722f13f85": {
-      "failures": 6,
+      "failures": 7,
       "review": {
         "closing": "23 Gennaio 2027 23:59",
         "deadline": "2027-01-23",
@@ -21631,7 +21686,7 @@
         ],
         "entity": "Provincia di Salerno",
         "issuer_url": "https://trasparenza.provincia.salerno.it/archivio22_bandi-di-concorso_0_17481_806_1.html",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21702,10 +21757,6 @@
       "failures": 0,
       "revision": "2025-05-09T12:11:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc1647daa8b647139005ae41423c1aab": {
-      "failures": 0,
-      "revision": "2026-12-22T23:00:00Z"
-    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bc606324cbad4454b164e33e30fa25d7": {
       "failures": 0,
       "revision": "2026-05-19T07:15:00Z"
@@ -21746,6 +21797,10 @@
       "failures": 0,
       "revision": "2026-12-23T17:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=bfdf2bc15c2f4d1c9a18fb128c65c27e": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c00a493abbb443309c139de05d77c267": {
       "failures": 0,
       "revision": "2026-12-16T22:59:00Z"
@@ -21761,6 +21816,27 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c192242e0a0f4e90b0e2fde8b39bdc62": {
       "failures": 0,
       "revision": "2026-12-24T10:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c1a234ce1d62442483ee2dc33a5c136a": {
+      "failures": 1,
+      "review": {
+        "closing": "28 Gennaio 2027 23:59",
+        "deadline": "2027-01-28",
+        "deadline_time": "23:59",
+        "documents": [
+          "https://portale.inpa.gov.it/api/media/4081c31c-b683-44d9-be05-dc16c9a5916e"
+        ],
+        "entity": "Azienda Ospedaliera Santobono Pausilipon",
+        "last_checked": "2026-12-30",
+        "portal_open": true,
+        "priority": 2,
+        "priority_reason": "Selezione generica o multiprofilo da approfondire",
+        "province": "Campania",
+        "reason": "Budget documentale da recuperare",
+        "title": "CONCORSO PUBBLICO, PER TITOLI ED ESAMI, EX DPR N. 483/97, PER LA COPERTURA DI N. 6 POSTI DI DIRIGENTE MEDICO – DISCIPLINA PEDIATRIA",
+        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c1a234ce1d62442483ee2dc33a5c136a"
+      },
+      "revision": "2026-12-29T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c23c540a741240e281e24433d93f86d7": {
       "failures": 0,
@@ -21791,7 +21867,7 @@
       "revision": "2026-12-24T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=c5eec527ae9a459bab90d3d3d7ba6459": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -21801,7 +21877,7 @@
         ],
         "entity": "Comune di Castellabate",
         "issuer_url": "https://www.comune.castellabate.sa.it/",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21873,7 +21949,7 @@
       "revision": "2026-12-18T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cd8f22af942e4406a8660b1374d65618": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "08 Gennaio 2027 18:00",
         "deadline": "2027-01-08",
@@ -21883,7 +21959,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=332.4%20RIC%20IPCB",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -21898,9 +21974,17 @@
       "failures": 0,
       "revision": "2026-12-24T17:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ced8742d9b484ce68fbeab482a2b8ea2": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=cfb0e8dfe60b4f86acfa5167e0629be8": {
       "failures": 0,
       "revision": "2026-12-18T23:01:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d1c657452c6249f78227db8c0a7e3f8f": {
+      "failures": 0,
+      "revision": "2026-09-08T09:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d1d504580314415fbc7daa5c683e54ae": {
       "failures": 0,
@@ -21934,16 +22018,16 @@
       "failures": 0,
       "revision": "2026-02-06T10:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d802ca51281549ffb0c756f2bcfcf56e": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d81956f2692e4d639af9e1740614f954": {
       "failures": 0,
       "revision": "2026-12-20T16:30:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d8ec136fea7347c4b2201098051d936e": {
-      "failures": 0,
-      "revision": "2026-12-19T13:30:00Z"
-    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d9132df5022e422cb059fb016ed86d6c": {
-      "failures": 7,
+      "failures": 8,
       "review": {
         "closing": "21 Gennaio 2027 23:59",
         "deadline": "2027-01-21",
@@ -21951,7 +22035,7 @@
         "documents": [],
         "entity": "Irccs Istituto Nazionale Tumori – Fondazione Pascale",
         "issuer_url": "https://www.istitutotumori.na.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -21966,10 +22050,6 @@
       "failures": 0,
       "revision": "2026-12-24T08:00:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=d956c5f332b140e9bbc9b0fcef933265": {
-      "failures": 0,
-      "revision": "2026-12-19T12:30:00Z"
-    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=da26ecf558a64b9fae7667c3e5e6368b": {
       "failures": 0,
       "revision": "2026-01-22T09:43:00Z"
@@ -21979,7 +22059,7 @@
       "revision": "2026-12-18T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db707b860d204df1b4b5af5b0767fcb2": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "02 Gennaio 2027 11:00",
         "deadline": "2027-01-02",
@@ -21989,7 +22069,7 @@
         ],
         "entity": "Comune di Marzano di Nola",
         "issuer_url": "https://www.comune.marzanodinola.av.it/",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 2,
         "priority_reason": "Selezione generica o multiprofilo da approfondire",
@@ -21999,6 +22079,10 @@
         "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db707b860d204df1b4b5af5b0767fcb2"
       },
       "revision": "2026-12-03T09:59:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db7db2a9530946089e4c0023cec68a11": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=db9b83b386984e568f7b962a15cb4ca1": {
       "failures": 0,
@@ -22045,7 +22129,7 @@
       "revision": "2026-12-24T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e1ec07fef3c5475694d1db5d2a05835d": {
-      "failures": 6,
+      "failures": 7,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -22055,7 +22139,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.654%20RIC%20ICB",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22067,7 +22151,7 @@
       "revision": "2026-12-23T17:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e2c674bb2fdc4b18a57e0059058d1a43": {
-      "failures": 6,
+      "failures": 7,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -22077,7 +22161,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.671%20RIC%20IPCB",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22092,6 +22176,10 @@
       "failures": 0,
       "revision": "2026-12-24T14:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e3885f3375644a3f934555b25dc881e3": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e4cf6fd1003544b0a1a82b344554913c": {
       "failures": 0,
       "revision": "2026-06-24T10:30:00Z"
@@ -22101,7 +22189,7 @@
       "revision": "2026-03-19T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e548977b2161442d8ccf88988d0b9095": {
-      "failures": 6,
+      "failures": 7,
       "review": {
         "closing": "22 Gennaio 2027 18:00",
         "deadline": "2027-01-22",
@@ -22111,7 +22199,7 @@
         ],
         "entity": "Consiglio Nazionale delle Ricerche – CNR",
         "issuer_url": "https://selezionionline.cnr.it/jconon/call-detail?callCode=367.663%20RIC%20ISASI",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22134,9 +22222,9 @@
       "failures": 0,
       "revision": "2026-02-12T10:00:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e79b2f24d4b24118b97a4b199cd9385c": {
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e7f59864ebe14b4ebea4b55f567ed59c": {
       "failures": 0,
-      "revision": "2026-12-17T11:10:00Z"
+      "revision": "2026-10-01T22:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=e8715fbaf66949d297b5ad5fca8fe4e9": {
       "failures": 0,
@@ -22150,6 +22238,10 @@
       "failures": 0,
       "revision": "2026-02-19T11:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eb1d8394e6a240179b9eed5a835790b3": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eb81a2bb34674345811b0f2b423debd0": {
       "failures": 0,
       "revision": "2026-12-24T13:00:00Z"
@@ -22157,6 +22249,10 @@
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eba81c1660fa4c808f01c7437f023101": {
       "failures": 0,
       "revision": "2026-12-28T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ee93ee32b77d4f44a262f0ba0574667b": {
+      "failures": 0,
+      "revision": "2026-09-08T08:45:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=eea15595db8f455580f4c656a8d979ec": {
       "failures": 0,
@@ -22170,16 +22266,12 @@
       "failures": 0,
       "revision": "2026-06-25T14:35:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef16c1cf48ab48a88300642cdf6b8416": {
-      "failures": 0,
-      "revision": "2026-12-18T23:00:00Z"
-    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef7cc3c57f18489faa87e347c6004986": {
       "failures": 0,
       "revision": "2026-12-24T14:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ef91c7bfcb434736807b6e6919985f93": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "04 Gennaio 2027 23:59",
         "deadline": "2027-01-04",
@@ -22188,7 +22280,7 @@
           "https://portale.inpa.gov.it/api/media/89f85116-c3d6-4e20-8455-3d6d562ad043"
         ],
         "entity": "Stazione Zoologica",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22224,7 +22316,7 @@
       "revision": "2025-01-16T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f4b32fa5d78c46b0ab90684776cd7121": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "07 Gennaio 2027 12:00",
         "deadline": "2027-01-07",
@@ -22234,7 +22326,7 @@
         ],
         "entity": "Provincia di Avellino",
         "issuer_url": "https://www.provincia.avellino.it",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
@@ -22269,39 +22361,24 @@
       "failures": 0,
       "revision": "2026-12-23T23:00:00Z"
     },
-    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549": {
-      "failures": 13,
-      "review": {
-        "closing": "29 Dicembre 2026 23:59",
-        "deadline": "2026-12-29",
-        "deadline_time": "23:59",
-        "documents": [
-          "https://portale.inpa.gov.it/api/media/bcebf2b3-f11b-44b9-94bc-9ff9a981e991",
-          "https://portale.inpa.gov.it/api/media/06d71993-4cc1-45fa-9949-1f12f60a6b25"
-        ],
-        "entity": "Comune di Sant’Anastasia",
-        "issuer_url": "https://www.comune.santanastasia.na.it",
-        "last_checked": "2026-12-29",
-        "portal_open": true,
-        "priority": 4,
-        "priority_reason": null,
-        "province": "Campania",
-        "reason": "Lettura di un profilo non prioritario rinviata",
-        "title": "AVVISO PUBBLICO PER ASSUNZIONE CON CONTRATTO DI LAVORO A TEMPO PARZIALE E DETERMINATO DI N. 2 ISTRUTTORI AMMINISTRATIVI APPARTENENTI ALL’AREA DEGLI ISTRUTTORI – UFFICIO DI STAFF DEL SINDACO, EX ART. 90 D. Lgs. N. 267/2000.",
-        "url": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f6f1f8fa19924a6ab27729e7f77e9549"
-      },
-      "revision": "2026-12-14T19:00:00Z"
-    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f73b4da4cde24b7298fac4bc5fcc68b6": {
       "failures": 0,
       "revision": "2026-02-03T09:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f74c20d4ed304826a4ad2681cc00e699": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
+    },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f762e76a55904575a01b3fbe0aa43dac": {
+      "failures": 0,
+      "revision": "2026-12-29T23:01:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f7a8c29b558541d495507aa7ee5da10f": {
       "failures": 0,
       "revision": "2026-12-28T23:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=f8ce2bee70d248738d266df76e625edd": {
-      "failures": 14,
+      "failures": 15,
       "review": {
         "closing": "30 Dicembre 2026 10:00",
         "deadline": "2026-12-30",
@@ -22312,7 +22389,7 @@
           "https://portale.inpa.gov.it/api/media/5bf14dcb-0747-40da-a737-21af383d44bd"
         ],
         "entity": "Comune di Roccadaspide",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 3,
         "priority_reason": null,
@@ -22347,6 +22424,10 @@
       "failures": 0,
       "revision": "2026-07-09T15:00:00Z"
     },
+    "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fcf719772d614baa83794594683b122e": {
+      "failures": 0,
+      "revision": "2026-12-29T23:00:00Z"
+    },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=fd16ae720a3b4331a0c94f2937769230": {
       "failures": 0,
       "revision": "2026-12-17T16:05:00Z"
@@ -22376,7 +22457,7 @@
       "revision": "2026-02-16T13:00:00Z"
     },
     "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=ff50de31138946f480a4520b3af97bdf": {
-      "failures": 13,
+      "failures": 14,
       "review": {
         "closing": "07 Gennaio 2027 23:59",
         "deadline": "2027-01-07",
@@ -22385,7 +22466,7 @@
           "https://portale.inpa.gov.it/api/media/1e8b43c8-767c-41f4-b282-78e8554c5683"
         ],
         "entity": "Comune di Saviano",
-        "last_checked": "2026-12-29",
+        "last_checked": "2026-12-30",
         "portal_open": true,
         "priority": 4,
         "priority_reason": null,
