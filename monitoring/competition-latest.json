@@ -1,6 +1,6 @@
 {
   "monitor_version": 7,
-  "observed_on": "2027-01-01",
+  "observed_on": "2027-01-02",
   "reports": [
     {
       "portal": "Filo di Arianna",
@@ -20,7 +20,7 @@
       "portal": "Filo di Arianna",
       "region": "Lazio",
       "status": "ok",
-      "links_read": 7,
+      "links_read": 9,
       "detail_errors": 0
     },
     {
